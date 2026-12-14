@@ -1,0 +1,290 @@
+{
+  "entities": {
+    "Judgment": {
+      "title": "Judgment",
+      "description": "Published or draft criminal law judgment record with multilingual headnotes and citations.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 3, "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "caseTitle": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "citation": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "courtName": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "bench": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "decisionDate": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "statutes": { "type": "array", "description": "Bounded list of up to 10 statutory tags." },
+        "headnote": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "headnotePa": { "type": "string", "maxLength": 4000 },
+        "headnoteHi": { "type": "string", "maxLength": 4000 },
+        "fullSummary": { "type": "string", "minLength": 10, "maxLength": 16000 },
+        "pdfUrl": { "type": "string", "maxLength": 600 },
+        "officialSourceUrl": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isSample": { "type": "boolean" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "caseTitle",
+        "citation",
+        "courtName",
+        "bench",
+        "decisionDate",
+        "statutes",
+        "headnote",
+        "fullSummary",
+        "status",
+        "isSample",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Criminal Law Practice Academy course module (Modules 0-10).",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 3, "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "moduleNumber": { "type": "integer" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "titlePa": { "type": "string", "maxLength": 240 },
+        "titleHi": { "type": "string", "maxLength": 240 },
+        "subjectTag": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "jurisdictionFocus": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "orderIndex": { "type": "integer" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "moduleNumber",
+        "title",
+        "subjectTag",
+        "summary",
+        "status",
+        "orderIndex",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Canonical practical criminal litigation lesson under a course.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 3, "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 220 },
+        "titlePa": { "type": "string", "maxLength": 240 },
+        "titleHi": { "type": "string", "maxLength": 240 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "contentEn": { "type": "string", "minLength": 10, "maxLength": 20000 },
+        "contentPa": { "type": "string", "maxLength": 20000 },
+        "contentHi": { "type": "string", "maxLength": 20000 },
+        "whoPerforms": { "type": "string", "maxLength": 400 },
+        "whichOffice": { "type": "string", "maxLength": 400 },
+        "requiredDocument": { "type": "string", "maxLength": 400 },
+        "governingStatute": { "type": "string", "maxLength": 400 },
+        "nextStep": { "type": "string", "maxLength": 400 },
+        "commonObjections": { "type": "string", "maxLength": 1000 },
+        "remedyProcedure": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "courseId",
+        "title",
+        "summary",
+        "contentEn",
+        "status",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoadmapStage": {
+      "title": "RoadmapStage",
+      "description": "Editable Criminal Case Lifecycle procedural stage (00-17).",
+      "type": "object",
+      "properties": {
+        "stageCode": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "orderIndex": { "type": "integer" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "titlePa": { "type": "string", "maxLength": 220 },
+        "titleHi": { "type": "string", "maxLength": 220 },
+        "officeResponsible": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "keyStatuteOld": { "type": "string", "maxLength": 300 },
+        "keyStatuteNew": { "type": "string", "maxLength": 300 },
+        "requiredDocument": { "type": "string", "maxLength": 400 },
+        "nextAction": { "type": "string", "maxLength": 400 },
+        "practicalTip": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "stageCode",
+        "orderIndex",
+        "title",
+        "officeResponsible",
+        "status",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CorrectionReport": {
+      "title": "CorrectionReport",
+      "description": "Authoritative source verification or correction submission from learners.",
+      "type": "object",
+      "properties": {
+        "targetType": { "type": "string", "enum": ["judgment", "lesson", "roadmap", "statute"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "issueSummary": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "authoritativeSourceUrl": { "type": "string", "maxLength": 600 },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "targetType",
+        "targetId",
+        "issueSummary",
+        "reporterUid",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and display preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "pa", "hi", "bilingual"] },
+        "themeMode": { "type": "string", "enum": ["classical", "imperial", "reading"] },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "preferredLanguage",
+        "themeMode",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentNote": {
+      "title": "StudentNote",
+      "description": "Private student notebook entry, case bookmark, or drafting template note.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "category": { "type": "string", "enum": ["note", "bookmark", "draft", "checklist"] },
+        "linkedSlug": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "content",
+        "category",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Canonical multilingual lesson completion and MCQ score tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "courseSlug": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "completed": { "type": "boolean" },
+        "mcqScore": { "type": "integer" },
+        "mcqTotal": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "lessonId",
+        "courseSlug",
+        "completed",
+        "mcqScore",
+        "mcqTotal",
+        "updatedAt"
+      ]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Explicit sole-owner granted admin privileges record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/judgments/{judgmentId}": {
+      "schema": { "$ref": "#/entities/Judgment" },
+      "description": "Daily Judgments and Judicial Precedents collection."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Directory-first Criminal Law Practice Academy courses."
+    },
+    "/courses/{courseId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Canonical practical lessons under each course."
+    },
+    "/roadmapStages/{stageId}": {
+      "schema": { "$ref": "#/entities/RoadmapStage" },
+      "description": "Editable Criminal Case Lifecycle stages 00-17."
+    },
+    "/corrections/{correctionId}": {
+      "schema": { "$ref": "#/entities/CorrectionReport" },
+      "description": "Authoritative source error reports and review queue."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles with PII restricted to owner or sole-owner admin."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudentNote" },
+      "description": "Private student notebook, bookmarks, and saved drafts."
+    },
+    "/users/{userId}/progress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Canonical lesson completion and MCQ progress keyed by lessonId."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Sole-owner managed administrator directory."
+    }
+  }
+}
