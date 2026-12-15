@@ -15,13 +15,26 @@ export function PrecedentInspectorPanel() {
   const [result, setResult] = useState<CitationInspectionResult | null>(null);
   const [checkedSteps, setCheckedSteps] = useState<Record<string, boolean>>({});
 
+  const canCheck = result !== null && result.detectedFormat !== 'UNRECOGNIZED';
+
+  const handleCitationChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setCitationInput(e.target.value);
+    setResult(null);
+    setCheckedSteps({});
+  };
+
   const handleInspect = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!citationInput.trim()) return;
+    setCheckedSteps({});
+    if (!citationInput.trim()) {
+      setResult(null);
+      return;
+    }
     setResult(inspectIndianCitationFormat(citationInput));
   };
 
   const toggleStep = (id: string) => {
+    if (!canCheck) return;
     setCheckedSteps((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
@@ -41,11 +54,11 @@ export function PrecedentInspectorPanel() {
             Neutral Citation Format Validator &amp; Courtroom Verification Checklist
           </h2>
           <p className="text-xs text-[var(--ink-secondary)] mt-1 leading-relaxed">
-            Verify Indian Neutral Citation structure (<span className="font-mono-legal">YYYY:INSC:NNNN</span> or <span className="font-mono-legal">YYYY:PHHC:NNNNNN</span>) and complete the 6-point advocate verification protocol before handing up any precedent in court. Zero case names are ever invented.
+            Inspect Indian Neutral Citation structure (<span className="font-mono-legal">YYYY:INSC:NNNN</span> or <span className="font-mono-legal">YYYY:PHHC:NNNNNN</span>) and complete the 6-point advocate verification protocol before handing up any precedent in court. Format recognition is not legal verification. Manual checks do not establish binding authority or subsequent treatment.
           </p>
         </div>
         <span className="text-xs font-mono-legal text-[var(--ink-muted)] shrink-0">
-          Checklist: {completedCount}/{PRECEDENT_INSPECTION_CHECKLIST.length} verified
+          Checklist: {completedCount}/{PRECEDENT_INSPECTION_CHECKLIST.length} checked
         </span>
       </div>
 
@@ -57,7 +70,7 @@ export function PrecedentInspectorPanel() {
             suppressHydrationWarning
             maxLength={180}
             value={citationInput}
-            onChange={(e) => setCitationInput(e.target.value)}
+            onChange={handleCitationChange}
             aria-label="Enter Indian Neutral Citation or Law Reporter citation to inspect"
             placeholder="e.g., 2024:INSC:0001 or 2025:PHHC:000123 or 2024 (2) RCR (Criminal) 100"
             className="flex-1 px-3.5 py-2.5 text-sm border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
@@ -73,7 +86,7 @@ export function PrecedentInspectorPanel() {
         </form>
 
         {result && (
-          <div className="p-4 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] space-y-2">
+          <div role="status" className="p-4 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-mono-legal font-semibold text-[var(--accent-burgundy)]">
                 {result.formatLabel}
@@ -105,6 +118,9 @@ export function PrecedentInspectorPanel() {
           </h3>
         </div>
 
+        {!canCheck && (
+          <p className="text-xs text-[var(--ink-secondary)]">Inspect a recognized citation format before recording manual checks.</p>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {PRECEDENT_INSPECTION_CHECKLIST.map((step) => {
             const done = Boolean(checkedSteps[step.id]);
@@ -113,8 +129,9 @@ export function PrecedentInspectorPanel() {
                 key={step.id}
                 type="button"
                 aria-pressed={done}
+                disabled={!canCheck}
                 onClick={() => toggleStep(step.id)}
-                className={`text-left p-3.5 border transition-colors flex items-start gap-3 ${
+                className={`text-left p-3.5 border transition-colors flex items-start gap-3 disabled:opacity-60 disabled:cursor-not-allowed ${
                   done
                     ? 'border-[var(--accent-navy)] bg-[var(--bg-canvas)]'
                     : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)]/50 hover:border-[var(--accent-burgundy)]'
