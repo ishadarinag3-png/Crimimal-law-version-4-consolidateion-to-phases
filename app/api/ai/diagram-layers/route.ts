@@ -1,7 +1,25 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { ImageTask, ThinkingLevel } from '@google/genai';
 import { z } from 'zod';
 import { getGeminiClient, getGeminiBetaImageClient, formatGeminiError } from '@/lib/gemini';
+import {
+  acquireAiQuotaLease,
+  guardErrorToResponse,
+  jsonNoStore,
+  readBoundedRequestBytes,
+  requireVerifiedAiCaller,
+  withRequestTimeout,
+} from '@/lib/ai-route-guard.server';
+
+const MAX_JSON_BODY_BYTES = 16 * 1024;
+
+const DIAGRAM_QUOTA = {
+  routeKey: 'ai:diagram-layers',
+  maxRequestsPerWindow: 6,
+  windowMs: 60_000,
+  maxConcurrentPerUser: 1,
+  timeoutMs: 60_000,
+};
 
 const diagramSchema = z.object({
   prompt: z.string().min(5).max(1200),
@@ -9,11 +27,22 @@ const diagramSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  let lease: { release: () => void } | null = null;
   try {
-    const body = await req.json();
+    const caller = await requireVerifiedAiCaller(req);
+    lease = acquireAiQuotaLease(caller, DIAGRAM_QUOTA);
+
+    const rawBytes = await readBoundedRequestBytes(req, MAX_JSON_BODY_BYTES);
+    let body: unknown;
+    try {
+      body = JSON.parse(Buffer.from(rawBytes).toString('utf8'));
+    } catch {
+      return jsonNoStore({ error: 'Invalid JSON request payload.' }, { status: 400 });
+    }
+
     const parsed = diagramSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json(
+      return jsonNoStore(
         { error: 'Please describe the legal procedural diagram to generate (5–1200 characters).' },
         { status: 400 }
       );
@@ -23,22 +52,26 @@ export async function POST(req: NextRequest) {
 
     if (engine === 'nano-banana-3') {
       const imageBetaAi = getGeminiBetaImageClient();
-      const response = await imageBetaAi.models.generateContent({
-        model: 'gemini-nano-banana-3',
-        contents: {
-          parts: [
-            {
-              text: `Create a clean, authoritative Roman-legal editorial layered vector SVG diagram (colors: Marble Ivory #F8F4EA background, Imperial Burgundy #782C3C accent, Imperial Navy #17263D headings, Antique Gold #D6B477 connectors, Dark Ink #202124 labels) for Indian Criminal Law education: ${prompt}. Organize distinct <g> layers for Background, Connectors, Stage Boxes, and Text Labels.`,
-            },
-          ],
-        },
-        config: {
-          thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
-          imageConfig: {
-            task: ImageTask.SVG_LAYERING,
+      const response = await withRequestTimeout(
+        imageBetaAi.models.generateContent({
+          model: 'gemini-nano-banana-3',
+          contents: {
+            parts: [
+              {
+                text: `Create a clean, authoritative Roman-legal editorial layered vector SVG diagram (colors: Marble Ivory #F8F4EA background, Imperial Burgundy #782C3C accent, Imperial Navy #17263D headings, Antique Gold #D6B477 connectors, Dark Ink #202124 labels) for Indian Criminal Law education: ${prompt}. Organize distinct <g> layers for Background, Connectors, Stage Boxes, and Text Labels.`,
+              },
+            ],
           },
-        },
-      });
+          config: {
+            thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
+            imageConfig: {
+              task: ImageTask.SVG_LAYERING,
+            },
+          },
+        }),
+        DIAGRAM_QUOTA.timeoutMs,
+        'Nano Banana 3 SVG layering'
+      );
 
       let svgMarkup = '';
       let previewDataUrl = '';
@@ -56,20 +89,19 @@ export async function POST(req: NextRequest) {
       }
 
       if (!svgMarkup) {
-        return NextResponse.json(
+        return jsonNoStore(
           { error: 'Nano Banana 3 did not return an SVG layer payload. Try Standard SVG Layer mode.' },
           { status: 502 }
         );
       }
 
-      return NextResponse.json({
+      return jsonNoStore({
         svg: svgMarkup,
         previewDataUrl: previewDataUrl || null,
         engineUsed: 'gemini-nano-banana-3',
       });
     }
 
-    // Default free-tier ready structured multi-layer SVG generator via Gemini 4 Hydrogen
     const ai = getGeminiClient();
     const svgPrompt = `Generate ONLY valid, clean, standalone SVG markup with viewBox="0 0 960 540" (no markdown fences, no commentary) illustrating this Indian Criminal Law procedural diagram:
 "${prompt}"
@@ -83,27 +115,35 @@ Strict Structural Requirements for Interactive Layer Editing:
    - <g id="layer-labels" data-layer-name="Statutory & Stage Text"> (Crisp editable <text> elements with readable font-size 12-20, no overlapping text, accurate Indian criminal law terms, zero fabricated case citations)
 3. Do NOT include <script>, event handlers, or external image hrefs.`;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: svgPrompt,
-    });
+    const response = await withRequestTimeout(
+      ai.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: svgPrompt,
+      }),
+      DIAGRAM_QUOTA.timeoutMs,
+      'Procedural diagram generation'
+    );
 
     const raw = (response.text ?? '').trim();
     const match = raw.match(/<svg[\s\S]*<\/svg>/i);
     if (!match) {
-      return NextResponse.json(
+      return jsonNoStore(
         { error: 'Could not extract valid layered SVG markup. Please try rephrasing the diagram request.' },
         { status: 502 }
       );
     }
 
-    return NextResponse.json({
+    return jsonNoStore({
       svg: match[0],
       previewDataUrl: null,
       engineUsed: 'gemini-4-hydrogen',
     });
   } catch (error: unknown) {
+    const guardResp = guardErrorToResponse(error);
+    if (guardResp) return guardResp;
     const formatted = formatGeminiError(error);
-    return NextResponse.json({ error: formatted.message }, { status: formatted.status });
+    return jsonNoStore({ error: formatted.message }, { status: formatted.status });
+  } finally {
+    lease?.release();
   }
 }

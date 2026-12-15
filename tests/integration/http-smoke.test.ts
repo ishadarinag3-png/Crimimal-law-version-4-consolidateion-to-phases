@@ -259,7 +259,73 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
       async () => {
         const res = await fetch(`${BASE_URL}${route}`);
         assert.equal(res.status, 200, `Expected HTTP 200 on ${route}, got ${res.status}`);
+        await res.body?.cancel();
       }
     );
   }
+
+  it(
+    'Findings #1 & #3: rejects anonymous callers on all 5 /api/ai/* routes with HTTP 401 and Cache-Control: no-store',
+    { timeout: 20000 },
+    async () => {
+      const postEndpoints: Array<{ path: string; body: Record<string, unknown> }> = [
+        { path: '/api/ai/tutor', body: { message: 'Explain bail under Sec. 483 BNSS' } },
+        { path: '/api/ai/semantic-search', body: { query: 'default bail' } },
+        { path: '/api/ai/deep-research', body: { query: 'Sec. 531 BNSS savings' } },
+        { path: '/api/ai/diagram-layers', body: { topic: 'Remand workflow' } },
+      ];
+
+      for (const ep of postEndpoints) {
+        const res = await fetch(`${BASE_URL}${ep.path}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(ep.body),
+        });
+        assert.equal(res.status, 401, `Expected HTTP 401 on anonymous POST ${ep.path}, got ${res.status}`);
+        assert.match(res.headers.get('cache-control') || '', /no-store/i);
+        await res.body?.cancel();
+      }
+
+      const analyzeForm = new FormData();
+      analyzeForm.append('file', new Blob(['sample'], { type: 'text/plain' }), 'sample.txt');
+      const analyzeRes = await fetch(`${BASE_URL}/api/ai/analyze-doc`, {
+        method: 'POST',
+        body: analyzeForm,
+      });
+      assert.equal(
+        analyzeRes.status,
+        401,
+        `Expected HTTP 401 on anonymous POST /api/ai/analyze-doc, got ${analyzeRes.status}`
+      );
+      assert.match(analyzeRes.headers.get('cache-control') || '', /no-store/i);
+      await analyzeRes.body?.cancel();
+
+      const pollRes = await fetch(`${BASE_URL}/api/ai/deep-research?id=fake-interaction-id`);
+      assert.equal(
+        pollRes.status,
+        401,
+        `Expected HTTP 401 on anonymous GET /api/ai/deep-research, got ${pollRes.status}`
+      );
+      assert.match(pollRes.headers.get('cache-control') || '', /no-store/i);
+      await pollRes.body?.cancel();
+    }
+  );
+
+  it(
+    'Finding #10: returns HTTP 404 with noindex on unknown course and lesson slugs',
+    { timeout: 20000 },
+    async () => {
+      const badCourse = await fetch(`${BASE_URL}/courses/non-existent-module-slug-999`);
+      assert.equal(badCourse.status, 404, `Expected HTTP 404 for unknown course, got ${badCourse.status}`);
+      const badCourseHtml = await badCourse.text();
+      assert.ok(badCourseHtml.includes('noindex'), 'Expected noindex metadata on 404 course page');
+
+      const badLesson = await fetch(
+        `${BASE_URL}/courses/module-0-orientation-punjab-criminal-courts/non-existent-lesson-slug-999`
+      );
+      assert.equal(badLesson.status, 404, `Expected HTTP 404 for unknown lesson, got ${badLesson.status}`);
+      const badLessonHtml = await badLesson.text();
+      assert.ok(badLessonHtml.includes('noindex'), 'Expected noindex metadata on 404 lesson page');
+    }
+  );
 });

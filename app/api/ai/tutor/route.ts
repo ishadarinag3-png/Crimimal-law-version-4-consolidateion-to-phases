@@ -1,7 +1,25 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { ThinkingLevel } from '@google/genai';
 import { z } from 'zod';
 import { getGeminiClient, formatGeminiError } from '@/lib/gemini';
+import {
+  acquireAiQuotaLease,
+  guardErrorToResponse,
+  jsonNoStore,
+  readBoundedRequestBytes,
+  requireVerifiedAiCaller,
+  withRequestTimeout,
+} from '@/lib/ai-route-guard.server';
+
+const MAX_JSON_BODY_BYTES = 32 * 1024;
+
+const TUTOR_QUOTA = {
+  routeKey: 'ai:tutor',
+  maxRequestsPerWindow: 12,
+  windowMs: 60_000,
+  maxConcurrentPerUser: 2,
+  timeoutMs: 45_000,
+};
 
 const tutorRequestSchema = z.object({
   question: z.string().min(3).max(4000),
@@ -30,11 +48,22 @@ STRICT LEGAL ACCURACY & INTEGRITY RULES (MANDATORY):
 5. EDUCATIONAL DISCLAIMER: Clarify briefly that this response is for legal education and chamber training, and final court filings require independent verification against official bare acts and judgments.`;
 
 export async function POST(req: NextRequest) {
+  let lease: { release: () => void } | null = null;
   try {
-    const body = await req.json();
+    const caller = await requireVerifiedAiCaller(req);
+    lease = acquireAiQuotaLease(caller, TUTOR_QUOTA);
+
+    const rawBytes = await readBoundedRequestBytes(req, MAX_JSON_BODY_BYTES);
+    let body: unknown;
+    try {
+      body = JSON.parse(Buffer.from(rawBytes).toString('utf8'));
+    } catch {
+      return jsonNoStore({ error: 'Invalid JSON request payload.' }, { status: 400 });
+    }
+
     const parsed = tutorRequestSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json(
+      return jsonNoStore(
         { error: 'Please enter a valid legal question (3–4000 characters).' },
         { status: 400 }
       );
@@ -78,19 +107,27 @@ export async function POST(req: NextRequest) {
       model = 'gemini-3.5-flash-lite';
     }
 
-    const response = await ai.models.generateContent({
-      model,
-      contents: prompt,
-      config,
-    });
+    const response = await withRequestTimeout(
+      ai.models.generateContent({
+        model,
+        contents: prompt,
+        config,
+      }),
+      TUTOR_QUOTA.timeoutMs,
+      'AI legal tutor'
+    );
 
-    return NextResponse.json({
+    return jsonNoStore({
       answer: response.text ?? 'No response generated. Please refine your query.',
       modelUsed: model,
       thinkingEnabled: mode !== 'fast-glossary',
     });
   } catch (error: unknown) {
+    const guardResp = guardErrorToResponse(error);
+    if (guardResp) return guardResp;
     const formatted = formatGeminiError(error);
-    return NextResponse.json({ error: formatted.message }, { status: formatted.status });
+    return jsonNoStore({ error: formatted.message }, { status: formatted.status });
+  } finally {
+    lease?.release();
   }
 }

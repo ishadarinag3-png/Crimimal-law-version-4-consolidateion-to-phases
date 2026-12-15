@@ -1,5 +1,13 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { getGeminiClient, formatGeminiError } from '@/lib/gemini';
+import {
+  acquireAiQuotaLease,
+  guardErrorToResponse,
+  jsonNoStore,
+  readBoundedRequestBytes,
+  requireVerifiedAiCaller,
+  withRequestTimeout,
+} from '@/lib/ai-route-guard.server';
 
 const ALLOWED_MIME_TYPES = new Set([
   'application/pdf',
@@ -10,7 +18,16 @@ const ALLOWED_MIME_TYPES = new Set([
   'text/csv',
 ]);
 
-const MAX_FILE_BYTES = 12 * 1024 * 1024; // 12 MB safe inlineData limit
+const MAX_FILE_BYTES = 12 * 1024 * 1024;
+const MAX_MULTIPART_REQUEST_BYTES = 13 * 1024 * 1024;
+
+const ANALYZE_DOC_QUOTA = {
+  routeKey: 'ai:analyze-doc',
+  maxRequestsPerWindow: 6,
+  windowMs: 60_000,
+  maxConcurrentPerUser: 1,
+  timeoutMs: 60_000,
+};
 
 const EXTENSION_MIME_MAP: Record<string, string> = {
   pdf: 'application/pdf',
@@ -22,24 +39,43 @@ const EXTENSION_MIME_MAP: Record<string, string> = {
 };
 
 export async function POST(req: NextRequest) {
+  let lease: { release: () => void } | null = null;
   try {
-    const formData = await req.formData();
+    const caller = await requireVerifiedAiCaller(req);
+    lease = acquireAiQuotaLease(caller, ANALYZE_DOC_QUOTA);
+
+    const contentType = req.headers.get('content-type') || '';
+    if (!contentType.toLowerCase().includes('multipart/form-data')) {
+      return jsonNoStore(
+        { error: 'Expected multipart/form-data document upload.' },
+        { status: 400 }
+      );
+    }
+
+    const rawBytes = await readBoundedRequestBytes(req, MAX_MULTIPART_REQUEST_BYTES);
+    const boundedRequest = new Request(req.url, {
+      method: 'POST',
+      headers: { 'content-type': contentType },
+      body: Buffer.from(rawBytes),
+    });
+
+    const formData = await boundedRequest.formData();
     const file = formData.get('file');
-    const promptInput = String(formData.get('prompt') || '').trim();
+    const promptInput = String(formData.get('prompt') || '').trim().slice(0, 2000);
     const lens = String(formData.get('lens') || 'case-audit').trim();
     const language = String(formData.get('language') || 'en').trim();
 
     if (!(file instanceof File)) {
-      return NextResponse.json(
+      return jsonNoStore(
         { error: 'Please upload a PDF, DOCX, XLSX, PPTX, or TXT legal document.' },
         { status: 400 }
       );
     }
 
     if (file.size === 0 || file.size > MAX_FILE_BYTES) {
-      return NextResponse.json(
+      return jsonNoStore(
         { error: 'File must be non-empty and under 12 MB.' },
-        { status: 400 }
+        { status: 413 }
       );
     }
 
@@ -48,7 +84,7 @@ export async function POST(req: NextRequest) {
       (file.type && ALLOWED_MIME_TYPES.has(file.type) ? file.type : EXTENSION_MIME_MAP[ext]) ?? '';
 
     if (!ALLOWED_MIME_TYPES.has(resolvedMime)) {
-      return NextResponse.json(
+      return jsonNoStore(
         {
           error:
             'Unsupported file format. Upload .pdf, .docx, .xlsx, .pptx, .csv, or .txt documents.',
@@ -67,8 +103,7 @@ export async function POST(req: NextRequest) {
         'Extract strictly from the uploaded judgment: Case Title, Citation (only if explicitly printed), Court & Bench, Decision Date, Statutes Considered, Ratio Decidendi / Headnote, and Practical Takeaways for Punjab Trial Advocates.',
       'cross-exam':
         'Identify chronological inconsistencies, missing links, documentary gaps, and draft structured, court-ready cross-examination topics strictly grounded in the uploaded file.',
-      'custom':
-        'Answer the user’s specific question strictly grounded in the uploaded file.',
+      custom: 'Answer the user’s specific question strictly grounded in the uploaded file.',
     };
 
     const langDirective =
@@ -92,24 +127,28 @@ User Specific Instruction / Question:
 ${promptInput || 'Provide a comprehensive structured legal analysis and procedural checklist.'}`;
 
     const ai = getGeminiClient();
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: {
-        parts: [
-          {
-            inlineData: {
-              mimeType: resolvedMime,
-              data: base64Data,
+    const response = await withRequestTimeout(
+      ai.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: {
+          parts: [
+            {
+              inlineData: {
+                mimeType: resolvedMime,
+                data: base64Data,
+              },
             },
-          },
-          {
-            text: combinedPrompt,
-          },
-        ],
-      },
-    });
+            {
+              text: combinedPrompt,
+            },
+          ],
+        },
+      }),
+      ANALYZE_DOC_QUOTA.timeoutMs,
+      'Document analysis'
+    );
 
-    return NextResponse.json({
+    return jsonNoStore({
       fileName: file.name,
       mimeType: resolvedMime,
       fileSizeBytes: file.size,
@@ -117,7 +156,11 @@ ${promptInput || 'Provide a comprehensive structured legal analysis and procedur
       analysis: response.text ?? 'Unable to extract analysis from this file.',
     });
   } catch (error: unknown) {
+    const guardResp = guardErrorToResponse(error);
+    if (guardResp) return guardResp;
     const formatted = formatGeminiError(error);
-    return NextResponse.json({ error: formatted.message }, { status: formatted.status });
+    return jsonNoStore({ error: formatted.message }, { status: formatted.status });
+  } finally {
+    lease?.release();
   }
 }

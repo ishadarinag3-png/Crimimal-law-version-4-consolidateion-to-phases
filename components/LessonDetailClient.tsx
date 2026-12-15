@@ -378,9 +378,9 @@ export function LessonDetailClient({
           >
             Submit Assessment &amp; Save Progress
           </button>
-          {!user && (
+          {(!user || !user.emailVerified) && (
             <span className="text-xs text-[var(--ink-muted)]">
-              Sign in with Google to sync your progress permanently to your Chamber account.
+              Progress is saved locally in this browser; sign in with a verified Google account to sync it permanently to your Chamber account.
             </span>
           )}
         </div>

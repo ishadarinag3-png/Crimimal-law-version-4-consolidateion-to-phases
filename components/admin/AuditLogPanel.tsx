@@ -39,7 +39,7 @@ export function AuditLogPanel({ events, adminGrantCount }: AuditLogPanelProps) {
               Immutable Owner Administration Audit Trail (Phase 04 · M09)
             </h2>
             <p className="text-xs text-[var(--ink-secondary)] mt-1">
-              Every judgment publication, roadmap override, lesson edit, correction resolution, and revision approval is recorded in <span className="font-mono-legal">/auditEvents</span>. Firestore Security Rules strictly enforce append-only integrity (<span className="font-mono-legal">update: false, delete: false</span>).
+              Every judgment publication, roadmap override, lesson edit, locality withdrawal, correction resolution, and revision approval commits atomically with its <span className="font-mono-legal">/auditEvents</span> record via Firestore <span className="font-mono-legal">writeBatch</span>. Security rules enforce append-only integrity (<span className="font-mono-legal">update: false, delete: false</span>).
             </p>
           </div>
         </div>

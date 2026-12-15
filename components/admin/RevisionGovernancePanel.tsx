@@ -2,11 +2,8 @@
 
 import React, { useMemo, useState } from 'react';
 import {
-  deleteDoc,
   doc,
   serverTimestamp,
-  setDoc,
-  updateDoc,
 } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
 import {
@@ -28,7 +25,7 @@ import {
   type RevisionStatus,
   type RevisionTargetType,
 } from '@/lib/governance';
-import { recordAdminAuditEvent } from '@/lib/admin-firestore';
+import { commitAtomicAdminWrite } from '@/lib/admin-firestore';
 
 interface RevisionGovernancePanelProps {
   user: User;
@@ -89,20 +86,24 @@ export function RevisionGovernancePanel({
     );
     setSaving(true);
     try {
-      await setDoc(doc(db, 'contentRevisions', revisionId), {
-        ...validated.sanitized,
-        authorUid: user.uid,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-
-      await recordAdminAuditEvent(user, {
-        action: 'create',
-        entityType: 'contentRevision',
-        entityId: revisionId,
-        summary: `Created ${initialStatus} revision ${validated.sanitized.versionLabel} for ${targetType}/${validated.sanitized.targetId}: ${validated.sanitized.title}`,
-        sourceUrl: validated.sanitized.authoritativeSourceUrl,
-      });
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action: 'create',
+          entityType: 'contentRevision',
+          entityId: revisionId,
+          summary: `Created ${initialStatus} revision ${validated.sanitized.versionLabel} for ${targetType}/${validated.sanitized.targetId}: ${validated.sanitized.title}`,
+          sourceUrl: validated.sanitized.authoritativeSourceUrl,
+        },
+        (batch) => {
+          batch.set(doc(db, 'contentRevisions', revisionId), {
+            ...validated.sanitized,
+            authorUid: user.uid,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        }
+      );
 
       setTitle('');
       setChangeSummary('');
@@ -141,29 +142,34 @@ export function RevisionGovernancePanel({
       updatePayload.reviewNotes = note;
     }
 
-    try {
-      await updateDoc(doc(db, 'contentRevisions', rev.id), updatePayload);
-      const auditAction =
-        nextStatus === 'approved'
-          ? 'approve'
-          : nextStatus === 'rejected'
-            ? 'reject'
-            : nextStatus === 'superseded'
-              ? 'archive'
-              : 'update';
+    const auditAction =
+      nextStatus === 'approved'
+        ? 'approve'
+        : nextStatus === 'rejected'
+          ? 'reject'
+          : nextStatus === 'superseded'
+            ? 'archive'
+            : 'update';
 
-      await recordAdminAuditEvent(user, {
-        action: auditAction,
-        entityType: 'contentRevision',
-        entityId: rev.id,
-        summary: `Revision ${rev.versionLabel} (${rev.targetType}/${rev.targetId}) transitioned ${rev.status} -> ${nextStatus}.`,
-        sourceUrl: rev.authoritativeSourceUrl,
-      });
+    try {
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action: auditAction,
+          entityType: 'contentRevision',
+          entityId: rev.id,
+          summary: `Revision ${rev.versionLabel} (${rev.targetType}/${rev.targetId}) transitioned ${rev.status} -> ${nextStatus}.`,
+          sourceUrl: rev.authoritativeSourceUrl,
+        },
+        (batch) => {
+          batch.update(doc(db, 'contentRevisions', rev.id), updatePayload);
+        }
+      );
 
       onFeedback(`Revision ${rev.versionLabel} marked ${nextStatus.replace('_', ' ')}.`);
       await onRefresh();
     } catch (error) {
-      onFeedback('Failed to update revision status.');
+      onFeedback('Failed to update revision status and audit log.');
       try {
         handleFirestoreError(error, OperationType.UPDATE, `contentRevisions/${rev.id}`);
       } catch {
@@ -178,17 +184,27 @@ export function RevisionGovernancePanel({
       return;
     }
     try {
-      await deleteDoc(doc(db, 'contentRevisions', rev.id));
-      await recordAdminAuditEvent(user, {
-        action: 'delete',
-        entityType: 'contentRevision',
-        entityId: rev.id,
-        summary: `Deleted draft revision ${rev.versionLabel} for ${rev.targetType}/${rev.targetId}.`,
-      });
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action: 'delete',
+          entityType: 'contentRevision',
+          entityId: rev.id,
+          summary: `Deleted draft revision ${rev.versionLabel} for ${rev.targetType}/${rev.targetId}.`,
+        },
+        (batch) => {
+          batch.delete(doc(db, 'contentRevisions', rev.id));
+        }
+      );
       onFeedback(`Deleted draft revision ${rev.versionLabel}.`);
       await onRefresh();
     } catch (error) {
-      handleFirestoreError(error, OperationType.DELETE, `contentRevisions/${rev.id}`);
+      onFeedback('Failed to delete draft revision and record audit event.');
+      try {
+        handleFirestoreError(error, OperationType.DELETE, `contentRevisions/${rev.id}`);
+      } catch {
+        // Logged
+      }
     }
   };
 

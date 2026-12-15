@@ -98,6 +98,22 @@ export function AiChamberSection() {
     }
   };
 
+  const getVerifiedAiAuthHeaders = async (
+    extra: Record<string, string> = {}
+  ): Promise<Record<string, string> | null> => {
+    if (!user) {
+      return null;
+    }
+    if (!user.emailVerified) {
+      return null;
+    }
+    const idToken = await user.getIdToken();
+    return {
+      Authorization: `Bearer ${idToken}`,
+      ...extra,
+    };
+  };
+
   const handleTutorSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!tutorQuestion.trim()) return;
@@ -105,9 +121,14 @@ export function AiChamberSection() {
     setTutorError(null);
     setTutorAnswer(null);
     try {
+      const headers = await getVerifiedAiAuthHeaders({ 'Content-Type': 'application/json' });
+      if (!headers) {
+        setTutorError('Please sign in with a verified Google account to use the AI Chamber Tutor.');
+        return;
+      }
       const res = await fetch('/api/ai/tutor', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           question: tutorQuestion,
           contextNote: tutorContext || undefined,
@@ -142,13 +163,21 @@ export function AiChamberSection() {
     setResearchStatus('running');
 
     try {
+      const headers = await getVerifiedAiAuthHeaders({ 'Content-Type': 'application/json' });
+      if (!headers) {
+        setResearchError('Please sign in with a verified Google account to run legal research.');
+        setResearchLoading(false);
+        return;
+      }
+
       const res = await fetch('/api/ai/deep-research', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           topic: researchTopic,
           mode: researchMode,
-          jurisdiction: 'Punjab, Sangrur District Courts, Sunam Court Complex, and Punjab & Haryana High Court',
+          jurisdiction:
+            'Punjab, Sangrur District Courts, Sunam Court Complex, and Punjab & Haryana High Court',
         }),
       });
       const data = await res.json();
@@ -167,24 +196,34 @@ export function AiChamberSection() {
         return;
       }
 
-      // Autonomous Deep Research Agent background polling
-      const interactionId = data.interactionId;
-      if (!interactionId) {
-        setResearchError('No interaction ID returned by Deep Research agent.');
+      const pollToken = typeof data.pollToken === 'string' ? data.pollToken : '';
+      if (!pollToken) {
+        setResearchError('No signed research polling token returned by server.');
         setResearchLoading(false);
         return;
       }
 
       setResearchSteps([
-        `Autonomous Deep Research task started (${interactionId.slice(0, 12)}...)`,
+        'Autonomous Deep Research task started in your verified chamber session.',
         'Planning multi-step statutory & judicial verification queries...',
       ]);
 
       pollTimerRef.current = setInterval(async () => {
         try {
-          const pollRes = await fetch(
-            `/api/ai/deep-research?id=${encodeURIComponent(interactionId)}`
-          );
+          const pollHeaders = await getVerifiedAiAuthHeaders({
+            'X-Research-Token': pollToken,
+          });
+          if (!pollHeaders) {
+            if (pollTimerRef.current) clearInterval(pollTimerRef.current);
+            setResearchError('Session ended while polling research progress.');
+            setResearchLoading(false);
+            return;
+          }
+
+          const pollRes = await fetch('/api/ai/deep-research', {
+            method: 'GET',
+            headers: pollHeaders,
+          });
           const pollData = await pollRes.json();
           if (!pollRes.ok) {
             if (pollTimerRef.current) clearInterval(pollTimerRef.current);
@@ -193,8 +232,10 @@ export function AiChamberSection() {
             return;
           }
 
-          if (Array.isArray(pollData.thoughts) && pollData.thoughts.length > 0) {
-            setResearchSteps(pollData.thoughts);
+          if (typeof pollData.stepCount === 'number' && pollData.stepCount > 0) {
+            setResearchSteps([
+              `Autonomous Deep Research in progress (${pollData.stepCount} research stages completed)...`,
+            ]);
           }
 
           if (pollData.status === 'completed') {
@@ -231,6 +272,12 @@ export function AiChamberSection() {
     setDocResult(null);
 
     try {
+      const headers = await getVerifiedAiAuthHeaders();
+      if (!headers) {
+        setDocError('Please sign in with a verified Google account to analyze legal documents.');
+        return;
+      }
+
       const formData = new FormData();
       formData.append('file', selectedFile);
       formData.append('lens', docLens);
@@ -239,6 +286,7 @@ export function AiChamberSection() {
 
       const res = await fetch('/api/ai/analyze-doc', {
         method: 'POST',
+        headers,
         body: formData,
       });
       const data = await res.json();
@@ -260,9 +308,15 @@ export function AiChamberSection() {
     setSemanticLoading(true);
     setSemanticError(null);
     try {
+      const headers = await getVerifiedAiAuthHeaders({ 'Content-Type': 'application/json' });
+      if (!headers) {
+        setSemanticError('Please sign in with a verified Google account to run semantic search.');
+        return;
+      }
+
       const res = await fetch('/api/ai/semantic-search', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({ query: semanticQuery, topK: 8 }),
       });
       const data = await res.json();

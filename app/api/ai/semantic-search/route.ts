@@ -1,7 +1,25 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { z } from 'zod';
 import { getGeminiClient, formatGeminiError } from '@/lib/gemini';
 import { SEARCHABLE_KNOWLEDGE_CORPUS } from '@/lib/legal-data';
+import {
+  acquireAiQuotaLease,
+  guardErrorToResponse,
+  jsonNoStore,
+  readBoundedRequestBytes,
+  requireVerifiedAiCaller,
+  withRequestTimeout,
+} from '@/lib/ai-route-guard.server';
+
+const MAX_JSON_BODY_BYTES = 16 * 1024;
+
+const SEMANTIC_SEARCH_QUOTA = {
+  routeKey: 'ai:semantic-search',
+  maxRequestsPerWindow: 20,
+  windowMs: 60_000,
+  maxConcurrentPerUser: 2,
+  timeoutMs: 30_000,
+};
 
 const searchSchema = z.object({
   query: z.string().min(2).max(500),
@@ -60,11 +78,22 @@ async function getOrComputeCorpusEmbeddings(): Promise<EmbeddedDoc[]> {
 }
 
 export async function POST(req: NextRequest) {
+  let lease: { release: () => void } | null = null;
   try {
-    const body = await req.json();
+    const caller = await requireVerifiedAiCaller(req);
+    lease = acquireAiQuotaLease(caller, SEMANTIC_SEARCH_QUOTA);
+
+    const rawBytes = await readBoundedRequestBytes(req, MAX_JSON_BODY_BYTES);
+    let body: unknown;
+    try {
+      body = JSON.parse(Buffer.from(rawBytes).toString('utf8'));
+    } catch {
+      return jsonNoStore({ error: 'Invalid JSON request payload.' }, { status: 400 });
+    }
+
     const parsed = searchSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json(
+      return jsonNoStore(
         { error: 'Please enter a search query (2–500 characters).' },
         { status: 400 }
       );
@@ -73,17 +102,21 @@ export async function POST(req: NextRequest) {
     const { query, topK } = parsed.data;
     const ai = getGeminiClient();
 
-    const [corpus, queryEmbedRes] = await Promise.all([
-      getOrComputeCorpusEmbeddings(),
-      ai.models.embedContent({
-        model: 'gemini-embedding-2',
-        contents: [query],
-      }),
-    ]);
+    const [corpus, queryEmbedRes] = await withRequestTimeout(
+      Promise.all([
+        getOrComputeCorpusEmbeddings(),
+        ai.models.embedContent({
+          model: 'gemini-embedding-2',
+          contents: [query],
+        }),
+      ]),
+      SEMANTIC_SEARCH_QUOTA.timeoutMs,
+      'Semantic legal search'
+    );
 
     const queryVector = queryEmbedRes.embeddings?.[0]?.values ?? [];
     if (queryVector.length === 0) {
-      return NextResponse.json(
+      return jsonNoStore(
         { error: 'Unable to compute embedding vector for query.' },
         { status: 500 }
       );
@@ -102,13 +135,17 @@ export async function POST(req: NextRequest) {
       .sort((a, b) => b.score - a.score)
       .slice(0, topK);
 
-    return NextResponse.json({
+    return jsonNoStore({
       query,
       modelUsed: 'gemini-embedding-2',
       matches: ranked,
     });
   } catch (error: unknown) {
+    const guardResp = guardErrorToResponse(error);
+    if (guardResp) return guardResp;
     const formatted = formatGeminiError(error);
-    return NextResponse.json({ error: formatted.message }, { status: formatted.status });
+    return jsonNoStore({ error: formatted.message }, { status: formatted.status });
+  } finally {
+    lease?.release();
   }
 }

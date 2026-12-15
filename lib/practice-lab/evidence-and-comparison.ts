@@ -498,7 +498,26 @@ export interface ThreeAxisApplicabilityReport {
 }
 
 const CUTOFF_DATE = '2024-07-01';
-const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/**
+ * Validates that a string is a real Gregorian calendar date in strict YYYY-MM-DD form.
+ * Rejects structurally matching nonsense dates like 2024-99-99, 2023-02-29, or 2024-04-31.
+ */
+export function isValidIsoCalendarDate(value: string): boolean {
+  const match = ISO_DATE_RE.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  return (
+    dt.getUTCFullYear() === year &&
+    dt.getUTCMonth() === month - 1 &&
+    dt.getUTCDate() === day
+  );
+}
 
 /**
  * Independent 3-axis transitional applicability analyzer (P06.15, T06-06).
@@ -523,14 +542,14 @@ export function analyzeTransitionalApplicability(
 
   // 1. SUBSTANTIVE LAW AXIS (Article 20(1) — date of alleged conduct)
   let substantive: AxisAnalysisResult;
-  if (!ISO_DATE_RE.test(input.allegedConductDate)) {
+  if (!isValidIsoCalendarDate(input.allegedConductDate)) {
     substantive = {
       axis: 'substantive',
       status: 'indeterminate',
       applicableRegimeLabel: INDETERMINATE_REVIEW_MESSAGE,
       explanation:
-        'Substantive penal liability depends on the exact date of alleged conduct (Article 20(1) Constitution of India). A section match alone cannot decide whether IPC or BNS applies.',
-      missingInputs: ['Date of alleged conduct / offence (YYYY-MM-DD)'],
+        'Substantive penal liability depends on a valid calendar date of alleged conduct (Article 20(1) Constitution of India). A section match or malformed date cannot decide whether IPC or BNS applies.',
+      missingInputs: ['Valid calendar date of alleged conduct / offence (YYYY-MM-DD)'],
     };
   } else if (
     input.hasConflictingSource ||
@@ -567,8 +586,8 @@ export function analyzeTransitionalApplicability(
   // 2. PROCEDURAL AXIS (Sec. 531 BNSS savings, commencement date & pendency)
   let procedural: AxisAnalysisResult;
   const procMissing: string[] = [];
-  if (!ISO_DATE_RE.test(input.commencementOrFirDate)) {
-    procMissing.push('FIR / complaint commencement date (YYYY-MM-DD)');
+  if (!isValidIsoCalendarDate(input.commencementOrFirDate)) {
+    procMissing.push('Valid FIR / complaint commencement calendar date (YYYY-MM-DD)');
   }
   if (input.pendingBeforeCutoff === 'unknown') {
     procMissing.push('Whether inquiry, trial, or investigation was pending immediately before 01 July 2024');
@@ -630,14 +649,14 @@ export function analyzeTransitionalApplicability(
 
   // 3. EVIDENCE AXIS (Sec. 170 BSA savings & evidence event date)
   let evidence: AxisAnalysisResult;
-  if (!ISO_DATE_RE.test(input.evidenceEventDate)) {
+  if (!isValidIsoCalendarDate(input.evidenceEventDate)) {
     evidence = {
       axis: 'evidence',
       status: 'indeterminate',
       applicableRegimeLabel: INDETERMINATE_REVIEW_MESSAGE,
       explanation:
-        'Evidentiary applicability (BSA 2023 vs IEA 1872 under Sec. 170 BSA savings) requires the relevant trial/evidence event date and cannot be inferred from the substantive offence alone.',
-      missingInputs: ['Relevant evidence / trial recording event date (YYYY-MM-DD)'],
+        'Evidentiary applicability (BSA 2023 vs IEA 1872 under Sec. 170 BSA savings) requires a valid calendar date for the relevant trial/evidence event and cannot be inferred from a malformed date or substantive offence alone.',
+      missingInputs: ['Valid evidence / trial recording calendar date (YYYY-MM-DD)'],
     };
   } else if (
     input.hasConflictingSource ||

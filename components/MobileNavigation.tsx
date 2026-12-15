@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -15,6 +15,7 @@ import {
 import { useAcademy } from '@/components/AcademyProvider';
 import { getUiStrings } from '@/lib/i18n/ui-strings';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
+import { useModalFocusTrap } from '@/components/ui/useModalFocusTrap';
 
 const SECONDARY_DESTINATIONS: Array<{
   href: string;
@@ -45,24 +46,41 @@ export function MobileNavigation() {
     isOwner,
   } = useAcademy();
   const strings = getUiStrings(language);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const handleCloseDrawer = useCallback(() => {
+    setExploreSheetOpen(false);
+  }, [setExploreSheetOpen]);
+
+  useModalFocusTrap({
+    open: exploreSheetOpen,
+    containerRef: drawerRef,
+    initialFocusRef: closeBtnRef,
+    onClose: handleCloseDrawer,
+  });
 
   return (
     <>
       {/* Secondary Explore Drawer for narrow mobile screens (P02.19) */}
       {exploreSheetOpen && (
         <div
+          ref={drawerRef}
+          tabIndex={-1}
           className="lg:hidden fixed inset-0 z-50 bg-black/55 flex flex-col justify-end"
           role="dialog"
           aria-modal="true"
-          aria-label="Explore Academy Sections"
+          aria-labelledby="clpa-explore-drawer-title"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setExploreSheetOpen(false);
+            if (e.target === e.currentTarget) handleCloseDrawer();
           }}
         >
           <div className="bg-[var(--bg-surface)] border-t-2 border-[var(--border-ornamental)] max-h-[78vh] flex flex-col">
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-[var(--border-hairline)]">
               <div>
-                <h2 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
+                <h2
+                  id="clpa-explore-drawer-title"
+                  className="font-display text-lg font-semibold text-[var(--ink-primary)]"
+                >
                   Explore Academy
                 </h2>
                 <p className="text-xs text-[var(--ink-muted)]">
@@ -70,8 +88,9 @@ export function MobileNavigation() {
                 </p>
               </div>
               <button
+                ref={closeBtnRef}
                 type="button"
-                onClick={() => setExploreSheetOpen(false)}
+                onClick={handleCloseDrawer}
                 aria-label="Close explore menu"
                 className="inline-flex items-center justify-center w-11 h-11 border border-[var(--border-hairline)] text-[var(--ink-primary)]"
               >

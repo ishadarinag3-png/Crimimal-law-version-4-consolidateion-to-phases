@@ -7,9 +7,6 @@ import {
   limit,
   getDocs,
   doc,
-  setDoc,
-  updateDoc,
-  deleteDoc,
   serverTimestamp,
   orderBy,
 } from 'firebase/firestore';
@@ -30,7 +27,7 @@ import {
   type RevisionStatus,
   type RevisionTargetType,
 } from '@/lib/governance';
-import { formatFirestoreTimestamp, recordAdminAuditEvent } from '@/lib/admin-firestore';
+import { commitAtomicAdminWrite, formatFirestoreTimestamp } from '@/lib/admin-firestore';
 import { LessonAuthoringPanel } from '@/components/admin/LessonAuthoringPanel';
 import { RevisionGovernancePanel } from '@/components/admin/RevisionGovernancePanel';
 import { AuditLogPanel } from '@/components/admin/AuditLogPanel';
@@ -392,14 +389,19 @@ export default function OwnerAdminPage() {
         payload.officialSourceUrl = officialSourceUrl.trim().slice(0, 600);
       if (pdfUrl.trim()) payload.pdfUrl = pdfUrl.trim().slice(0, 600);
 
-      await setDoc(doc(db, 'judgments', cleanSlug), payload);
-      await recordAdminAuditEvent(user, {
-        action: status === 'published' ? 'publish' : 'create',
-        entityType: 'judgment',
-        entityId: cleanSlug,
-        summary: `${status === 'published' ? 'Published' : 'Drafted'} judgment "${caseTitle.trim().slice(0, 140)}" (${citation.trim().slice(0, 60)}).`,
-        sourceUrl: officialSourceUrl.trim() || undefined,
-      });
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action: status === 'published' ? 'publish' : 'create',
+          entityType: 'judgment',
+          entityId: cleanSlug,
+          summary: `${status === 'published' ? 'Published' : 'Drafted'} judgment "${caseTitle.trim().slice(0, 140)}" (${citation.trim().slice(0, 60)}).`,
+          sourceUrl: officialSourceUrl.trim() || undefined,
+        },
+        (batch) => {
+          batch.set(doc(db, 'judgments', cleanSlug), payload);
+        }
+      );
       setFeedback(`Judgment published cleanly at /judgments/${cleanSlug}`);
       setCaseTitle('');
       setCitation('');
@@ -428,28 +430,38 @@ export default function OwnerAdminPage() {
   ) => {
     if (!user || !isOwner) return;
     try {
-      await updateDoc(doc(db, 'judgments', row.id), {
-        status: nextStatus,
-        updatedAt: serverTimestamp(),
-      });
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action:
+            nextStatus === 'published'
+              ? 'publish'
+              : nextStatus === 'archived'
+                ? 'archive'
+                : 'update',
+          entityType: 'judgment',
+          entityId: row.id,
+          summary: `Changed judgment "${row.caseTitle.slice(0, 140)}" status to ${nextStatus}.`,
+        },
+        (batch) => {
+          batch.update(doc(db, 'judgments', row.id), {
+            status: nextStatus,
+            updatedAt: serverTimestamp(),
+          });
+        }
+      );
       setJudgments((prev) =>
         prev.map((j) => (j.id === row.id ? { ...j, status: nextStatus } : j))
       );
-      await recordAdminAuditEvent(user, {
-        action:
-          nextStatus === 'published'
-            ? 'publish'
-            : nextStatus === 'archived'
-              ? 'archive'
-              : 'update',
-        entityType: 'judgment',
-        entityId: row.id,
-        summary: `Changed judgment "${row.caseTitle.slice(0, 140)}" status to ${nextStatus}.`,
-      });
       setFeedback(`Judgment "${row.caseTitle}" moved to ${nextStatus}.`);
       await loadAdminData();
     } catch (error) {
-      handleFirestoreError(error, OperationType.UPDATE, `judgments/${row.id}`);
+      setFeedback('Could not update judgment status and audit log.');
+      try {
+        handleFirestoreError(error, OperationType.UPDATE, `judgments/${row.id}`);
+      } catch {
+        // Logged
+      }
     }
   };
 
@@ -457,17 +469,28 @@ export default function OwnerAdminPage() {
     if (!user || !isOwner) return;
     const row = judgments.find((j) => j.id === id);
     try {
-      await deleteDoc(doc(db, 'judgments', id));
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action: 'delete',
+          entityType: 'judgment',
+          entityId: id,
+          summary: `Deleted judgment record "${row?.caseTitle || id}".`,
+        },
+        (batch) => {
+          batch.delete(doc(db, 'judgments', id));
+        }
+      );
       setJudgments((prev) => prev.filter((j) => j.id !== id));
-      await recordAdminAuditEvent(user, {
-        action: 'delete',
-        entityType: 'judgment',
-        entityId: id,
-        summary: `Deleted judgment record "${row?.caseTitle || id}".`,
-      });
+      setFeedback(`Deleted judgment record "${row?.caseTitle || id}".`);
       await loadAdminData();
     } catch (error) {
-      handleFirestoreError(error, OperationType.DELETE, `judgments/${id}`);
+      setFeedback('Could not delete judgment record and audit log.');
+      try {
+        handleFirestoreError(error, OperationType.DELETE, `judgments/${id}`);
+      } catch {
+        // Logged
+      }
     }
   };
 
@@ -501,25 +524,30 @@ export default function OwnerAdminPage() {
     };
 
     try {
-      if (alreadyExists) {
-        await updateDoc(doc(db, 'roadmapStages', docId), mutableFields);
-      } else {
-        await setDoc(doc(db, 'roadmapStages', docId), {
-          ...mutableFields,
-          authorUid: user.uid,
-          createdAt: serverTimestamp(),
-        });
-      }
-      await recordAdminAuditEvent(user, {
-        action: alreadyExists ? 'update' : 'create',
-        entityType: 'roadmapStage',
-        entityId: docId,
-        summary: `${alreadyExists ? 'Updated' : 'Published'} roadmap override for Stage ${base.stageCode}: ${mutableFields.title}.`,
-      });
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action: alreadyExists ? 'update' : 'create',
+          entityType: 'roadmapStage',
+          entityId: docId,
+          summary: `${alreadyExists ? 'Updated' : 'Published'} roadmap override for Stage ${base.stageCode}: ${mutableFields.title}.`,
+        },
+        (batch) => {
+          if (alreadyExists) {
+            batch.update(doc(db, 'roadmapStages', docId), mutableFields);
+          } else {
+            batch.set(doc(db, 'roadmapStages', docId), {
+              ...mutableFields,
+              authorUid: user.uid,
+              createdAt: serverTimestamp(),
+            });
+          }
+        }
+      );
       setFeedback(`Updated Roadmap Stage ${base.stageCode} live in Firestore.`);
       await loadAdminData();
     } catch (error) {
-      setFeedback('Failed to update roadmap stage.');
+      setFeedback('Failed to update roadmap stage and audit log.');
       try {
         handleFirestoreError(
           error,
@@ -542,13 +570,18 @@ export default function OwnerAdminPage() {
     setFeedback(null);
     const docId = `stage-${base.stageCode}`;
     try {
-      await deleteDoc(doc(db, 'roadmapStages', docId));
-      await recordAdminAuditEvent(user, {
-        action: 'revert',
-        entityType: 'roadmapStage',
-        entityId: docId,
-        summary: `Reverted Roadmap Stage ${base.stageCode} to canonical default.`,
-      });
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action: 'revert',
+          entityType: 'roadmapStage',
+          entityId: docId,
+          summary: `Reverted Roadmap Stage ${base.stageCode} to canonical default.`,
+        },
+        (batch) => {
+          batch.delete(doc(db, 'roadmapStages', docId));
+        }
+      );
       const nextOverrides = { ...roadmapOverrides };
       delete nextOverrides[base.stageCode];
       setRoadmapOverrides(nextOverrides);
@@ -556,7 +589,7 @@ export default function OwnerAdminPage() {
       setFeedback(`Reverted Roadmap Stage ${base.stageCode} to canonical default.`);
       await loadAdminData();
     } catch (error) {
-      setFeedback('Failed to revert roadmap override.');
+      setFeedback('Failed to revert roadmap override and record audit event.');
       try {
         handleFirestoreError(error, OperationType.DELETE, `roadmapStages/${docId}`);
       } catch {
@@ -609,13 +642,18 @@ export default function OwnerAdminPage() {
       if (courseJurisdiction.trim())
         payload.jurisdictionFocus = courseJurisdiction.trim().slice(0, 160);
 
-      await setDoc(doc(db, 'courses', docId), payload);
-      await recordAdminAuditEvent(user, {
-        action: courseStatus === 'published' ? 'publish' : 'create',
-        entityType: 'course',
-        entityId: docId,
-        summary: `${courseStatus === 'published' ? 'Published' : 'Drafted'} supplemental module ${parsedNum}: ${courseTitle.trim().slice(0, 140)}.`,
-      });
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action: courseStatus === 'published' ? 'publish' : 'create',
+          entityType: 'course',
+          entityId: docId,
+          summary: `${courseStatus === 'published' ? 'Published' : 'Drafted'} supplemental module ${parsedNum}: ${courseTitle.trim().slice(0, 140)}.`,
+        },
+        (batch) => {
+          batch.set(doc(db, 'courses', docId), payload);
+        }
+      );
       setFeedback(`Published supplemental module "${courseTitle.trim()}" to Firestore.`);
       setCourseTitle('');
       setCourseTitlePa('');
@@ -638,17 +676,28 @@ export default function OwnerAdminPage() {
     if (!user || !isOwner) return;
     const row = customCourses.find((c) => c.id === id);
     try {
-      await deleteDoc(doc(db, 'courses', id));
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action: 'delete',
+          entityType: 'course',
+          entityId: id,
+          summary: `Deleted Firestore course record "${row?.title || id}".`,
+        },
+        (batch) => {
+          batch.delete(doc(db, 'courses', id));
+        }
+      );
       setCustomCourses((prev) => prev.filter((c) => c.id !== id));
-      await recordAdminAuditEvent(user, {
-        action: 'delete',
-        entityType: 'course',
-        entityId: id,
-        summary: `Deleted Firestore course record "${row?.title || id}".`,
-      });
+      setFeedback(`Deleted Firestore course record "${row?.title || id}".`);
       await loadAdminData();
     } catch (error) {
-      handleFirestoreError(error, OperationType.DELETE, `courses/${id}`);
+      setFeedback('Could not delete module and record audit trail.');
+      try {
+        handleFirestoreError(error, OperationType.DELETE, `courses/${id}`);
+      } catch {
+        // Logged
+      }
     }
   };
 
@@ -656,23 +705,34 @@ export default function OwnerAdminPage() {
     if (!user || !isOwner) return;
     const row = corrections.find((c) => c.id === id);
     try {
-      await updateDoc(doc(db, 'corrections', id), {
-        status: nextStatus,
-        updatedAt: serverTimestamp(),
-      });
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action: nextStatus === 'resolved' ? 'resolve' : 'update',
+          entityType: 'correction',
+          entityId: id,
+          summary: `Marked correction report (${row?.targetType || 'item'}/${row?.targetId || id}) as ${nextStatus}.`,
+          sourceUrl: row?.authoritativeSourceUrl,
+        },
+        (batch) => {
+          batch.update(doc(db, 'corrections', id), {
+            status: nextStatus,
+            updatedAt: serverTimestamp(),
+          });
+        }
+      );
       setCorrections((prev) =>
         prev.map((c) => (c.id === id ? { ...c, status: nextStatus } : c))
       );
-      await recordAdminAuditEvent(user, {
-        action: nextStatus === 'resolved' ? 'resolve' : 'update',
-        entityType: 'correction',
-        entityId: id,
-        summary: `Marked correction report (${row?.targetType || 'item'}/${row?.targetId || id}) as ${nextStatus}.`,
-        sourceUrl: row?.authoritativeSourceUrl,
-      });
+      setFeedback(`Marked correction report as ${nextStatus}.`);
       await loadAdminData();
     } catch (error) {
-      handleFirestoreError(error, OperationType.UPDATE, `corrections/${id}`);
+      setFeedback('Could not update correction status and audit log.');
+      try {
+        handleFirestoreError(error, OperationType.UPDATE, `corrections/${id}`);
+      } catch {
+        // Logged
+      }
     }
   };
 

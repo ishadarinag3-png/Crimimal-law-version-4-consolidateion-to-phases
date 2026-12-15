@@ -3,14 +3,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   collection,
-  deleteDoc,
   doc,
   getDocs,
   limit,
   query,
   serverTimestamp,
-  setDoc,
-  updateDoc,
 } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
 import { BookPlus, CheckCircle2, Edit3, Trash2 } from 'lucide-react';
@@ -21,7 +18,7 @@ import {
   validateLessonInput,
   type FirestoreLessonRow,
 } from '@/lib/governance';
-import { ensureParentCourseDoc, recordAdminAuditEvent } from '@/lib/admin-firestore';
+import { commitAtomicAdminWrite, ensureParentCourseDoc } from '@/lib/admin-firestore';
 
 interface CourseOption {
   id: string;
@@ -238,27 +235,37 @@ export function LessonAuthoringPanel({
           remedyProcedure: remedyProcedure.trim().slice(0, 1000),
           updatedAt: serverTimestamp(),
         };
-        await updateDoc(doc(db, 'courses', selectedCourseId, 'lessons', lessonId), updatePayload);
-        await recordAdminAuditEvent(user, {
-          action: 'update',
-          entityType: 'lesson',
-          entityId: lessonId,
-          summary: `Updated lesson "${validated.fields.title}" under ${selectedCourseId} (${status}).`,
-        });
+        await commitAtomicAdminWrite(
+          user,
+          {
+            action: 'update',
+            entityType: 'lesson',
+            entityId: lessonId,
+            summary: `Updated lesson "${validated.fields.title}" under ${selectedCourseId} (${status}).`,
+          },
+          (batch) => {
+            batch.update(doc(db, 'courses', selectedCourseId, 'lessons', lessonId), updatePayload);
+          }
+        );
         onFeedback(`Updated supplemental lesson "${validated.fields.title}" cleanly.`);
       } else {
-        await setDoc(doc(db, 'courses', selectedCourseId, 'lessons', lessonId), {
-          ...validated.fields,
-          authorUid: user.uid,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-        await recordAdminAuditEvent(user, {
-          action: status === 'published' ? 'publish' : 'create',
-          entityType: 'lesson',
-          entityId: lessonId,
-          summary: `${status === 'published' ? 'Published' : 'Drafted'} lesson "${validated.fields.title}" under ${selectedCourseId}.`,
-        });
+        await commitAtomicAdminWrite(
+          user,
+          {
+            action: status === 'published' ? 'publish' : 'create',
+            entityType: 'lesson',
+            entityId: lessonId,
+            summary: `${status === 'published' ? 'Published' : 'Drafted'} lesson "${validated.fields.title}" under ${selectedCourseId}.`,
+          },
+          (batch) => {
+            batch.set(doc(db, 'courses', selectedCourseId, 'lessons', lessonId), {
+              ...validated.fields,
+              authorUid: user.uid,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            });
+          }
+        );
         onFeedback(`Saved supplemental lesson "${validated.fields.title}" under ${selectedCourseId}.`);
       }
 
@@ -285,42 +292,62 @@ export function LessonAuthoringPanel({
     const nextStatus = row.status === 'published' ? 'draft' : 'published';
     const path = `courses/${selectedCourseId}/lessons/${row.id}`;
     try {
-      await updateDoc(doc(db, 'courses', selectedCourseId, 'lessons', row.id), {
-        status: nextStatus,
-        updatedAt: serverTimestamp(),
-      });
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action: nextStatus === 'published' ? 'publish' : 'update',
+          entityType: 'lesson',
+          entityId: row.id,
+          summary: `Changed lesson "${row.title}" status to ${nextStatus} under ${selectedCourseId}.`,
+        },
+        (batch) => {
+          batch.update(doc(db, 'courses', selectedCourseId, 'lessons', row.id), {
+            status: nextStatus,
+            updatedAt: serverTimestamp(),
+          });
+        }
+      );
       setLessons((prev) =>
         prev.map((l) => (l.id === row.id ? { ...l, status: nextStatus } : l))
       );
-      await recordAdminAuditEvent(user, {
-        action: nextStatus === 'published' ? 'publish' : 'update',
-        entityType: 'lesson',
-        entityId: row.id,
-        summary: `Changed lesson "${row.title}" status to ${nextStatus} under ${selectedCourseId}.`,
-      });
       await onAuditRecorded();
       onFeedback(`Lesson "${row.title}" is now ${nextStatus}.`);
     } catch (error) {
-      handleFirestoreError(error, OperationType.UPDATE, path);
+      onFeedback('Could not update lesson status and audit log.');
+      try {
+        handleFirestoreError(error, OperationType.UPDATE, path);
+      } catch {
+        // Logged
+      }
     }
   };
 
   const handleDeleteLesson = async (row: FirestoreLessonRow) => {
     const path = `courses/${selectedCourseId}/lessons/${row.id}`;
     try {
-      await deleteDoc(doc(db, 'courses', selectedCourseId, 'lessons', row.id));
+      await commitAtomicAdminWrite(
+        user,
+        {
+          action: 'delete',
+          entityType: 'lesson',
+          entityId: row.id,
+          summary: `Deleted Firestore lesson "${row.title}" from ${selectedCourseId}.`,
+        },
+        (batch) => {
+          batch.delete(doc(db, 'courses', selectedCourseId, 'lessons', row.id));
+        }
+      );
       setLessons((prev) => prev.filter((l) => l.id !== row.id));
       if (editingLessonId === row.id) resetForm();
-      await recordAdminAuditEvent(user, {
-        action: 'delete',
-        entityType: 'lesson',
-        entityId: row.id,
-        summary: `Deleted Firestore lesson "${row.title}" from ${selectedCourseId}.`,
-      });
       await onAuditRecorded();
       onFeedback(`Removed Firestore lesson "${row.title}".`);
     } catch (error) {
-      handleFirestoreError(error, OperationType.DELETE, path);
+      onFeedback('Could not delete lesson and record audit trail.');
+      try {
+        handleFirestoreError(error, OperationType.DELETE, path);
+      } catch {
+        // Logged
+      }
     }
   };
 

@@ -8,17 +8,16 @@ import {
   limit,
   query,
   serverTimestamp,
-  setDoc,
 } from 'firebase/firestore';
 import { AlertTriangle, CheckCircle2, MapPin, RotateCcw, ShieldAlert } from 'lucide-react';
 import { db } from '@/lib/firebase';
+import { commitAtomicAdminWrite } from '@/lib/admin-firestore';
 import {
   CANONICAL_LOCALITY_PROFILES,
   resolveLocalityProfilesWithOverrides,
   type LocalityFactOverride,
   type LocalityId,
 } from '@/lib/practice-lab/localities';
-import { buildAuditEventFields, generateAuditEventId } from '@/lib/governance';
 
 interface LocalityGovernancePanelProps {
   actorUid: string;
@@ -115,28 +114,21 @@ export function LocalityGovernancePanel({
         payload.withdrawalReason = '';
       }
 
-      await setDoc(doc(db, 'localityFacts', factId), payload);
-
-      // Record immutable audit event without logging private learner content
-      const auditId = generateAuditEventId(
-        'localityFact',
-        nextStatus === 'withdrawn' ? 'withdraw' : 'update'
+      await commitAtomicAdminWrite(
+        { uid: actorUid, email: actorEmail },
+        {
+          action: nextStatus === 'withdrawn' ? 'withdraw' : 'update',
+          entityType: 'localityFact',
+          entityId: factId,
+          summary:
+            nextStatus === 'withdrawn'
+              ? `Withdrew single locality fact "${factLabel}" (${localityId}): ${reasonText}`
+              : `Restored locality fact "${factLabel}" (${localityId}) to pending-local-verification`,
+        },
+        (batch) => {
+          batch.set(doc(db, 'localityFacts', factId), payload);
+        }
       );
-      const auditFields = buildAuditEventFields({
-        actorUid,
-        actorEmail,
-        action: nextStatus === 'withdrawn' ? 'withdraw' : 'update',
-        entityType: 'localityFact',
-        entityId: factId,
-        summary:
-          nextStatus === 'withdrawn'
-            ? `Withdrew single locality fact "${factLabel}" (${localityId}): ${reasonText}`
-            : `Restored locality fact "${factLabel}" (${localityId}) to pending-local-verification`,
-      });
-      await setDoc(doc(db, 'auditEvents', auditId), {
-        ...auditFields,
-        createdAt: serverTimestamp(),
-      });
 
       setOverrides((prev) => ({
         ...prev,

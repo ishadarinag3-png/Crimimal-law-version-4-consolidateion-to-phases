@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   doc,
@@ -11,8 +11,15 @@ import {
   query,
   where,
   limit,
+  orderBy,
+  documentId,
+  startAfter,
   getDocs,
   serverTimestamp,
+  type DocumentData,
+  type Query,
+  type QueryDocumentSnapshot,
+  type QuerySnapshot,
 } from 'firebase/firestore';
 import {
   auth,
@@ -72,6 +79,8 @@ interface AcademyContextValue {
   logOut: () => Promise<void>;
   authError: string | null;
   progressMap: LessonProgressMap;
+  progressLoading: boolean;
+  progressComplete: boolean;
   saveLessonProgress: (
     lessonId: string,
     courseSlug: string,
@@ -79,6 +88,47 @@ interface AcademyContextValue {
     mcqScore: number,
     mcqTotal: number
   ) => Promise<void>;
+}
+
+const GUEST_PROGRESS_STORAGE_KEY = 'clpa_guest_progress_v1';
+const PROGRESS_PAGE_SIZE = 50;
+const PROGRESS_MAX_PAGES = 20;
+
+function readGuestProgressFromStorage(): LessonProgressMap {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(GUEST_PROGRESS_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const clean: LessonProgressMap = {};
+    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (!value || typeof value !== 'object') continue;
+      const entry = value as Record<string, unknown>;
+      const safeId = key.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128);
+      if (!safeId) continue;
+      const mcqTotal = Math.max(0, Math.min(Number(entry.mcqTotal || 0), 100));
+      const mcqScore = Math.max(0, Math.min(Number(entry.mcqScore || 0), mcqTotal));
+      clean[safeId] = {
+        completed: Boolean(entry.completed),
+        mcqScore,
+        mcqTotal,
+        courseSlug: typeof entry.courseSlug === 'string' ? entry.courseSlug.slice(0, 120) : '',
+      };
+    }
+    return clean;
+  } catch {
+    return {};
+  }
+}
+
+function writeGuestProgressToStorage(map: LessonProgressMap): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, JSON.stringify(map));
+  } catch {
+    // Ignore storage quota / privacy-mode errors
+  }
 }
 
 const AcademyContext = createContext<AcademyContextValue | undefined>(undefined);
@@ -145,6 +195,10 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
   const [prefsHydrated, setPrefsHydrated] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [progressMap, setProgressMap] = useState<LessonProgressMap>({});
+  const [progressLoading, setProgressLoading] = useState(false);
+  const [progressComplete, setProgressComplete] = useState(true);
+  const authGenerationRef = useRef(0);
+  const activeUidRef = useRef<string | null>(null);
 
   // Apply theme, reading width, and font size classes/attributes to <html> only after persisted preferences hydrate
   useEffect(() => {
@@ -261,22 +315,36 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Subscribe to Firebase Auth
+  // Subscribe to Firebase Auth with monotonic generation token to eliminate async cross-user races (Findings #6, #11, #14)
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      const generation = ++authGenerationRef.current;
+      const nextUid = currentUser?.uid ?? null;
+      activeUidRef.current = nextUid;
+      const isCurrentGeneration = () =>
+        authGenerationRef.current === generation && activeUidRef.current === nextUid;
+
       setUser(currentUser);
       setIsOwner(isSoleOwnerUser(currentUser));
       setAuthReady(true);
 
       if (!currentUser) {
-        setProgressMap({});
+        const localGuestMap = readGuestProgressFromStorage();
+        setProgressMap(localGuestMap);
+        setProgressLoading(false);
+        setProgressComplete(true);
         return;
       }
 
       const userPath = `users/${currentUser.uid}`;
+      setProgressLoading(true);
+      setProgressComplete(false);
+
       try {
         const userRef = doc(db, 'users', currentUser.uid);
         const snap = await getDoc(userRef);
+        if (!isCurrentGeneration()) return;
+
         if (!snap.exists()) {
           if (currentUser.emailVerified && currentUser.email) {
             await setDoc(userRef, {
@@ -289,6 +357,7 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
               createdAt: serverTimestamp(),
               updatedAt: serverTimestamp(),
             });
+            if (!isCurrentGeneration()) return;
           }
         } else {
           const data = snap.data();
@@ -307,38 +376,128 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
           ) {
             setThemeState(data.themeMode);
           }
-          if (data.role === 'admin' && currentUser.emailVerified) {
+          if (data.role === 'admin' && currentUser.emailVerified && isSoleOwnerUser(currentUser)) {
             setIsOwner(true);
           }
         }
       } catch (err) {
+        if (!isCurrentGeneration()) return;
         console.error('Profile sync notice:', err);
       }
 
+      if (!currentUser.emailVerified) {
+        if (isCurrentGeneration()) {
+          setProgressMap(readGuestProgressFromStorage());
+          setProgressLoading(false);
+          setProgressComplete(true);
+        }
+        return;
+      }
+
       try {
-        const progQuery = query(
-          collection(db, userPath, 'progress'),
-          where('ownerId', '==', currentUser.uid),
-          limit(50)
-        );
-        const progSnap = await getDocs(progQuery);
         const nextMap: LessonProgressMap = {};
-        progSnap.forEach((docSnap) => {
-          const d = docSnap.data();
-          nextMap[docSnap.id] = {
-            completed: Boolean(d.completed),
-            mcqScore: Number(d.mcqScore || 0),
-            mcqTotal: Number(d.mcqTotal || 0),
-            courseSlug: String(d.courseSlug || ''),
-          };
-        });
+        let lastDoc: QueryDocumentSnapshot<DocumentData> | null = null;
+        let pagesFetched = 0;
+        let reachedEnd = false;
+
+        while (pagesFetched < PROGRESS_MAX_PAGES) {
+          const progQuery: Query<DocumentData> = lastDoc
+            ? query(
+                collection(db, userPath, 'progress'),
+                where('ownerId', '==', currentUser.uid),
+                orderBy(documentId()),
+                startAfter(lastDoc),
+                limit(PROGRESS_PAGE_SIZE)
+              )
+            : query(
+                collection(db, userPath, 'progress'),
+                where('ownerId', '==', currentUser.uid),
+                orderBy(documentId()),
+                limit(PROGRESS_PAGE_SIZE)
+              );
+
+          const progSnap: QuerySnapshot<DocumentData> = await getDocs(progQuery);
+          if (!isCurrentGeneration()) return;
+
+          progSnap.forEach((docSnap) => {
+            const d = docSnap.data();
+            nextMap[docSnap.id] = {
+              completed: Boolean(d.completed),
+              mcqScore: Number(d.mcqScore || 0),
+              mcqTotal: Number(d.mcqTotal || 0),
+              courseSlug: String(d.courseSlug || ''),
+            };
+          });
+
+          pagesFetched += 1;
+          if (progSnap.docs.length < PROGRESS_PAGE_SIZE) {
+            reachedEnd = true;
+            break;
+          }
+          lastDoc = progSnap.docs[progSnap.docs.length - 1];
+        }
+
+        // Merge any guest progress accumulated locally before sign-in
+        const pendingGuestMap = readGuestProgressFromStorage();
+        const guestEntries = Object.entries(pendingGuestMap);
+        if (guestEntries.length > 0) {
+          const syncedIds: string[] = [];
+          for (const [lessonId, guestEntry] of guestEntries) {
+            const remoteEntry = nextMap[lessonId];
+            const shouldPush =
+              !remoteEntry ||
+              (guestEntry.completed && !remoteEntry.completed) ||
+              guestEntry.mcqScore > remoteEntry.mcqScore;
+            if (shouldPush) {
+              const safeLessonId = lessonId.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128);
+              if (!safeLessonId) continue;
+              nextMap[safeLessonId] = guestEntry;
+              try {
+                await setDoc(doc(db, 'users', currentUser.uid, 'progress', safeLessonId), {
+                  ownerId: currentUser.uid,
+                  lessonId: safeLessonId,
+                  courseSlug: guestEntry.courseSlug.slice(0, 120),
+                  completed: guestEntry.completed,
+                  mcqScore: Math.max(0, Math.min(guestEntry.mcqScore, guestEntry.mcqTotal)),
+                  mcqTotal: Math.max(0, Math.min(guestEntry.mcqTotal, 100)),
+                  updatedAt: serverTimestamp(),
+                });
+                syncedIds.push(lessonId);
+              } catch {
+                // Retain un-synced entry in localStorage for retry
+              }
+            } else {
+              syncedIds.push(lessonId);
+            }
+            if (!isCurrentGeneration()) return;
+          }
+
+          if (syncedIds.length > 0) {
+            const remaining: LessonProgressMap = { ...pendingGuestMap };
+            for (const id of syncedIds) {
+              delete remaining[id];
+            }
+            writeGuestProgressToStorage(remaining);
+          }
+        }
+
+        if (!isCurrentGeneration()) return;
         setProgressMap(nextMap);
+        setProgressComplete(reachedEnd);
       } catch (err) {
+        if (!isCurrentGeneration()) return;
         console.error('Progress load notice:', err);
+      } finally {
+        if (isCurrentGeneration()) {
+          setProgressLoading(false);
+        }
       }
     });
 
-    return () => unsubscribe();
+    return () => {
+      authGenerationRef.current += 1;
+      unsubscribe();
+    };
   }, []);
 
   const setLanguage = useCallback(
@@ -454,23 +613,41 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
       mcqScore: number,
       mcqTotal: number
     ) => {
-      setProgressMap((prev) => ({
-        ...prev,
-        [lessonId]: { completed, mcqScore, mcqTotal, courseSlug },
-      }));
+      const safeLessonId = lessonId.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128);
+      if (!safeLessonId) return;
+
+      const normalizedTotal = Math.max(0, Math.min(mcqTotal, 100));
+      const normalizedScore = Math.max(0, Math.min(mcqScore, normalizedTotal));
+      const nextEntry = {
+        completed,
+        mcqScore: normalizedScore,
+        mcqTotal: normalizedTotal,
+        courseSlug: courseSlug.slice(0, 120),
+      };
+
+      setProgressMap((prev) => {
+        const updated = {
+          ...prev,
+          [safeLessonId]: nextEntry,
+        };
+        if (!user || !user.emailVerified) {
+          writeGuestProgressToStorage(updated);
+        }
+        return updated;
+      });
 
       if (!user || !user.emailVerified) return;
 
-      const safeLessonId = lessonId.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128);
-      const path = `users/${user.uid}/progress/${safeLessonId}`;
+      const targetUid = user.uid;
+      const path = `users/${targetUid}/progress/${safeLessonId}`;
       try {
-        await setDoc(doc(db, 'users', user.uid, 'progress', safeLessonId), {
-          ownerId: user.uid,
+        await setDoc(doc(db, 'users', targetUid, 'progress', safeLessonId), {
+          ownerId: targetUid,
           lessonId: safeLessonId,
-          courseSlug: courseSlug.slice(0, 120),
-          completed,
-          mcqScore: Math.max(0, Math.min(mcqScore, mcqTotal)),
-          mcqTotal: Math.max(0, Math.min(mcqTotal, 100)),
+          courseSlug: nextEntry.courseSlug,
+          completed: nextEntry.completed,
+          mcqScore: nextEntry.mcqScore,
+          mcqTotal: nextEntry.mcqTotal,
           updatedAt: serverTimestamp(),
         });
       } catch (error) {
@@ -510,6 +687,8 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
           logOut,
           authError,
           progressMap,
+          progressLoading,
+          progressComplete,
           saveLessonProgress,
         }}
       >

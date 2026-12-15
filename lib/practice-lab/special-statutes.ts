@@ -409,3 +409,34 @@ export function invalidateSubjectApprovalsOnSourceChange(
     reviewTasks: updatedTasks,
   };
 }
+
+export interface SpecialStatuteReviewCounts {
+  total: number;
+  verified: number;
+  pending: number;
+  invalidated: number;
+}
+
+/**
+ * Computes actual per-subject review task status counts dynamically (Finding #13)
+ * so roster badges always reflect real task states instead of hardcoded text.
+ */
+export function summarizeSpecialStatuteReviewCounts(
+  subject: SpecialStatuteWorkspace
+): SpecialStatuteReviewCounts {
+  const tasks = Object.values(subject.reviewTasks);
+  let verified = 0;
+  let pending = 0;
+  let invalidated = 0;
+  for (const task of tasks) {
+    if (task.status === 'fixture-verified') verified += 1;
+    else if (task.status === 'invalidated-source-changed') invalidated += 1;
+    else pending += 1;
+  }
+  return {
+    total: tasks.length,
+    verified,
+    pending,
+    invalidated,
+  };
+}

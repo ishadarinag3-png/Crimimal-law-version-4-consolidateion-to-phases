@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useRef, useState, useMemo, type RefObject } from 'react';
 import Link from 'next/link';
 import { X, Search, ArrowRight } from 'lucide-react';
+import { useModalFocusTrap } from '@/components/ui/useModalFocusTrap';
 import {
   ACADEMY_COURSES,
   CRIMINAL_CASE_ROADMAP,
@@ -27,38 +28,32 @@ export function AccessibleDialog({
   onClose,
   title,
   description,
+  initialFocusRef,
   children,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   description?: string;
+  initialFocusRef?: RefObject<HTMLElement | null>;
   children: React.ReactNode;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open, onClose]);
+  useModalFocusTrap({
+    open,
+    containerRef: dialogRef,
+    initialFocusRef: initialFocusRef ?? closeBtnRef,
+    onClose,
+  });
 
   if (!open) return null;
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 pt-12 sm:pt-16 bg-black/60"
       role="dialog"
       aria-modal="true"
@@ -111,13 +106,6 @@ export function GlobalSearchDialog({
 }) {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (open) {
-      const timer = setTimeout(() => inputRef.current?.focus(), 40);
-      return () => clearTimeout(timer);
-    }
-  }, [open]);
 
   const results = useMemo<SearchHit[]>(() => {
     const q = query.trim().toLowerCase();
@@ -396,6 +384,7 @@ export function GlobalSearchDialog({
     <AccessibleDialog
       open={open}
       onClose={onClose}
+      initialFocusRef={inputRef}
       title="Global Academy Search Foundation"
       description="Search verified modules, Punjab court terms (English, ਗੁਰਮੁਖੀ, हिन्दी, Roman Punjabi), BNS/BNSS/BSA sections, roadmap stages, or practical questions."
     >

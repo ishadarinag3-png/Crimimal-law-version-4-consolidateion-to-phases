@@ -1,7 +1,7 @@
 # Criminal Law Practice Academy (CLPA) — Firestore Security Specification
 
 ## 1. Data Invariants
-1. **Sole-Owner Authority (M09 / M21)**: Only the verified owner (`BabbuShergill73@gmail.com` with `email_verified == true`) or an explicitly granted UID in `/admins/{uid}` may create, edit, publish, archive, or delete `/judgments`, `/courses`, `/courses/{courseId}/lessons`, `/roadmapStages`, or `/admins`.
+1. **Sole-Owner Authority & Exclusive Delegation (M09 / M21)**: Only the verified bootstrapped sole owner (`BabbuShergill73@gmail.com` with `email_verified == true`) may create or delete `/admins/{uid}` grants or mutate/delete `/users/{uid}` role assignments. Delegated admins listed in `/admins/{uid}` may perform operational editorial governance on `/judgments`, `/courses`, `/courses/{courseId}/lessons`, `/roadmapStages`, `/localityFacts`, and `/contentRevisions`, but cannot delegate admin privileges to other accounts.
 2. **Public Read Scope**: Unauthenticated and student visitors may ONLY read documents in `/judgments`, `/courses`, `/lessons`, and `/roadmapStages` whose `status == 'published'`. Draft and archived records are visible exclusively to admins.
 3. **PII Isolation**: `/users/{userId}` contains email and personal preferences. No user may read or list another user's profile, notes, or progress.
 4. **No Self-Assigned Admin Roles**: On `/users/{userId}` create, non-admin callers MUST have `role == 'student'` and cannot mutate `role` on update.
@@ -11,6 +11,7 @@
 8. **Editorial Revision Governance (Phase 04 / M09 / M11)**: `/contentRevisions/{revisionId}` is restricted to verified admins, locks immutable provenance fields (`authorUid`, `targetType`, `targetId`, `createdAt`), enforces terminal `superseded` lock (overrideable only by bootstrapped sole owner), and allows deletion solely of unreviewed `draft` records by the bootstrapped sole owner.
 9. **Learner Practice Branch Isolation (Phase 06 / P06.10)**: `/users/{userId}/practiceAttempts/{attemptId}` is strictly isolated per authenticated learner (`isOwner(userId) || isAdmin()`), enforces `ownerId == userId` and `branchId == attemptId`, uses native typed fields (zero JSON strings), locks immutable provenance (`ownerId`, `branchId`, `createdAt`), and never touches `/users/{userId}/progress`.
 10. **Single-Fact Locality Withdrawal Governance (Phase 06 / P06.05–P06.06)**: `/localityFacts/{factId}` is publicly readable so learners and printouts immediately reflect withdrawn facts, while create, update, and delete are strictly restricted to verified admins (`isAdmin()`), validated against bounded allowlists and `updatedAt == request.time`.
+11. **Verified User & Admin Grant Email Binding**: On `/users/{userId}` create, `incoming().email.lower()` MUST equal `request.auth.token.email.lower()`. On `/admins/{adminUid}` create, `isBootstrappedOwner()` MUST hold, `/users/{adminUid}` MUST already exist, and `incoming().email.lower()` MUST match `get(/databases/$(database)/documents/users/$(adminUid)).data.email.lower()`.
 
 ## 2. The "Dirty Dozen" Adversarial Payloads (Must Return PERMISSION_DENIED)
 1. **Self-Elevation Attack**: Student creates `/users/{uid}` with `{ role: "admin" }`.
@@ -29,3 +30,4 @@
 14. **Approved Revision Erasure or Direct Approved Create (Phase 04)**: Admin attempts to create `/contentRevisions/{id}` directly in `status: "approved"` or delete an `approved` revision record.
 15. **Cross-Learner Practice Branch Read/Write (Phase 06 / T06-05)**: User B attempts `get`, `list`, `create`, or `update` on `/users/userA/practiceAttempts/branch-main`.
 16. **Unauthorized Locality Fact Withdrawal (Phase 06 / T06-03)**: Non-admin authenticated learner or unauthenticated visitor attempts `create`, `update`, or `delete` on `/localityFacts/sunam-filing-counter`.
+17. **Delegated-Admin Lateral Privilege Escalation**: A delegated admin in `/admins/{delegatedUid}` (not the bootstrapped sole owner) attempts to `create` or `delete` `/admins/{arbitraryUid}` or mutate `/users/{targetUid}.role`.

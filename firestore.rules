@@ -483,23 +483,27 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if isVerifiedUser() && isValidId(userId) && isOwner(userId) &&
         isValidUserProfile(incoming(), userId) &&
-        (incoming().role == 'student' || isAdmin()) &&
+        request.auth.token.email != null &&
+        incoming().email.lower() == request.auth.token.email.lower() &&
+        (incoming().role == 'student' || isBootstrappedOwner()) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
       allow update: if isVerifiedUser() && isValidId(userId) && isValidUserProfile(incoming(), userId) && (
         (isOwner(userId) &&
           incoming().uid == existing().uid &&
+          incoming().email == existing().email &&
           incoming().role == existing().role &&
           incoming().createdAt == existing().createdAt &&
           incoming().updatedAt == request.time &&
           incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredLanguage', 'themeMode', 'updatedAt'])) ||
-        (isAdmin() &&
+        (isBootstrappedOwner() &&
           incoming().uid == existing().uid &&
+          incoming().email == existing().email &&
           incoming().createdAt == existing().createdAt &&
           incoming().updatedAt == request.time &&
           incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredLanguage', 'themeMode', 'role', 'updatedAt']))
       );
-      allow delete: if isValidId(userId) && isAdmin();
+      allow delete: if isValidId(userId) && isBootstrappedOwner();
 
       match /notes/{noteId} {
         allow get: if isValidId(userId) && isValidId(noteId) && (isOwner(userId) || isAdmin());
@@ -561,15 +565,16 @@ service cloud.firestore {
       }
     }
 
-    // Sole-Owner Admin Registry
+    // Sole-Owner Admin Registry (Exclusive Delegation by Bootstrapped Sole Owner Only)
     match /admins/{adminUid} {
       allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
-      allow list: if isAdmin();
-      allow create: if isSignedIn() && isValidId(adminUid) && isValidAdminGrant(incoming(), adminUid) &&
-        incoming().grantedAt == request.time &&
-        isAdmin();
+      allow list: if isBootstrappedOwner();
+      allow create: if isBootstrappedOwner() && isValidId(adminUid) && isValidAdminGrant(incoming(), adminUid) &&
+        exists(/databases/$(database)/documents/users/$(adminUid)) &&
+        incoming().email.lower() == get(/databases/$(database)/documents/users/$(adminUid)).data.email.lower() &&
+        incoming().grantedAt == request.time;
       allow update: if false;
-      allow delete: if isValidId(adminUid) && isAdmin();
+      allow delete: if isValidId(adminUid) && isBootstrappedOwner();
     }
 
     // Immutable Sole-Owner Audit Log (Phase 04 / M09)

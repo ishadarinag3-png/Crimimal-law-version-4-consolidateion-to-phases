@@ -16,6 +16,7 @@ import {
   SPECIAL_STATUTE_WORKSPACES,
   SPECIAL_STATUTE_REVIEW_FIELD_LABELS,
   invalidateSubjectApprovalsOnSourceChange,
+  summarizeSpecialStatuteReviewCounts,
   type SpecialStatuteReviewFieldKey,
   type SpecialStatuteWorkspace,
 } from '@/lib/practice-lab/special-statutes';
@@ -173,9 +174,7 @@ export function SpecialStatutesClient() {
           </p>
           {filteredWorkspaces.map((ws) => {
             const active = ws.slug === selectedWorkspace.slug;
-            const invalidatedCount = Object.values(ws.reviewTasks).filter(
-              (t) => t.status === 'invalidated-source-changed'
-            ).length;
+            const counts = summarizeSpecialStatuteReviewCounts(ws);
             return (
               <button
                 key={ws.slug}
@@ -192,10 +191,18 @@ export function SpecialStatutesClient() {
                   <span className="text-[var(--link-color)]">
                     #{String(ws.subjectNumber).padStart(2, '0')} · {ws.territorialScope === 'Punjab State Act / Rules' ? 'Punjab State' : 'Central Act'}
                   </span>
-                  {invalidatedCount > 0 ? (
-                    <span className="text-[var(--link-color)] font-semibold">Re-review required</span>
+                  {counts.invalidated > 0 ? (
+                    <span className="text-[var(--link-color)] font-semibold">
+                      {counts.invalidated}/{counts.total} re-review
+                    </span>
+                  ) : counts.pending > 0 ? (
+                    <span className="text-[var(--ink-muted)]">
+                      {counts.pending}/{counts.total} pending
+                    </span>
                   ) : (
-                    <span className="text-[var(--ink-muted)]">9/10 pending</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">
+                      {counts.verified}/{counts.total} checked
+                    </span>
                   )}
                 </div>
                 <p className="font-display text-base font-semibold text-[var(--ink-primary)]">

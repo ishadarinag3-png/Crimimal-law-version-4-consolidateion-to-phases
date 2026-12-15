@@ -37,8 +37,8 @@ describe('E01.07 & E01.10 — Secure Error Handling & Firestore Rules Baseline',
       'Missing verified email requirement'
     );
     assert.ok(
-      rules.includes("incoming().role == 'student' || isAdmin()"),
-      'Missing anti-self-elevation check on user profiles'
+      rules.includes("incoming().role == 'student' || isBootstrappedOwner()"),
+      'Missing sole-owner-only anti-self-elevation check on user profiles'
     );
   });
 });

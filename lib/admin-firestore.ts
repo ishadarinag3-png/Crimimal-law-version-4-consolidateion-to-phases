@@ -3,12 +3,13 @@
 import {
   doc,
   getDoc,
-  setDoc,
   serverTimestamp,
+  writeBatch,
   type Timestamp,
+  type WriteBatch,
 } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
-import { db, handleFirestoreError, OperationType } from '@/lib/firebase';
+import { db } from '@/lib/firebase';
 import { ACADEMY_COURSES } from '@/lib/legal-data';
 import {
   buildAuditEventFields,
@@ -16,6 +17,19 @@ import {
   type AuditAction,
   type AuditEntityType,
 } from '@/lib/governance';
+
+export interface AuditActor {
+  uid: string;
+  email: string;
+}
+
+export interface AuditEventInput {
+  action: AuditAction;
+  entityType: AuditEntityType;
+  entityId: string;
+  summary: string;
+  sourceUrl?: string;
+}
 
 export function formatFirestoreTimestamp(value: unknown): string {
   if (!value) return 'Just now';
@@ -31,54 +45,54 @@ export function formatFirestoreTimestamp(value: unknown): string {
   return 'Timestamp recorded';
 }
 
-/**
- * Appends an immutable audit event to `/auditEvents/{eventId}`.
- * Never throws to block an already-committed primary write, but logs structured Firestore errors cleanly.
- */
-export async function recordAdminAuditEvent(
-  user: User,
-  params: {
-    action: AuditAction;
-    entityType: AuditEntityType;
-    entityId: string;
-    summary: string;
-    sourceUrl?: string;
+function resolveActor(actor: User | AuditActor): AuditActor {
+  const email = actor.email?.trim();
+  if (!actor.uid || !email) {
+    throw new Error('Verified actor UID and email are required for audited governance writes.');
   }
-): Promise<string | null> {
-  if (!user.email) return null;
-  const eventId = generateAuditEventId(params.entityType, params.action);
-  const path = `auditEvents/${eventId}`;
-  try {
-    const fields = buildAuditEventFields({
-      actorUid: user.uid,
-      actorEmail: user.email,
-      action: params.action,
-      entityType: params.entityType,
-      entityId: params.entityId,
-      summary: params.summary,
-      sourceUrl: params.sourceUrl,
-    });
-    await setDoc(doc(db, 'auditEvents', eventId), {
-      ...fields,
-      createdAt: serverTimestamp(),
-    });
-    return eventId;
-  } catch (error) {
-    try {
-      handleFirestoreError(error, OperationType.CREATE, path);
-    } catch {
-      // Structured error already logged by handleFirestoreError
-    }
-    return null;
-  }
+  return { uid: actor.uid, email };
 }
 
-/**
- * Ensures the parent `/courses/{courseId}` document exists in Firestore before
- * authoring a subcollection lesson (`/courses/{courseId}/lessons/{lessonId}`),
- * satisfying the Pillar 1 Master Gate rule in `firestore.rules`.
- */
-export async function ensureParentCourseDoc(courseId: string, user: User): Promise<void> {
+export function addAuditEventToBatch(
+  batch: WriteBatch,
+  actor: User | AuditActor,
+  params: AuditEventInput
+): string {
+  const resolved = resolveActor(actor);
+  const eventId = generateAuditEventId(params.entityType, params.action);
+  const fields = buildAuditEventFields({
+    actorUid: resolved.uid,
+    actorEmail: resolved.email,
+    action: params.action,
+    entityType: params.entityType,
+    entityId: params.entityId,
+    summary: params.summary,
+    sourceUrl: params.sourceUrl,
+  });
+  batch.set(doc(db, 'auditEvents', eventId), {
+    ...fields,
+    createdAt: serverTimestamp(),
+  });
+  return eventId;
+}
+
+export async function commitAtomicAdminWrite(
+  actor: User | AuditActor,
+  auditParams: AuditEventInput,
+  applyMutation: (batch: WriteBatch) => void
+): Promise<string> {
+  const batch = writeBatch(db);
+  applyMutation(batch);
+  const eventId = addAuditEventToBatch(batch, actor, auditParams);
+  await batch.commit();
+  return eventId;
+}
+
+export async function ensureParentCourseDoc(
+  courseId: string,
+  user: User,
+  targetBatch?: WriteBatch
+): Promise<void> {
   const courseRef = doc(db, 'courses', courseId);
   const existingSnap = await getDoc(courseRef);
   if (existingSnap.exists()) return;
@@ -88,7 +102,7 @@ export async function ensureParentCourseDoc(courseId: string, user: User): Promi
     throw new Error(`Parent course ${courseId} does not exist in Firestore.`);
   }
 
-  await setDoc(courseRef, {
+  const coursePayload = {
     slug: canonical.slug.slice(0, 120),
     moduleNumber: canonical.moduleNumber,
     title: canonical.title.slice(0, 200),
@@ -102,5 +116,23 @@ export async function ensureParentCourseDoc(courseId: string, user: User): Promi
     authorUid: user.uid,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
-  });
+  };
+
+  if (targetBatch) {
+    targetBatch.set(courseRef, coursePayload);
+    return;
+  }
+
+  await commitAtomicAdminWrite(
+    user,
+    {
+      action: 'create',
+      entityType: 'course',
+      entityId: courseId,
+      summary: `Bootstrapped parent course ${canonical.title} for lesson authoring`,
+    },
+    (batch) => {
+      batch.set(courseRef, coursePayload);
+    }
+  );
 }

@@ -1,6 +1,34 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { z } from 'zod';
 import { getGeminiClient, formatGeminiError } from '@/lib/gemini';
+import {
+  acquireAiQuotaLease,
+  createResearchPollToken,
+  guardErrorToResponse,
+  jsonNoStore,
+  readBoundedRequestBytes,
+  requireVerifiedAiCaller,
+  verifyResearchPollToken,
+  withRequestTimeout,
+} from '@/lib/ai-route-guard.server';
+
+const MAX_JSON_BODY_BYTES = 32 * 1024;
+
+const DEEP_RESEARCH_START_QUOTA = {
+  routeKey: 'ai:deep-research:start',
+  maxRequestsPerWindow: 4,
+  windowMs: 60_000,
+  maxConcurrentPerUser: 1,
+  timeoutMs: 60_000,
+};
+
+const DEEP_RESEARCH_POLL_QUOTA = {
+  routeKey: 'ai:deep-research:poll',
+  maxRequestsPerWindow: 30,
+  windowMs: 60_000,
+  maxConcurrentPerUser: 2,
+  timeoutMs: 20_000,
+};
 
 const startResearchSchema = z.object({
   topic: z.string().min(5).max(2000),
@@ -15,30 +43,20 @@ interface GroundingSource {
 
 function extractInteractionProgress(interaction: unknown) {
   const data = interaction as {
-    id?: string;
     status?: string;
     error?: unknown;
     steps?: Array<{
       type?: string;
-      summary?: Array<{ type?: string; text?: string }>;
       content?: Array<{ type?: string; text?: string }>;
     }>;
   };
 
   let fullOutput = '';
-  const thoughts: string[] = [];
-  const stepTypes: string[] = [];
+  let stepCount = 0;
 
   for (const step of data.steps ?? []) {
     if (step.type) {
-      stepTypes.push(step.type);
-    }
-    if (step.type === 'thought' && Array.isArray(step.summary)) {
-      const thoughtText = step.summary
-        .map((c) => (typeof c.text === 'string' ? c.text : ''))
-        .join('')
-        .trim();
-      if (thoughtText) thoughts.push(thoughtText);
+      stepCount += 1;
     }
     if (step.type === 'model_output' && Array.isArray(step.content)) {
       for (const item of step.content) {
@@ -50,21 +68,30 @@ function extractInteractionProgress(interaction: unknown) {
   }
 
   return {
-    id: data.id ?? '',
     status: data.status ?? 'in_progress',
-    error: data.error ? String(data.error) : null,
-    thoughts,
-    stepCount: stepTypes.length,
+    error: data.error ? 'Research agent reported an execution error. Please retry.' : null,
+    stepCount,
     report: fullOutput,
   };
 }
 
 export async function POST(req: NextRequest) {
+  let lease: { release: () => void } | null = null;
   try {
-    const body = await req.json();
+    const caller = await requireVerifiedAiCaller(req);
+    lease = acquireAiQuotaLease(caller, DEEP_RESEARCH_START_QUOTA);
+
+    const rawBytes = await readBoundedRequestBytes(req, MAX_JSON_BODY_BYTES);
+    let body: unknown;
+    try {
+      body = JSON.parse(Buffer.from(rawBytes).toString('utf8'));
+    } catch {
+      return jsonNoStore({ error: 'Invalid JSON request payload.' }, { status: 400 });
+    }
+
     const parsed = startResearchSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json(
+      return jsonNoStore(
         { error: 'Please provide a clear legal research topic (5–2000 characters).' },
         { status: 400 }
       );
@@ -90,34 +117,49 @@ Mandatory Requirements:
    - Verification Checklist for Counsel`;
 
     if (mode === 'deep-research-agent') {
-      const interaction = await ai.interactions.create({
-        agent: 'deep-research-preview-04-2026',
-        input: researchPrompt,
-        background: true,
-        agent_config: {
-          type: 'deep-research',
-          thinking_summaries: 'auto',
-        },
-      });
+      const interaction = await withRequestTimeout(
+        ai.interactions.create({
+          agent: 'deep-research-preview-04-2026',
+          input: researchPrompt,
+          background: true,
+          agent_config: {
+            type: 'deep-research',
+            thinking_summaries: 'auto',
+          },
+        }),
+        DEEP_RESEARCH_START_QUOTA.timeoutMs,
+        'Deep research initialization'
+      );
 
-      return NextResponse.json({
+      if (!interaction.id) {
+        return jsonNoStore(
+          { error: 'Unable to initialize background research session.' },
+          { status: 502 }
+        );
+      }
+
+      const pollToken = createResearchPollToken(caller.uid, interaction.id);
+
+      return jsonNoStore({
         mode: 'deep-research-agent',
-        interactionId: interaction.id,
+        pollToken,
         status: interaction.status ?? 'in_progress',
       });
     }
 
-    // Default: Grounded Legal Web Research using Gemini 4 Hydrogen + Google Search Grounding
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: researchPrompt,
-      config: {
-        tools: [{ googleSearch: {} }],
-      },
-    });
+    const response = await withRequestTimeout(
+      ai.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: researchPrompt,
+        config: {
+          tools: [{ googleSearch: {} }],
+        },
+      }),
+      DEEP_RESEARCH_START_QUOTA.timeoutMs,
+      'Grounded legal web research'
+    );
 
-    const rawChunks =
-      response.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
+    const rawChunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
     const sources: GroundingSource[] = [];
     const seen = new Set<string>();
 
@@ -132,7 +174,7 @@ Mandatory Requirements:
       }
     }
 
-    return NextResponse.json({
+    return jsonNoStore({
       mode: 'grounded-search',
       status: 'completed',
       report: response.text ?? 'No findings returned.',
@@ -145,25 +187,39 @@ Mandatory Requirements:
       ],
     });
   } catch (error: unknown) {
+    const guardResp = guardErrorToResponse(error);
+    if (guardResp) return guardResp;
     const formatted = formatGeminiError(error);
-    return NextResponse.json({ error: formatted.message }, { status: formatted.status });
+    return jsonNoStore({ error: formatted.message }, { status: formatted.status });
+  } finally {
+    lease?.release();
   }
 }
 
 export async function GET(req: NextRequest) {
+  let lease: { release: () => void } | null = null;
   try {
-    const id = req.nextUrl.searchParams.get('id')?.trim();
-    if (!id || id.length > 200 || !/^[a-zA-Z0-9_\-:.]+$/.test(id)) {
-      return NextResponse.json({ error: 'Invalid interaction ID.' }, { status: 400 });
-    }
+    const caller = await requireVerifiedAiCaller(req);
+    lease = acquireAiQuotaLease(caller, DEEP_RESEARCH_POLL_QUOTA);
+
+    const pollToken = req.headers.get('x-research-token')?.trim() || '';
+    const { interactionId } = verifyResearchPollToken(pollToken, caller.uid);
 
     const ai = getGeminiClient();
-    const interaction = await ai.interactions.get(id);
+    const interaction = await withRequestTimeout(
+      ai.interactions.get(interactionId),
+      DEEP_RESEARCH_POLL_QUOTA.timeoutMs,
+      'Deep research status check'
+    );
     const extracted = extractInteractionProgress(interaction);
 
-    return NextResponse.json(extracted);
+    return jsonNoStore(extracted);
   } catch (error: unknown) {
+    const guardResp = guardErrorToResponse(error);
+    if (guardResp) return guardResp;
     const formatted = formatGeminiError(error);
-    return NextResponse.json({ error: formatted.message }, { status: formatted.status });
+    return jsonNoStore({ error: formatted.message }, { status: formatted.status });
+  } finally {
+    lease?.release();
   }
 }

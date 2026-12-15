@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { ACADEMY_COURSES } from '@/lib/legal-data';
 import { CourseOverviewClient } from '@/components/CourseOverviewClient';
 
@@ -32,22 +32,7 @@ export default async function CourseOverviewPage({
   const course = ACADEMY_COURSES.find((c) => c.slug === courseSlug);
 
   if (!course) {
-    return (
-      <div className="mx-auto max-w-[900px] px-4 sm:px-6 py-16 text-center">
-        <h1 className="font-display text-3xl font-semibold text-[var(--ink-primary)]">
-          Curriculum Module Not Found
-        </h1>
-        <p className="text-sm text-[var(--ink-muted)] mt-2">
-          Browse the directory-first curriculum to open any active Criminal Law Practice Academy module.
-        </p>
-        <Link
-          href="/courses"
-          className="inline-block mt-6 px-5 py-2.5 text-sm font-medium bg-[var(--accent-burgundy)] text-white"
-        >
-          Open Curriculum Directory
-        </Link>
-      </div>
-    );
+    notFound();
   }
 
   return <CourseOverviewClient course={course} />;

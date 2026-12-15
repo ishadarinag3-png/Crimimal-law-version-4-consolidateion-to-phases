@@ -12,6 +12,7 @@ import {
   RefreshCw,
   Wand2,
 } from 'lucide-react';
+import { useAcademy } from '@/components/AcademyProvider';
 
 interface LayerItem {
   id: string;
@@ -104,6 +105,7 @@ const BUILTIN_DIAGRAMS: Record<string, { label: string; svg: string }> = {
 };
 
 export function EditableDiagramStudio() {
+  const { user } = useAcademy();
   const [svgSource, setSvgSource] = useState<string>(BUILTIN_DIAGRAMS.hierarchy.svg);
   const [accentColor, setAccentColor] = useState<string>('#782c3c');
   const [prompt, setPrompt] = useState<string>(
@@ -242,9 +244,17 @@ export function EditableDiagramStudio() {
     setGenerating(true);
     setErrorMsg(null);
     try {
+      if (!user || !user.emailVerified) {
+        setErrorMsg('Please sign in with a verified Google account to generate AI procedural diagrams.');
+        return;
+      }
+      const idToken = await user.getIdToken();
       const res = await fetch('/api/ai/diagram-layers', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
         body: JSON.stringify({ prompt, engine }),
       });
       const data = await res.json();
