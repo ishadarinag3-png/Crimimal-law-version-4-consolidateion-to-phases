@@ -325,7 +325,7 @@ export function JudgmentDetailClient({ slug }: { slug: string }) {
               Thank you. Your verification report has been queued in the Owner Administration Studio.
             </p>
           ) : (
-            <form onSubmit={handleSubmitCorrection} className="space-y-4">
+            <form suppressHydrationWarning onSubmit={handleSubmitCorrection} className="space-y-4">
               <div>
                 <label
                   htmlFor="correction-summary"

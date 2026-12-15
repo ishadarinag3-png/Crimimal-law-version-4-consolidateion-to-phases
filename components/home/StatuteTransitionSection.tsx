@@ -45,6 +45,7 @@ export function StatuteTransitionSection() {
                 <button
                   key={cat}
                   type="button"
+                  suppressHydrationWarning
                   aria-pressed={transitionCategory === cat}
                   onClick={() => setTransitionCategory(cat)}
                   className={`px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[36px] ${

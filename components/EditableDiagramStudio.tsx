@@ -301,6 +301,7 @@ export function EditableDiagramStudio() {
               <button
                 key={key}
                 type="button"
+                suppressHydrationWarning
                 onClick={() => {
                   setSvgSource(item.svg);
                   setEngineUsed('Built-in Template');
@@ -313,6 +314,7 @@ export function EditableDiagramStudio() {
             ))}
             <button
               type="button"
+              suppressHydrationWarning
               onClick={handleExportSvg}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-[var(--accent-navy)] text-white hover:opacity-95 transition-opacity whitespace-nowrap shrink-0"
             >
@@ -324,6 +326,7 @@ export function EditableDiagramStudio() {
 
         {/* AI Diagram Generator Form */}
         <form
+          suppressHydrationWarning
           onSubmit={handleGenerate}
           className="mb-8 p-5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] flex flex-col lg:flex-row gap-4 items-stretch lg:items-end"
         >

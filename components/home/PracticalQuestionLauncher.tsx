@@ -31,6 +31,51 @@ export function PracticalQuestionLauncher() {
           </div>
         </div>
 
+        {/* Phase 06 End-to-End Learner Journey Entry (Section 01 / P06.01) */}
+        <div className="mb-6 border border-[var(--border-ornamental)] bg-[var(--bg-surface)] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-1.5 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusIndicator kind="available" label="Interactive Punjab Practice Lab · Phase 06" />
+              <span className="text-[11px] font-mono-legal text-[var(--ink-muted)]">
+                MATTER-PB-SYN-001 · Fictional Training Matter
+              </span>
+            </div>
+            <h3 className="font-display text-xl sm:text-2xl font-semibold text-[var(--ink-primary)]">
+              Trace One File End-to-End: Application → Scrutiny Objection → Correction → Virtual Courtroom → Next-Hearing Sheet
+            </h3>
+            <p className="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+              Prepare a fictional application, encounter a real scrutiny objection, correct and resubmit without losing history across language changes or reloads, argue before a server-evaluated virtual bench, and export your educational next-hearing preparation sheet.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              href="/practice-lab"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[var(--accent-burgundy)] text-white text-xs font-semibold hover:bg-[var(--accent-burgundy-hover)] min-h-[44px] transition-colors"
+            >
+              <span>Open Judicial File Movement Tracker</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/evidence-workbench"
+              className="inline-flex items-center gap-1.5 px-4 py-3 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] min-h-[44px]"
+            >
+              <span>Evidence Workbench</span>
+            </Link>
+            <Link
+              href="/law-comparison"
+              className="inline-flex items-center gap-1.5 px-4 py-3 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] min-h-[44px]"
+            >
+              <span>IPC/BNS · CrPC/BNSS · IEA/BSA</span>
+            </Link>
+            <Link
+              href="/special-statutes"
+              className="inline-flex items-center gap-1.5 px-4 py-3 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] min-h-[44px]"
+            >
+              <span>18 Special Statutes</span>
+            </Link>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {PRACTICAL_QUESTIONS.map((item) => {
             const isAvailable = item.status === 'available';

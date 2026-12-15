@@ -78,6 +78,7 @@ export function PracticeDirectoriesSection() {
                 <button
                   key={tab.id}
                   type="button"
+                  suppressHydrationWarning
                   aria-pressed={directoryFilter === tab.id}
                   onClick={() => setDirectoryFilter(tab.id)}
                   className={`px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap min-h-[36px] ${
@@ -133,17 +134,17 @@ export function PracticeDirectoriesSection() {
         </div>
       </section>
 
-      {/* PRESERVED ACTIVE MODULES 00–04 (M02 Continuity) */}
+      {/* ACTIVE CANONICAL CURRICULUM MODULES 00–10 (Phase 03 Expansion) */}
       <section
         id="academy"
         aria-labelledby="active-modules-heading"
         className="py-16 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
       >
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-wider uppercase text-[var(--link-color)] mb-2">
-                Active Practice Curriculum · Modules 00–04
+                Active Practice Curriculum · Modules 00–10 ({ACADEMY_COURSES.length} Canonical Modules)
               </p>
               <h2
                 id="active-modules-heading"
@@ -151,17 +152,26 @@ export function PracticeDirectoriesSection() {
               >
                 Structured Criminal Practice Courses &amp; Interactive Assessments
               </h2>
+              <p className="text-xs sm:text-sm text-[var(--ink-secondary)] mt-2">
+                Every lesson details who acts, which Punjab court office handles the file, required papers, governing statutes (Old vs New Law), objections, and remedies.
+              </p>
             </div>
-            <p className="text-xs text-[var(--ink-muted)] max-w-sm">
-              Every lesson details who acts, which Punjab court office handles the file, required papers, governing statutes, objections, and remedies.
-            </p>
+            <Link
+              href="/courses"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold bg-[var(--accent-burgundy)] text-white hover:bg-[var(--accent-burgundy-hover)] transition-colors whitespace-nowrap shrink-0 self-start lg:self-end"
+            >
+              <span>Browse Full Curriculum Directory</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {ACADEMY_COURSES.map((course, idx) => {
               const firstLesson = course.lessons[0];
-              const isDone = firstLesson && progressMap[firstLesson.id]?.completed;
+              const doneCount = course.lessons.filter((l) => progressMap[l.id]?.completed).length;
+              const isDone = doneCount === course.lessons.length && course.lessons.length > 0;
               const imgAsset = COURSE_IMAGES[idx % COURSE_IMAGES.length];
+              const moduleCode = String(course.moduleNumber).padStart(2, '0');
 
               return (
                 <article
@@ -169,7 +179,7 @@ export function PracticeDirectoriesSection() {
                   className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative h-44 w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
+                    <div className="relative h-40 w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
                       <Image
                         src={imgAsset}
                         alt={course.title}
@@ -182,14 +192,19 @@ export function PracticeDirectoriesSection() {
 
                     <div className="p-6">
                       <p className="text-xs text-[var(--ink-muted)] font-mono-legal">
-                        Module 0{course.moduleNumber} · {course.subjectTag}
+                        Module {moduleCode} · {course.subjectTag}
                       </p>
                       <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)] mt-1.5 leading-snug">
-                        {language === 'pa'
-                          ? course.titlePa
-                          : language === 'hi'
-                            ? course.titleHi
-                            : course.title}
+                        <Link
+                          href={`/courses/${course.slug}`}
+                          className="hover:text-[var(--link-color)] transition-colors"
+                        >
+                          {language === 'pa'
+                            ? course.titlePa
+                            : language === 'hi'
+                              ? course.titleHi
+                              : course.title}
+                        </Link>
                       </h3>
                       {language === 'bilingual' && (
                         <p lang="pa" className="font-gurmukhi text-sm text-[var(--link-color)] mt-1">
@@ -215,18 +230,29 @@ export function PracticeDirectoriesSection() {
                       ) : (
                         <>
                           <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>{course.lessons.length} Practical Lesson + MCQ</span>
+                          <span>
+                            {course.lessons.length}{' '}
+                            {course.lessons.length === 1 ? 'Chapter' : 'Chapters'} + MCQ
+                          </span>
                         </>
                       )}
                     </span>
-                    {firstLesson && (
+                    <div className="flex items-center gap-3 text-xs font-semibold">
                       <Link
-                        href={`/courses/${course.slug}/${firstLesson.slug}`}
-                        className="text-xs font-semibold text-[var(--link-color)] hover:underline whitespace-nowrap"
+                        href={`/courses/${course.slug}`}
+                        className="text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:underline whitespace-nowrap"
                       >
-                        Open Lesson →
+                        Overview
                       </Link>
-                    )}
+                      {firstLesson && (
+                        <Link
+                          href={`/courses/${course.slug}/${firstLesson.slug}`}
+                          className="text-[var(--link-color)] hover:underline whitespace-nowrap"
+                        >
+                          Open Lesson →
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </article>
               );

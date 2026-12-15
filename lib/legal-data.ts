@@ -1,3 +1,5 @@
+import { PHASE_03_ACADEMY_COURSES } from './curriculum-phase03';
+
 export type LanguageMode = 'en' | 'pa' | 'hi' | 'bilingual';
 export type ThemeMode = 'classical' | 'imperial' | 'reading';
 
@@ -982,6 +984,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
       },
     ],
   },
+  ...PHASE_03_ACADEMY_COURSES,
 ];
 
 export const SAMPLE_JUDGMENTS: JudgmentRecord[] = [

@@ -247,6 +247,139 @@
         "grantedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "email", "grantedAt"]
+    },
+    "AuditEvent": {
+      "title": "AuditEvent",
+      "description": "Immutable append-only Sole-Owner administration audit event.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "action": {
+          "type": "string",
+          "enum": ["create", "update", "delete", "publish", "archive", "revert", "approve", "reject", "resolve", "withdraw"]
+        },
+        "entityType": {
+          "type": "string",
+          "enum": ["judgment", "course", "lesson", "roadmapStage", "correction", "contentRevision", "adminGrant", "localityFact"]
+        },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "summary": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "sourceUrl": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "entityType", "entityId", "summary", "createdAt"]
+    },
+    "ContentRevision": {
+      "title": "ContentRevision",
+      "description": "Editorial revision governance and source-backed approval record.",
+      "type": "object",
+      "properties": {
+        "targetType": {
+          "type": "string",
+          "enum": ["judgment", "course", "lesson", "roadmapStage", "statute"]
+        },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "versionLabel": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 220 },
+        "changeSummary": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "authoritativeSourceUrl": { "type": "string", "maxLength": 600 },
+        "reviewNotes": { "type": "string", "maxLength": 2000 },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "in_review", "approved", "rejected", "superseded"]
+        },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reviewerUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "targetType",
+        "targetId",
+        "versionLabel",
+        "title",
+        "changeSummary",
+        "status",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PracticeAttempt": {
+      "title": "PracticeAttempt",
+      "description": "Learner-scoped Punjab Practice Lab branch progress metadata, strictly isolated from LessonProgress.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "matterId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "matterRevision": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchVersion": { "type": "integer" },
+        "lastOperationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "currentStepId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "outcomeStatus": {
+          "type": "string",
+          "enum": [
+            "in-progress",
+            "objection-raised",
+            "accepted-for-hearing",
+            "order-recorded",
+            "referred-to-proper-forum",
+            "rejected-returned"
+          ]
+        },
+        "draftRevCount": { "type": "integer" },
+        "hasAttachmentA": { "type": "boolean" },
+        "objectionResolved": { "type": "boolean" },
+        "orderIssued": { "type": "boolean" },
+        "latestOrderRef": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "matterId",
+        "matterRevision",
+        "branchId",
+        "branchVersion",
+        "lastOperationId",
+        "currentStepId",
+        "outcomeStatus",
+        "draftRevCount",
+        "hasAttachmentA",
+        "objectionResolved",
+        "orderIssued",
+        "latestOrderRef",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LocalityFactOverride": {
+      "title": "LocalityFactOverride",
+      "description": "Owner-controlled single-fact withdrawal or verification override for Sangrur, Sunam, or P&H High Court visit planner.",
+      "type": "object",
+      "properties": {
+        "factId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "localityId": {
+          "type": "string",
+          "enum": ["locality-sangrur", "locality-sunam", "locality-phhc"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["withdrawn", "pending-local-verification", "verified-official-link"]
+        },
+        "withdrawalReason": { "type": "string", "maxLength": 400 },
+        "updatedByEmail": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "factId",
+        "localityId",
+        "status",
+        "updatedByEmail",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -282,9 +415,25 @@
       "schema": { "$ref": "#/entities/LessonProgress" },
       "description": "Canonical lesson completion and MCQ progress keyed by lessonId."
     },
+    "/users/{userId}/practiceAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/PracticeAttempt" },
+      "description": "Learner-scoped Punjab Practice Lab branch progress metadata (Phase 06, isolated from lesson progress)."
+    },
+    "/localityFacts/{factId}": {
+      "schema": { "$ref": "#/entities/LocalityFactOverride" },
+      "description": "Owner-governed single-fact withdrawal/status overrides for Sangrur, Sunam & P&H HC locality profiles (Phase 06)."
+    },
     "/admins/{adminUid}": {
       "schema": { "$ref": "#/entities/AdminGrant" },
       "description": "Sole-owner managed administrator directory."
+    },
+    "/auditEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AuditEvent" },
+      "description": "Immutable append-only Owner Administration Studio audit trail (Phase 04)."
+    },
+    "/contentRevisions/{revisionId}": {
+      "schema": { "$ref": "#/entities/ContentRevision" },
+      "description": "Editorial revision proposals and approval governance records (Phase 04)."
     }
   }
 }

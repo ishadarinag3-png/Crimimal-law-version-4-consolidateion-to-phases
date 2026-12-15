@@ -1,7 +1,7 @@
 /**
  * Criminal Law Practice Academy (CLPA) — Navigation, Directory & Homepage Infrastructure Catalogue
- * Covers P02.16 (Sections 3, 6, 7, 12), P02.17, P02.19, P02.20, P02.21, and A02.02.
- * Preserves existing Phase 01 canonical IDs without creating duplicate directory records before Phase 03.
+ * Covers P02.16 (Sections 3, 6, 7, 12), P02.17, P02.19, P02.20, P02.21, A02.02, and Phase 03 Curriculum Expansion.
+ * Preserves all Phase 01–02 canonical IDs and maps active Phase 03 directories directly to Modules 00–10.
  */
 
 export type FeatureAvailability =
@@ -28,6 +28,7 @@ export interface PracticeDirectoryEntry {
   status: FeatureAvailability;
   href: string;
   existingCourseId?: string;
+  linkedCourseSlug?: string;
   targetPhase: string;
 }
 
@@ -38,6 +39,7 @@ export interface EvidenceTopicEntry {
   summary: string;
   status: FeatureAvailability;
   href: string;
+  linkedCourseSlug?: string;
 }
 
 export interface PracticeToolEntry {
@@ -76,8 +78,8 @@ export const PRACTICAL_QUESTIONS: PracticalQuestionEntry[] = [
     punjabiHint: 'ਇਸਤਗਾਸਾ (Private Complaint) ਕਿੱਥੇ ਦਾਖ਼ਲ ਹੁੰਦਾ ਹੈ?',
     officeContext: 'Filing Counter / Duty Magistrate / Illaqa Magistrate (Sangrur & Sunam)',
     status: 'available',
-    href: '/courses/module-0-orientation-punjab-criminal-courts/navigating-court-offices-sangrur-sunam',
-    linkedModuleLabel: 'Module 00 — Navigating Punjab Court Offices',
+    href: '/courses/module-10-private-complaints-ni-act-po-remedies/private-complaints-223-bnss-ni-act-and-po-quashing',
+    linkedModuleLabel: 'Module 10 — Private Complaints (Sec. 223 BNSS) & NI Act',
   },
   {
     id: 'q-after-fir',
@@ -85,8 +87,8 @@ export const PRACTICAL_QUESTIONS: PracticalQuestionEntry[] = [
     punjabiHint: 'ਐਫ਼.ਆਈ.ਆਰ. ਦਰਜ ਹੋਣ ਤੋਂ ਬਾਅਦ ਕੀ ਹੁੰਦਾ ਹੈ?',
     officeContext: 'Police Station Munshi → Illaqa Magistrate (Special Report) → Investigation',
     status: 'available',
-    href: '/courses/module-1-police-investigation-remand-procedure/fir-to-remand-magistrate-production-bnss',
-    linkedModuleLabel: 'Module 01 — FIR to Remand & Production',
+    href: '/courses/module-1-fir-investigation-remand-bnss/opposing-police-remand-section-187-bnss',
+    linkedModuleLabel: 'Module 01 — FIR, Investigation & Remand Practice',
   },
   {
     id: 'q-bail-application',
@@ -94,7 +96,7 @@ export const PRACTICAL_QUESTIONS: PracticalQuestionEntry[] = [
     punjabiHint: 'ਜ਼ਮਾਨਤ ਅਰਜ਼ੀ ਕਿੱਥੇ ਲੱਗਦੀ ਹੈ?',
     officeContext: 'Filing Counter → Sessions / Illaqa Magistrate → Reader & Ahlmad',
     status: 'available',
-    href: '/courses/module-2-bail-practice-punjab-courts/anticipatory-regular-default-bail-bnss',
+    href: '/courses/module-2-bail-jurisprudence-punjab-practice/bail-drafting-and-surety-robkar-workflow',
     linkedModuleLabel: 'Module 02 — Bail Practice (Sangrur & P&H HC)',
   },
   {
@@ -103,35 +105,35 @@ export const PRACTICAL_QUESTIONS: PracticalQuestionEntry[] = [
     punjabiHint: 'ਚਲਾਨ ਪੇਸ਼ ਹੋਣ ਤੋਂ ਬਾਅਦ ਅਦਾਲਤ ਵਿੱਚ ਕੀ ਕਾਰਵਾਈ ਹੁੰਦੀ ਹੈ?',
     officeContext: 'Naib Court → Criminal Ahlmad → Supply of Copies (s. 230 BNSS / s. 207 CrPC)',
     status: 'available',
-    href: '/#roadmap',
-    linkedModuleLabel: 'Criminal Case Roadmap — Stages 07 to 09',
+    href: '/courses/module-6-criminal-trial-charge-to-arguments/discharge-and-framing-of-charge-bnss-trial',
+    linkedModuleLabel: 'Module 06 — Discharge & Framing of Charge',
   },
   {
     id: 'q-seized-property',
     question: 'How is seized property released?',
     punjabiHint: 'ਜ਼ਬਤ ਵਾਹਨ ਜਾਂ ਸਮਾਨ ਦੀ ਸੁਪਰਦਾਰੀ ਕਿਵੇਂ ਹੁੰਦੀ ਹੈ?',
     officeContext: 'Superdari Application → Police Station Malkhana Report → Surety Bond',
-    status: 'educational-content-pending',
-    href: '/explore/superdari-academy',
-    linkedModuleLabel: 'Superdari Academy (Scheduled for Phase 03)',
+    status: 'available',
+    href: '/courses/module-5-superdari-seized-property-practice/vehicle-seized-property-release-supurdari-bnss',
+    linkedModuleLabel: 'Module 05 — Superdari Academy (Active Phase 03)',
   },
   {
     id: 'q-witness-examination',
     question: 'How are witnesses examined?',
     punjabiHint: 'ਗਵਾਹਾਂ ਦੀ ਗਵਾਹੀ ਅਤੇ ਜਿਰਾਹ ਕਿਵੇਂ ਹੁੰਦੀ ਹੈ?',
     officeContext: 'Courtroom Witness Box → Examination-in-Chief → Cross-Examination → Re-examination',
-    status: 'educational-content-pending',
-    href: '/explore/cross-examination-academy',
-    linkedModuleLabel: 'Cross-Examination Academy (Scheduled for Phase 03)',
+    status: 'available',
+    href: '/courses/module-8-cross-examination-witness-impeachment/prior-statement-contradiction-148-bsa-and-impeachment',
+    linkedModuleLabel: 'Module 08 — Cross-Examination Academy (Active Phase 03)',
   },
   {
     id: 'q-exhibits-identified',
     question: 'How are exhibits identified?',
     punjabiHint: 'ਦਸਤਾਵੇਜ਼ਾਂ ਉੱਤੇ Exhibit (Ex.P / Ex.D) ਕਿਵੇਂ ਲੱਗਦੇ ਹਨ?',
     officeContext: 'Trial Court Record → Proof of Execution → Objection Recording → Exhibit Marking',
-    status: 'educational-content-pending',
-    href: '/explore/exhibits-and-objections',
-    linkedModuleLabel: 'Evidence Academy — Exhibits & Objections (Pending)',
+    status: 'available',
+    href: '/courses/module-7-criminal-evidence-bsa-courtroom-proof/documentary-proof-exhibits-marks-and-objections',
+    linkedModuleLabel: 'Module 07 — Exhibits, Marks & Objections (Active Phase 03)',
   },
 ];
 
@@ -142,45 +144,54 @@ export const PRACTICE_DIRECTORIES: PracticeDirectoryEntry[] = [
     punjabiTitle: 'ਜ਼ਮਾਨਤ ਅਕੈਡਮੀ',
     scope: 'Regular, anticipatory, and statutory default bail across Magistrate, Sessions, and P&H High Court.',
     status: 'available',
-    href: '/courses/module-2-bail-practice-punjab-courts/anticipatory-regular-default-bail-bnss',
+    href: '/courses/module-2-bail-jurisprudence-punjab-practice',
     existingCourseId: 'course-m02',
-    targetPhase: 'Active (Module 02) · Expanded in Phase 03',
+    linkedCourseSlug: 'module-2-bail-jurisprudence-punjab-practice',
+    targetPhase: 'Active — Module 02',
   },
   {
     slug: 'superdari-academy',
     title: 'Superdari Academy',
     punjabiTitle: 'ਸੁਪਰਦਾਰੀ ਅਕੈਡਮੀ',
-    scope: 'Release of seized vehicles, case property, Malkhana verification, and surety bonds.',
-    status: 'educational-content-pending',
-    href: '/explore/superdari-academy',
-    targetPhase: 'Phase 03 — Canonical Curriculum Expansion',
+    scope: 'Release of seized vehicles, case property, Malkhana verification, and surety bonds (Sec. 497 & 503 BNSS).',
+    status: 'available',
+    href: '/courses/module-5-superdari-seized-property-practice',
+    existingCourseId: 'course-m05',
+    linkedCourseSlug: 'module-5-superdari-seized-property-practice',
+    targetPhase: 'Active — Module 05 (Phase 03)',
   },
   {
     slug: 'criminal-trial-academy',
     title: 'Criminal Trial Academy',
     punjabiTitle: 'ਫੌਜਦਾਰੀ ਮੁਕੱਦਮਾ ਅਕੈਡਮੀ',
-    scope: 'Framing of charge, prosecution evidence, Section 351 BNSS / 313 CrPC statement, defence & final arguments.',
-    status: 'educational-content-pending',
-    href: '/explore/criminal-trial-academy',
-    targetPhase: 'Phase 03 — Canonical Curriculum Expansion',
+    scope: 'Framing of charge, discharge applications, prosecution evidence, Section 351 BNSS / 313 CrPC statement, defence & final arguments.',
+    status: 'available',
+    href: '/courses/module-6-criminal-trial-charge-to-arguments',
+    existingCourseId: 'course-m06',
+    linkedCourseSlug: 'module-6-criminal-trial-charge-to-arguments',
+    targetPhase: 'Active — Module 06 (Phase 03)',
   },
   {
     slug: 'criminal-evidence-academy',
     title: 'Criminal Evidence Academy',
     punjabiTitle: 'ਫੌਜਦਾਰੀ ਸਬੂਤ ਅਕੈਡਮੀ',
-    scope: 'Bharatiya Sakshya Adhiniyam (BSA 2023) & Indian Evidence Act (IEA 1872) courtroom practice.',
-    status: 'educational-content-pending',
-    href: '/explore/criminal-evidence-academy',
-    targetPhase: 'Phase 03 & Phase 06 — Evidence Academy',
+    scope: 'Bharatiya Sakshya Adhiniyam (BSA 2023) & Indian Evidence Act (IEA 1872) courtroom proof, Sec. 23 discovery & Exhibits.',
+    status: 'available',
+    href: '/courses/module-7-criminal-evidence-bsa-courtroom-proof',
+    existingCourseId: 'course-m07',
+    linkedCourseSlug: 'module-7-criminal-evidence-bsa-courtroom-proof',
+    targetPhase: 'Active — Module 07 (Phase 03)',
   },
   {
     slug: 'cross-examination-academy',
     title: 'Cross-Examination Academy',
     punjabiTitle: 'ਜਿਰਾਹ ਅਕੈਡਮੀ',
-    scope: 'Contradicting prior statements (s. 148 BSA / s. 145 IEA), IO examination, and witness credit testing.',
-    status: 'educational-content-pending',
-    href: '/explore/cross-examination-academy',
-    targetPhase: 'Phase 06 — Examination Simulator',
+    scope: 'Contradicting prior statements (s. 148 BSA / s. 145 IEA), IO & Medical Officer examination, and witness credit testing.',
+    status: 'available',
+    href: '/courses/module-8-cross-examination-witness-impeachment',
+    existingCourseId: 'course-m08',
+    linkedCourseSlug: 'module-8-cross-examination-witness-impeachment',
+    targetPhase: 'Active — Module 08 (Phase 03) · Simulator in Phase 06',
   },
   {
     slug: 'police-investigation',
@@ -188,9 +199,10 @@ export const PRACTICE_DIRECTORIES: PracticeDirectoryEntry[] = [
     punjabiTitle: 'ਪੁਲਿਸ ਤਫ਼ਤੀਸ਼ ਪ੍ਰਕਿਰਿਆ',
     scope: 'DDR/Rapat Roznamcha, Zero FIR, arrest safeguards, police remand, and challan scrutiny.',
     status: 'available',
-    href: '/courses/module-1-police-investigation-remand-procedure/fir-to-remand-magistrate-production-bnss',
+    href: '/courses/module-1-fir-investigation-remand-bnss',
     existingCourseId: 'course-m01',
-    targetPhase: 'Active (Module 01) · Expanded in Phase 03',
+    linkedCourseSlug: 'module-1-fir-investigation-remand-bnss',
+    targetPhase: 'Active — Module 01',
   },
   {
     slug: 'court-ministerial-procedures',
@@ -198,9 +210,10 @@ export const PRACTICE_DIRECTORIES: PracticeDirectoryEntry[] = [
     punjabiTitle: 'ਅਦਾਲਤੀ ਦਫ਼ਤਰੀ ਕਾਰਵਾਈ',
     scope: 'Reader, Criminal Ahlmad, Naib Court, Malkhana, Copying Agency, and Record Room workflows.',
     status: 'available',
-    href: '/courses/module-0-orientation-punjab-criminal-courts/navigating-court-offices-sangrur-sunam',
+    href: '/courses/module-0-orientation-punjab-criminal-courts',
     existingCourseId: 'course-m00',
-    targetPhase: 'Active (Module 00) · Expanded in Phase 03',
+    linkedCourseSlug: 'module-0-orientation-punjab-criminal-courts',
+    targetPhase: 'Active — Module 00',
   },
   {
     slug: 'criminal-statutes',
@@ -217,18 +230,19 @@ export const PRACTICE_DIRECTORIES: PracticeDirectoryEntry[] = [
     punjabiTitle: 'ਵਿਸ਼ੇਸ਼ ਫੌਜਦਾਰੀ ਕਾਨੂੰਨ',
     scope: 'NDPS Act (Section 52A sampling & commercial quantity), NI Act s. 138, Arms Act, POCSO & Excise.',
     status: 'available',
-    href: '/courses/module-3-ndps-act-punjab-litigation/ndps-section-52a-sampling-bail-bar',
+    href: '/courses/module-3-ndps-special-statutes-punjab',
     existingCourseId: 'course-m03',
-    targetPhase: 'Active (Module 03 NDPS) · Additional Special Laws in Phase 05',
+    linkedCourseSlug: 'module-3-ndps-special-statutes-punjab',
+    targetPhase: 'Active — Modules 03 & 10 · Expanded in Phase 05',
   },
   {
     slug: 'punjab-criminal-laws',
     title: 'Punjab Criminal Laws',
     punjabiTitle: 'ਪੰਜਾਬ ਫੌਜਦਾਰੀ ਕਾਨੂੰਨ ਅਤੇ ਨਿਯਮ',
-    scope: 'Punjab Excise Act, High Court Rules & Orders (Criminal), and Punjab district court local practice.',
-    status: 'educational-content-pending',
+    scope: 'Punjab Excise Act 1914, Punjab Police Rules 1934 (Registers I, II, XIX & RC 21), P&H High Court Rules & Orders Vol. III, Arms Act & local practice.',
+    status: 'available',
     href: '/explore/punjab-criminal-laws',
-    targetPhase: 'Phase 05 — Punjab Local Rules & Special Laws',
+    targetPhase: 'Active — Phase 05 (Punjab Local Rules & Special Laws)',
   },
   {
     slug: 'medico-legal-forensic-practice',
@@ -236,24 +250,27 @@ export const PRACTICE_DIRECTORIES: PracticeDirectoryEntry[] = [
     punjabiTitle: 'ਮੈਡੀਕੋ-ਲੀਗਲ ਅਤੇ ਫੋਰੈਂਸਿਕ ਅਭਿਆਸ',
     scope: 'MLR reading, Post-Mortem Reports (PMR), FSL/CFSL seal integrity, and electronic evidence certificates.',
     status: 'available',
-    href: '/courses/module-4-forensic-electronic-evidence-bsa/bsa-section-63-electronic-evidence-forensics',
+    href: '/courses/module-4-evidence-forensics-cross-examination',
     existingCourseId: 'course-m04',
-    targetPhase: 'Active (Module 04) · Expanded in Phase 06',
+    linkedCourseSlug: 'module-4-evidence-forensics-cross-examination',
+    targetPhase: 'Active — Module 04 · Expanded in Phase 06',
   },
   {
     slug: 'judicial-precedents',
     title: 'Judicial Precedents',
     punjabiTitle: 'ਨਿਆਂਇਕ ਫ਼ੈਸਲੇ ਅਤੇ ਨਜ਼ੀਰਾਂ',
-    scope: 'Supreme Court of India and Punjab & Haryana High Court criminal jurisprudence & official portals.',
+    scope: 'Supreme Court of India and Punjab & Haryana High Court criminal jurisprudence, Appeals & CRM-M Quashing.',
     status: 'available',
-    href: '/judgments',
-    targetPhase: 'Active Portal · Automated Verified Pipeline in Phase 08',
+    href: '/courses/module-9-criminal-appeals-revisions-hc-quashing',
+    existingCourseId: 'course-m09',
+    linkedCourseSlug: 'module-9-criminal-appeals-revisions-hc-quashing',
+    targetPhase: 'Active — Module 09 & Daily Judgments Portal',
   },
   {
     slug: 'legal-drafting',
     title: 'Legal Drafting',
     punjabiTitle: 'ਕਾਨੂੰਨੀ ਡਰਾਫ਼ਟਿੰਗ ਪ੍ਰਯੋਗਸ਼ਾਲਾ',
-    scope: 'Regular bail applications, Section 528 BNSS quashing petitions, and Section 138 NI Act complaints.',
+    scope: 'Regular bail applications, Supurdari applications, Section 175(3) BNSS complaints, and pleadings.',
     status: 'available',
     href: '/#drafting-lab',
     targetPhase: 'Active Drafting Lab · Expanded Templates in Phase 07',
@@ -274,65 +291,73 @@ export const EVIDENCE_SPOTLIGHT_TOPICS: EvidenceTopicEntry[] = [
     slug: 'bharatiya-sakshya-adhiniyam',
     title: 'Bharatiya Sakshya Adhiniyam, 2023',
     statuteAxis: 'BSA 2023 (Effective 01 Jul 2024)',
-    summary: 'Structural map of modern evidentiary provisions and court applicability.',
-    status: 'educational-content-pending',
-    href: '/explore/bharatiya-sakshya-adhiniyam',
+    summary: 'Structural map of modern evidentiary provisions, Sec. 23 discovery memos, and Sec. 63 electronic proof.',
+    status: 'available',
+    href: '/courses/module-7-criminal-evidence-bsa-courtroom-proof',
+    linkedCourseSlug: 'module-7-criminal-evidence-bsa-courtroom-proof',
   },
   {
     slug: 'indian-evidence-act',
     title: 'Indian Evidence Act, 1872',
     statuteAxis: 'IEA 1872 (Pending Pre-01 Jul 2024 Trials)',
-    summary: 'Transitional correspondence for trials governed under prior evidentiary rules.',
-    status: 'educational-content-pending',
-    href: '/explore/indian-evidence-act',
+    summary: 'Transitional correspondence for trials governed under prior evidentiary rules (Sections 25–27, 65B, 145 IEA).',
+    status: 'available',
+    href: '/courses/module-7-criminal-evidence-bsa-courtroom-proof/relevancy-confessions-and-section-23-bsa-discovery',
+    linkedCourseSlug: 'module-7-criminal-evidence-bsa-courtroom-proof',
   },
   {
     slug: 'relevancy-and-admissibility',
     title: 'Relevancy and Admissibility',
     statuteAxis: 'BSA ss. 3–50 / IEA ss. 5–55',
-    summary: 'Distinguishing relevant facts from legally admissible proof in criminal trials.',
-    status: 'educational-content-pending',
-    href: '/explore/relevancy-and-admissibility',
+    summary: 'Distinguishing relevant facts from legally admissible proof and police confession bars in criminal trials.',
+    status: 'available',
+    href: '/courses/module-7-criminal-evidence-bsa-courtroom-proof/relevancy-confessions-and-section-23-bsa-discovery',
+    linkedCourseSlug: 'module-7-criminal-evidence-bsa-courtroom-proof',
   },
   {
     slug: 'documentary-evidence',
     title: 'Documentary Evidence',
     statuteAxis: 'BSA ss. 56–93 / IEA ss. 61–90A',
-    summary: 'Primary vs secondary proof, certified court copies, and proving public records.',
-    status: 'educational-content-pending',
-    href: '/explore/documentary-evidence',
+    summary: 'Primary vs secondary proof, certified court copies, and laying statutory foundation for photocopies.',
+    status: 'available',
+    href: '/courses/module-7-criminal-evidence-bsa-courtroom-proof/documentary-proof-exhibits-marks-and-objections',
+    linkedCourseSlug: 'module-7-criminal-evidence-bsa-courtroom-proof',
   },
   {
     slug: 'electronic-evidence',
     title: 'Electronic Evidence',
     statuteAxis: 'BSA s. 63 / IEA s. 65B',
-    summary: 'Hash-value verification, Part A/B certification, CCTV, CDRs, and mobile extractions.',
+    summary: 'Hash-value verification, Part A/B Schedule certificates, CCTV, CDRs, and mobile extractions.',
     status: 'available',
-    href: '/courses/module-4-forensic-electronic-evidence-bsa/bsa-section-63-electronic-evidence-forensics',
+    href: '/courses/module-4-evidence-forensics-cross-examination/electronic-evidence-section-63-bsa-and-cross-exam',
+    linkedCourseSlug: 'module-4-evidence-forensics-cross-examination',
   },
   {
     slug: 'examination-in-chief',
     title: 'Examination-in-Chief',
     statuteAxis: 'BSA ss. 142–143 / IEA ss. 137–138',
-    summary: 'Laying chronological foundation without leading questions and tendering exhibits.',
-    status: 'educational-content-pending',
-    href: '/explore/examination-in-chief',
+    summary: 'Laying chronological foundation without leading questions and formally tendering exhibits.',
+    status: 'available',
+    href: '/courses/module-7-criminal-evidence-bsa-courtroom-proof/documentary-proof-exhibits-marks-and-objections',
+    linkedCourseSlug: 'module-7-criminal-evidence-bsa-courtroom-proof',
   },
   {
     slug: 'cross-examination',
     title: 'Cross-Examination',
     statuteAxis: 'BSA ss. 145–150 / IEA ss. 140–146',
-    summary: 'Testing veracity, confronting Section 180 BNSS / 161 CrPC statements, and building defence.',
-    status: 'educational-content-pending',
-    href: '/explore/cross-examination',
+    summary: 'Testing veracity, confronting Section 180 BNSS / 161 CrPC statements, and cross-examining IOs & Doctors.',
+    status: 'available',
+    href: '/courses/module-8-cross-examination-witness-impeachment',
+    linkedCourseSlug: 'module-8-cross-examination-witness-impeachment',
   },
   {
     slug: 'exhibits-and-objections',
     title: 'Exhibits and Objections',
     statuteAxis: 'Trial Practice · Mode-of-Proof Objections',
-    summary: 'Recording timely admissibility objections, Mark vs Exhibit distinction, and court orders.',
-    status: 'educational-content-pending',
-    href: '/explore/exhibits-and-objections',
+    summary: 'Recording timely admissibility objections, Mark vs Exhibit distinction, and appellate preservation.',
+    status: 'available',
+    href: '/courses/module-7-criminal-evidence-bsa-courtroom-proof/documentary-proof-exhibits-marks-and-objections',
+    linkedCourseSlug: 'module-7-criminal-evidence-bsa-courtroom-proof',
   },
 ];
 
@@ -340,50 +365,50 @@ export const PRACTICE_TOOLS: PracticeToolEntry[] = [
   {
     slug: 'virtual-courtroom',
     title: 'Virtual Courtroom',
-    summary: 'Structured courtroom etiquette, bench addressing, and procedural motion simulations.',
-    status: 'planned-phase',
-    href: '/explore/virtual-courtroom',
-    targetPhase: 'Scheduled for Phase 06',
+    summary: 'Structured remand, appearance, bail, examination, evidentiary objection, arguments & compliance simulations with server-side rubrics.',
+    status: 'available',
+    href: '/practice-lab?tab=courtroom',
+    targetPhase: 'Active — Phase 06 (Private Mechanics Test)',
   },
   {
     slug: 'drafting-laboratory',
     title: 'Drafting Laboratory',
-    summary: 'Interactive criminal pleading blueprints with court headings, affidavits, and verification clauses.',
+    summary: 'Interactive criminal pleading blueprints across 10 template families with scrutiny objection validation and document indexing.',
     status: 'available',
-    href: '/#drafting-lab',
-    targetPhase: 'Available Now',
+    href: '/practice-lab?tab=drafting',
+    targetPhase: 'Active — Phase 06 (Private Mechanics Test)',
   },
   {
     slug: 'case-file-simulator',
     title: 'Case-File Simulator',
-    summary: 'Guided inspection of anonymised police challan papers, zimnis, and court orders.',
-    status: 'planned-phase',
-    href: '/explore/case-file-simulator',
-    targetPhase: 'Scheduled for Phase 06',
+    summary: 'Judicial File Movement Tracker tracing one versioned fictional Punjab matter across chamber, filing counter, Ahlmad, Reader & court.',
+    status: 'available',
+    href: '/practice-lab?tab=tracker',
+    targetPhase: 'Active — Phase 06 (Private Mechanics Test)',
   },
   {
     slug: 'evidence-workbench',
     title: 'Evidence Workbench',
-    summary: 'Structured admissibility checklists for BSA s. 63 certificates, FSL reports, and MLRs.',
-    status: 'planned-phase',
-    href: '/explore/evidence-workbench',
-    targetPhase: 'Scheduled for Phase 06',
+    summary: 'Dedicated BSA 2023 & IEA 1872 workbench covering witness proof, exhibits, objections, and three-question electronic evidence review.',
+    status: 'available',
+    href: '/evidence-workbench',
+    targetPhase: 'Active — Phase 06 (Private Mechanics Test)',
   },
   {
     slug: 'cross-examination-simulator',
     title: 'Cross-Examination Simulator',
-    summary: 'Turn-by-turn witness confrontation practice against sample FIR and statement inconsistencies.',
-    status: 'planned-phase',
-    href: '/explore/cross-examination-simulator',
-    targetPhase: 'Scheduled for Phase 06',
+    summary: 'Turn-by-turn examination-in-chief, cross-examination, and Sec. 148 BSA / 145 IEA confrontation drills inside the Virtual Courtroom.',
+    status: 'available',
+    href: '/practice-lab?tab=courtroom',
+    targetPhase: 'Active — Phase 06 (Private Mechanics Test)',
   },
   {
     slug: 'statutory-comparison',
     title: 'Statutory Comparison',
-    summary: 'IPC/CrPC/IEA vs BNS/BNSS/BSA correspondence table with Section 531 BNSS transitional guidance.',
+    summary: 'Three separate IPC/BNS, CrPC/BNSS & IEA/BSA workbenches with independent 3-axis transitional applicability analysis.',
     status: 'available',
-    href: '/#transitions',
-    targetPhase: 'Available Now',
+    href: '/law-comparison',
+    targetPhase: 'Active — Phase 06 (Private Mechanics Test)',
   },
   {
     slug: 'legal-research',
@@ -396,10 +421,10 @@ export const PRACTICE_TOOLS: PracticeToolEntry[] = [
   {
     slug: 'practical-assessments',
     title: 'Practical Assessments',
-    summary: 'Module-linked self-assessment MCQs with statutory explanations and canonical progress tracking.',
+    summary: 'Module-linked self-assessment MCQs across Modules 00–10 with statutory explanations and canonical progress tracking.',
     status: 'available',
-    href: '/#academy',
-    targetPhase: 'Available Now',
+    href: '/courses',
+    targetPhase: 'Available Now (Modules 00–10)',
   },
 ];
 
@@ -409,9 +434,9 @@ export const COMMERCIAL_TIERS_PROPOSED: CommercialTierEntry[] = [
     name: 'Free Educational Access',
     status: 'available',
     availabilityLabel: 'Available Now',
-    summary: 'Open public reading access to published orientation modules, transitional tables, glossary, and official court links.',
+    summary: 'Open public reading access to published orientation & trial modules (00–10), transitional tables, glossary, and official court links.',
     highlights: [
-      'Modules 00–04 & Criminal Case Roadmap (00–17)',
+      'Complete Modules 00–10 & Criminal Case Roadmap (00–17)',
       'BNS/BNSS/BSA Transitional Matrix & Punjab Glossary',
       'Official Supreme Court & P&H High Court portal links',
     ],
@@ -423,7 +448,7 @@ export const COMMERCIAL_TIERS_PROPOSED: CommercialTierEntry[] = [
     availabilityLabel: 'Proposed — Not Yet Active',
     summary: 'Planned topic-specific practice packs (Bail, NDPS, Evidence, Cross-Examination) pending curriculum completion and Owner approval.',
     highlights: [
-      'No payments or subscriptions enabled in Phase 02',
+      'No payments or subscriptions enabled in Phase 03',
       'Commercial pricing subject to separate Owner authorisation',
     ],
   },
@@ -506,6 +531,7 @@ export interface ExploreTopicLookup {
   targetPhase: string;
   relatedHref?: string;
   relatedLabel?: string;
+  linkedCourseSlug?: string;
 }
 
 export function getExploreTopicBySlug(slug: string): ExploreTopicLookup | null {
@@ -521,8 +547,11 @@ export function getExploreTopicBySlug(slug: string): ExploreTopicLookup | null {
       status: dir.status,
       summary: dir.scope,
       targetPhase: dir.targetPhase,
-      relatedHref: dir.status === 'available' ? dir.href : '/#academy',
-      relatedLabel: dir.status === 'available' ? 'Open Available Module' : 'Browse Available Modules (00–04)',
+      relatedHref: dir.linkedCourseSlug ? dir.href : '/courses',
+      relatedLabel: dir.linkedCourseSlug
+        ? 'Open Canonical Curriculum Module'
+        : 'Browse Canonical Modules (00–10)',
+      linkedCourseSlug: dir.linkedCourseSlug,
     };
   }
 
@@ -536,9 +565,10 @@ export function getExploreTopicBySlug(slug: string): ExploreTopicLookup | null {
       parentLabel: 'Criminal Evidence Academy Spotlight',
       status: ev.status,
       summary: ev.summary,
-      targetPhase: 'Phase 03 & Phase 06 — Criminal Evidence Academy',
-      relatedHref: '/courses/module-4-forensic-electronic-evidence-bsa/bsa-section-63-electronic-evidence-forensics',
-      relatedLabel: 'Study Available Module 04 (BSA s. 63 Electronic Evidence)',
+      targetPhase: 'Active — Criminal Evidence Curriculum (Modules 04, 07 & 08)',
+      relatedHref: ev.href,
+      relatedLabel: 'Open Active Evidence Chapter',
+      linkedCourseSlug: ev.linkedCourseSlug,
     };
   }
 
@@ -553,8 +583,8 @@ export function getExploreTopicBySlug(slug: string): ExploreTopicLookup | null {
       status: tool.status,
       summary: tool.summary,
       targetPhase: tool.targetPhase,
-      relatedHref: '/#drafting-lab',
-      relatedLabel: 'Open Available Legal Drafting Laboratory',
+      relatedHref: tool.href,
+      relatedLabel: `Open ${tool.title}`,
     };
   }
 

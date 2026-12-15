@@ -313,6 +313,7 @@ export function AiChamberSection() {
                 <button
                   key={tab.id}
                   type="button"
+                  suppressHydrationWarning
                   role="tab"
                   aria-selected={activeTab === tab.id}
                   onClick={() => setActiveTab(tab.id)}
@@ -334,6 +335,7 @@ export function AiChamberSection() {
         {activeTab === 'tutor' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <form
+              suppressHydrationWarning
               onSubmit={handleTutorSubmit}
               className="lg:col-span-5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 space-y-4"
             >
@@ -412,6 +414,7 @@ export function AiChamberSection() {
                   <button
                     key={sample}
                     type="button"
+                    suppressHydrationWarning
                     onClick={() => setTutorQuestion(sample)}
                     className="text-xs text-left underline decoration-[var(--border-hairline)] hover:decoration-[var(--accent-burgundy)] text-[var(--ink-secondary)]"
                   >
@@ -479,6 +482,7 @@ export function AiChamberSection() {
         {activeTab === 'research' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <form
+              suppressHydrationWarning
               onSubmit={handleResearchSubmit}
               className="lg:col-span-5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 space-y-4"
             >
@@ -491,6 +495,7 @@ export function AiChamberSection() {
                 </label>
                 <select
                   id="research-mode"
+                  suppressHydrationWarning
                   value={researchMode}
                   onChange={(e) =>
                     setResearchMode(
@@ -517,6 +522,7 @@ export function AiChamberSection() {
                 </label>
                 <textarea
                   id="research-topic"
+                  suppressHydrationWarning
                   rows={4}
                   value={researchTopic}
                   onChange={(e) => setResearchTopic(e.target.value)}
@@ -527,6 +533,7 @@ export function AiChamberSection() {
 
               <button
                 type="submit"
+                suppressHydrationWarning
                 disabled={researchLoading}
                 className="w-full py-2.5 px-4 text-sm font-medium bg-[var(--accent-navy)] text-white hover:opacity-95 disabled:opacity-60 transition-opacity flex items-center justify-center gap-2 min-h-[42px]"
               >
@@ -621,6 +628,7 @@ export function AiChamberSection() {
         {activeTab === 'documents' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <form
+              suppressHydrationWarning
               onSubmit={handleDocSubmit}
               className="lg:col-span-5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 space-y-4"
             >
@@ -748,11 +756,13 @@ export function AiChamberSection() {
         {activeTab === 'semantic' && (
           <div className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8">
             <form
+              suppressHydrationWarning
               onSubmit={handleSemanticSearch}
               className="flex flex-col sm:flex-row gap-3 mb-6"
             >
               <input
                 type="text"
+                suppressHydrationWarning
                 value={semanticQuery}
                 onChange={(e) => setSemanticQuery(e.target.value)}
                 placeholder="Search in English, Punjabi (ਜ਼ਮਾਨਤ / ਸੁਪਰਦਾਰੀ), Hindi, or Roman Punjabi (e.g., 'challan incomplete default bail', 'malkhana register 19')..."

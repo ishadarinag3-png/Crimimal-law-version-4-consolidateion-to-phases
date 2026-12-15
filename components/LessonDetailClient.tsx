@@ -36,16 +36,19 @@ export function LessonDetailClient({
 
   const existingProgress = progressMap[lesson.id];
 
+  const moduleCode = String(course.moduleNumber).padStart(2, '0');
+  const courseOverviewHref = `/courses/${course.slug}`;
+
   // Record genuine last-visited lesson for Continue Learning (primitive dependencies only)
   const lessonHref = `/courses/${course.slug}/${lesson.slug}`;
   useEffect(() => {
     recordVisit({
       title: lesson.title,
       href: lessonHref,
-      directoryTitle: `Module 0${course.moduleNumber} — ${course.title}`,
-      directoryHref: '/#academy',
+      directoryTitle: `Module ${moduleCode} — ${course.title}`,
+      directoryHref: courseOverviewHref,
     });
-  }, [lesson.title, lessonHref, course.moduleNumber, course.title, recordVisit]);
+  }, [lesson.title, lessonHref, moduleCode, course.title, courseOverviewHref, recordVisit]);
 
   // Compute Previous / Next chapter across canonical sequence
   const allLessons = ACADEMY_COURSES.flatMap((c) =>
@@ -101,23 +104,29 @@ export function LessonDetailClient({
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
-          { label: 'Practice Curriculum', href: '/#academy' },
-          { label: `Module 0${course.moduleNumber}`, href: '/#academy' },
+          { label: 'Curriculum Directory', href: '/courses' },
+          { label: `Module ${moduleCode}`, href: courseOverviewHref },
           { label: lesson.title },
         ]}
-        parentHref="/#academy"
-        parentLabel="Curriculum Directory"
-        courseHref="/#practice-directories"
-        courseLabel="Practice Directories"
+        parentHref={courseOverviewHref}
+        parentLabel={`Module ${moduleCode} Overview`}
+        courseHref="/courses"
+        courseLabel="Curriculum Directory"
         showRoadmapReturn
         previousChapter={
           prevItem
-            ? { label: `Prev: Mod 0${prevItem.courseNumber}`, href: prevItem.href }
+            ? {
+                label: `Prev: Mod ${String(prevItem.courseNumber).padStart(2, '0')}`,
+                href: prevItem.href,
+              }
             : null
         }
         nextChapter={
           nextItem
-            ? { label: `Next: Mod 0${nextItem.courseNumber}`, href: nextItem.href }
+            ? {
+                label: `Next: Mod ${String(nextItem.courseNumber).padStart(2, '0')}`,
+                href: nextItem.href,
+              }
             : null
         }
       />
@@ -127,6 +136,7 @@ export function LessonDetailClient({
           <button
             key={lang}
             type="button"
+            suppressHydrationWarning
             aria-pressed={language === lang}
             onClick={() => setLanguage(lang)}
             className={`px-2.5 py-1.5 text-xs font-medium transition-colors min-h-[36px] ${
@@ -149,7 +159,7 @@ export function LessonDetailClient({
       {/* Lesson Header */}
       <header className="pb-6 border-b border-[var(--border-hairline)]">
         <p className="text-xs text-[var(--ink-muted)]">
-          Module 0{course.moduleNumber} · {course.subjectTag} · {course.jurisdictionFocus}
+          Module {moduleCode} · {course.subjectTag} · {course.jurisdictionFocus}
         </p>
         <h1 className="type-chapter-heading text-3xl sm:text-4xl mt-2 leading-tight">
           {language === 'pa'
@@ -168,6 +178,7 @@ export function LessonDetailClient({
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button
             type="button"
+            suppressHydrationWarning
             onClick={() => void handleSaveNote()}
             className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[var(--accent-navy)] text-white hover:opacity-95"
           >
@@ -361,6 +372,7 @@ export function LessonDetailClient({
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <button
             type="button"
+            suppressHydrationWarning
             onClick={() => void handleSubmitMcq()}
             className="px-6 py-2.5 text-sm font-medium bg-[var(--accent-burgundy)] text-white hover:bg-[var(--accent-burgundy-hover)]"
           >

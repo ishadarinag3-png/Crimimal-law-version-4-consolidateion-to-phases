@@ -128,6 +128,7 @@ export function LadyJusticeArtwork() {
 
         <button
           type="button"
+          suppressHydrationWarning
           onClick={toggleScalesMotion}
           disabled={prefersReducedMotion}
           aria-pressed={!isRunning}

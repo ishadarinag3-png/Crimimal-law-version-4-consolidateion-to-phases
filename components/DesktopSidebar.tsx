@@ -30,12 +30,12 @@ export function DesktopSidebar() {
 
   const items = [
     { href: '/', label: strings.nav.home, icon: Home, matchExact: true },
-    { href: '/#practice-directories', label: strings.nav.explore, icon: Compass },
-    { href: '/#academy', label: strings.nav.criminalPractice, icon: Gavel },
-    { href: '/#transitions', label: strings.nav.criminalStatutes, icon: BookOpen },
-    { href: '/#evidence-spotlight', label: strings.nav.evidenceAcademy, icon: Scale },
+    { href: '/practice-lab', label: 'Punjab Practice Lab', icon: FileSignature, matchPrefix: ['/practice-lab'] },
+    { href: '/evidence-workbench', label: strings.nav.evidenceAcademy, icon: Scale, matchPrefix: ['/evidence-workbench'] },
+    { href: '/law-comparison', label: strings.nav.criminalStatutes, icon: BookOpen, matchPrefix: ['/law-comparison'] },
+    { href: '/special-statutes', label: '18 Special Statutes', icon: Compass, matchPrefix: ['/special-statutes'] },
+    { href: '/courses', label: strings.nav.criminalPractice, icon: Gavel, matchPrefix: ['/courses'] },
     { href: '/daily-judgments', label: strings.nav.judgments, icon: Newspaper, matchPrefix: ['/daily-judgments', '/judgments'] },
-    { href: '/#drafting-lab', label: strings.nav.practicalTraining, icon: FileSignature },
     { href: '/#glossary', label: strings.nav.terminology, icon: Languages },
     { href: '/notebook', label: strings.nav.savedMaterials, icon: Bookmark, matchPrefix: ['/notebook'] },
     { href: '/#continue-learning', label: strings.nav.myLearning, icon: GraduationCap },
@@ -59,6 +59,7 @@ export function DesktopSidebar() {
             )}
             <button
               type="button"
+              suppressHydrationWarning
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
               aria-expanded={!sidebarCollapsed}
               aria-label={sidebarCollapsed ? 'Expand sidebar navigation' : 'Collapse sidebar navigation'}

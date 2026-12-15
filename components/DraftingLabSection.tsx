@@ -88,6 +88,7 @@ export function DraftingLabSection() {
               <button
                 key={t.id}
                 type="button"
+                suppressHydrationWarning
                 onClick={() => {
                   setSelectedId(t.id);
                   setFieldValues({});
@@ -171,6 +172,7 @@ export function DraftingLabSection() {
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
+                  suppressHydrationWarning
                   onClick={() => void handleCopy()}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--border-hairline)] text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] whitespace-nowrap"
                 >
@@ -179,6 +181,7 @@ export function DraftingLabSection() {
                 </button>
                 <button
                   type="button"
+                  suppressHydrationWarning
                   onClick={handleDownload}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--border-hairline)] text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] whitespace-nowrap"
                 >
@@ -187,6 +190,7 @@ export function DraftingLabSection() {
                 </button>
                 <button
                   type="button"
+                  suppressHydrationWarning
                   onClick={() => void handleSaveToNotebook()}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[var(--accent-navy)] text-white hover:opacity-95 whitespace-nowrap"
                 >

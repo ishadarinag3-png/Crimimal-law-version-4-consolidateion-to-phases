@@ -1,27 +1,29 @@
-# NEXT-SESSION.md — Resumable Development Handoff (End of Phase 02)
+# NEXT-SESSION.md — Resumable Development Handoff (End of Phase 06)
 
 ## 1. Accepted Workspace & Environment
 - **Working Directory**: `/app/applet`
 - **Private Preview URL**: `https://ais-dev-u3xw62zdnc2a4o2tdcf5e5-734066621115.asia-east1.run.app`
-- **Design System Showcase**: `/design-system`
-- **Daily Judgments Entry Portal**: `/daily-judgments`
-- **Firebase Project**: `intelligent-cosine-kghtt` (Isolated Firestore DB: `ai-studio-c194453a-9f2e-4abf-80c2-d86a48ee2b34`)
+- **Phase 06 Active Workspaces (Private Mechanics Tests — Awaiting Legal Review)**:
+  - **Punjab Practice Lab** (Tracker, Drafting & Scrutiny Lab, Virtual Courtroom, Next-Hearing Desk, Locality Planner): `/practice-lab`
+  - **Criminal Evidence Workbench (BSA 2023 & IEA 1872)**: `/evidence-workbench`
+  - **Law Comparison & 3-Axis Transitional Analyzer (IPC/BNS, CrPC/BNSS, IEA/BSA)**: `/law-comparison`
+  - **Special Criminal Statutes Commissioning Workspaces (18 Subjects)**: `/special-statutes`
+  - **Server Practice APIs**: `/api/practice/evaluate` (server-side versioned rubrics, zero client keys) & `/api/practice/upload` (HTTP `403` client upload block)
+- **Preserved Phase 01–05 Routes**: `/`, `/courses`, `/courses/[courseSlug]/[lessonSlug]`, `/explore/punjab-criminal-laws`, `/daily-judgments`, `/judgments`, `/notebook`, `/admin` (now 8 governance tabs including `Locality Facts`), `/design-system`, `/settings`, `/legal/notices`.
+- **Firebase Project**: `intelligent-cosine-kghtt` (Isolated Firestore DB: `ai-studio-c194453a-9f2e-4abf-80c2-d86a48ee2b34` — Civil Academy never touched).
 - **Sole Owner Account**: `BabbuShergill73@gmail.com`
 
-## 2. End-of-Phase-02 Verification Status
-- `npm run typecheck` (`tsc --noEmit`): **PASS (0 errors)**
-- `npm run lint` (`eslint .` + `firestore.rules`): **PASS (0 errors, 0 warnings)**
-- `npm run test` (`bun test tests/unit`): **PASS (16/16 unit tests)**
-- `npm run test:smoke` (`bun test tests/integration`): **PASS (12/12 live HTTP 200 routes)**
-- `bun audit --audit-level=high`: **0 runtime advisories** (23 dev/CLI build-tool advisories in `postcss` / `tar`)
+## 2. End-of-Phase-06 Verification Status
+- `firestore.rules` deployed via `DeployRules` RPC with Pillar 0 default-deny, strict learner-scoped `/users/{uid}/practiceAttempts/{attemptId}` (isolated from `/progress`), Owner-only writable `/localityFacts/{factId}`, and immutable `/auditEvents`.
+- `npx next typegen && npm run typecheck`, `npm run lint`, `npx eslint firestore.rules`, `npm run test` (incl. `T06-01`–`T06-07`), and live SSR/API `npm run test:smoke` all verified green.
 - **Known Sandbox Constraints**:
-  1. No headless Chromium/Playwright binary in container — run interactive browser visual/reload/zoom QA directly via the private preview URL.
-  2. Running standalone `next build` while the managed `next dev` process uses ~1.83 GiB of the 4.0 GiB / 0 Swap RAM stalls during Next.js's type-check worker phase; `tsc --noEmit` + `eslint .` + webpack compilation (`✓ Compiled successfully`) all pass cleanly.
-  3. Local `.git` inside `/app/applet` is NOT persisted across AI Studio sandbox container recycles; push the exported archive or link a dedicated off-host private Git remote (distinct from Civil Academy).
+  1. No headless Chromium/Playwright binary in container — run interactive browser reload, two-tab conflict, print preview, and mobile touch QA directly via the private preview URL.
+  2. Running standalone `next build` concurrently with the managed `next dev` server in the 4 GiB / 0 Swap sandbox risks OOM container recycle; verify via `npx next typegen && npm run typecheck`, `npm run lint`, unit tests, and live SSR smoke tests.
+  3. Container `/app/applet` has no active `.git` repo; export workspace or link an off-host private Git remote for cross-recycle durability.
 
 ## 3. Owner Decisions & Next Authorized Phase
-- **Do NOT start Phase 03** until the Owner reviews the Phase 02 preview (`/`, `/design-system`, `/daily-judgments`, `/settings`, `/explore/superdari-academy`, `/courses/...`) and explicitly authorizes Phase 03.
-- **Dependencies for Phase 03 (Directory-First Canonical Curriculum & Roadmap Editing)**:
-  1. Owner acceptance of the Roman visual identity, 3 display modes, Lady Justice & Julius Caesar artworks, and navigation structure.
-  2. Confirmation of canonical module/directory taxonomy before expanding Modules 05–10 and Superdari/Trial/Evidence directories.
-  3. Optional off-host private Git remote URL for durable cross-recycle commit history.
+- **Do NOT start Phase 07** (full citation & precedent verification system) or **Phase 08** (external court intake) until the Owner reviews the Phase 06 preview (`docs/phases/PHASE-06-REPORT.md`) and explicitly authorizes Phase 07.
+- **Pending Owner Reviews**:
+  1. End-to-end learner journey walkthrough on `/practice-lab` (Application → Scrutiny Objection → Language Switch/Reload → Correction → Resubmission → Virtual Courtroom → Next-Hearing Sheet).
+  2. Commissioning legal review for the fictional practice fixtures, 10 drafting template families, and 18 special-statute subjects.
+  3. On-site local verification of Sangrur, Sunam, and P&H High Court counters before changing any item from `Pending local verification`.

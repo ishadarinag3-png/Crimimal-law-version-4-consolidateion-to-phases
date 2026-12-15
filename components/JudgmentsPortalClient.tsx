@@ -11,6 +11,7 @@ import {
   OFFICIAL_AUTHORITATIVE_SOURCES,
   type JudgmentRecord,
 } from '@/lib/legal-data';
+import { PrecedentInspectorPanel } from '@/components/PrecedentInspectorPanel';
 
 const COURT_FILTERS = [
   'All Courts',
@@ -26,6 +27,7 @@ export function JudgmentsPortalClient() {
   const [searchText, setSearchText] = useState('');
   const [courtFilter, setCourtFilter] = useState('All Courts');
   const [statuteFilter, setStatuteFilter] = useState('All');
+  const [verificationFilter, setVerificationFilter] = useState<'all' | 'verified' | 'sample'>('all');
 
   useEffect(() => {
     const loadPublished = async () => {
@@ -91,6 +93,10 @@ export function JudgmentsPortalClient() {
       j.courtName.toLowerCase().includes(courtFilter.toLowerCase());
     const matchesStatute =
       statuteFilter === 'All' || j.statutes.includes(statuteFilter);
+    const matchesVerification =
+      verificationFilter === 'all' ||
+      (verificationFilter === 'verified' && !j.isSample) ||
+      (verificationFilter === 'sample' && Boolean(j.isSample));
     const q = searchText.trim().toLowerCase();
     const matchesQuery =
       !q ||
@@ -98,7 +104,7 @@ export function JudgmentsPortalClient() {
       j.citation.toLowerCase().includes(q) ||
       j.headnote.toLowerCase().includes(q) ||
       j.statutes.some((s) => s.toLowerCase().includes(q));
-    return matchesCourt && matchesStatute && matchesQuery;
+    return matchesCourt && matchesStatute && matchesVerification && matchesQuery;
   });
 
   return (
@@ -180,8 +186,24 @@ export function JudgmentsPortalClient() {
               </option>
             ))}
           </select>
+
+          <select
+            aria-label="Filter by verification status"
+            value={verificationFilter}
+            onChange={(e) =>
+              setVerificationFilter(e.target.value as 'all' | 'verified' | 'sample')
+            }
+            className="px-3.5 py-2.5 text-sm border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
+          >
+            <option value="all">All Records</option>
+            <option value="verified">Owner Verified Only</option>
+            <option value="sample">Sample Previews Only</option>
+          </select>
         </div>
       </div>
+
+      {/* Phase 05 Precedent & Neutral Citation Inspector */}
+      <PrecedentInspectorPanel />
 
       {/* Main List + Official Links Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -209,6 +231,7 @@ export function JudgmentsPortalClient() {
                   setSearchText('');
                   setCourtFilter('All Courts');
                   setStatuteFilter('All');
+                  setVerificationFilter('all');
                 }}
                 className="mt-4 px-4 py-2 text-xs font-medium bg-[var(--accent-navy)] text-white"
               >

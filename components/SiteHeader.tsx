@@ -76,6 +76,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
+            suppressHydrationWarning
             onClick={() => setSearchOpen(true)}
             aria-label="Open global academy search"
             className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] transition-colors min-h-[40px] whitespace-nowrap shrink-0"
@@ -151,6 +152,7 @@ export function SiteHeader() {
           ) : (
             <button
               type="button"
+              suppressHydrationWarning
               onClick={() => void signIn()}
               className="px-3.5 py-2 text-xs sm:text-sm font-medium bg-[var(--accent-burgundy)] text-white hover:bg-[var(--accent-burgundy-hover)] transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
             >

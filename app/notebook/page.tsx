@@ -246,6 +246,7 @@ export default function NotebookPage() {
       {/* Private Notes & Bookmarks */}
       <section className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <form
+          suppressHydrationWarning
           onSubmit={handleCreateNote}
           className="lg:col-span-4 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 space-y-4"
         >

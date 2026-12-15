@@ -242,12 +242,101 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    function isValidPracticeAttempt(data, userId, attemptId) {
+      return data.keys().hasAll([
+          'ownerId', 'matterId', 'matterRevision', 'branchId', 'branchVersion',
+          'lastOperationId', 'currentStepId', 'outcomeStatus', 'draftRevCount',
+          'hasAttachmentA', 'objectionResolved', 'orderIssued', 'latestOrderRef',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'matterId', 'matterRevision', 'branchId', 'branchVersion',
+          'lastOperationId', 'currentStepId', 'outcomeStatus', 'draftRevCount',
+          'hasAttachmentA', 'objectionResolved', 'orderIssued', 'latestOrderRef',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId == userId &&
+        data.branchId == attemptId &&
+        data.matterId is string && data.matterId.size() >= 1 && data.matterId.size() <= 64 &&
+        data.matterRevision is string && data.matterRevision.size() >= 1 && data.matterRevision.size() <= 64 &&
+        data.branchVersion is int && data.branchVersion >= 1 && data.branchVersion <= 10000 &&
+        data.lastOperationId is string && data.lastOperationId.size() >= 1 && data.lastOperationId.size() <= 128 &&
+        data.currentStepId is string && data.currentStepId.size() >= 1 && data.currentStepId.size() <= 64 &&
+        data.outcomeStatus in [
+          'in-progress', 'objection-raised', 'accepted-for-hearing',
+          'order-recorded', 'referred-to-proper-forum', 'rejected-returned'
+        ] &&
+        data.draftRevCount is int && data.draftRevCount >= 0 && data.draftRevCount <= 500 &&
+        data.hasAttachmentA is bool &&
+        data.objectionResolved is bool &&
+        data.orderIssued is bool &&
+        data.latestOrderRef is string && data.latestOrderRef.size() <= 80 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLocalityFact(data, factId) {
+      return data.keys().hasAll([
+          'factId', 'localityId', 'status', 'updatedByEmail', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'factId', 'localityId', 'status', 'withdrawalReason', 'updatedByEmail', 'updatedAt'
+        ]) &&
+        data.factId == factId &&
+        data.localityId in ['locality-sangrur', 'locality-sunam', 'locality-phhc'] &&
+        data.status in ['withdrawn', 'pending-local-verification', 'verified-official-link'] &&
+        isOptionalString(data, 'withdrawalReason', 400) &&
+        data.updatedByEmail is string && data.updatedByEmail.size() >= 3 && data.updatedByEmail.size() <= 200 &&
+        data.updatedAt is timestamp;
+    }
+
     function isValidAdminGrant(data, adminUid) {
       return data.keys().hasAll(['uid', 'email', 'grantedAt']) &&
         data.keys().hasOnly(['uid', 'email', 'grantedAt']) &&
         data.uid == adminUid &&
         data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
         data.grantedAt is timestamp;
+    }
+
+    function isValidAuditEvent(data) {
+      return data.keys().hasAll([
+          'actorUid', 'actorEmail', 'action', 'entityType', 'entityId', 'summary', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'actorUid', 'actorEmail', 'action', 'entityType', 'entityId', 'summary', 'sourceUrl', 'createdAt'
+        ]) &&
+        data.actorUid is string && data.actorUid.size() >= 1 && data.actorUid.size() <= 128 &&
+        data.actorEmail is string && data.actorEmail.size() >= 3 && data.actorEmail.size() <= 200 &&
+        data.action in ['create', 'update', 'delete', 'publish', 'archive', 'revert', 'approve', 'reject', 'resolve', 'withdraw'] &&
+        data.entityType in ['judgment', 'course', 'lesson', 'roadmapStage', 'correction', 'contentRevision', 'adminGrant', 'localityFact'] &&
+        data.entityId is string && data.entityId.size() >= 1 && data.entityId.size() <= 128 && data.entityId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.summary is string && data.summary.size() >= 3 && data.summary.size() <= 500 &&
+        isOptionalString(data, 'sourceUrl', 600) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidContentRevision(data) {
+      return data.keys().hasAll([
+          'targetType', 'targetId', 'versionLabel', 'title', 'changeSummary',
+          'status', 'authorUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'targetType', 'targetId', 'versionLabel', 'title', 'changeSummary',
+          'authoritativeSourceUrl', 'reviewNotes', 'status', 'authorUid',
+          'reviewerUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.targetType in ['judgment', 'course', 'lesson', 'roadmapStage', 'statute'] &&
+        data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128 && data.targetId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.versionLabel is string && data.versionLabel.size() >= 1 && data.versionLabel.size() <= 32 &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 220 &&
+        data.changeSummary is string && data.changeSummary.size() >= 10 && data.changeSummary.size() <= 3000 &&
+        isOptionalString(data, 'authoritativeSourceUrl', 600) &&
+        isOptionalString(data, 'reviewNotes', 2000) &&
+        data.status in ['draft', 'in_review', 'approved', 'rejected', 'superseded'] &&
+        data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+        isOptionalString(data, 'reviewerUid', 128) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
     }
 
     // ---------------------------------------------------------
@@ -347,6 +436,28 @@ service cloud.firestore {
       allow delete: if isValidId(stageId) && isAdmin();
     }
 
+    // Phase 06 Locality Fact Single-Item Withdrawal & Verification Overrides (P06.05-P06.06)
+    match /localityFacts/{factId} {
+      allow get: if isValidId(factId);
+      allow list: if true;
+      allow create: if isSignedIn() && isValidId(factId) && isValidLocalityFact(incoming(), factId) &&
+        incoming().updatedAt == request.time &&
+        request.auth.token.email != null &&
+        incoming().updatedByEmail.lower() == request.auth.token.email.lower() &&
+        isAdmin();
+      allow update: if isSignedIn() && isValidId(factId) && isValidLocalityFact(incoming(), factId) &&
+        incoming().factId == existing().factId &&
+        incoming().localityId == existing().localityId &&
+        incoming().updatedAt == request.time &&
+        request.auth.token.email != null &&
+        incoming().updatedByEmail.lower() == request.auth.token.email.lower() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'withdrawalReason', 'updatedByEmail', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isValidId(factId) && isAdmin();
+    }
+
     // Authoritative Source Corrections & Error Reports (M11)
     match /corrections/{correctionId} {
       allow get: if isValidId(correctionId) && (isAdmin() || (isSignedIn() && existing().reporterUid == request.auth.uid));
@@ -366,7 +477,7 @@ service cloud.firestore {
       allow delete: if isValidId(correctionId) && isAdmin();
     }
 
-    // Private User Profiles & Student Notebook/Progress
+    // Private User Profiles & Student Notebook/Progress/Practice Attempts
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin();
@@ -424,6 +535,30 @@ service cloud.firestore {
           incoming().diff(existing()).affectedKeys().hasOnly(['courseSlug', 'completed', 'mcqScore', 'mcqTotal', 'updatedAt']);
         allow delete: if isValidId(userId) && isValidId(lessonId) && isAdmin();
       }
+
+      // Phase 06 Learner-Scoped Practice Lab Branches (Isolated from Lesson Progress)
+      match /practiceAttempts/{attemptId} {
+        allow get: if isValidId(userId) && isValidId(attemptId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && ((isOwner(userId) && existing().ownerId == request.auth.uid) || isAdmin());
+        allow create: if isVerifiedUser() && isValidId(userId) && isValidId(attemptId) &&
+          isOwner(userId) &&
+          isValidPracticeAttempt(incoming(), userId, attemptId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser() && isValidId(userId) && isValidId(attemptId) &&
+          isValidPracticeAttempt(incoming(), userId, attemptId) &&
+          (isOwner(userId) || isAdmin()) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().branchId == existing().branchId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'matterId', 'matterRevision', 'branchVersion', 'lastOperationId',
+            'currentStepId', 'outcomeStatus', 'draftRevCount', 'hasAttachmentA',
+            'objectionResolved', 'orderIssued', 'latestOrderRef', 'updatedAt'
+          ]);
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(attemptId) && (isOwner(userId) || isAdmin());
+      }
     }
 
     // Sole-Owner Admin Registry
@@ -435,6 +570,46 @@ service cloud.firestore {
         isAdmin();
       allow update: if false;
       allow delete: if isValidId(adminUid) && isAdmin();
+    }
+
+    // Immutable Sole-Owner Audit Log (Phase 04 / M09)
+    match /auditEvents/{eventId} {
+      allow get: if isValidId(eventId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && isValidId(eventId) && isValidAuditEvent(incoming()) &&
+        incoming().actorUid == request.auth.uid &&
+        request.auth.token.email != null &&
+        incoming().actorEmail.lower() == request.auth.token.email.lower() &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Editorial Content Revisions & Approval Governance (Phase 04 / M09 / M11)
+    match /contentRevisions/{revisionId} {
+      allow get: if isValidId(revisionId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && isValidId(revisionId) && isValidContentRevision(incoming()) &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().status in ['draft', 'in_review'] &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isSignedIn() && isValidId(revisionId) && isValidContentRevision(incoming()) &&
+        isAdmin() &&
+        (existing().status != 'superseded' || isBootstrappedOwner()) &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().targetType == existing().targetType &&
+        incoming().targetId == existing().targetId &&
+        incoming().createdAt == existing().createdAt &&
+        (!('reviewerUid' in incoming()) || incoming().reviewerUid == request.auth.uid) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'versionLabel', 'title', 'changeSummary', 'authoritativeSourceUrl',
+          'reviewNotes', 'status', 'reviewerUid', 'updatedAt'
+        ]);
+      allow delete: if isValidId(revisionId) && isBootstrappedOwner() && existing().status == 'draft';
     }
   }
 }

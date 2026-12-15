@@ -31,6 +31,7 @@ export function ThemeSelector({ compact = false }: { compact?: boolean }) {
           <button
             key={m.id}
             type="button"
+            suppressHydrationWarning
             aria-pressed={active}
             onClick={() => setTheme(m.id)}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[34px] ${
@@ -74,6 +75,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
           <button
             key={opt.id}
             type="button"
+            suppressHydrationWarning
             aria-pressed={active}
             lang={opt.id === 'pa' ? 'pa' : opt.id === 'hi' ? 'hi' : 'en'}
             onClick={() => setLanguage(opt.id)}
@@ -140,6 +142,7 @@ export function ReadingToolbar({ showJurisdiction = true }: { showJurisdiction?:
                   <button
                     key={w.id}
                     type="button"
+                    suppressHydrationWarning
                     aria-pressed={readingWidth === w.id}
                     onClick={() => setReadingWidth(w.id)}
                     className={`px-2 py-1 text-xs border transition-colors ${
@@ -165,6 +168,7 @@ export function ReadingToolbar({ showJurisdiction = true }: { showJurisdiction?:
                   <button
                     key={s.id}
                     type="button"
+                    suppressHydrationWarning
                     aria-pressed={readingFontSize === s.id}
                     onClick={() => setReadingFontSize(s.id)}
                     className={`px-2 py-1 text-xs border transition-colors ${

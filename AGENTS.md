@@ -7,9 +7,9 @@
 **Sole Owner**: `BabbuShergill73@gmail.com`
 
 ## 1. Permanent Master Mandate & Phase Discipline (M01, M02, M22)
-- Future coding agents MUST preserve the permanent requirement registers (`M01`–`M24`, `P01.01`–`P01.11`, `E01.01`–`E01.12`, `A01.01`–`A01.03`, `P02.01`–`P02.21`, `E02.01`–`E02.13`, `A02.01`–`A02.02`, and future phase registers) without renumbering or silently deleting them.
+- Future coding agents MUST preserve the permanent requirement registers (`M01`–`M24`, `P01.01`–`P01.11`, `E01.01`–`E01.12`, `A01.01`–`A01.03`, `P02.01`–`P02.21`, `E02.01`–`E02.13`, `A02.01`–`A02.02`, `P03.01`–`P03.08`, `P04.01`–`P04.06`, `P05.01`–`P05.06`, `P06.01`–`P06.17`, `A06.01`–`A06.03`, and future phase registers) without renumbering or silently deleting them.
 - Always consult `/docs/NEXT-SESSION.md`, `/docs/PROJECT-STATUS.md`, and `/docs/REQUIREMENTS-TRACEABILITY.md` before modifying code.
-- **Current Authorized Phase**: Phase 02 completed and awaiting Owner review/sign-off. Do **not** auto-advance into Phase 03, deploy to production, or activate paid external services without explicit Owner authorization.
+- **Current Authorized Phase**: Phase 06 completed and awaiting Owner review/sign-off. Do **not** auto-advance into Phase 07, deploy to production, or activate paid external services without explicit Owner authorization.
 
 ## 2. Preservation & Isolation Rules (M02, P01.03, P01.05)
 - **Workspace Root**: `/app/applet` (private local Git checkpoint maintained per phase; link off-host private remote for cross-recycle durability).

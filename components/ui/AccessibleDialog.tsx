@@ -14,6 +14,12 @@ import {
   PRACTICAL_QUESTIONS,
   PRACTICE_DIRECTORIES,
 } from '@/lib/navigation/catalogue';
+import {
+  PUNJAB_CRIMINAL_LAWS,
+  PUNJAB_POLICE_REGISTERS,
+} from '@/lib/punjab-criminal-laws';
+import { SPECIAL_STATUTE_WORKSPACES } from '@/lib/practice-lab/special-statutes';
+import { CANONICAL_LOCALITY_PROFILES } from '@/lib/practice-lab/localities';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 
 export function AccessibleDialog({
@@ -120,6 +126,24 @@ export function GlobalSearchDialog({
     const hits: SearchHit[] = [];
 
     for (const course of ACADEMY_COURSES) {
+      const modCode = String(course.moduleNumber).padStart(2, '0');
+      if (
+        course.title.toLowerCase().includes(q) ||
+        course.titlePa.includes(query) ||
+        course.titleHi.includes(query) ||
+        course.subjectTag.toLowerCase().includes(q) ||
+        course.summary.toLowerCase().includes(q)
+      ) {
+        hits.push({
+          id: course.id,
+          category: `Module ${modCode} Directory`,
+          title: course.title,
+          subtitle: `${course.titlePa} · ${course.lessons.length} ${course.lessons.length === 1 ? 'chapter' : 'chapters'}`,
+          href: `/courses/${course.slug}`,
+          status: 'available',
+        });
+      }
+
       for (const lesson of course.lessons) {
         if (
           lesson.title.toLowerCase().includes(q) ||
@@ -130,7 +154,7 @@ export function GlobalSearchDialog({
         ) {
           hits.push({
             id: lesson.id,
-            category: `Module 0${course.moduleNumber} Lesson`,
+            category: `Module ${modCode} Chapter`,
             title: lesson.title,
             subtitle: `${lesson.titlePa} · ${lesson.governingStatute}`,
             href: `/courses/${course.slug}/${lesson.slug}`,
@@ -249,6 +273,122 @@ export function GlobalSearchDialog({
       }
     }
 
+    for (const law of PUNJAB_CRIMINAL_LAWS) {
+      if (
+        law.actName.toLowerCase().includes(q) ||
+        law.title.toLowerCase().includes(q) ||
+        law.titlePa.includes(query) ||
+        law.titleHi.includes(query) ||
+        law.summaryEn.toLowerCase().includes(q) ||
+        law.keyProvisions.some((p) => p.toLowerCase().includes(q))
+      ) {
+        hits.push({
+          id: law.id,
+          category: 'Punjab Criminal Laws (Phase 05)',
+          title: `${law.actName} — ${law.title}`,
+          subtitle: `${law.titlePa} · ${law.responsibleForum}`,
+          href: '/explore/punjab-criminal-laws',
+          status: 'available',
+        });
+      }
+    }
+
+    for (const reg of PUNJAB_POLICE_REGISTERS) {
+      if (
+        reg.registerNo.toLowerCase().includes(q) ||
+        reg.punjabiName.includes(query) ||
+        reg.punjabiName.toLowerCase().includes(q) ||
+        reg.governingRule.toLowerCase().includes(q) ||
+        reg.purposeInTrial.toLowerCase().includes(q)
+      ) {
+        hits.push({
+          id: reg.registerNo,
+          category: 'Punjab Police Rules Register',
+          title: `${reg.registerNo} (${reg.punjabiName})`,
+          subtitle: `${reg.governingRule} · ${reg.purposeInTrial}`,
+          href: '/explore/punjab-criminal-laws',
+          status: 'available',
+        });
+      }
+    }
+
+    for (const loc of CANONICAL_LOCALITY_PROFILES) {
+      if (
+        loc.name.toLowerCase().includes(q) ||
+        loc.namePa.includes(query) ||
+        loc.jurisdictionSummary.toLowerCase().includes(q) ||
+        loc.id.toLowerCase().includes(q)
+      ) {
+        hits.push({
+          id: loc.id,
+          category: 'Punjab Court Locality Profile (Phase 06)',
+          title: `${loc.name} (${loc.namePa})`,
+          subtitle: `${loc.jurisdictionSummary} · Official notices, calendars & visit planner`,
+          href: '/practice-lab?tab=localities',
+          status: 'available',
+        });
+      }
+    }
+
+    for (const ws of SPECIAL_STATUTE_WORKSPACES) {
+      if (
+        ws.shortName.toLowerCase().includes(q) ||
+        ws.formalActTitle.toLowerCase().includes(q) ||
+        ws.titlePa.includes(query) ||
+        ws.slug.includes(q)
+      ) {
+        hits.push({
+          id: `ss-${ws.slug}`,
+          category: 'Special Criminal Statute Workspace (Phase 06)',
+          title: `${ws.shortName} — ${ws.formalActTitle}`,
+          subtitle: `${ws.titlePa} · 10 independent review tasks`,
+          href: '/special-statutes',
+          status: 'available',
+        });
+      }
+    }
+
+    const phase06Workspaces = [
+      {
+        id: 'ws-practice-lab',
+        title: 'Punjab Practice Lab — Judicial File Movement Tracker, Drafting & Virtual Courtroom',
+        subtitle: 'Trace MATTER-PB-SYN-001 from application through scrutiny objection, correction, courtroom & hearing sheet.',
+        href: '/practice-lab',
+        keywords: 'tracker practice lab scrutiny objection courtroom hearing desk drafting superdari bail remand',
+      },
+      {
+        id: 'ws-evidence-workbench',
+        title: 'Criminal Evidence Workbench (BSA 2023 & IEA 1872)',
+        subtitle: 'Witness proof, exhibits, objections & 3-question CCTV electronic evidence workbench.',
+        href: '/evidence-workbench',
+        keywords: 'evidence workbench cctv electronic 63 bsa 65b iea exhibits objections',
+      },
+      {
+        id: 'ws-law-comparison',
+        title: 'IPC/BNS · CrPC/BNSS · IEA/BSA Comparison & 3-Axis Transition Analyzer',
+        subtitle: 'Versioned statutory comparison and independent substantive/procedural/evidence applicability.',
+        href: '/law-comparison',
+        keywords: 'comparison transition ipc bns crpc bnss iea bsa 531 indeterminate',
+      },
+    ];
+
+    for (const item of phase06Workspaces) {
+      if (
+        item.title.toLowerCase().includes(q) ||
+        item.subtitle.toLowerCase().includes(q) ||
+        item.keywords.includes(q)
+      ) {
+        hits.push({
+          id: item.id,
+          category: 'Phase 06 Practice Workbench',
+          title: item.title,
+          subtitle: item.subtitle,
+          href: item.href,
+          status: 'available',
+        });
+      }
+    }
+
     return hits.slice(0, 14);
   }, [query]);
 
@@ -268,35 +408,39 @@ export function GlobalSearchDialog({
           <input
             ref={inputRef}
             type="search"
+            suppressHydrationWarning
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search academy content"
-            placeholder="Try: Ahlmad, ਚਲਾਨ, 52A NDPS, 531 BNSS, Bail, Superdari..."
+            placeholder="Try: Ahlmad, ਚਲਾਨ, Excise, Register XIX, 531 BNSS, Superdari, 148 BSA..."
             className="w-full pl-10 pr-4 py-3 text-sm border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] focus:border-[var(--accent-burgundy)]"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
           <span>Quick queries:</span>
-          {['Ahlmad', 'ਚਲਾਨ', '531 BNSS', '52A NDPS', 'Bail', 'Superdari'].map((preset) => (
-            <button
-              key={preset}
-              type="button"
-              onClick={() => setQuery(preset)}
-              className="px-2 py-1 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] transition-colors"
-            >
-              {preset}
-            </button>
-          ))}
+          {['Ahlmad', 'ਚਲਾਨ', 'Excise', 'Register XIX', '531 BNSS', 'Superdari', '148 BSA'].map(
+            (preset) => (
+              <button
+                key={preset}
+                type="button"
+                suppressHydrationWarning
+                onClick={() => setQuery(preset)}
+                className="px-2 py-1 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] transition-colors"
+              >
+                {preset}
+              </button>
+            )
+          )}
         </div>
 
         {query.trim() === '' ? (
           <div className="p-5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-xs text-[var(--ink-secondary)] leading-relaxed space-y-2">
             <p className="font-medium text-[var(--ink-primary)]">
-              Phase 02 Multilingual Search Foundation (E02.06)
+              Phase 05 Multilingual Curriculum, Punjab Laws &amp; Statutory Search
             </p>
             <p>
-              Currently indexes verified local modules (00–04), 18 Criminal Case Roadmap stages, 12 transitional law entries, 10 Punjab court vernacular terms, and sample judgment structures. Full server-backed multilingual catalogue search belongs to Phases 03–05.
+              Indexes all 11 canonical modules (Modules 00–10), 15 practical chapters, 18 Criminal Case Roadmap stages, 12 transitional law entries, 6 Punjab local laws &amp; High Court rules, 4 Police Station registers (DDR II, FIR I, Malkhana XIX, RC 21), 10 Punjab court vernacular terms, and 14 practice directories in English, Gurmukhi, and Devanagari.
             </p>
           </div>
         ) : results.length === 0 ? (

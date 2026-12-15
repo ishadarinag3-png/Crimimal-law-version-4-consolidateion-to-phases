@@ -147,6 +147,7 @@ export function CriminalRoadmapSection() {
               <button
                 key={phase}
                 type="button"
+                suppressHydrationWarning
                 role="tab"
                 aria-selected={selectedPhase === phase}
                 onClick={() => {
@@ -178,6 +179,7 @@ export function CriminalRoadmapSection() {
                 <button
                   key={stage.id}
                   type="button"
+                  suppressHydrationWarning
                   onClick={() => setActiveId(stage.id)}
                   className={`w-full text-left px-4 py-3.5 transition-colors flex items-start gap-3 ${
                     isSelected
@@ -224,6 +226,7 @@ export function CriminalRoadmapSection() {
 
               <button
                 type="button"
+                suppressHydrationWarning
                 disabled={savingNote}
                 onClick={() => void handleSaveToNotebook(activeStage)}
                 className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] transition-colors whitespace-nowrap shrink-0"

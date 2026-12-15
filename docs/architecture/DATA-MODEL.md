@@ -47,29 +47,29 @@ erDiagram
 | Domain Entity (E01.05) | Current Implementation Status | Storage Location / Identifier Pattern |
 |---|---|---|
 | Users & Permissions | **Active (Firestore)** | `/users/{userId}`, `/admins/{adminUid}` |
-| Educational Modules (0–10) | **Active (0–4 Seed + Firestore)** | `/courses/{courseId}` (`course-m00`..`course-m04`) |
-| Directories & Chapters | **Planned (Phase 03)** | Normalized under `/courses/{courseId}` hierarchy |
-| Canonical Lessons | **Active (Seed + Firestore)** | `/courses/{courseId}/lessons/{lessonId}` (`m00-l01`..`m04-l01`) |
-| Lesson Translations (en/pa/hi) | **Active (Embedded UTF-8)** | `titlePa`, `titleHi`, `contentPa`, `contentHi` + `lib/i18n/config.ts` |
-| Content Revisions & Approvals | **Partial (Corrections Queue)** | `/corrections/{correctionId}`; version history subcollection planned |
+| Educational Modules (0–10) | **Active (0–10 Canonical + Firestore Supplemental)** | `/courses/{courseId}` (`course-m00`..`course-m10` + Owner supplemental modules) |
+| Directories & Chapters | **Active (Phase 03)** | `/courses` directory, `/courses/[courseSlug]` hubs, and `/explore/[slug]` mappings |
+| Canonical Lessons | **Active (15 Chapters + Firestore)** | `/courses/{courseId}/lessons/{lessonId}` (`m00-l01`..`m10-l01`) |
+| Lesson Translations (en/pa/hi) | **Active (Embedded UTF-8)** | `titlePa`, `titleHi`, `summaryPa`, `contentPa`, `contentHi` + `lib/i18n/config.ts` |
+| Content Revisions & Approvals | **Active (Phase 04)** | `/contentRevisions/{revisionId}` (`draft`/`in_review`/`approved`/`rejected`/`superseded`) + `/corrections/{correctionId}` |
 | Statutes & Statutory Provisions | **Active (Seed Table)** | `STATUTE_TRANSITION_TABLE` (12 core IPC/CrPC/IEA vs BNS/BNSS/BSA rows) |
 | Judgments & Judicial Citations | **Active (Firestore + Sample Guard)** | `/judgments/{judgmentId}` (3 sample placeholders; 0 fabricated records) |
 | Source Registry | **Active (Seed Registry)** | `OFFICIAL_AUTHORITATIVE_SOURCES` (6 official government/court URLs) |
-| Criminal Procedure Stages (00–17) | **Active (Seed + Firestore Override)** | `/roadmapStages/{stageId}` (`stage-00`..`stage-17`) |
-| Workflow Steps & Checklists | **Active (Lesson & Stage Fields)** | Structured 7-question practical pedagogy per lesson/stage |
+| Criminal Procedure Stages (00–17) | **Active (Seed + Full 9-Field Firestore Override)** | `/roadmapStages/{stageId}` (`stage-00`..`stage-17`, supports `updateDoc`/`setDoc` & `deleteDoc` revert) |
+| Workflow Steps & Checklists | **Active (Lesson & Stage Fields)** | Structured 7-pillar operational pedagogy per lesson/stage |
 | Glossary Terminology | **Active (Seed Registry)** | `PUNJAB_COURT_GLOSSARY` (10 trilingual Punjab terms: `term-*`) |
 | Educational Documents & Drafts | **Active (Drafting Templates)** | `DRAFTING_TEMPLATES` (3 templates) + user saved drafts |
-| Media Metadata | **Active (Local Static Assets)** | 4 bespoke assets in `/src/assets/images/` |
+| Media Metadata | **Active (Local Static Assets)** | 6 registered assets in `lib/design/media-registry.ts` |
 | Student Progress & Completions | **Active (Firestore)** | `/users/{userId}/progress/{lessonId}` |
 | Bookmarks & Private Notes | **Active (Firestore)** | `/users/{userId}/notes/{noteId}` (`category: note|bookmark|draft|checklist`) |
-| Assessments (MCQs) | **Active (Lesson Embedded)** | 6 MCQs with statutory explanations (`mcq-m00-1` etc.) |
-| Simulations | **Planned (Later Phase)** | Virtual courtroom & cross-examination simulator (M15) |
-| Audit Events | **Planned (Phase 04)** | Owner-only immutable audit log collection `/auditEvents/{eventId}` |
+| Assessments (MCQs) | **Active (Lesson Embedded)** | 17 MCQs with statutory explanations across Modules 00–10 |
+| Simulations | **Planned (Phase 06)** | Virtual courtroom & cross-examination simulator (M15) |
+| Audit Events | **Active (Phase 04 Immutable)** | Owner-only append-only audit log `/auditEvents/{eventId}` (`update: false, delete: false`) |
 
-## 4. Phase 01 Content & Data Inventory (P01.06)
-- **Curriculum Modules**: 5 active (`course-m00` to `course-m04`), Modules 5–10 pending later phases.
-- **Canonical Practical Lessons**: 5 active (`m00-l01`, `m01-l01`, `m02-l01`, `m03-l01`, `m04-l01`), 6 MCQs total.
-- **Criminal Case Roadmap Stages**: 18 active (`stage-00` through `stage-17`).
+## 4. Phase 03 Content & Data Inventory (`P01.06`, `P03.01`)
+- **Curriculum Modules**: 11 canonical modules active (`course-m00` through `course-m10`) plus Owner-published supplemental Firestore courses.
+- **Canonical Practical Lessons**: 15 active chapters (`m00-l01` through `m10-l01`), 17 MCQs total, full UTF-8 English/Punjabi (Gurmukhi)/Hindi (Devanagari).
+- **Criminal Case Roadmap Stages**: 18 active (`stage-00` through `stage-17`) with full 9-field trilingual Admin editing and one-click revert to default.
 - **Statute Transition Entries**: 12 active (covering Sec. 531 BNSS transitional savings, IPC/BNS, CrPC/BNSS, IEA/BSA).
 - **Punjab Court Glossary Terms**: 10 active (`term-challan` through `term-ishtehar`) in Roman Punjabi, Gurmukhi, Devanagari, and English Legal.
 - **Official Authoritative Sources**: 6 active government/judicial portals.

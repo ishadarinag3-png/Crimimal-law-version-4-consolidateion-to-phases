@@ -16,14 +16,19 @@ import { useAcademy } from '@/components/AcademyProvider';
 import { getUiStrings } from '@/lib/i18n/ui-strings';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 
-const SECONDARY_DESTINATIONS = [
-  { href: '/#academy', label: 'Criminal Practice Modules (00–04)', status: 'available' as const },
+const SECONDARY_DESTINATIONS: Array<{
+  href: string;
+  label: string;
+  status: 'available' | 'pending';
+}> = [
+  { href: '/practice-lab', label: 'Punjab Practice Lab (Tracker, Drafting & Courtroom)', status: 'available' },
+  { href: '/evidence-workbench', label: 'Evidence Workbench (BSA 2023 & IEA 1872)', status: 'available' },
+  { href: '/law-comparison', label: 'IPC/BNS · CrPC/BNSS · IEA/BSA Comparison', status: 'available' as const },
+  { href: '/special-statutes', label: 'Special Criminal Statutes (18 Subjects)', status: 'available' as const },
+  { href: '/courses', label: 'Criminal Practice Modules (00–10)', status: 'available' as const },
   { href: '/#roadmap', label: 'Criminal Case Roadmap (00–17)', status: 'available' as const },
-  { href: '/#transitions', label: 'Criminal Statutes (BNS/BNSS/BSA Matrix)', status: 'available' as const },
-  { href: '/#evidence-spotlight', label: 'Evidence Academy Spotlight', status: 'pending' as const },
   { href: '/daily-judgments', label: 'Daily Judgments & Official Court Portals', status: 'available' as const },
   { href: '/judgments', label: 'Judgments Digest Archive', status: 'available' as const },
-  { href: '/#drafting-lab', label: 'Legal Drafting Laboratory', status: 'available' as const },
   { href: '/#glossary', label: 'Multilingual Legal Terminology Glossary', status: 'available' as const },
   { href: '/settings', label: 'Display Modes, Language & Motion Settings', status: 'available' as const },
   { href: '/design-system', label: 'Roman Design System Reference', status: 'available' as const },
@@ -128,6 +133,7 @@ export function MobileNavigation() {
 
           <button
             type="button"
+            suppressHydrationWarning
             onClick={() => setExploreSheetOpen(true)}
             aria-expanded={exploreSheetOpen}
             className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium border-t-2 min-h-[44px] transition-colors ${
@@ -142,6 +148,7 @@ export function MobileNavigation() {
 
           <button
             type="button"
+            suppressHydrationWarning
             onClick={() => setSearchOpen(true)}
             className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium border-t-2 border-transparent text-[var(--ink-muted)] hover:text-[var(--ink-primary)] min-h-[44px] transition-colors"
           >
