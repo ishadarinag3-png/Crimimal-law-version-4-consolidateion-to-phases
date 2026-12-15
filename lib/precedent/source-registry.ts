@@ -1,0 +1,91 @@
+/**
+ * Phase 07 registry foundation (P07.01–P07.04).
+ * Pure policy only: does not retrieve URLs, verify documents, authorize writes,
+ * or determine binding law. All approval metadata requires a trusted review
+ * workflow before persistence or use in a publication gate.
+ */
+export interface SourceRecord {
+  id: string;
+  issuer: string;
+  jurisdiction: string;
+  sourceClass: 'primary' | 'discovery-only';
+  officialUrl: string;
+  revision: string;
+  status: 'active' | 'retired' | 'replaced';
+  reviewState: 'pending' | 'reviewed';
+  reviewedAt: string | null;
+  reviewerId: string | null;
+  health: 'unknown' | 'reachable' | 'failed';
+  lastAttemptedCheck: string | null;
+  lastSuccessfulCheck: string | null;
+  permissions: { read: boolean; store: boolean; quote: boolean; export: boolean };
+  replacementHistory: ReadonlyArray<{
+    previousUrl: string;
+    previousRevision: string;
+    changedAt: string;
+    reason: string;
+    changeKind: 'relocation' | 'material-change';
+  }>;
+}
+
+export interface EvidenceReference {
+  sourceId: string;
+  sourceRevision: string;
+  documentUrl: string;
+  documentRevision: string;
+  pinpoint: string;
+}
+
+export type PrimaryReferenceAssessment = {
+  status: 'blocked' | 'ready-for-review';
+  reasons: string[];
+};
+
+function parseSecureUrl(value: string): URL | null {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'https:' && !parsed.username && !parsed.password
+      ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function nonblank(value: string | null): boolean {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+/**
+ * Fail closed for missing, stale, discovery-only or inaccessible evidence.
+ * Same-origin is an initial conservative restriction; separate official
+ * document origins require explicit registration and review in a later step.
+ * A ready-for-review result is NOT proof of the proposition or legal approval.
+ */
+export function assessPrimaryReference(
+  source: SourceRecord,
+  reference: EvidenceReference,
+): PrimaryReferenceAssessment {
+  const reasons: string[] = [];
+  if (source.sourceClass !== 'primary') reasons.push('discovery-only');
+  if (source.status !== 'active') reasons.push('inactive-source');
+  if (!nonblank(source.id) || !nonblank(source.issuer) || !nonblank(source.jurisdiction) ||
+      !nonblank(source.revision)) reasons.push('missing-source-identity');
+  if (source.reviewState !== 'reviewed' ||
+      !nonblank(source.reviewedAt) || !nonblank(source.reviewerId)) reasons.push('source-review-required');
+  if (source.health !== 'reachable' ||
+      !nonblank(source.lastAttemptedCheck) || !nonblank(source.lastSuccessfulCheck) ||
+      source.lastAttemptedCheck !== source.lastSuccessfulCheck) reasons.push('source-check-required');
+  if (source.permissions.read !== true) reasons.push('read-not-permitted');
+  if (reference.sourceId !== source.id || reference.sourceRevision !== source.revision) reasons.push('source-version-mismatch');
+  if (!nonblank(reference.documentRevision) || !nonblank(reference.pinpoint)) reasons.push('document-evidence-incomplete');
+
+  const portal = parseSecureUrl(source.officialUrl);
+  const document = parseSecureUrl(reference.documentUrl);
+  if (!portal || !document || portal.origin !== document.origin) {
+    reasons.push('unapproved-document-origin');
+  } else if (portal.pathname === document.pathname && portal.search === document.search) {
+    reasons.push('portal-is-not-document-evidence');
+  }
+
+  return { status: reasons.length ? 'blocked' : 'ready-for-review', reasons };
+}
