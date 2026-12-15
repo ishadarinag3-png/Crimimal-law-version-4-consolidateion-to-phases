@@ -27,3 +27,11 @@
   1. End-to-end learner journey walkthrough on `/practice-lab` (Application → Scrutiny Objection → Language Switch/Reload → Correction → Resubmission → Virtual Courtroom → Next-Hearing Sheet).
   2. Commissioning legal review for the fictional practice fixtures, 10 drafting template families, and 18 special-statute subjects.
   3. On-site local verification of Sangrur, Sunam, and P&H High Court counters before changing any item from `Pending local verification`.
+
+## 4. CLPAV4 bounded repair checkpoint — 16 December 2026 IST
+
+- Owner authorization through Phase 35 is recorded in `docs/CLPAV4-AUTONOMOUS-DEVELOPMENT.md`; it supersedes the older phase-number restriction above, not independent acceptance or legal/locality review.
+- Parent `ba0ee7ca4a68084583cf147734b7a530229bb669`, CI run 49617518070: frozen install, Next types, typecheck, lint, rules lint, unit tests and compilation passed. Browser, live Firebase integration, independent professional review and recovery acceptance remain unverified.
+- Existing P07.01–P07.04 pure source-reference policy repaired: nonblank but invalid review/check dates no longer qualify. Calendar dates and explicit-offset ISO timestamps are supported; this is a format check, not proof that a real review occurred. Synthetic regression: isolated Node 22.16.0 test (explicit .ts import for Node) initially 6 pass/1 fail, then 7 pass/0 fail; isolated strict TypeScript check passed. Full branch CI must be checked on the resulting commit.
+- Original 20-phase plan and detailed Phase 07 instructions located in Library. Complete separate 15–35 extension not recovered; obtain it before dependent implementation.
+- Do not advance dependent work. Resolve A06.01 legal approvals, A06.02 browser/device QA, multi-user isolated Firebase and earlier outstanding acceptance; preserve private fixture status. No publication or deployment. Registry remains partial; no owner UI or authoritative source verification claimed.

@@ -55,6 +55,16 @@ function nonblank(value: string | null): boolean {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
+/** Accept calendar dates or explicit-offset ISO timestamps; reject rolled-over dates. */
+function validEvidenceDate(value: string | null): boolean {
+  if (typeof value !== 'string') return false;
+  const match = /^(\d{4}-\d{2}-\d{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d))?$/.exec(value);
+  if (!match || match[0] !== value) return false;
+  const day = new Date(`${match[1]}T00:00:00Z`);
+  return Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === match[1] &&
+    Number.isFinite(Date.parse(value));
+}
+
 /**
  * Fail closed for missing, stale, discovery-only or inaccessible evidence.
  * Same-origin is an initial conservative restriction; separate official
@@ -71,9 +81,9 @@ export function assessPrimaryReference(
   if (!nonblank(source.id) || !nonblank(source.issuer) || !nonblank(source.jurisdiction) ||
       !nonblank(source.revision)) reasons.push('missing-source-identity');
   if (source.reviewState !== 'reviewed' ||
-      !nonblank(source.reviewedAt) || !nonblank(source.reviewerId)) reasons.push('source-review-required');
+      !validEvidenceDate(source.reviewedAt) || !nonblank(source.reviewerId)) reasons.push('source-review-required');
   if (source.health !== 'reachable' ||
-      !nonblank(source.lastAttemptedCheck) || !nonblank(source.lastSuccessfulCheck) ||
+      !validEvidenceDate(source.lastAttemptedCheck) || !validEvidenceDate(source.lastSuccessfulCheck) ||
       source.lastAttemptedCheck !== source.lastSuccessfulCheck) reasons.push('source-check-required');
   if (source.permissions.read !== true) reasons.push('read-not-permitted');
   if (reference.sourceId !== source.id || reference.sourceRevision !== source.revision) reasons.push('source-version-mismatch');

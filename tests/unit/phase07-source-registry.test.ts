@@ -55,4 +55,14 @@ describe('P07.01–P07.04 — Source registry primary-reference gate (synthetic 
       { ...source, lastSuccessfulCheck: null },
     ]) assert.equal(assessPrimaryReference(record, reference).status, 'blocked');
   });
+  it('rejects invalid review and health dates even when check fields agree', () => {
+    for (const invalid of ['not-a-date', '2026-02-30', '2026-12-02T25:00:00Z']) {
+      assert.equal(assessPrimaryReference({ ...source, reviewedAt: invalid }, reference).status, 'blocked');
+      assert.equal(assessPrimaryReference({ ...source, lastAttemptedCheck: invalid, lastSuccessfulCheck: invalid }, reference).status, 'blocked');
+    }
+  });
+  it('accepts valid ISO timestamps as well as existing calendar dates', () => {
+    const check = '2026-12-02T10:30:00+05:30';
+    assert.equal(assessPrimaryReference({ ...source, reviewedAt: '2026-12-01T12:00:00Z', lastAttemptedCheck: check, lastSuccessfulCheck: check }, reference).status, 'ready-for-review');
+  });
 });
