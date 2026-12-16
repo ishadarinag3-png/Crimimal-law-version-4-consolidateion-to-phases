@@ -222,6 +222,50 @@ jobs:
             exit 1
           fi
           bun run test:smoke
+          # Independent Phase 02 acceptance: guest-only keyboard motion controls.
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { pathToFileURL } from 'node:url';
+          const base = process.env.SMOKE_BASE_URL;
+          assert.equal(base, 'http://127.0.0.1:3100');
+          const { chromium } = await import(pathToFileURL(process.env.RUNNER_TEMP + '/clpav4-browser/node_modules/playwright/index.mjs').href);
+          const browser = await chromium.launch({ headless: true });
+          try {
+            const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference', serviceWorkers: 'block' });
+            await context.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+            await context.routeWebSocket('**/*', socket => socket.close());
+            const page = await context.newPage();
+            page.setDefaultTimeout(15000);
+            const pause = page.getByRole('button', { name: 'Pause scales motion', exact: true });
+            const resume = page.getByRole('button', { name: 'Resume scales motion', exact: true });
+            await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+            await pause.waitFor();
+            await pause.focus();
+            await page.keyboard.press('Enter');
+            await resume.waitFor();
+            await page.waitForFunction(() => localStorage.getItem('clpa_scales_motion') === 'paused');
+            await page.reload({ waitUntil: 'domcontentloaded' });
+            await resume.waitFor();
+            assert.equal(await resume.getAttribute('aria-pressed'), 'true');
+            await resume.focus();
+            await page.keyboard.press('Space');
+            await pause.waitFor();
+            await page.waitForFunction(() => localStorage.getItem('clpa_scales_motion') === 'running');
+            await page.reload({ waitUntil: 'domcontentloaded' });
+            await pause.waitFor();
+            assert.equal(await pause.getAttribute('aria-pressed'), 'false');
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            await resume.waitFor();
+            await page.waitForFunction(() => document.querySelector('button[aria-label="Resume scales motion"]')?.disabled === true);
+            assert.equal(await resume.isDisabled(), true);
+            await page.reload({ waitUntil: 'domcontentloaded' });
+            await page.waitForFunction(() => document.querySelector('button[aria-label="Resume scales motion"]')?.disabled === true);
+            console.log('PASS A02.01 partial: keyboard pause/resume, persistence and reduced-motion at narrow viewport.');
+            await context.close();
+          } finally {
+            await browser.close();
+          }
+          JS
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/clpav4-browser/node_modules/playwright/index.mjs" node tests/browser/phase06-private-mechanics.mjs
       - name: Record acceptance limitations
         if: always()
