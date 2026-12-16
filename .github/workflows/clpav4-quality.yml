@@ -33,7 +33,13 @@ jobs:
         run: bun run test
       - name: Production compilation (no deploy)
         run: bun run build
-      - name: Local standalone HTTP integration tests
+      - name: Install isolated browser test runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/clpav4-browser" --no-audit --no-fund --ignore-scripts playwright@1.56.1
+          "$RUNNER_TEMP/clpav4-browser/node_modules/.bin/playwright" install chromium
+      - name: Local standalone HTTP and private browser integration tests
         shell: bash
         env:
           SMOKE_BASE_URL: http://127.0.0.1:3100
@@ -66,6 +72,7 @@ jobs:
             exit 1
           fi
           bun run test:smoke
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/clpav4-browser/node_modules/playwright/index.mjs" node tests/browser/phase06-private-mechanics.mjs
       - name: Record acceptance limitations
         if: always()
-        run: echo 'CI covers compilation, unit tests and local standalone HTTP smoke tests only. Browser interactions, live Firebase authorization, legal review and production acceptance are not covered.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'CI covers compilation, unit tests, local HTTP smoke tests and one private guest browser reload/language regression. Live Firebase authorization, full browser/device acceptance, legal review and production acceptance remain separate.' >> "$GITHUB_STEP_SUMMARY"
