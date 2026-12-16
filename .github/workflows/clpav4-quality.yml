@@ -43,7 +43,9 @@ jobs:
           NEXT_TELEMETRY_DISABLED: '1'
         run: |
           set -euo pipefail
-          cp -r public .next/standalone/
+          if [ -d public ]; then
+            cp -r public .next/standalone/
+          fi
           cp -r .next/static .next/standalone/.next/
           node .next/standalone/server.js > "$RUNNER_TEMP/clpav4-smoke.log" 2>&1 &
           server_pid=$!
