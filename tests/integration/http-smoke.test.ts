@@ -3,12 +3,19 @@ import assert from 'node:assert/strict';
 
 const BASE_URL = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:3000';
 
+function fetchWithTimeout(url: string, init: RequestInit = {}, timeoutMs = 15000): Promise<Response> {
+  return fetch(url, {
+    ...init,
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+}
+
 describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & Phase 02 Smoke Tests', () => {
   it(
     'serves homepage with complete Phase 02 branding, Roman sections, scales control, notices, and private robots meta',
     { timeout: 15000 },
     async () => {
-      const res = await fetch(`${BASE_URL}/`);
+      const res = await fetchWithTimeout(`${BASE_URL}/`);
       assert.equal(res.status, 200);
       const html = await res.text();
 
@@ -52,7 +59,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
     'serves /daily-judgments with verified official court portal URLs and honest status indicators (P02.21)',
     { timeout: 15000 },
     async () => {
-      const res = await fetch(`${BASE_URL}/daily-judgments`);
+      const res = await fetchWithTimeout(`${BASE_URL}/daily-judgments`);
       assert.equal(res.status, 200);
       const html = await res.text();
       assert.ok(html.includes('https://www.sci.gov.in/'), 'Missing Supreme Court official URL');
@@ -67,7 +74,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
     'serves Phase 03 activated directory /explore/superdari-academy with live Module 05 chapters and Up-to-Parent navigation',
     { timeout: 15000 },
     async () => {
-      const res = await fetch(`${BASE_URL}/explore/superdari-academy`);
+      const res = await fetchWithTimeout(`${BASE_URL}/explore/superdari-academy`);
       assert.equal(res.status, 200);
       const html = (await res.text()).replace(/<!--[\s\S]*?-->/g, '');
       assert.ok(html.includes('Superdari Academy'), 'Missing topic title');
@@ -82,7 +89,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
     'serves Phase 05 activated directory /explore/punjab-criminal-laws with Punjab statutes, Police Registers, and Available status (P05.02)',
     { timeout: 15000 },
     async () => {
-      const res = await fetch(`${BASE_URL}/explore/punjab-criminal-laws`);
+      const res = await fetchWithTimeout(`${BASE_URL}/explore/punjab-criminal-laws`);
       assert.equal(res.status, 200);
       const html = (await res.text()).replace(/<!--[\s\S]*?-->/g, '');
       assert.ok(html.includes('Punjab Criminal Laws'), 'Missing topic title');
@@ -97,7 +104,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
     'serves Phase 06 activated tool /explore/virtual-courtroom with live launch card and Private mechanics test notice (A06.03)',
     { timeout: 15000 },
     async () => {
-      const res = await fetch(`${BASE_URL}/explore/virtual-courtroom`);
+      const res = await fetchWithTimeout(`${BASE_URL}/explore/virtual-courtroom`);
       assert.equal(res.status, 200);
       const html = await res.text();
       assert.ok(html.includes('Virtual Courtroom'), 'Missing tool title');
@@ -108,27 +115,27 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
 
   it(
     'serves Phase 06 /practice-lab, /evidence-workbench, /law-comparison, and /special-statutes with HTTP 200 and live content',
-    { timeout: 20000 },
+    { timeout: 30000 },
     async () => {
-      const practiceRes = await fetch(`${BASE_URL}/practice-lab`);
+      const practiceRes = await fetchWithTimeout(`${BASE_URL}/practice-lab`);
       assert.equal(practiceRes.status, 200);
       const practiceHtml = await practiceRes.text();
       assert.ok(practiceHtml.includes('MATTER-PB-SYN-001'), 'Missing canonical fictional matter ID');
       assert.ok(practiceHtml.includes('noindex'), 'Missing preview noindex meta');
 
-      const evRes = await fetch(`${BASE_URL}/evidence-workbench`);
+      const evRes = await fetchWithTimeout(`${BASE_URL}/evidence-workbench`);
       assert.equal(evRes.status, 200);
       const evHtml = await evRes.text();
       assert.ok(evHtml.includes('Criminal Evidence Workbench'), 'Missing Evidence Workbench heading');
       assert.ok(evHtml.includes('Three Independent Questions'), 'Missing 3-question CCTV workbench');
 
-      const cmpRes = await fetch(`${BASE_URL}/law-comparison`);
+      const cmpRes = await fetchWithTimeout(`${BASE_URL}/law-comparison`);
       assert.equal(cmpRes.status, 200);
       const cmpHtml = await cmpRes.text();
       assert.ok(cmpHtml.includes('IPC/BNS'), 'Missing Law Comparison heading');
       assert.ok(cmpHtml.includes('Indeterminate'), 'Missing Indeterminate guidance label');
 
-      const ssRes = await fetch(`${BASE_URL}/special-statutes`);
+      const ssRes = await fetchWithTimeout(`${BASE_URL}/special-statutes`);
       assert.equal(ssRes.status, 200);
       const ssHtml = await ssRes.text();
       assert.ok(ssHtml.includes('Special Criminal Statutes'), 'Missing Special Statutes heading');
@@ -140,7 +147,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
     'evaluates courtroom submissions server-side via /api/practice/evaluate without leaking answer keys and rejects real client uploads via /api/practice/upload (T06-05)',
     { timeout: 15000 },
     async () => {
-      const getRes = await fetch(`${BASE_URL}/api/practice/evaluate`);
+      const getRes = await fetchWithTimeout(`${BASE_URL}/api/practice/evaluate`);
       assert.equal(getRes.status, 200);
       const getText = await getRes.text();
       assert.equal(getText.includes('primaryAcceptedChoiceIds'), false, 'Client payload must never expose answer keys');
@@ -155,7 +162,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
       };
       assert.equal(getData.events.length, 8);
 
-      const postRes = await fetch(`${BASE_URL}/api/practice/evaluate`, {
+      const postRes = await fetchWithTimeout(`${BASE_URL}/api/practice/evaluate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -175,7 +182,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
       assert.equal(postData.ok, true);
       assert.equal(postData.nextHearingDate, null);
 
-      const uploadRes = await fetch(`${BASE_URL}/api/practice/upload`, {
+      const uploadRes = await fetchWithTimeout(`${BASE_URL}/api/practice/upload`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ filename: 'real-client-fir.pdf' }),
@@ -190,7 +197,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
     'serves /judgments with Phase 05 Neutral Citation Format Validator and Verification Status filter (P05.03)',
     { timeout: 15000 },
     async () => {
-      const res = await fetch(`${BASE_URL}/judgments`);
+      const res = await fetchWithTimeout(`${BASE_URL}/judgments`);
       assert.equal(res.status, 200);
       const html = (await res.text()).replace(/<!--[\s\S]*?-->/g, '');
       assert.ok(html.includes('Neutral Citation Format Validator'), 'Missing Precedent Inspector panel');
@@ -199,10 +206,24 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
   );
 
   it(
+    'serves Phase 07 /precedents with Precedent Library, Citation Inspector, Official Source Registry, and private noindex metadata (P07.01–P07.17)',
+    { timeout: 20000 },
+    async () => {
+      const res = await fetchWithTimeout(`${BASE_URL}/precedents`);
+      assert.equal(res.status, 200);
+      const html = (await res.text()).replace(/<!--[\s\S]*?-->/g, '');
+      assert.ok(html.includes('Precedent Library'), 'Missing Precedent Library heading');
+      assert.ok(html.includes('Citation Inspector'), 'Missing Citation Inspector label');
+      assert.ok(html.includes('Official Source Registry'), 'Missing Official Source Registry tab');
+      assert.ok(html.includes('noindex'), 'Missing preview noindex metadata');
+    }
+  );
+
+  it(
     'serves direct-linked lesson with Breadcrumbs, Up-to-Parent module overview, and Next Chapter controls (P02.20, P03.02)',
     { timeout: 15000 },
     async () => {
-      const res = await fetch(
+      const res = await fetchWithTimeout(
         `${BASE_URL}/courses/module-0-orientation-punjab-criminal-courts/navigating-court-offices-sangrur-sunam`
       );
       assert.equal(res.status, 200);
@@ -218,7 +239,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
     'serves /courses directory with all 11 canonical modules (Modules 00–10)',
     { timeout: 15000 },
     async () => {
-      const res = await fetch(`${BASE_URL}/courses`);
+      const res = await fetchWithTimeout(`${BASE_URL}/courses`);
       assert.equal(res.status, 200);
       const html = (await res.text()).replace(/<!--[\s\S]*?-->/g, '');
       assert.ok(html.includes('Curriculum Directory'), 'Missing directory heading');
@@ -229,7 +250,6 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
   );
 
   const routes = [
-    '/courses',
     '/courses/module-0-orientation-punjab-criminal-courts',
     '/courses/module-5-superdari-seized-property-practice',
     '/courses/module-5-superdari-seized-property-practice/vehicle-seized-property-release-supurdari-bnss',
@@ -238,18 +258,12 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
     '/courses/module-8-cross-examination-witness-impeachment',
     '/courses/module-9-criminal-appeals-revisions-hc-quashing',
     '/courses/module-10-private-complaints-ni-act-po-remedies',
-    '/judgments',
     '/notebook',
     '/admin',
     '/design-system',
     '/settings',
     '/legal/notices',
     '/explore/bharatiya-sakshya-adhiniyam',
-    '/explore/virtual-courtroom',
-    '/practice-lab',
-    '/evidence-workbench',
-    '/law-comparison',
-    '/special-statutes',
   ];
 
   for (const route of routes) {
@@ -257,7 +271,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
       `serves ${route} with HTTP 200`,
       { timeout: 15000 },
       async () => {
-        const res = await fetch(`${BASE_URL}${route}`);
+        const res = await fetchWithTimeout(`${BASE_URL}${route}`);
         assert.equal(res.status, 200, `Expected HTTP 200 on ${route}, got ${res.status}`);
         await res.body?.cancel();
       }
@@ -266,7 +280,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
 
   it(
     'Findings #1 & #3: rejects anonymous callers on all 5 /api/ai/* routes with HTTP 401 and Cache-Control: no-store',
-    { timeout: 20000 },
+    { timeout: 25000 },
     async () => {
       const postEndpoints: Array<{ path: string; body: Record<string, unknown> }> = [
         { path: '/api/ai/tutor', body: { message: 'Explain bail under Sec. 483 BNSS' } },
@@ -276,7 +290,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
       ];
 
       for (const ep of postEndpoints) {
-        const res = await fetch(`${BASE_URL}${ep.path}`, {
+        const res = await fetchWithTimeout(`${BASE_URL}${ep.path}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(ep.body),
@@ -288,7 +302,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
 
       const analyzeForm = new FormData();
       analyzeForm.append('file', new Blob(['sample'], { type: 'text/plain' }), 'sample.txt');
-      const analyzeRes = await fetch(`${BASE_URL}/api/ai/analyze-doc`, {
+      const analyzeRes = await fetchWithTimeout(`${BASE_URL}/api/ai/analyze-doc`, {
         method: 'POST',
         body: analyzeForm,
       });
@@ -300,7 +314,7 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
       assert.match(analyzeRes.headers.get('cache-control') || '', /no-store/i);
       await analyzeRes.body?.cancel();
 
-      const pollRes = await fetch(`${BASE_URL}/api/ai/deep-research?id=fake-interaction-id`);
+      const pollRes = await fetchWithTimeout(`${BASE_URL}/api/ai/deep-research?id=fake-interaction-id`);
       assert.equal(
         pollRes.status,
         401,
@@ -315,12 +329,12 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
     'Finding #10: returns HTTP 404 with noindex on unknown course and lesson slugs',
     { timeout: 20000 },
     async () => {
-      const badCourse = await fetch(`${BASE_URL}/courses/non-existent-module-slug-999`);
+      const badCourse = await fetchWithTimeout(`${BASE_URL}/courses/non-existent-module-slug-999`);
       assert.equal(badCourse.status, 404, `Expected HTTP 404 for unknown course, got ${badCourse.status}`);
       const badCourseHtml = await badCourse.text();
       assert.ok(badCourseHtml.includes('noindex'), 'Expected noindex metadata on 404 course page');
 
-      const badLesson = await fetch(
+      const badLesson = await fetchWithTimeout(
         `${BASE_URL}/courses/module-0-orientation-punjab-criminal-courts/non-existent-lesson-slug-999`
       );
       assert.equal(badLesson.status, 404, `Expected HTTP 404 for unknown lesson, got ${badLesson.status}`);

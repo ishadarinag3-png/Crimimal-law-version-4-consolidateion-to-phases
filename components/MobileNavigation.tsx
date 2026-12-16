@@ -29,6 +29,7 @@ const SECONDARY_DESTINATIONS: Array<{
   { href: '/courses', label: 'Criminal Practice Modules (00–10)', status: 'available' as const },
   { href: '/#roadmap', label: 'Criminal Case Roadmap (00–17)', status: 'available' as const },
   { href: '/daily-judgments', label: 'Daily Judgments & Official Court Portals', status: 'available' as const },
+  { href: '/precedents', label: 'Precedent Library, Citation Inspector & Sources', status: 'available' as const },
   { href: '/judgments', label: 'Judgments Digest Archive', status: 'available' as const },
   { href: '/#glossary', label: 'Multilingual Legal Terminology Glossary', status: 'available' as const },
   { href: '/settings', label: 'Display Modes, Language & Motion Settings', status: 'available' as const },

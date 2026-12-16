@@ -36,6 +36,7 @@ export function DesktopSidebar() {
     { href: '/special-statutes', label: '18 Special Statutes', icon: Compass, matchPrefix: ['/special-statutes'] },
     { href: '/courses', label: strings.nav.criminalPractice, icon: Gavel, matchPrefix: ['/courses'] },
     { href: '/daily-judgments', label: strings.nav.judgments, icon: Newspaper, matchPrefix: ['/daily-judgments', '/judgments'] },
+    { href: '/precedents', label: 'Precedents & Sources', icon: Scale, matchPrefix: ['/precedents'] },
     { href: '/#glossary', label: strings.nav.terminology, icon: Languages },
     { href: '/notebook', label: strings.nav.savedMaterials, icon: Bookmark, matchPrefix: ['/notebook'] },
     { href: '/#continue-learning', label: strings.nav.myLearning, icon: GraduationCap },

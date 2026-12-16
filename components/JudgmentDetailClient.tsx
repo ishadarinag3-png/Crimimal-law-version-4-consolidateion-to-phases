@@ -23,6 +23,7 @@ import { useAcademy } from '@/components/AcademyProvider';
 import { SAMPLE_JUDGMENTS, type JudgmentRecord } from '@/lib/legal-data';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
+import { ReportErrorPanel } from '@/components/phase07/ReportErrorPanel';
 
 function isSafeHttpsUrl(raw?: string): string | null {
   if (!raw) return null;
@@ -45,12 +46,8 @@ export function JudgmentDetailClient({ slug }: { slug: string }) {
   const [loading, setLoading] = useState(!judgment);
   const [saved, setSaved] = useState(false);
 
-  // Correction Report (M11)
+  // Correction Report (M11 / P07.14-P07.15)
   const [showReport, setShowReport] = useState(false);
-  const [issueSummary, setIssueSummary] = useState('');
-  const [sourceUrl, setSourceUrl] = useState('');
-  const [reportSubmitted, setReportSubmitted] = useState(false);
-  const [reportError, setReportError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchJudgment = async () => {
@@ -116,45 +113,6 @@ export function JudgmentDetailClient({ slug }: { slug: string }) {
       setTimeout(() => setSaved(false), 3000);
     } catch (error) {
       handleFirestoreError(error, OperationType.CREATE, `users/${user.uid}/notes`);
-    }
-  };
-
-  const handleSubmitCorrection = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!judgment) return;
-    if (!user) {
-      await signIn();
-      return;
-    }
-    if (issueSummary.trim().length < 10) {
-      setReportError('Please describe the discrepancy in at least 10 characters.');
-      return;
-    }
-    setReportError(null);
-    try {
-      const payload: Record<string, unknown> = {
-        targetType: 'judgment',
-        targetId: judgment.id.slice(0, 128),
-        issueSummary: issueSummary.trim().slice(0, 2000),
-        reporterUid: user.uid,
-        status: 'open',
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      };
-      if (sourceUrl.trim()) {
-        payload.authoritativeSourceUrl = sourceUrl.trim().slice(0, 600);
-      }
-      await addDoc(collection(db, 'corrections'), payload);
-      setReportSubmitted(true);
-      setIssueSummary('');
-      setSourceUrl('');
-    } catch (error) {
-      setReportError('Could not submit correction. Ensure your Google account email is verified.');
-      try {
-        handleFirestoreError(error, OperationType.CREATE, 'corrections');
-      } catch {
-        // Logged
-      }
     }
   };
 
@@ -310,66 +268,18 @@ export function JudgmentDetailClient({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* Source Correction & Verification Form (M11) */}
+      {/* Source Correction & Local Variation Form (M11 / P07.14-P07.15) */}
       {showReport && (
-        <section className="mt-8 p-6 border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-          <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
-            Submit Authoritative Correction Report (M11)
-          </h3>
-          <p className="text-xs text-[var(--ink-muted)] mt-1 mb-4">
-            Flag a citation discrepancy, subsequent overruling, or statutory error for Sole-Owner review.
-          </p>
-
-          {reportSubmitted ? (
-            <p className="text-sm text-[var(--accent-burgundy)] font-medium">
-              Thank you. Your verification report has been queued in the Owner Administration Studio.
-            </p>
-          ) : (
-            <form suppressHydrationWarning onSubmit={handleSubmitCorrection} className="space-y-4">
-              <div>
-                <label
-                  htmlFor="correction-summary"
-                  className="block text-xs font-medium text-[var(--ink-secondary)] mb-1"
-                >
-                  Discrepancy Details
-                </label>
-                <textarea
-                  id="correction-summary"
-                  rows={3}
-                  value={issueSummary}
-                  onChange={(e) => setIssueSummary(e.target.value)}
-                  placeholder="Describe the citation, date, or subsequent judicial treatment correction..."
-                  className="w-full px-3 py-2 text-sm border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="correction-url"
-                  className="block text-xs font-medium text-[var(--ink-secondary)] mb-1"
-                >
-                  Official Court / India Code Source URL (Optional)
-                </label>
-                <input
-                  id="correction-url"
-                  type="url"
-                  value={sourceUrl}
-                  onChange={(e) => setSourceUrl(e.target.value)}
-                  placeholder="https://highcourtchd.gov.in/..."
-                  className="w-full px-3 py-2 text-sm border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
-                />
-              </div>
-              {reportError && (
-                <p className="text-xs text-[var(--accent-burgundy)]">{reportError}</p>
-              )}
-              <button
-                type="submit"
-                className="px-4 py-2 text-xs font-medium bg-[var(--accent-burgundy)] text-white"
-              >
-                Submit Correction for Owner Review
-              </button>
-            </form>
-          )}
-        </section>
+        <div className="mt-8">
+          <ReportErrorPanel
+            targetType="judgment"
+            targetId={judgment.id}
+            targetTitle={judgment.caseTitle}
+            currentRevision="v1.0"
+            defaultAffectedLabel={judgment.citation}
+            defaultOpen={true}
+          />
+        </div>
       )}
     </article>
   );

@@ -26,6 +26,9 @@ export const AUDIT_ENTITY_TYPES = [
   'contentRevision',
   'adminGrant',
   'localityFact',
+  'sourceRegistry',
+  'precedent',
+  'studyChangeNotice',
 ] as const;
 export type AuditEntityType = (typeof AUDIT_ENTITY_TYPES)[number];
 
@@ -35,6 +38,8 @@ export const REVISION_TARGET_TYPES = [
   'lesson',
   'roadmapStage',
   'statute',
+  'precedent',
+  'sourceRegistry',
 ] as const;
 export type RevisionTargetType = (typeof REVISION_TARGET_TYPES)[number];
 

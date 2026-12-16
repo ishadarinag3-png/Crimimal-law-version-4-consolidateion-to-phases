@@ -1,29 +1,25 @@
-# NEXT-SESSION.md — Resumable Development Handoff (End of Phase 06)
+# NEXT-SESSION.md — Resumable Development Handoff (End of Phase 07)
 
 ## 1. Accepted Workspace & Environment
 - **Working Directory**: `/app/applet`
-- **Private Preview URL**: `https://ais-dev-u3xw62zdnc2a4o2tdcf5e5-734066621115.asia-east1.run.app`
-- **Phase 06 Active Workspaces (Private Mechanics Tests — Awaiting Legal Review)**:
-  - **Punjab Practice Lab** (Tracker, Drafting & Scrutiny Lab, Virtual Courtroom, Next-Hearing Desk, Locality Planner): `/practice-lab`
-  - **Criminal Evidence Workbench (BSA 2023 & IEA 1872)**: `/evidence-workbench`
-  - **Law Comparison & 3-Axis Transitional Analyzer (IPC/BNS, CrPC/BNSS, IEA/BSA)**: `/law-comparison`
-  - **Special Criminal Statutes Commissioning Workspaces (18 Subjects)**: `/special-statutes`
-  - **Server Practice APIs**: `/api/practice/evaluate` (server-side versioned rubrics, zero client keys) & `/api/practice/upload` (HTTP `403` client upload block)
-- **Preserved Phase 01–05 Routes**: `/`, `/courses`, `/courses/[courseSlug]/[lessonSlug]`, `/explore/punjab-criminal-laws`, `/daily-judgments`, `/judgments`, `/notebook`, `/admin` (now 8 governance tabs including `Locality Facts`), `/design-system`, `/settings`, `/legal/notices`.
+- **Phase 07 Active Workspaces**:
+  - **Precedent Library, Citation Inspector, Comparison & Official Source Registry**: `/precedents`
+  - **Private Learner Research Cards, Correction Alerts & Restricted Citation Export**: `/notebook`
+  - **Structured Error Reporting**: Available across `/precedents`, `/judgments/[slug]`, and all `/courses/[courseSlug]/[lessonSlug]` pages (`ReportErrorPanel.tsx` → `/corrections`)
+  - **Owner Governance Studio**: `/admin` (`Precedents (P07)`, `Source Registry`, and `Corrections` queue with 1-click **Draft Study Notice** handoff)
+- **Preserved Phase 01–06 Routes**: `/`, `/courses`, `/courses/[courseSlug]/[lessonSlug]`, `/explore/punjab-criminal-laws`, `/daily-judgments`, `/judgments` (with multi-field search & date range filter + `PrecedentInspectorPanel`), `/practice-lab`, `/evidence-workbench`, `/law-comparison`, `/special-statutes`, `/design-system`, `/settings`, `/legal/notices`.
 - **Firebase Project**: `intelligent-cosine-kghtt` (Isolated Firestore DB: `ai-studio-c194453a-9f2e-4abf-80c2-d86a48ee2b34` — Civil Academy never touched).
 - **Sole Owner Account**: `BabbuShergill73@gmail.com`
 
-## 2. End-of-Phase-06 Verification Status
-- `firestore.rules` deployed via `DeployRules` RPC with Pillar 0 default-deny, strict learner-scoped `/users/{uid}/practiceAttempts/{attemptId}` (isolated from `/progress`), Owner-only writable `/localityFacts/{factId}`, and immutable `/auditEvents`.
-- `npx next typegen && npm run typecheck`, `npm run lint`, `npx eslint firestore.rules`, `npm run test` (incl. `T06-01`–`T06-07`), and live SSR/API `npm run test:smoke` all verified green.
+## 2. End-of-Phase-07 Verification Status
+- `firestore.rules` deployed via `DeployRules` RPC with Pillar 0 default-deny covering `/sourceRegistry/{sourceId}`, `/precedents/{precedentId}` (public blocked from `draft`/`in_review`), `/studyChangeNotices/{noticeId}` (public blocked unless `editorialStatus == 'approved'`), and `/users/{uid}/researchCards/{cardId}` (strict `isOwner(uid)`).
+- `npx next typegen && npm run typecheck`, `npm run lint`, `npx eslint firestore.rules`, `npm run test` (60/60 unit tests across 11 files), and targeted live SSR smoke tests all verified green.
 - **Known Sandbox Constraints**:
-  1. No headless Chromium/Playwright binary in container — run interactive browser reload, two-tab conflict, print preview, and mobile touch QA directly via the private preview URL.
-  2. Running standalone `next build` concurrently with the managed `next dev` server in the 4 GiB / 0 Swap sandbox risks OOM container recycle; verify via `npx next typegen && npm run typecheck`, `npm run lint`, unit tests, and live SSR smoke tests.
-  3. Container `/app/applet` has no active `.git` repo; export workspace or link an off-host private Git remote for cross-recycle durability.
+  1. No headless Chromium/Playwright binary in container — spot-check live Google Auth Research Card saves, Admin Source/Precedent publishing, and print/export dialogs directly on the private preview URL.
+  2. Running standalone `next build` or 30-route concurrent SSR smoke runs alongside `next dev` in the 4 GiB / 0 Swap sandbox risks OOM container recycle; run verification sequentially.
 
 ## 3. Owner Decisions & Next Authorized Phase
-- **Do NOT start Phase 07** (full citation & precedent verification system) or **Phase 08** (external court intake) until the Owner reviews the Phase 06 preview (`docs/phases/PHASE-06-REPORT.md`) and explicitly authorizes Phase 07.
+- **Do NOT start Phase 08** (automated external court intake/polling) or activate paid tiers (`M18`) until the Owner reviews Phase 07 (`docs/phases/PHASE-07-REPORT.md`) and explicitly authorizes Phase 08.
 - **Pending Owner Reviews**:
-  1. End-to-end learner journey walkthrough on `/practice-lab` (Application → Scrutiny Objection → Language Switch/Reload → Correction → Resubmission → Virtual Courtroom → Next-Hearing Sheet).
-  2. Commissioning legal review for the fictional practice fixtures, 10 drafting template families, and 18 special-statute subjects.
-  3. On-site local verification of Sangrur, Sunam, and P&H High Court counters before changing any item from `Pending local verification`.
+  1. Replace `[Sample Citation - Replace via Admin]` sample fixtures on `/admin` → **Precedents (P07)** with verified live Indian Supreme Court / Punjab & Haryana High Court rulings before production release.
+  2. Spot-check the **Report an Error** → **Corrections Queue (`Draft Study Notice`)** → **Approved Study Change Notice** → **`/notebook` Restricted Export** loop under live Owner authentication.

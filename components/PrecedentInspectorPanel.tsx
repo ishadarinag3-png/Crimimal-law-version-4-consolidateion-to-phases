@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { CheckSquare, ExternalLink, Scale, SearchCheck, Square } from 'lucide-react';
 import {
   inspectIndianCitationFormat,
@@ -35,7 +36,7 @@ export function PrecedentInspectorPanel() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-[var(--border-hairline)]">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-burgundy)] mb-1">
-            Phase 05 · Precedent &amp; Citation Inspection Workbench (M10)
+            Phase 05 &amp; 07 · Precedent &amp; Citation Inspection Workbench (M10)
           </p>
           <h2 className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
             Neutral Citation Format Validator &amp; Courtroom Verification Checklist
@@ -44,9 +45,18 @@ export function PrecedentInspectorPanel() {
             Verify Indian Neutral Citation structure (<span className="font-mono-legal">YYYY:INSC:NNNN</span> or <span className="font-mono-legal">YYYY:PHHC:NNNNNN</span>) and complete the 6-point advocate verification protocol before handing up any precedent in court. Zero case names are ever invented.
           </p>
         </div>
-        <span className="text-xs font-mono-legal text-[var(--ink-muted)] shrink-0">
-          Checklist: {completedCount}/{PRECEDENT_INSPECTION_CHECKLIST.length} verified
-        </span>
+        <div className="flex flex-col sm:items-end gap-2 shrink-0">
+          <span className="text-xs font-mono-legal text-[var(--ink-muted)]">
+            Checklist: {completedCount}/{PRECEDENT_INSPECTION_CHECKLIST.length} verified
+          </span>
+          <Link
+            href="/precedents"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-[var(--accent-burgundy)] text-white hover:bg-[var(--accent-burgundy-hover)]"
+          >
+            <Scale className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Open Precedent Library &amp; Source Registry</span>
+          </Link>
+        </div>
       </div>
 
       {/* Neutral Citation Structural Parser */}

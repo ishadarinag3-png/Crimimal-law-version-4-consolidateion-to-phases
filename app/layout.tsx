@@ -13,7 +13,6 @@ import { AppShell } from '@/components/AppShell';
 
 const cinzel = Cinzel({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
   variable: '--font-display',
   display: 'swap',
 });

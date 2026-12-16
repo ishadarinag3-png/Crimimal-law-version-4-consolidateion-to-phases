@@ -223,6 +223,8 @@ describe('Audit Remediation Regression Suite (Findings #1–#14)', () => {
       'components/admin/LessonAuthoringPanel.tsx',
       'components/admin/RevisionGovernancePanel.tsx',
       'components/admin/LocalityGovernancePanel.tsx',
+      'components/admin/SourceRegistryPanel.tsx',
+      'components/admin/PrecedentGovernancePanel.tsx',
     ];
     for (const relPath of adminFiles) {
       const src = fs.readFileSync(path.join(process.cwd(), relPath), 'utf8');

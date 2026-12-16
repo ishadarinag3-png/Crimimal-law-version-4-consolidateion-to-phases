@@ -1,10 +1,10 @@
 # Requirements Traceability Register — Criminal Law Practice Academy
 
-Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 identifiers (`P01.01`–`P01.11`, `E01.01`–`E01.12`, `A01.01`–`A01.03`), Phase 02 identifiers (`P02.01`–`P02.21`, `E02.01`–`E02.13`, `A02.01`–`A02.02`), Phase 03 identifiers (`P03.01`–`P03.08`), Phase 04 identifiers (`P04.01`–`P04.06`), Phase 05 identifiers (`P05.01`–`P05.06`), and Phase 06 identifiers (`P06.01`–`P06.17`, `A06.01`–`A06.03`) without renumbering.
+Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 identifiers (`P01.01`–`P01.11`, `E01.01`–`E01.12`, `A01.01`–`A01.03`), Phase 02 identifiers (`P02.01`–`P02.21`, `E02.01`–`E02.13`, `A02.01`–`A02.02`), Phase 03 identifiers (`P03.01`–`P03.08`), Phase 04 identifiers (`P04.01`–`P04.06`), Phase 05 identifiers (`P05.01`–`P05.06`), Phase 06 identifiers (`P06.01`–`P06.17`, `A06.01`–`A06.03`), and Phase 07 identifiers (`P07.01`–`P07.17`, `A07.01`–`A07.02`) without renumbering.
 
 ## 1. Master Requirement Register (M01–M24)
 
-| ID | Title | Current Status (End of Phase 06) | Evidence / Notes |
+| ID | Title | Current Status (End of Phase 07) | Evidence / Notes |
 |---|---|---|---|
 | M01 | Team and mission | **In Progress (Phase 03 Verified)** | Sequential multi-role legal curriculum, engineering, QA & verification executed |
 | M02 | Preservation and authority | **Verified** | Existing Phase 01–02 CLPA routes, Firebase DB, rules, and Modules 00–04 preserved intact |
@@ -13,10 +13,10 @@ Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 ide
 | M05 | Directory-first catalogue | **Verified (Phase 03 — 11 Modules Live)** | `/courses` directory, `/courses/[courseSlug]` hubs, 11 canonical modules (Modules 00–10, 15 chapters), 0 broken catalogue links |
 | M06 | Editable criminal case roadmap | **Verified (Phase 03 Upgraded)** | Stages 00–17 with full 9-field trilingual Admin editor (`updateDoc`/`setDoc`) + Revert-to-Default (`deleteDoc`) |
 | M07 | Office and locality practice | **Partially implemented (Phase 06 Locality Planner Live)** | Sangrur, Sunam & P&H High Court profiles + Visit Planner + Owner single-fact withdrawal live; physical counter assignments kept `Pending local verification` |
-| M08 | Student dashboard and notebook | **Working and verified (Phase 06 Branch Sync Isolated)** | `/notebook`, Continue Learning & `/users/{uid}/practiceAttempts` isolated from `/users/{uid}/progress` |
-| M09 | Owner Administration Studio | **Working and verified (Phase 06 — 8 Governance Tabs)** | 8-tab `/admin` Studio adding `Locality Facts` single-fact withdrawal/restoration logged to immutable `/auditEvents` |
-| M10 | Precedent and citation inspection | **Working and verified (Phase 05 Workbench; Full Citations Phase 07)** | Neutral Citation Format Validator, 6-point Precedent Protocol, Verification Status filter on `/judgments`; full citation engine deferred to Phase 07 |
-| M11 | Sources and corrections | **Working and verified** | Official source references + `/corrections` queue + Owner single-fact locality withdrawal |
+| M08 | Student dashboard and notebook | **Working and verified (Phase 07 Research Cards Live)** | `/notebook`, Continue Learning, isolated `/users/{uid}/practiceAttempts`, `/users/{uid}/researchCards`, live correction/withdrawal alerts & restricted citation export |
+| M09 | Owner Administration Studio | **Working and verified (Phase 07 — 10 Governance Tabs)** | 10-tab `/admin` Studio adding `Precedents (P07)` & `Source Registry` + 1-click `Draft Study Notice` from Corrections Queue logged atomically to `/auditEvents` |
+| M10 | Precedent and citation inspection | **Working and verified (Phase 07 Full Engine Live)** | `/precedents` versioned library (`isSample: true`), Neutral/Reported citation separation, side-by-side comparator, Sentence-to-Source Citation Inspector & speaker-role caution |
+| M11 | Sources and corrections | **Working and verified (Phase 07 Governance Live)** | 12 Primary Official + 5 Non-Primary Discovery Indexes (`/sourceRegistry`), structured `ReportErrorPanel` across lessons/judgments/precedents, approved `/studyChangeNotices` & urgent withdrawal propagation |
 | M12 | Daily Judgments | **Implemented but awaiting external integration** | `/daily-judgments` & `/judgments` with verified official portal links; automated court intake deferred to Phase 08 |
 | M13 | Languages and search | **Working and verified (Phase 06 Indexed)** | UTF-8 `en`/`pa`/`hi`/`bilingual` + `GlobalSearchDialog` indexing Phase 06 workbenches, 18 special statutes & 3 locality profiles |
 | M14 | Practical pedagogy | **Working and verified (Mechanics) / Awaiting legal review (Phase 06 Fixtures)** | 11 canonical modules + 7-pillar matrix + Phase 06 end-to-end fictional matter journey (`MATTER-PB-SYN-001`) |
@@ -26,10 +26,10 @@ Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 ide
 | M18 | Commercial strategy | **Not implemented (Proposed UI Only)** | Paid commercial tiers remain strictly `proposed` with zero payments or paywalls |
 | M19 | Technical integrity | **Working and verified** | Strict TypeScript, ESLint 0 errors, Zod validation, server-only rubrics, unit + live HTTP smoke suites |
 | M20 | Offline learning | **Not implemented (Later Phase)** | Deferred to authorized offline/PWA phase |
-| M21 | Security, privacy and ethics | **Working and verified (Phase 06 Rules Deployed)** | Pillar 0 default-deny rules (`practiceAttempts` + `localityFacts`), real upload blocking (`403`), zero client answer-key leak, noindex preview |
-| M22 | Order and phase gates | **Working and verified** | Halting cleanly at End of Phase 06 handoff; no auto-advance to Phase 07 |
+| M21 | Security, privacy and ethics | **Working and verified (Phase 07 Rules Deployed)** | Pillar 0 default-deny rules (`practiceAttempts`, `localityFacts`, `sourceRegistry`, `precedents`, `studyChangeNotices`, `researchCards`), draft/in_review public blocking, real upload block (`403`) |
+| M22 | Order and phase gates | **Working and verified** | Halting cleanly at End of Phase 07 handoff; no auto-advance to Phase 08 |
 | M23 | Independent acceptance | **Partially implemented (Sequential Review; No Headless Browser)** | Truthful test reporting with sandbox constraints disclosed |
-| M24 | Owner handover | **Working and verified (Phase 01–06 Docs)** | Complete `PHASE-06-REPORT.md`, traceability, status & resumable handoff docs |
+| M24 | Owner handover | **Working and verified (Phase 01–07 Docs)** | Complete `PHASE-07-REPORT.md`, traceability, status & resumable handoff docs |
 
 ## 2. Phase 01 Requirements (P01.01–P01.11, E01.01–E01.12, A01.01–A01.03)
 *All Phase 01 requirement IDs remain preserved verbatim; see `docs/phases/PHASE-01-REPORT.md` and `docs/operations/BACKUP-RESTORE.md` for full baseline records.*
@@ -144,6 +144,19 @@ Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 ide
 | A06.01 | With approved inputs, demonstrate application → scrutiny objection → correction → resubmission → order → next-hearing preparation | **Awaiting legal review** *(Software mechanics verified privately via `T06-01`; legal acceptance pending approved inputs)* | End-to-end journey operational from homepage launcher through next-hearing sheet | Full mechanics verified (`T06-01`, live HTTP 200 & `/api/practice/evaluate`); labelled `Private mechanics test` pending approved inputs | `components/home/PracticalQuestionLauncher.tsx`, `components/practice-lab/PunjabPracticeLabClient.tsx`, `tests/unit/phase06-practice-lab.test.ts` | `T06-01`, `http-smoke.test.ts` | `rev-2026.06.1` | Sole Owner + Legal Reviewer | Approved legal scenario & template inputs | Software verified 2026-12-15; A06.01 legal acceptance pending |
 | A06.02 | Refresh and switch language mid-journey without losing objection, correction or order | **Working and verified** *(Persistence mechanics verified; browser/device QA ready on preview URL)* | Language toggle (`en`/`pa`/`hi`/`bilingual`) & reload preserve matter, branch, `rev-1`, objection, `rev-2` & order | `usePracticeBranch.ts` persists branch state in learner-scoped `localStorage` + Firestore `/practiceAttempts` independently of UI/reading language | `components/practice-lab/usePracticeBranch.ts`, `components/practice-lab/PunjabPracticeLabClient.tsx` | `T06-01`, `T06-02` | `rev-2026.06.1` | Agent QA — Software; Owner — Browser/Mobile QA | Physical mobile/desktop reload & print spot-check on preview URL | Phase 06 build authorized 2026-12-15; Owner browser spot-check pending |
 | A06.03 | Without approved inputs, test mechanics privately and record legal acceptance as pending | **Working and verified** | Private mechanics test labels on all Phase 06 tools, zero fabricated citations/dates, paid tiers non-active, legal acceptance explicitly pending | All Phase 06 UIs show `Private mechanics test · Awaiting legal review`; `nextHearingDate: null`; paid tiers remain `proposed` | `app/explore/[slug]/page.tsx`, `components/practice-lab/*`, `docs/phases/PHASE-06-REPORT.md` | `T06-01`–`T06-08`, `phase03`/`phase05` regression suites | `rev-2026.06.1` | Sole Owner (`BabbuShergill73@gmail.com`) | Owner sign-off on Phase 06 handoff before Phase 07 | Phase 06 complete 2026-12-15; awaiting Owner sign-off |
+
+## 9. Phase 07 Requirements (`P07.01`–`P07.17`, `A07.01`–`A07.02`)
+
+| ID | Requirement | Master-Plan Status (Software vs Review) | Changed Paths | Evidence |
+|---|---|---|---|---|
+| P07.01–P07.04 | Official Source Registry (12 Primary Official + 5 Non-Primary Discovery Indexes), non-primary caution enforcement & Owner Registry Studio | **Working and verified** | `lib/phase07/precedent-data.ts`, `components/precedents/PrecedentLibraryClient.tsx`, `components/admin/SourceRegistryPanel.tsx`, `firestore.rules` | `phase07-precedent-and-citations.test.ts`, `/precedents` smoke, `DeployRules` |
+| P07.05–P07.08 | Versioned Precedent Library (`isSample: true`), neutral/reported & ratio/obiter separation, unavailable/redacted field guards, 5 collections & draft blocking | **Working and verified** *(Mechanics)* · **Awaiting legal review** *(Sample Fixtures)* | `lib/phase07/precedent-data.ts`, `app/precedents/page.tsx`, `components/admin/PrecedentGovernancePanel.tsx`, `firestore.rules` | `phase07-precedent-and-citations.test.ts`, `isDraftBlockedFromPublic`, `filterPublicPrecedents` |
+| P07.09–P07.11 | Side-by-side precedent comparison, Sentence-to-Source Citation Inspector, speaker role (`counsel_submission` warning) & content classification | **Working and verified** | `lib/phase07/precedent-data.ts`, `components/precedents/PrecedentLibraryClient.tsx`, `components/PrecedentInspectorPanel.tsx` | `comparePrecedents`, `inspectSentencePinpoint` unit tests & live `/precedents` SSR |
+| P07.12–P07.13 | Private Learner Research Reference Cards (`/users/{uid}/researchCards`), separate learner comment & restricted Markdown/Text export | **Working and verified** | `app/notebook/page.tsx`, `lib/phase07/precedent-data.ts`, `firestore.rules` | `exportResearchCardsRestricted` unit test, live `/notebook` SSR & `isOwner` rules |
+| P07.14–P07.17 | Structured Report Error widget (`precedents`, `judgments`, `lessons`), Owner Corrections prefill, approved `StudyChangeNotice` propagation & urgent withdrawal | **Working and verified** | `components/phase07/ReportErrorPanel.tsx`, `components/LessonDetailClient.tsx`, `components/JudgmentDetailClient.tsx`, `app/admin/page.tsx` | `propagateCorrectionOrWithdrawal`, `filterApprovedStudyNotices`, `/studyChangeNotices` rules |
+| A07.01 | Pinpoint correction & urgent withdrawal propagation to saved cards and restricted citation export | **Working and verified** | `lib/phase07/precedent-data.ts`, `app/notebook/page.tsx`, `components/admin/PrecedentGovernancePanel.tsx` | Verified by `phase07-precedent-and-citations.test.ts` |
+| A07.02 | Draft / unapproved exclusion from public views & Owner-only mutation enforcement on source registry, precedents & notices | **Working and verified** | `firestore.rules`, `lib/phase07/precedent-data.ts`, `components/admin/*` | `npx eslint firestore.rules`, `DeployRules`, `phase07-precedent-and-citations.test.ts` |
+
 
 
 
