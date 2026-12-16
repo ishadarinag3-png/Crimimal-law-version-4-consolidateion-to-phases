@@ -17,25 +17,45 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Phase 01 isolated code and static-media archive restore
+      - name: Phase 01 full tracked-source archive restore
         shell: bash
         run: |
           set -euo pipefail
-          restore_dir=$(mktemp -d "$RUNNER_TEMP/clpa-restore.XXXXXX")
-          trap 'rm -rf "$restore_dir"' EXIT
-          archive="$restore_dir/source.tar"
-          mkdir "$restore_dir/restored"
-          git archive --format=tar HEAD -- firebase-blueprint.json firestore.rules lib/env.ts src/assets/images > "$archive"
-          tar -xf "$archive" -C "$restore_dir/restored"
+          scratch=$(mktemp -d "$RUNNER_TEMP/clpa-restore.XXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          mkdir "$scratch/restored"
+          git archive --format=tar HEAD > "$scratch/source.tar"
+          tar -xf "$scratch/source.tar" -C "$scratch/restored"
           count=0
-          while IFS= read -r -d '' file; do
-            cmp -- "$file" "$restore_dir/restored/$file"
+          while IFS= read -r -d '' entry; do
+            meta=${entry%%$'\t'*}
+            file=${entry#*$'\t'}
+            mode=${meta%% *}
+            case "$mode" in
+              100644|100755)
+                test -f "$scratch/restored/$file"
+                test ! -L "$scratch/restored/$file"
+                cmp -- "$file" "$scratch/restored/$file"
+                if [ "$mode" = 100755 ]; then
+                  test -x "$scratch/restored/$file"
+                else
+                  test ! -x "$scratch/restored/$file"
+                fi
+                ;;
+              120000)
+                test -L "$scratch/restored/$file"
+                test "$(readlink -- "$file")" = "$(readlink -- "$scratch/restored/$file")"
+                ;;
+              *) echo "Unsupported tracked entry mode: $mode"; exit 1 ;;
+            esac
             count=$((count+1))
-          done < <(git ls-files -z -- firebase-blueprint.json firestore.rules lib/env.ts src/assets/images)
-          test "$count" -ge 4
-          sha256sum "$archive"
-          printf 'PASS P01.10: %s restored files match checkout at %s\n' "$count" "$(git rev-parse HEAD)"
-          echo "P01.10: $count source/schema/rules/static-media files restored and compared. No live data, uploaded media or identity restoration tested." >> "$GITHUB_STEP_SUMMARY"
+          done < <(git ls-tree -rz HEAD)
+          test "$count" -gt 0
+          actual=$(find "$scratch/restored" \( -type f -o -type l \) -printf '.' | wc -c)
+          test "$actual" -eq "$count"
+          sha256sum "$scratch/source.tar"
+          printf 'PASS P01.10: %s tracked entries restored at %s\n' "$count" "$(git rev-parse HEAD)"
+          echo "P01.10: $count tracked entries restored with content and executable-mode checks. Temporary archive only; no live data or durable backup verified." >> "$GITHUB_STEP_SUMMARY"
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.4.0'
