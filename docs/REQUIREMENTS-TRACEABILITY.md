@@ -36,9 +36,13 @@ Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 ide
 
 | Register Range | Status |
 |---|---|
-| `P01.01`–`P01.11` | **Verified** (Baseline preserved; off-host private Git remote & live GCS Firestore export remain pending Owner provisioning) |
-| `E01.01`–`E01.12` | **Verified** (Sequential review disclosed) |
-| `A01.01`–`A01.03` | **PASS** (Production untouched; isolated private preview active) |
+| `P01.01`–`P01.11` | **Partially implemented / evidence pending** (Private Git remote now exists; live data/media recovery and identity evidence must be reconciled with the original plan. See BACKUP-RESTORE.md.) |
+| `E01.01`–`E01.12` | **Historically reported verified** (Sequential review disclosed; independent acceptance not implied) |
+| `A01.01` | **Open — partial evidence** (Historical clean-checkout code/static-media restore and rollback runbook exist; actual Firestore data and identity recovery/export limitations require explicit evidence and owner review. Schema/rules are not a data backup.) |
+| `A01.02` | **Restriction in force** (No production modification without production access and separate owner approval.) |
+| `A01.03` | **Historical isolated-preview evidence** (Private branch exists; fresh preview runtime acceptance must be recorded separately.) |
+
+**Sequential acceptance rule (owner instruction, 16 December 2026):** Reconcile Phase 01 against the original P/A register in the consolidated 01–40 specification, then finish and independently test the earliest outstanding phase before advancing. Existing later-phase implementations are preserved, not automatically accepted. The 01–40 compilation identifies Phases 21–35 as reconstructed proposals requiring comparison to the archived exact directive, and 36–40 as owner-review proposals. Existing authorization through 35 is unchanged pending explicit reconciliation and owner approval of the new proposals. No production deployment, main merge, paid activation, production data writes, or unreviewed legal publication. A green CI run is software evidence only, not proof of data recovery, physical-device, legal, or locality acceptance.
 
 ## 3. Phase 02 Requirements (P02.01–P02.21)
 
