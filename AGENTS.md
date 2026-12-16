@@ -9,7 +9,7 @@
 ## 1. Permanent Master Mandate & Phase Discipline (M01, M02, M22)
 - Future coding agents MUST preserve the permanent requirement registers (`M01`–`M24`, `P01.01`–`P01.11`, `E01.01`–`E01.12`, `A01.01`–`A01.03`, `P02.01`–`P02.21`, `E02.01`–`E02.13`, `A02.01`–`A02.02`, `P03.01`–`P03.08`, `P04.01`–`P04.06`, `P05.01`–`P05.06`, `P06.01`–`P06.17`, `A06.01`–`A06.03`, and future phase registers) without renumbering or silently deleting them.
 - Always consult `/docs/NEXT-SESSION.md`, `/docs/PROJECT-STATUS.md`, and `/docs/REQUIREMENTS-TRACEABILITY.md` before modifying code.
-- **Current Authorized Phase**: Phase 06 completed and awaiting Owner review/sign-off. Do **not** auto-advance into Phase 07, deploy to production, or activate paid external services without explicit Owner authorization.
+- **Authorized development scope**: Phases 01–35 on `clpav4` only, per the 16 December 2026 owner authorization extension in `docs/CLPAV4-AUTONOMOUS-DEVELOPMENT.md`. This changes the phase-number ceiling, not acceptance requirements. Phase 06 mechanics are reported implemented, but independent runtime, browser/device, legal and locality acceptance remain outstanding; do not advance dependent Phase 07 work until these prerequisites are satisfied. Existing independent, non-public repairs may proceed only within documented scope. Never deploy to production, merge to main, activate paid services, alter production data or publish unverified legal material without the separate required approvals. Stop advancing at Phase 35 and obtain the owner's release decision.
 
 ## 2. Preservation & Isolation Rules (M02, P01.03, P01.05)
 - **Workspace Root**: `/app/applet` (private local Git checkpoint maintained per phase; link off-host private remote for cross-recycle durability).
