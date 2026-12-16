@@ -261,6 +261,30 @@ jobs:
             await page.reload({ waitUntil: 'domcontentloaded' });
             await page.waitForFunction(() => document.querySelector('button[aria-label="Resume scales motion"]')?.disabled === true);
             console.log('PASS A02.01 partial: keyboard pause/resume, persistence and reduced-motion at narrow viewport.');
+            // P02.05 / A02.01: test the actual display mode controls and hydrated root state.
+            await page.goto(base + '/settings', { waitUntil: 'domcontentloaded' });
+            const modes = page.getByRole('group', { name: 'Display mode selector' }).filter({ has: page.getByRole('button', { name: 'Classical Light', exact: true }) }).first();
+            for (const [mode, label, dark, reading] of [
+              ['imperial', 'Imperial Dark', true, false],
+              ['reading', 'Focused Reading', false, true],
+              ['classical', 'Classical Light', false, false],
+            ]) {
+              const button = modes.getByRole('button', { name: label, exact: true });
+              await button.click();
+              const expected = { mode, dark, reading };
+              const verify = () => page.waitForFunction(({ mode, dark, reading }) => {
+                const root = document.documentElement;
+                return localStorage.getItem('clpa_theme') === mode &&
+                  root.dataset.theme === mode &&
+                  root.classList.contains('dark') === dark &&
+                  root.classList.contains('reading-mode') === reading;
+              }, expected);
+              await verify();
+              await page.reload({ waitUntil: 'domcontentloaded' });
+              await verify();
+              await modes.getByRole('button', { name: label, exact: true, pressed: true }).waitFor();
+            }
+            console.log('PASS A02.01 partial: all three display modes persist across reload with correct root classes and selected state.');
             await context.close();
           } finally {
             await browser.close();
@@ -269,4 +293,4 @@ jobs:
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/clpav4-browser/node_modules/playwright/index.mjs" node tests/browser/phase06-private-mechanics.mjs
       - name: Record acceptance limitations
         if: always()
-        run: echo 'CI covers compilation, unit tests, local HTTP smoke tests and one private guest browser reload/language regression. Live Firebase authorization, full browser/device acceptance, legal review and production acceptance remain separate.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'CI covers compilation, unit tests, source archive recovery, synthetic Firestore/Auth recovery, local HTTP smoke tests and private browser regressions. Actual cloud backup/restore, live Firebase authorization, full browser/device acceptance, legal review and production acceptance remain separate.' >> "$GITHUB_STEP_SUMMARY"
