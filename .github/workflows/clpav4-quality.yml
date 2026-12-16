@@ -41,6 +41,64 @@ jobs:
           bun-version: '1.4.0'
       - name: Frozen dependency install
         run: bun install --frozen-lockfile
+      - name: Phase 01 Firestore synthetic backup and restore
+        shell: bash
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d "$RUNNER_TEMP/clpa-firestore.XXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          cat > "$scratch/firebase.json" <<'JSON'
+          {"firestore":{"rules":"synthetic.rules"},"emulators":{"firestore":{"host":"127.0.0.1","port":8189},"ui":{"enabled":false}}}
+          JSON
+          cat > "$scratch/synthetic.rules" <<'RULES'
+          rules_version = '2';
+          service cloud.firestore {
+            match /databases/{database}/documents {
+              match /recoveryCourses/{id} { allow read, write: if true; }
+              match /recoveryLessons/{id} { allow read, write: if true; }
+            }
+          }
+          RULES
+          cat > "$scratch/check.mjs" <<'JS'
+          import assert from 'node:assert/strict';
+          const root = 'http://127.0.0.1:8189/v1/projects/demo-clpa-recovery/databases/(default)/documents';
+          const course = { fields: { title: { stringValue: 'Synthetic course' } } };
+          const lesson = { fields: { courseId: { stringValue: 'c1' }, title: { stringValue: 'ਪਾਠ' }, revision: { integerValue: '2' } } };
+          async function request(path, method = 'GET', body) {
+            const response = await fetch(root + '/' + path, {
+              method, redirect: 'error', signal: AbortSignal.timeout(10000),
+              ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
+            });
+            assert.ok(response.ok, method + ' ' + path + ': ' + response.status + ' ' + await response.clone().text());
+            return response.json();
+          }
+          async function verify(collection, id, expected) {
+            const listed = await request(collection);
+            assert.equal(listed.documents?.length, 1);
+            assert.ok(listed.documents[0].name.endsWith('/' + collection + '/' + id));
+            const restored = await request(collection + '/' + id);
+            assert.deepEqual(restored.fields, expected.fields);
+          }
+          if (process.argv[2] === 'seed') {
+            await request('recoveryCourses/c1', 'PATCH', course);
+            await request('recoveryLessons/l1', 'PATCH', lesson);
+          } else {
+            assert.equal(process.argv[2], 'restore');
+          }
+          await verify('recoveryCourses', 'c1', course);
+          await verify('recoveryLessons', 'l1', lesson);
+          console.log('Synthetic Firestore ' + process.argv[2] + ': 2 documents, IDs, Punjabi text, revision and relationship verified');
+          JS
+          # Demo project + loopback only. Rules and data are temporary and never deployed.
+          firebase_cli="$PWD/node_modules/.bin/firebase"
+          "$firebase_cli" emulators:exec --project demo-clpa-recovery --config "$scratch/firebase.json" --only firestore --export-on-exit="$scratch/export" --non-interactive "node '$scratch/check.mjs' seed"
+          test -s "$scratch/export/firebase-export-metadata.json"
+          "$firebase_cli" emulators:exec --project demo-clpa-recovery --config "$scratch/firebase.json" --only firestore --import="$scratch/export" --non-interactive "node '$scratch/check.mjs' restore"
+          echo 'P01.10: synthetic Firestore export/import, document counts, IDs and relationship verified. No real database, production rules, uploaded media or identities tested.' >> "$GITHUB_STEP_SUMMARY"
       - name: Generate Next.js types
         run: bunx --no-install next typegen
       - name: Type checking
