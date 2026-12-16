@@ -1,7 +1,7 @@
 # PROJECT-STATUS.md — Criminal Law Practice Academy (CLPA)
 
-**Last Updated**: 2026-12-15  
-**Active Phase Completed**: **Phase 06 — Punjab Practice Lab and Evidence Workbench** (Awaiting Owner Review & Phase 07 Authorization)  
+**Last Updated**: 2026-12-16  
+**Active acceptance checkpoint**: **Phase 06 — Punjab Practice Lab and Evidence Workbench** (mechanics implemented; acceptance incomplete). Owner authorization extends through Phase 35; dependent advancement remains gated.  
 **Brand**: Criminal Law Practice Academy · *Learn the Law. Understand the Courts. Practise Independently.* · **Developed by Shergill**
 
 ## Subsystem Status Matrix
@@ -18,4 +18,10 @@
 | Dedicated Evidence Workbench & 3-Axis Law Comparison (`P06.14`–`P06.15`) | **Working and verified** *(Mechanics)* · **Awaiting legal review** *(Fixtures)* | Live `/evidence-workbench` (BSA/IEA + 3-question CCTV inspector) & `/law-comparison` (3 comparison tables + 3-axis transitional analyzer with `"Indeterminate — Further Legal Review Required"`) |
 | Special Criminal Statutes Commissioning Workspaces (`P06.16`–`P06.17`) | **Working and verified** *(18 workspaces)* · **Awaiting legal review** *(Commissions)* | Live `/special-statutes` registering all 18 subjects (`Prison Law` & `Temporary Release` separate), 10 independent review fields each, source-change invalidation |
 | Firebase Auth & Isolated Firestore (`P01.05`, `P04.01`, `P06.05`, `P06.10`) | **Working and verified** | Isolated DB `ai-studio-c194453a-9f2e-4abf-80c2-d86a48ee2b34` (`intelligent-cosine-kghtt`), hardened `firestore.rules` (incl. `practiceAttempts` & `localityFacts`) deployed via `DeployRules` |
-| Phase 07 Citations, Phase 08 External Court Intake & Commercial Tiers | **Not implemented** | Intentionally withheld pending explicit Owner authorization (`M18`, `M22`) |
+| Phase 07 Citations | **Partially implemented** | Existing source-reference policy and citation tools; dependent implementation blocked by unresolved Phase 06 acceptance, not phase-number authorization (`M18`, `M22`) |
+| Phase 08 External Court Intake & Commercial Tiers | **Not implemented** | Dependent work and external activation remain gated; authorization through Phase 35 does not authorize live intake or payments |
+
+## Verified branch checkpoint — 2026-12-16
+
+- Commit `ca1c22251f8a048fc67a1abefab4a2a08d2d8e4b`, [CI 49772383555](https://github.com/ishadarinag3-png/Crimimal-law-version-4-consolidateion-to-phases/actions/runs/49772383555): 54 unit and 33 HTTP tests passed, zero failures. Both A06.02 Chromium success markers observed in job logs: Punjabi switch/mobile-width reload and corrected resubmission preserving original revision and objection.
+- This is isolated guest browser evidence, not physical-device, full courtroom/order persistence, multi-user Firebase, professional legal or locality acceptance. A06.01–A06.03 and earlier outstanding gates remain binding. See NEXT-SESSION.md for handoff and the traceability register for original requirement IDs.
