@@ -99,6 +99,58 @@ jobs:
           test -s "$scratch/export/firebase-export-metadata.json"
           "$firebase_cli" emulators:exec --project demo-clpa-recovery --config "$scratch/firebase.json" --only firestore --import="$scratch/export" --non-interactive "node '$scratch/check.mjs' restore"
           echo 'P01.10: synthetic Firestore export/import, document counts, IDs and relationship verified. No real database, production rules, uploaded media or identities tested.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Phase 01 synthetic Authentication recovery
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d "$RUNNER_TEMP/clpa-auth.XXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          cat > "$scratch/firebase.json" <<'JSON'
+          {"emulators":{"auth":{"host":"127.0.0.1","port":9199},"ui":{"enabled":false}}}
+          JSON
+          cat > "$scratch/auth.mjs" <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFile, writeFile } from 'node:fs/promises';
+          import { join } from 'node:path';
+          const root = 'http://127.0.0.1:9199/identitytoolkit.googleapis.com/v1/accounts:';
+          const email = 'recovery-fixture@example.invalid';
+          const password = 'Synthetic-test-only-42!';
+          const mode = process.argv[2];
+          const uidPath = join(process.argv[3], 'uid.txt');
+          async function auth(action, payload) {
+            return fetch(root + action + '?key=fake-api-key', {
+              method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10000),
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+          }
+          if (mode === 'seed') {
+            const signup = await auth('signUp', { email, password, returnSecureToken: true });
+            assert.equal(signup.ok, true, 'Synthetic sign-up failed: ' + signup.status);
+            const record = await signup.json();
+            assert.ok(record.localId);
+            await writeFile(uidPath, record.localId, { mode: 0o600 });
+          } else {
+            assert.equal(mode, 'restore');
+          }
+          const login = await auth('signInWithPassword', { email, password, returnSecureToken: true });
+          assert.equal(login.ok, true, 'Synthetic login failed: ' + login.status);
+          const record = await login.json();
+          assert.equal(record.localId, await readFile(uidPath, 'utf8'));
+          assert.equal(record.email, email);
+          assert.ok(record.idToken);
+          const rejected = await auth('signInWithPassword', { email, password: 'deliberately-wrong-password', returnSecureToken: true });
+          assert.equal(rejected.status, 400, 'Wrong password must not authenticate');
+          const error = await rejected.json();
+          assert.ok(['INVALID_PASSWORD', 'INVALID_LOGIN_CREDENTIALS'].includes(error.error?.message), 'Unexpected rejection reason');
+          console.log('Synthetic Auth ' + mode + ': stable UID, valid sign-in and wrong-password rejection verified');
+          JS
+          firebase_cli="$PWD/node_modules/.bin/firebase"
+          "$firebase_cli" emulators:exec --project demo-clpa-auth-recovery --config "$scratch/firebase.json" --only auth --export-on-exit="$scratch/export" --non-interactive "node '$scratch/auth.mjs' seed '$scratch'"
+          test -s "$scratch/export/firebase-export-metadata.json"
+          "$firebase_cli" emulators:exec --project demo-clpa-auth-recovery --config "$scratch/firebase.json" --only auth --import="$scratch/export" --non-interactive "node '$scratch/auth.mjs' restore '$scratch'"
+          echo 'P01.09/P01.10: synthetic email/password identity export/import; same UID and sign-in verified. No production users, Google OAuth credentials, MFA or sessions tested.' >> "$GITHUB_STEP_SUMMARY"
       - name: Generate Next.js types
         run: bunx --no-install next typegen
       - name: Type checking
