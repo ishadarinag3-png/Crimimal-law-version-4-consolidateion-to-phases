@@ -42,6 +42,24 @@ try {
   assert.deepEqual(await readStore(), before, 'Language switch and reload must preserve the same branch and objection');
   assert.equal(await missing.isChecked(), false);
   console.log('PASS A06.02 private browser mechanics: synthetic objection survives Punjabi switch and mobile-width reload.');
+  await missing.check();
+  await lab.getByRole('button', { name: 'Resubmit Cured Application (rev-2)', exact: true }).click();
+  await lab.getByRole('heading', { name: 'Scrutiny Objection Resolved in rev-2 (Original Defect Preserved)', exact: true }).waitFor();
+  const after = await readStore();
+  assert.equal(after.activeBranchId, before.activeBranchId);
+  const cured = after.branches[after.activeBranchId];
+  assert.equal(cured.matterId, branch.matterId);
+  assert.equal(cured.matterRevision, branch.matterRevision);
+  assert.equal(cured.submittedRevisions.length, 2);
+  assert.deepEqual(cured.submittedRevisions[0], branch.submittedRevisions[0]);
+  assert.deepEqual(cured.activeObjection, { ...branch.activeObjection, resolvedInRevision: 2 });
+  assert.equal(cured.submittedRevisions[1].scrutinyOutcome, 'accepted');
+  assert.ok(cured.submittedRevisions[1].attachedIds.includes('syn-att-a'));
+  assert.equal(cured.outcomeStatus, 'accepted-for-hearing');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await lab.getByRole('heading', { name: 'Scrutiny Objection Resolved in rev-2 (Original Defect Preserved)', exact: true }).waitFor();
+  assert.deepEqual(await readStore(), after, 'Both revisions and resolved objection survive reload');
+  console.log('PASS A06.02 private browser mechanics: corrected resubmission preserves original revision and objection.');
   await context.close();
 } finally {
   await browser.close();
