@@ -160,3 +160,7 @@ Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 ide
 | A07.01–A07.02 | Open | Synthetic labels in isolated unit test only | Complete approved-input proposition journey, correction propagation, fixture exclusion across all public channels and independent verification. |
 
 Earlier gates remain open. See NEXT-SESSION.md for current independent-development routing.
+
+### P07.05–P07.06 — document revision history increment
+
+Partially implemented: `lib/precedent/document-revisions.ts` and `tests/unit/phase07-document-revisions.test.ts`; six isolated synthetic regressions passed. Stable source and decision references, predecessor validation, idempotent replay and conflicting-revision rejection are implemented as pure mechanics. Canonical record integration, transactional persistence, editorial revision history, source verification, review authorization and acceptance remain OPEN.
