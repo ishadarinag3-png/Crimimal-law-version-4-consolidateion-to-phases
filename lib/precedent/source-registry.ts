@@ -111,6 +111,11 @@ export function recordSourceHealthCheck(
       (source.lastSuccessfulCheck !== null && Date.parse(checkedAt) < Date.parse(source.lastSuccessfulCheck))) {
     throw new RangeError('Invalid or out-of-order source check date');
   }
+  // A failure takes precedence over conflicting observations at the same instant.
+  if (health === 'reachable' && source.health === 'failed' &&
+      source.lastAttemptedCheck !== null && Date.parse(checkedAt) === Date.parse(source.lastAttemptedCheck)) {
+    throw new RangeError('A successful retry must follow the failed check');
+  }
   return {
     ...source,
     health,

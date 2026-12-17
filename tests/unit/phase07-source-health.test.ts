@@ -37,3 +37,19 @@ describe('P07.01–P07.04 / T07-01: source health history (synthetic only)', () 
     }
   });
 });
+
+it('does not let a success at the same instant erase a failed check', () => {
+  const failed = registry.recordSourceHealthCheck(source, '2026-12-03T10:00:00Z', 'failed');
+  for (const time of ['2026-12-03T10:00:00Z', '2026-12-03T15:30:00+05:30']) {
+    assert.throws(() => registry.recordSourceHealthCheck(failed, time, 'reachable'), RangeError);
+  }
+  assert.equal(registry.assessPrimaryReference(failed, reference).status, 'blocked');
+  const retry = registry.recordSourceHealthCheck(failed, '2026-12-03T10:00:01Z', 'reachable');
+  assert.equal(registry.assessPrimaryReference(retry, reference).status, 'ready-for-review');
+});
+
+it('allows a same-instant failure to block a previously successful check', () => {
+  const failed = registry.recordSourceHealthCheck(source, '2026-12-02', 'failed');
+  assert.equal(failed.lastSuccessfulCheck, source.lastSuccessfulCheck);
+  assert.equal(registry.assessPrimaryReference(failed, reference).status, 'blocked');
+});
