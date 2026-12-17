@@ -81,3 +81,7 @@ Local Node 22.16.0 native TypeScript test with temporary explicit .ts import: RE
 ## Phase 07 malformed source-health history regression
 
 P07.01–P07.04 / T07-01: an otherwise valid health check previously replaced malformed stored dates. The transition now rejects non-null invalid stored attempted and successful dates before comparison; null history still permits a first check. Synthetic isolated Node run: baseline 6 passed, 1 failed (missing RangeError); patched run 7 passed. Local test used an explicit .ts import; repository import convention unchanged. Latest full CI was not visible at write time. No legal verification, production data, deployment, or phase acceptance.
+
+## Shared lesson navigation regression
+
+P02.20 / A02.01: extend the existing isolated Chromium suite at mobile width with fresh-context Back and Up from a directly opened lesson, plus actual curriculum-to-course-to-lesson history. The script selects routes from rendered curriculum links and verifies same-origin destinations. Existing browser cases and loopback isolation remain intact. Syntax checked in isolation; application/browser result awaits CI. Parent CI 50113273036 passed. No production deployment, physical-device claim, or phase sign-off.

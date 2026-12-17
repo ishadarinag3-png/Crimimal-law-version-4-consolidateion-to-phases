@@ -61,6 +61,60 @@ try {
   assert.deepEqual(await readStore(), after, 'Both revisions and resolved objection survive reload');
   console.log('PASS A06.02 private browser mechanics: corrected resubmission preserves original revision and objection.');
   await context.close();
+  // P02.20 / A02.01: hierarchy and true in-app back history, with isolated direct entries.
+  async function inNavigationContext(check) {
+    const navContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      serviceWorkers: 'block',
+    });
+    try {
+      await navContext.route('**/*', route =>
+        new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+      await navContext.routeWebSocket('**/*', socket => socket.close());
+      const navPage = await navContext.newPage();
+      navPage.setDefaultTimeout(15000);
+      return await check(navPage);
+    } finally {
+      await navContext.close();
+    }
+  }
+  const navDirectory = base + '/courses';
+  const waitAt = (navPage, expected) => navPage.waitForURL(current => current.href === expected);
+  const getBack = navPage => navPage.getByRole('button', { name: 'Back', exact: true });
+  const getUp = navPage => navPage.getByRole('link', { name: /^Up to / });
+  const trail = navPage => navPage.getByRole('navigation', { name: 'Breadcrumb', exact: true });
+  const lessonEntry = await inNavigationContext(async navPage => {
+    await navPage.goto(navDirectory, { waitUntil: 'domcontentloaded' });
+    const courseLink = navPage.locator('main a[href^="/courses/"]:visible');
+    await courseLink.first().waitFor();
+    const courses = await courseLink.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
+    const course = courses.find(href => /^\/courses\/[^/?#]+$/.test(href));
+    assert.ok(course, 'Curriculum has a visible course link');
+    await navPage.locator('main a:visible').and(navPage.locator(`a[href="${course}"]`)).first().click();
+    await waitAt(navPage, base + course);
+    const lessonLinks = navPage.locator(`main a[href^="${course}/"]:visible`);
+    await lessonLinks.first().waitFor();
+    const lesson = await lessonLinks.first().getAttribute('href');
+    assert.ok(lesson && lesson.startsWith(course + '/'));
+    await lessonLinks.first().click();
+    await waitAt(navPage, base + lesson);
+    await trail(navPage).waitFor();
+    await getBack(navPage).click();
+    await waitAt(navPage, base + course);
+    await getBack(navPage).click();
+    await waitAt(navPage, navDirectory);
+    return { course, lesson };
+  });
+  for (const [label, control] of [['Back', getBack], ['Up', getUp]]) {
+    await inNavigationContext(async navPage => {
+      await navPage.goto(base + lessonEntry.lesson, { waitUntil: 'domcontentloaded' });
+      await trail(navPage).waitFor();
+      await control(navPage).click();
+      await waitAt(navPage, base + lessonEntry.course);
+      console.log(`PASS P02.20: direct lesson ${label} reaches the course overview.`);
+    });
+  }
+  console.log('PASS P02.20: internal lesson Back returns through course to curriculum.');
 } finally {
   await browser.close();
 }
