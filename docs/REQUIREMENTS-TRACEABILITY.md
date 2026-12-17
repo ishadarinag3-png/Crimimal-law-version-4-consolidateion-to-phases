@@ -164,3 +164,7 @@ Earlier gates remain open. See NEXT-SESSION.md for current independent-developme
 ### P07.05–P07.06 — document revision history increment
 
 Partially implemented: `lib/precedent/document-revisions.ts` and `tests/unit/phase07-document-revisions.test.ts`; six isolated synthetic regressions passed. Stable source and decision references, predecessor validation, idempotent replay and conflicting-revision rejection are implemented as pure mechanics. Canonical record integration, transactional persistence, editorial revision history, source verification, review authorization and acceptance remain OPEN.
+
+### P07.08 — issue-specific comparison projection
+
+Partially implemented: `lib/precedent/comparison.ts`, `tests/unit/phase07-comparison.test.ts`. Eight isolated synthetic regression cases passed; strict standalone source typecheck passed. Exact document/editorial revisions and issue, reviewed/permitted/published projection, duplicate ambiguity, unavailable values and private-field exclusion covered. Trusted server authorization, responsive learner interface, approved-record comparison, P07.09 treatment and A07.01–A07.02 remain OPEN.
