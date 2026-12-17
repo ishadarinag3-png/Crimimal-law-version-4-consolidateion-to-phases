@@ -53,3 +53,19 @@ it('allows a same-instant failure to block a previously successful check', () =>
   assert.equal(failed.lastSuccessfulCheck, source.lastSuccessfulCheck);
   assert.equal(registry.assessPrimaryReference(failed, reference).status, 'blocked');
 });
+
+it('rejects malformed stored health dates rather than overwriting the evidence', () => {
+  for (const previous of [
+    { ...source, lastAttemptedCheck: 'unknown' },
+    { ...source, lastSuccessfulCheck: '2026-02-30' },
+  ]) {
+    assert.throws(() => registry.recordSourceHealthCheck(previous, '2026-12-04', 'reachable'), RangeError);
+  }
+});
+
+it('accepts a first health check when both history dates are null', () => {
+  const previous: registry.SourceRecord = { ...source, lastAttemptedCheck: null, lastSuccessfulCheck: null };
+  const result = registry.recordSourceHealthCheck(previous, '2026-12-04', 'reachable');
+  assert.equal(result.lastAttemptedCheck, '2026-12-04');
+  assert.equal(result.lastSuccessfulCheck, '2026-12-04');
+});

@@ -106,6 +106,10 @@ export function recordSourceHealthCheck(
   checkedAt: string,
   health: 'reachable' | 'failed',
 ): SourceRecord {
+  if ((source.lastAttemptedCheck !== null && !validEvidenceDate(source.lastAttemptedCheck)) ||
+      (source.lastSuccessfulCheck !== null && !validEvidenceDate(source.lastSuccessfulCheck))) {
+    throw new RangeError('Invalid stored source check date');
+  }
   if (!validEvidenceDate(checkedAt) ||
       (source.lastAttemptedCheck !== null && Date.parse(checkedAt) < Date.parse(source.lastAttemptedCheck)) ||
       (source.lastSuccessfulCheck !== null && Date.parse(checkedAt) < Date.parse(source.lastSuccessfulCheck))) {
