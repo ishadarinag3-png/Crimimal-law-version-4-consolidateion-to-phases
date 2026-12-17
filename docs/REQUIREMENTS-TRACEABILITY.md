@@ -151,3 +151,12 @@ Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 ide
 
 
 
+
+## Independent Phase 07 traceability — 17 December 2026
+
+| Original IDs | Status | Evidence | Remaining work |
+|---|---|---|---|
+| P07.05–P07.07 | Partially implemented | `lib/precedent/decision-identity.ts`, `tests/unit/phase07-decision-identity.test.ts`; T07-02 partial, isolated RED 2/6, GREEN 6/6; strict source typecheck passed | Canonical full record, document/brief revisions, unavailable/redacted fields, permissions, persistence, classification views, reviewer workflow and access-controlled integration. No automatic merge or publication. |
+| A07.01–A07.02 | Open | Synthetic labels in isolated unit test only | Complete approved-input proposition journey, correction propagation, fixture exclusion across all public channels and independent verification. |
+
+Earlier gates remain open. See NEXT-SESSION.md for current independent-development routing.
