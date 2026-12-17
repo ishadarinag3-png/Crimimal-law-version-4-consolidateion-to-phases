@@ -99,3 +99,22 @@ export function assessPrimaryReference(
 
   return { status: reasons.length ? 'blocked' : 'ready-for-review', reasons };
 }
+
+/** Record observed health only; a failed attempt never erases successful evidence. */
+export function recordSourceHealthCheck(
+  source: SourceRecord,
+  checkedAt: string,
+  health: 'reachable' | 'failed',
+): SourceRecord {
+  if (!validEvidenceDate(checkedAt) ||
+      (source.lastAttemptedCheck !== null && Date.parse(checkedAt) < Date.parse(source.lastAttemptedCheck)) ||
+      (source.lastSuccessfulCheck !== null && Date.parse(checkedAt) < Date.parse(source.lastSuccessfulCheck))) {
+    throw new RangeError('Invalid or out-of-order source check date');
+  }
+  return {
+    ...source,
+    health,
+    lastAttemptedCheck: checkedAt,
+    lastSuccessfulCheck: health === 'reachable' ? checkedAt : source.lastSuccessfulCheck,
+  };
+}
