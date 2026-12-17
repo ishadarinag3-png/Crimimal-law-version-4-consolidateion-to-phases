@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { navigateAcademyBack } from '@/lib/navigation/back';
 import {
   ArrowLeft,
   CornerLeftUp,
@@ -44,11 +45,7 @@ export function Breadcrumbs({
   const router = useRouter();
 
   const handleHistoryBack = () => {
-    if (typeof window !== 'undefined' && window.history.length > 1) {
-      router.back();
-    } else {
-      router.push(parentHref);
-    }
+    navigateAcademyBack(router, parentHref, window);
   };
 
   return (

@@ -85,3 +85,9 @@ P07.01–P07.04 / T07-01: an otherwise valid health check previously replaced ma
 ## Shared lesson navigation regression
 
 P02.20 / A02.01: extend the existing isolated Chromium suite at mobile width with fresh-context Back and Up from a directly opened lesson, plus actual curriculum-to-course-to-lesson history. The script selects routes from rendered curriculum links and verifies same-origin destinations. Existing browser cases and loopback isolation remain intact. Syntax checked in isolation; application/browser result awaits CI. Parent CI 50113273036 passed. No production deployment, physical-device claim, or phase sign-off.
+
+## P02.20 shared lesson Back repair — 18 December 2026 IST
+
+Parent 360e5a50ac31377d63b40eeeb39194a6cd639243, [CI 50123569043](https://github.com/ishadarinag3-png/Crimimal-law-version-4-consolidateion-to-phases/actions/runs/50123569043), job 154551846019: direct-link loop timed out at line 113 after the internal-history journey; the first direct control is Back. The stack identifies the assertion, not the runtime history state. The previous handler guessed from history.length, which does not establish same-origin back history. Use the browser Navigation API canGoBack (https://html.spec.whatwg.org/dev/nav-history-apis.html) through a pure helper; otherwise push the existing parentHref. Up and existing Chromium assertions unchanged. Older browsers without the API deliberately use hierarchical fallback, not guaranteed historical Back.
+
+Local Node 22.16.0 synthetic router test, baseline adapter preserving old history.length condition: RED 1 passed/2 failed; patched helper GREEN 3 passed/0 failed. Strict standalone source typecheck passed. Attempted local Chromium loopback navigation was blocked by environment administrator policy; no actual browser pass or complete repository typecheck claimed. Existing browser failure remains open pending new CI. Repair of failed parent only; no release, live data or deployment.

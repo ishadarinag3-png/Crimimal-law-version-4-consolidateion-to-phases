@@ -65,7 +65,7 @@ Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 ide
 | P02.17 | Commercial presentation (proposed, non-active) | **Verified** | Free active + 3 proposed plans clearly labelled; zero payments/Razorpay |
 | P02.18 | Educational & institutional non-affiliation notices | **Verified** | Persistent footer notice band + dedicated `/legal/notices` page |
 | P02.19 | Desktop collapsible sidebar & 5-item mobile bottom nav | **Verified** | `DesktopSidebar.tsx` (11 items) + `MobileNavigation.tsx` (5 items + Explore drawer + safe-area) |
-| P02.20 | Context-sensitive navigation | **Verified** | `Breadcrumbs.tsx` (Back, Up to Parent, Roadmap return, Prev/Next chapter) on lessons, module hubs, judgments & explore pages |
+| P02.20 | Context-sensitive navigation | **Partially implemented** | `Breadcrumbs.tsx` (Back, Up to Parent, Roadmap return, Prev/Next chapter) on lessons, module hubs, judgments & explore pages. Direct Back failed CI 50123569043; same-origin history helper repaired, isolated regression 3/3; full browser recheck pending |
 | P02.21 | Daily Judgments entry page | **Verified** | `/daily-judgments` with verified HTTPS portals (SCI, P&H HC, eCourts, Sangrur) & honest status badges |
 
 ## 4. Phase 02 Engineering Enhancements & Acceptance (E02.01–E02.13, A02.01–A02.02)
