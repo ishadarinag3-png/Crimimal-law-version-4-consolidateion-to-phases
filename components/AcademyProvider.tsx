@@ -625,19 +625,12 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
         courseSlug: courseSlug.slice(0, 120),
       };
 
-      setProgressMap((prev) => {
-        const updated = {
-          ...prev,
-          [safeLessonId]: nextEntry,
-        };
-        if (!user || !user.emailVerified) {
-          writeGuestProgressToStorage(updated);
-        }
-        return updated;
-      });
-
-      if (!user || !user.emailVerified) return;
-
+      if (!user || !user.emailVerified) {
+        const guest = {...readGuestProgressFromStorage(),[safeLessonId]:nextEntry};
+        window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY,JSON.stringify(guest));
+        setProgressMap(guest);
+        return;
+      }
       const targetUid = user.uid;
       const path = `users/${targetUid}/progress/${safeLessonId}`;
       try {
@@ -652,7 +645,9 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
         });
       } catch (error) {
         handleFirestoreError(error, OperationType.WRITE, path);
+        throw error;
       }
+      if(auth.currentUser?.uid===targetUid) setProgressMap(prev=>({...prev,[safeLessonId]:nextEntry}));
     },
     [user]
   );

@@ -11,7 +11,7 @@ import { StatusIndicator } from '@/components/ui/StatusIndicator';
 export function ContinueLearningSection() {
   const { user, lastVisited, progressMap } = useAcademy();
   const totalLessons = ACADEMY_COURSES.reduce((sum, c) => sum + c.lessons.length, 0);
-  const completedCount = Object.values(progressMap).filter((p) => p.completed).length;
+  const completedCount = new Set(ACADEMY_COURSES.flatMap(c => c.lessons.map(l => l.id))).size === 0 ? 0 : new Set(ACADEMY_COURSES.flatMap(c => c.lessons.filter(l => progressMap[l.id]?.completed).map(l => l.id))).size;
   const pct = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
 
   return (

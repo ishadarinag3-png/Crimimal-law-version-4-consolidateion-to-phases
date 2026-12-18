@@ -18,7 +18,7 @@ export function DashboardAndToolsSection() {
   const [caesarImgErr, setCaesarImgErr] = useState(false);
 
   const totalLessons = ACADEMY_COURSES.reduce((sum, c) => sum + c.lessons.length, 0);
-  const completedLessons = Object.values(progressMap).filter((p) => p.completed).length;
+  const completedLessons = new Set(ACADEMY_COURSES.flatMap(c => c.lessons.map(l => l.id))).size === 0 ? 0 : new Set(ACADEMY_COURSES.flatMap(c => c.lessons.filter(l => progressMap[l.id]?.completed).map(l => l.id))).size;
   const remainingLessons = Math.max(0, totalLessons - completedLessons);
   const progressPct = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
 
@@ -27,9 +27,9 @@ export function DashboardAndToolsSection() {
     { label: 'Completed Lessons', value: `${completedLessons}`, note: 'Verified canonical count' },
     { label: 'Remaining Lessons', value: `${remainingLessons}`, note: `Out of ${totalLessons} active lessons` },
     { label: 'Study Progress', value: `${progressPct}%`, note: 'Real completion ratio' },
-    { label: 'Daily Study Time', value: '—', note: 'Time tracking scheduled (Phase 04)' },
-    { label: 'Weekly Study Time', value: '—', note: 'Time tracking scheduled (Phase 04)' },
-    { label: 'Learning Streak', value: '—', note: 'Streak ledger scheduled (Phase 04)' },
+    { label: 'Daily Study Time', value: '—', note: 'Time tracking pending' },
+    { label: 'Weekly Study Time', value: '—', note: 'Time tracking pending' },
+    { label: 'Learning Streak', value: '—', note: 'Streak ledger pending' },
     { label: 'Saved Judgments', value: user ? 'Sync in Notebook' : 'Sign in', note: 'View in /notebook' },
     { label: 'Bookmarks & Notes', value: user ? 'Open Notebook' : 'Sign in', note: 'Private user workspace' },
   ];

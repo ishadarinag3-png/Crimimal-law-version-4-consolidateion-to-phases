@@ -1,4 +1,5 @@
 'use client';
+import {OwnerPlan} from '@/components/admin/OwnerPlan';
 
 import React, { useEffect, useState, useCallback } from 'react';
 import {
@@ -787,6 +788,7 @@ export default function OwnerAdminPage() {
           <p className="text-sm text-[var(--ink-muted)] mt-1">
             Verified Sole Owner: {user.email} · Dedicated CLPA Firestore Database
           </p>
+          <OwnerPlan key={user.uid} user={user}/>
         </div>
 
         <div className="flex flex-wrap gap-1 p-1 border border-[var(--border-hairline)] bg-[var(--bg-surface)]">

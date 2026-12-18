@@ -252,7 +252,7 @@ export function PunjabCriminalLawsClient() {
           <Scale className="w-5 h-5 text-[var(--accent-burgundy)]" aria-hidden="true" />
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto focus-visible:outline" role="region" aria-label="Scrollable reference table" tabIndex={0}>
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-[var(--border-hairline)] text-[var(--ink-muted)]">

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useSyncExternalStore, useState } from 'react';
 import Link from 'next/link';
 import { Search, ArrowRight, Languages } from 'lucide-react';
 import { PUNJAB_COURT_GLOSSARY } from '@/lib/legal-data';
@@ -9,8 +9,8 @@ import { StatusIndicator } from '@/components/ui/StatusIndicator';
 export function TerminologyOfDaySection() {
   const [glossaryFilter, setGlossaryFilter] = useState('');
 
-  // Deterministic approved featured term (first verified entry in PUNJAB_COURT_GLOSSARY)
-  const featuredTerm = PUNJAB_COURT_GLOSSARY[0];
+  const day = useSyncExternalStore(subscribeDay, indiaDay, () => 0);
+  const featuredTerm = PUNJAB_COURT_GLOSSARY[day % PUNJAB_COURT_GLOSSARY.length];
 
   const filteredGlossary = PUNJAB_COURT_GLOSSARY.filter((item) => {
     const q = glossaryFilter.trim().toLowerCase();
@@ -37,7 +37,7 @@ export function TerminologyOfDaySection() {
             <div className="flex items-center gap-2">
               <Languages className="w-4 h-4 text-[var(--link-color)]" aria-hidden="true" />
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--link-color)]">
-                Legal Terminology of the Day · Approved Vernacular Entry
+                Legal Terminology of the Day
               </p>
             </div>
             <StatusIndicator kind="verified" label="Approved academy term · Full glossary in Phase 05" />
@@ -78,12 +78,12 @@ export function TerminologyOfDaySection() {
                   <span className="text-[var(--ink-primary)] font-medium">{featuredTerm.officeContext}</span>
                 </div>
                 <div>
-                  <span className="text-[var(--ink-muted)] block">Relevant Academy Chapter</span>
+                  <span className="text-[var(--ink-muted)] block">Academy directory</span>
                   <Link
-                    href="/courses/module-1-police-investigation-remand-procedure/fir-to-remand-magistrate-production-bnss"
+                    href={featuredTerm.id==='term-challan'?'/courses/module-1-fir-investigation-remand-bnss':'/courses'}
                     className="inline-flex items-center gap-1 font-semibold text-[var(--link-color)] hover:underline"
                   >
-                    <span>Module 01 — Investigation &amp; Challan Scrutiny</span>
+                    <span>{featuredTerm.id==='term-challan'?'Module 01 — FIR, Investigation and Remand':'Browse courses'}</span>
                     <ArrowRight className="w-3 h-3" aria-hidden="true" />
                   </Link>
                 </div>
@@ -159,4 +159,10 @@ export function TerminologyOfDaySection() {
       </div>
     </section>
   );
+}
+
+function indiaDay(){return Math.floor((Date.now()+19800000)/86400000);}
+function subscribeDay(check:()=>void){
+  const timer=setInterval(check,60000);
+  return ()=>clearInterval(timer);
 }

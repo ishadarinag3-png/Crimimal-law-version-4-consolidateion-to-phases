@@ -61,7 +61,7 @@ export function StatuteTransitionSection() {
           </div>
         </div>
 
-        <div className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-x-auto">
+        <div className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-x-auto focus-visible:outline" role="region" aria-label="Scrollable reference table" tabIndex={0}>
           <table className="w-full text-left border-collapse min-w-[740px]">
             <thead>
               <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/55 text-xs font-semibold uppercase tracking-wider text-[var(--ink-primary)]">

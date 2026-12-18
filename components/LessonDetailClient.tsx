@@ -31,6 +31,7 @@ export function LessonDetailClient({
   } = useAcademy();
   const [checkedSteps, setCheckedSteps] = useState<Record<number, boolean>>({});
   const [mcqAnswers, setMcqAnswers] = useState<Record<string, number>>({});
+  const [saveState,setSaveState]=useState("");
   const [mcqSubmitted, setMcqSubmitted] = useState(false);
   const [savedNote, setSavedNote] = useState(false);
 
@@ -65,13 +66,18 @@ export function LessonDetailClient({
     currentIdx >= 0 && currentIdx < allLessons.length - 1 ? allLessons[currentIdx + 1] : null;
 
   const handleSubmitMcq = async () => {
+    if (!lesson.mcqs.length || lesson.mcqs.some(q => mcqAnswers[q.id] == null)) return;
     setMcqSubmitted(true);
     const total = lesson.mcqs.length;
     const score = lesson.mcqs.reduce(
       (sum, q) => sum + (mcqAnswers[q.id] === q.correctIndex ? 1 : 0),
       0
     );
-    await saveLessonProgress(lesson.id, course.slug, true, score, total);
+    setSaveState("Saving…");
+    try {
+      await saveLessonProgress(lesson.id, course.slug, true, score, total);
+      setSaveState("Progress saved");
+    } catch { setSaveState("Save failed. Submit again to retry."); }
   };
 
   const handleSaveNote = async () => {
@@ -373,11 +379,12 @@ export function LessonDetailClient({
           <button
             type="button"
             suppressHydrationWarning
-            onClick={() => void handleSubmitMcq()}
+            disabled={saveState==="Saving…" || !lesson.mcqs.length || lesson.mcqs.some(q => mcqAnswers[q.id] == null)} onClick={() => void handleSubmitMcq()}
             className="px-6 py-2.5 text-sm font-medium bg-[var(--accent-burgundy)] text-white hover:bg-[var(--accent-burgundy-hover)]"
           >
-            Submit Assessment &amp; Save Progress
+            {lesson.mcqs.some(q => mcqAnswers[q.id] == null) ? "Answer all questions to submit" : "Submit Assessment & Save Progress"}
           </button>
+          <span role="status">{saveState}</span>
           {(!user || !user.emailVerified) && (
             <span className="text-xs text-[var(--ink-muted)]">
               Progress is saved locally in this browser; sign in with a verified Google account to sync it permanently to your Chamber account.

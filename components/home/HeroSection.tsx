@@ -10,7 +10,7 @@ import { ACADEMY_COURSES } from '@/lib/legal-data';
 export function HeroSection() {
   const { language, progressMap } = useAcademy();
   const strings = getUiStrings(language);
-  const completedCount = Object.values(progressMap).filter((p) => p.completed).length;
+  const completedCount = new Set(ACADEMY_COURSES.flatMap(c => c.lessons.map(l => l.id))).size === 0 ? 0 : new Set(ACADEMY_COURSES.flatMap(c => c.lessons.filter(l => progressMap[l.id]?.completed).map(l => l.id))).size;
   const totalLessons = ACADEMY_COURSES.reduce((sum, c) => sum + c.lessons.length, 0);
 
   return (
