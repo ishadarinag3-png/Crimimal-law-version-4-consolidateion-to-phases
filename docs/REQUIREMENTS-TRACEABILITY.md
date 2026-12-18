@@ -176,3 +176,7 @@ Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 ide
 
 ## Additive advanced academic Phase 20–30 crosswalk (2026-12-18)
 ADV20.01–ADV30.10 is a stable additional set, not a replacement for P/A/R/X requirements. [Private integration and acceptance report](phases/PHASES-20-30-IMPLEMENTATION.md) maps eleven academic phases, original engineering X20–X30, local test evidence, sixteen audit findings and open requirements. All original phase acceptance remains gated.
+
+
+## Phase 30–40 technical extension
+Exact original X30–40 and XA acceptance text is preserved in lib/final-phase-plan.json; evidence and open gates in docs/phases/PHASES-30-40-DEMONSTRATION.md. No requirement marked accepted by phase count.

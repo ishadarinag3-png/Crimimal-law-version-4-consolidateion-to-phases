@@ -31,3 +31,7 @@ Read [the integration report](phases/PHASES-20-30-IMPLEMENTATION.md) first. Pres
 
 ## Owner upload authorization (18 December 2026)
 Owner explicitly authorized uploading the tested Phases 20–30 draft implementation and audit repairs to private clpav4. This is approval for source control, not production deployment, approval of legal teaching, or closure of prior gates. Remain on clpav4; no main merge. The original master PDF is preserved in docs/source-reconciliation rather than adding a new public asset. Review CI on the exact resulting commit.
+
+
+## Phases 30–40 owner-approved safe demonstration
+See docs/phases/PHASES-30-40-DEMONSTRATION.md. Source-control scope clpav4 only; actual production release remains blocked. Publish static demo allowlist only. Do not treat successful CI as legal acceptance.

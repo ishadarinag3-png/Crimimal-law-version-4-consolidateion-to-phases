@@ -16,6 +16,6 @@ export default function Page(){
   <PracticeProgress/>
   <StudyTime/>
   <Directory cards={PHASES.map(({number,title,pa,description,studio,chapters})=>({number,title,pa,description,studio,count:chapters.length}))} entries={CHAPTERS.map(c=>({id:c.id,phase:c.phase,title:c.title,pa:c.pa,search:[c.id,c.title,c.pa,c.learning,c.learningPa,c.task,c.taskPa,c.locator].join(' ').normalize('NFKC').toLowerCase()}))}/>
-  <p className="text-sm text-[var(--ink-muted)]">Original Modules 00–10 and earlier phases remain available in the <Link href="/courses" className="underline">course directory</Link>. Phases 31–40 remain planned.</p>
+  <p className="text-sm text-[var(--ink-muted)]"><Link href="/demo/index.html" className="inline-flex min-h-11 items-center rounded border px-4 py-2 font-semibold">Open 40-phase safe demonstration</Link><br/>Original Modules 00–10 and earlier phases remain available in the <Link href="/courses" className="underline">course directory</Link>. Explore the separately isolated Phases 30–40 demonstration, with production acceptance still open.</p>
  </div>
 }
