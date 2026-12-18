@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { RevenuePreview } from '@/components/development/RevenuePreview';
 import { retrieve, evaluateCase, applyPayment, summarizeMetrics, releaseDecision, maintenanceDecision, offlineEligibility } from '@/public/demo/core.mjs';
 
 type PracticeCase = {id:string; title:string; pa:string; fact:string; missing:string; options:{text:string;score:number;feedback:string}[]};
@@ -57,6 +58,7 @@ export function FinalPhaseLabs({cases,records}:{cases:PracticeCase[];records:Rec
     </section>
     <section id="lab-32" className={panel} aria-labelledby="offline-title"><h3 id="offline-title" className="font-display text-xl font-semibold">32 · Offline eligibility rehearsal</h3><p className="text-sm">Review fictional record eligibility; actual offline caching, expiry and logout behavior remain unimplemented.</p><button type="button" className={button} onClick={()=>setOffline(true)}>Inspect eligible records</button>{offline&&<p role="status" className={result}>{records.filter(offlineEligibility).length} fictional records pass the eligibility rule. No offline cache was created.</p>}</section>
     <section id="lab-33" className={panel} aria-labelledby="pay-title"><h3 id="pay-title" className="font-display text-xl font-semibold">33 · Mock payment and refund</h3><p className="text-sm">No payment checkout or money. All events are synthetic.</p><div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>onPayment('paid','fixture-paid',true)}>Mock verified payment</button><button type="button" className={button} onClick={()=>onPayment('paid','fixture-paid',true)}>Replay payment</button><button type="button" className={button} onClick={()=>onPayment('paid','fixture-forged',false)}>Unverified payment</button><button type="button" className={button} onClick={()=>onPayment('refunded','fixture-refund',true)}>Mock refund</button><button type="button" className={button} onClick={()=>{setPayment(initialPayment);setNotice('Sandbox reset.');}}>Reset</button></div><p className={result} role="status">{notice} State: {payment.status}. Demo entitlement: {payment.entitled?'granted':'not granted'}. Accepted events: {payment.seen.length}.</p></section>
+    <RevenuePreview records={records} />
     <section id="lab-37" className={panel} aria-labelledby="case-title">
       <h3 id="case-title" className="font-display text-xl font-semibold">37 · Fictional courtroom assessment</h3>
       <label className="block text-sm font-medium">Choose a fictional file<select className={control} value={selected} onChange={e=>{setSelected(e.target.value);setChoice(null);}}>{cases.map(c=><option key={c.id} value={c.id}>{c.title}</option>)}</select></label>

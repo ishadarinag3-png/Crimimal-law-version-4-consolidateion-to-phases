@@ -38,3 +38,7 @@ See docs/phases/PHASES-30-40-DEMONSTRATION.md. Source-control scope clpav4 only;
 
 ## Original Roman application continuation (18 December 2026)
 Owner approved continuation of the original academy. See [Roman integration blueprint and acceptance limits](phases/ROMAN-INTEGRATION-2026-12-18.md). Preserve original home and the six registered JPEGs. The native `/development-roadmap` is distinct from the isolated static demo. No main merge, live database writes, real payments, production release, or legal acceptance.
+
+
+## Independent commercial-value prototype (18 December 2026)
+A Phase 33 development-only product catalogue and fictional hearing-pack builder were added for owner review. The existing mock payment flow and all academic routes remain unchanged. Proposed example prices are not approved or active. No real client information, payment provider, entitlement, database or live AI call is used. Live activation and real data/authority compilation require separate acceptance and qualified reviews. See `docs/phases/REVENUE-PREVIEW-2026-12-18.md`.
