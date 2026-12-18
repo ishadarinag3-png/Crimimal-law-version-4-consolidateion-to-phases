@@ -1,5 +1,6 @@
 'use client';
 import {OwnerPlan} from '@/components/admin/OwnerPlan';
+import {AdvancedReview} from '@/components/admin/AdvancedReview';
 
 import React, { useEffect, useState, useCallback } from 'react';
 import {
@@ -33,9 +34,18 @@ import { LessonAuthoringPanel } from '@/components/admin/LessonAuthoringPanel';
 import { RevisionGovernancePanel } from '@/components/admin/RevisionGovernancePanel';
 import { AuditLogPanel } from '@/components/admin/AuditLogPanel';
 import { LocalityGovernancePanel } from '@/components/admin/LocalityGovernancePanel';
+import { SourceRegistryPanel } from '@/components/admin/SourceRegistryPanel';
+import {
+  PrecedentGovernancePanel,
+  type PrefillNoticeFromCorrection,
+} from '@/components/admin/PrecedentGovernancePanel';
+import { DailyIntakePanel } from '@/components/admin/DailyIntakePanel';
 
 type AdminTab =
   | 'judgments'
+  | 'daily-intake'
+  | 'precedents'
+  | 'sources'
   | 'roadmap'
   | 'curriculum'
   | 'lessons'
@@ -58,8 +68,15 @@ interface CorrectionRow {
   id: string;
   targetType: string;
   targetId: string;
+  reportKind?: string;
+  revisionObserved?: string;
   issueSummary: string;
+  suggestedChange?: string;
+  beforeText?: string;
+  afterText?: string;
+  affectedNoteOrLesson?: string;
   authoritativeSourceUrl?: string;
+  reviewerNotes?: string;
   status: 'open' | 'reviewed' | 'resolved';
 }
 
@@ -143,6 +160,7 @@ export default function OwnerAdminPage() {
 
   // Corrections Queue state
   const [corrections, setCorrections] = useState<CorrectionRow[]>([]);
+  const [prefillNotice, setPrefillNotice] = useState<PrefillNoticeFromCorrection | null>(null);
 
   // Phase 04 Governance state (Revisions, Immutable Audit Trail, Admin Grants)
   const [revisions, setRevisions] = useState<ContentRevisionRow[]>([]);
@@ -202,10 +220,17 @@ export default function OwnerAdminPage() {
         id: d.id,
         targetType: String(data.targetType || ''),
         targetId: String(data.targetId || ''),
+        reportKind: data.reportKind ? String(data.reportKind) : undefined,
+        revisionObserved: data.revisionObserved ? String(data.revisionObserved) : undefined,
         issueSummary: String(data.issueSummary || ''),
+        suggestedChange: data.suggestedChange ? String(data.suggestedChange) : undefined,
+        beforeText: data.beforeText ? String(data.beforeText) : undefined,
+        afterText: data.afterText ? String(data.afterText) : undefined,
+        affectedNoteOrLesson: data.affectedNoteOrLesson ? String(data.affectedNoteOrLesson) : undefined,
         authoritativeSourceUrl: data.authoritativeSourceUrl
           ? String(data.authoritativeSourceUrl)
           : undefined,
+        reviewerNotes: data.reviewerNotes ? String(data.reviewerNotes) : undefined,
         status:
           data.status === 'reviewed' || data.status === 'resolved'
             ? data.status
@@ -789,12 +814,16 @@ export default function OwnerAdminPage() {
             Verified Sole Owner: {user.email} · Dedicated CLPA Firestore Database
           </p>
           <OwnerPlan key={user.uid} user={user}/>
+          <AdvancedReview key={user.uid+"-advanced"}/>
         </div>
 
         <div className="flex flex-wrap gap-1 p-1 border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
           {(
             [
               { id: 'judgments', label: 'Daily Judgments' },
+              { id: 'daily-intake', label: 'Daily Intake (P08)' },
+              { id: 'precedents', label: 'Precedents (P07)' },
+              { id: 'sources', label: 'Source Registry' },
               { id: 'roadmap', label: 'Roadmap (00–17)' },
               { id: 'curriculum', label: `Curriculum (${ACADEMY_COURSES.length}+${customCourses.length})` },
               { id: 'lessons', label: 'Lessons' },
@@ -1494,11 +1523,45 @@ export default function OwnerAdminPage() {
         />
       )}
 
-      {/* TAB 6: CORRECTION REPORTS QUEUE (M11) */}
+      {/* TAB: PHASE 08 OFFICIAL COURT INTAKE GOVERNANCE */}
+      {activeTab === 'daily-intake' && (
+        <DailyIntakePanel
+          actorUid={user.uid}
+          actorEmail={user.email || SOLE_OWNER_EMAIL}
+          onAuditRecorded={loadAdminData}
+        />
+      )}
+
+      {/* TAB: PHASE 07 PRECEDENT LIBRARY, PINPOINT REPAIR & STUDY NOTICES */}
+      {activeTab === 'precedents' && (
+        <div className="mt-8">
+          <PrecedentGovernancePanel
+            key={prefillNotice ? `${prefillNotice.targetType}-${prefillNotice.targetId}` : 'default'}
+            actorUid={user.uid}
+            actorEmail={user.email || SOLE_OWNER_EMAIL}
+            prefillNotice={prefillNotice}
+            onClearPrefill={() => setPrefillNotice(null)}
+            onAuditRecorded={loadAdminData}
+          />
+        </div>
+      )}
+
+      {/* TAB: PHASE 07 OFFICIAL SOURCE REGISTRY */}
+      {activeTab === 'sources' && (
+        <div className="mt-8">
+          <SourceRegistryPanel
+            actorUid={user.uid}
+            actorEmail={user.email || SOLE_OWNER_EMAIL}
+            onAuditRecorded={loadAdminData}
+          />
+        </div>
+      )}
+
+      {/* TAB 6: CORRECTION REPORTS QUEUE (M11 / P07.14-P07.17) */}
       {activeTab === 'corrections' && (
         <div className="mt-8 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
           <h2 className="font-display text-2xl font-semibold text-[var(--ink-primary)] mb-4">
-            Learner Verification &amp; Correction Reports (M11)
+            Learner Verification, Error &amp; Local Variation Reports (M11 · P07)
           </h2>
           {corrections.length === 0 ? (
             <p className="text-sm text-[var(--ink-muted)]">
@@ -1509,20 +1572,72 @@ export default function OwnerAdminPage() {
               {corrections.map((c) => (
                 <div
                   key={c.id}
-                  className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
                 >
-                  <div>
+                  <div className="space-y-1.5">
                     <p className="text-xs font-mono-legal text-[var(--accent-burgundy)]">
                       {c.status.toUpperCase()} · {c.targetType} / {c.targetId}
+                      {c.reportKind ? ` · ${c.reportKind}` : ''}
+                      {c.revisionObserved ? ` · Rev ${c.revisionObserved}` : ''}
                     </p>
-                    <p className="text-sm text-[var(--ink-primary)] mt-1">{c.issueSummary}</p>
+                    <p className="text-sm text-[var(--ink-primary)]">{c.issueSummary}</p>
+                    {(c.beforeText || c.afterText) && (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
+                        {c.beforeText && (
+                          <p className="p-2 border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+                            <strong>Before:</strong> {c.beforeText}
+                          </p>
+                        )}
+                        {c.afterText && (
+                          <p className="p-2 border border-[var(--accent-navy)] bg-[var(--bg-canvas)]">
+                            <strong>After:</strong> {c.afterText}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                    {c.affectedNoteOrLesson && (
+                      <p className="text-xs text-[var(--ink-secondary)]">
+                        Affected item: {c.affectedNoteOrLesson}
+                      </p>
+                    )}
+                    {c.suggestedChange && (
+                      <p className="text-xs text-[var(--ink-secondary)]">
+                        Evidence: {c.suggestedChange}
+                      </p>
+                    )}
                     {c.authoritativeSourceUrl && (
-                      <p className="text-xs text-[var(--ink-muted)] mt-1 break-all">
+                      <p className="text-xs text-[var(--ink-muted)] break-all">
                         Source: {c.authoritativeSourceUrl}
                       </p>
                     )}
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const targetType =
+                          c.targetType === 'judgment' ||
+                          c.targetType === 'lesson' ||
+                          c.targetType === 'statute'
+                            ? c.targetType
+                            : c.targetType === 'source'
+                              ? 'sourceRegistry'
+                              : 'precedent';
+                        setPrefillNotice({
+                          targetType,
+                          targetId: c.targetId,
+                          targetTitle: `${c.targetType}: ${c.targetId}`,
+                          summary: c.issueSummary,
+                          beforeText: c.beforeText,
+                          afterText: c.afterText,
+                          affectedLessons: c.affectedNoteOrLesson,
+                        });
+                        setActiveTab('precedents');
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--accent-burgundy)] text-[var(--accent-burgundy)]"
+                    >
+                      <span>Draft Study Notice</span>
+                    </button>
                     {c.status === 'open' && (
                       <button
                         type="button"

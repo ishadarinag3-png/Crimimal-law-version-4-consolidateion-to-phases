@@ -107,7 +107,7 @@ export function JudgmentsHomeSection() {
                 Daily Judgments — Official Court Repositories
               </h2>
               <p className="text-sm text-[var(--ink-secondary)] mt-2">
-                Automated daily ingestion belongs to Phase 08. No simulated live feed is shown; consult the verified official court portals directly below.
+                Phase 08 Official Court Connectors default safely to manual link verification until enabled by the Sole Owner. Consult the verified official court portals or open direct order search tools below.
               </p>
             </div>
             <Link
@@ -161,15 +161,28 @@ export function JudgmentsHomeSection() {
                       <dd className="text-[var(--ink-secondary)]">Manual Only (Ph. 08)</dd>
                     </div>
                   </dl>
-                  <a
-                    href={portal.portalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--link-color)] hover:underline pt-1"
-                  >
-                    <span>Visit Official Portal ({portal.portalUrl.replace('https://', '').replace(/\/$/, '')})</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <a
+                      href={portal.portalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--link-color)] hover:underline"
+                    >
+                      <span>Visit Official Portal ({portal.portalUrl.replace('https://', '').replace(/\/$/, '')})</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                    {portal.directSearchUrl && (
+                      <a
+                        href={portal.directSearchUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-burgundy)] hover:underline"
+                      >
+                        <span>{portal.directSearchLabel || 'Direct Search'}</span>
+                        <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}

@@ -30,12 +30,14 @@ export function DesktopSidebar() {
 
   const items = [
     { href: '/', label: strings.nav.home, icon: Home, matchExact: true },
+    { href: '/advanced-practice', label: 'Advanced Practice 20–30', icon: GraduationCap, matchPrefix: ['/advanced-practice'] },
     { href: '/practice-lab', label: 'Punjab Practice Lab', icon: FileSignature, matchPrefix: ['/practice-lab'] },
     { href: '/evidence-workbench', label: strings.nav.evidenceAcademy, icon: Scale, matchPrefix: ['/evidence-workbench'] },
     { href: '/law-comparison', label: strings.nav.criminalStatutes, icon: BookOpen, matchPrefix: ['/law-comparison'] },
     { href: '/special-statutes', label: '18 Special Statutes', icon: Compass, matchPrefix: ['/special-statutes'] },
     { href: '/courses', label: strings.nav.criminalPractice, icon: Gavel, matchPrefix: ['/courses'] },
     { href: '/daily-judgments', label: strings.nav.judgments, icon: Newspaper, matchPrefix: ['/daily-judgments', '/judgments'] },
+    { href: '/precedents', label: 'Precedents & Sources', icon: Scale, matchPrefix: ['/precedents'] },
     { href: '/#glossary', label: strings.nav.terminology, icon: Languages },
     { href: '/notebook', label: strings.nav.savedMaterials, icon: Bookmark, matchPrefix: ['/notebook'] },
     { href: '/#continue-learning', label: strings.nav.myLearning, icon: GraduationCap },

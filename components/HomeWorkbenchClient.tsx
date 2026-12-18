@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { ReadingToolbar } from '@/components/ui/ReadingToolbar';
 import { HeroSection } from '@/components/home/HeroSection';
 import { PracticalQuestionLauncher } from '@/components/home/PracticalQuestionLauncher';
@@ -29,6 +30,14 @@ export function HomeWorkbenchClient() {
 
       {/* Section 2: Roman Hero with Original Lady Justice Artwork & Animated Bronze Scales */}
       <HeroSection />
+      <section className="mx-auto max-w-6xl px-4 sm:px-8 py-6">
+        <Link className="block rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 hover:border-[var(--accent-burgundy)]" href="/advanced-practice">
+          <p className="font-display text-2xl font-semibold">Advanced Punjab Criminal Practice</p>
+          <p lang="pa" className="mt-1">ਪੰਜਾਬ ਦੀ ਅਦਾਲਤੀ ਪ੍ਰੈਕਟਿਸ</p>
+          <p className="text-sm mt-2">Phases 20–30 · Court offices, vernacular, case files, drafting and cross-examination · Private practice preview</p>
+          <span className="block underline mt-2">Explore advanced workspaces</span>
+        </Link>
+      </section>
 
       {/* Section 3: Practical Question Launcher — "Where Does This File Go Next?" */}
       <PracticalQuestionLauncher />

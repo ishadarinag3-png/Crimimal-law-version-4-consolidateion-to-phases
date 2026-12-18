@@ -52,6 +52,14 @@ service cloud.firestore {
     // ---------------------------------------------------------
     // Entity Validation Blueprints (Anti-Update-Gap)
     // ---------------------------------------------------------
+    function isOptionalStringList(data, key, maxItems) {
+      return !(key in data) || (
+        data[key] is list &&
+        data[key].size() <= maxItems &&
+        (data[key].size() == 0 || data[key][0] is string)
+      );
+    }
+
     function isValidJudgment(data) {
       return data.keys().hasAll([
           'slug', 'caseTitle', 'citation', 'courtName', 'bench',
@@ -61,8 +69,12 @@ service cloud.firestore {
         data.keys().hasOnly([
           'slug', 'caseTitle', 'citation', 'courtName', 'bench',
           'decisionDate', 'statutes', 'headnote', 'headnotePa', 'headnoteHi',
-          'fullSummary', 'pdfUrl', 'officialSourceUrl', 'status',
-          'isSample', 'authorUid', 'createdAt', 'updatedAt'
+          'fullSummary', 'pdfUrl', 'officialSourceUrl',
+          'documentClass', 'caseNumbers', 'orderSeries',
+          'sourcePostingDate', 'academyPublicationDate', 'gazettePublicationDate',
+          'commencementDate', 'effectiveDate', 'contentHash', 'revisionNumber',
+          'affectedLessonSlugs', 'withdrawalReason',
+          'status', 'isSample', 'authorUid', 'createdAt', 'updatedAt'
         ]) &&
         data.slug is string && data.slug.size() >= 3 && data.slug.size() <= 140 && data.slug.matches('^[a-z0-9-]+$') &&
         data.caseTitle is string && data.caseTitle.size() >= 3 && data.caseTitle.size() <= 240 &&
@@ -77,6 +89,18 @@ service cloud.firestore {
         data.fullSummary is string && data.fullSummary.size() >= 10 && data.fullSummary.size() <= 16000 &&
         isOptionalString(data, 'pdfUrl', 600) &&
         isOptionalString(data, 'officialSourceUrl', 600) &&
+        (!('documentClass' in data) || data.documentClass in ['judgment', 'daily_order', 'circular', 'statutory_amendment', 'commencement_notification']) &&
+        isOptionalStringList(data, 'caseNumbers', 10) &&
+        isOptionalString(data, 'orderSeries', 80) &&
+        isOptionalString(data, 'sourcePostingDate', 32) &&
+        isOptionalString(data, 'academyPublicationDate', 32) &&
+        isOptionalString(data, 'gazettePublicationDate', 32) &&
+        isOptionalString(data, 'commencementDate', 32) &&
+        isOptionalString(data, 'effectiveDate', 32) &&
+        isOptionalString(data, 'contentHash', 128) &&
+        (!('revisionNumber' in data) || (data.revisionNumber is int && data.revisionNumber >= 1 && data.revisionNumber <= 1000)) &&
+        isOptionalStringList(data, 'affectedLessonSlugs', 10) &&
+        isOptionalString(data, 'withdrawalReason', 600) &&
         data.status in ['draft', 'published', 'archived'] &&
         data.isSample is bool &&
         data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
@@ -177,13 +201,25 @@ service cloud.firestore {
           'status', 'createdAt', 'updatedAt'
         ]) &&
         data.keys().hasOnly([
-          'targetType', 'targetId', 'issueSummary', 'authoritativeSourceUrl',
+          'targetType', 'targetId', 'reportKind', 'revisionObserved',
+          'issueSummary', 'suggestedChange', 'beforeText', 'afterText',
+          'affectedNoteOrLesson', 'authoritativeSourceUrl', 'reviewerNotes',
           'reporterUid', 'status', 'createdAt', 'updatedAt'
         ]) &&
-        data.targetType in ['judgment', 'lesson', 'roadmap', 'statute'] &&
+        data.targetType in ['judgment', 'lesson', 'roadmap', 'statute', 'precedent', 'source'] &&
         data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128 &&
+        (!('reportKind' in data) || data.reportKind in [
+          'factual_error', 'citation_mismatch', 'pinpoint_error',
+          'translation_issue', 'local_variation', 'withdrawal_request', 'outdated_statute'
+        ]) &&
+        isOptionalString(data, 'revisionObserved', 64) &&
         data.issueSummary is string && data.issueSummary.size() >= 10 && data.issueSummary.size() <= 2000 &&
+        isOptionalString(data, 'suggestedChange', 2000) &&
+        isOptionalString(data, 'beforeText', 2000) &&
+        isOptionalString(data, 'afterText', 2000) &&
+        isOptionalString(data, 'affectedNoteOrLesson', 400) &&
         isOptionalString(data, 'authoritativeSourceUrl', 600) &&
+        isOptionalString(data, 'reviewerNotes', 2000) &&
         data.reporterUid is string && data.reporterUid.size() >= 1 && data.reporterUid.size() <= 128 &&
         data.status in ['open', 'reviewed', 'resolved'] &&
         data.createdAt is timestamp &&
@@ -308,7 +344,12 @@ service cloud.firestore {
         data.actorUid is string && data.actorUid.size() >= 1 && data.actorUid.size() <= 128 &&
         data.actorEmail is string && data.actorEmail.size() >= 3 && data.actorEmail.size() <= 200 &&
         data.action in ['create', 'update', 'delete', 'publish', 'archive', 'revert', 'approve', 'reject', 'resolve', 'withdraw'] &&
-        data.entityType in ['judgment', 'course', 'lesson', 'roadmapStage', 'correction', 'contentRevision', 'adminGrant', 'localityFact'] &&
+        data.entityType in [
+          'judgment', 'course', 'lesson', 'roadmapStage', 'correction',
+          'contentRevision', 'adminGrant', 'localityFact',
+          'sourceRegistry', 'precedent', 'studyChangeNotice',
+          'courtAdapter', 'intakeItem', 'publicCourtStatus', 'readerAlertSubscription'
+        ] &&
         data.entityId is string && data.entityId.size() >= 1 && data.entityId.size() <= 128 && data.entityId.matches('^[a-zA-Z0-9_\\-]+$') &&
         data.summary is string && data.summary.size() >= 3 && data.summary.size() <= 500 &&
         isOptionalString(data, 'sourceUrl', 600) &&
@@ -325,7 +366,7 @@ service cloud.firestore {
           'authoritativeSourceUrl', 'reviewNotes', 'status', 'authorUid',
           'reviewerUid', 'createdAt', 'updatedAt'
         ]) &&
-        data.targetType in ['judgment', 'course', 'lesson', 'roadmapStage', 'statute'] &&
+        data.targetType in ['judgment', 'course', 'lesson', 'roadmapStage', 'statute', 'precedent', 'sourceRegistry'] &&
         data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128 && data.targetId.matches('^[a-zA-Z0-9_\\-]+$') &&
         data.versionLabel is string && data.versionLabel.size() >= 1 && data.versionLabel.size() <= 32 &&
         data.title is string && data.title.size() >= 3 && data.title.size() <= 220 &&
@@ -335,6 +376,300 @@ service cloud.firestore {
         data.status in ['draft', 'in_review', 'approved', 'rejected', 'superseded'] &&
         data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
         isOptionalString(data, 'reviewerUid', 128) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSourceRegistry(data, sourceId) {
+      return data.keys().hasAll([
+          'sourceId', 'issuer', 'jurisdiction', 'sourceClass', 'officialUrl',
+          'permissions', 'verificationDate', 'healthStatus', 'status',
+          'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'sourceId', 'issuer', 'jurisdiction', 'sourceClass', 'officialUrl',
+          'permissions', 'verificationDate', 'healthStatus', 'replacementHistory',
+          'notes', 'status', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.sourceId == sourceId &&
+        data.issuer is string && data.issuer.size() >= 2 && data.issuer.size() <= 200 &&
+        data.jurisdiction is string && data.jurisdiction.size() >= 2 && data.jurisdiction.size() <= 160 &&
+        data.sourceClass in ['primary_official', 'discovery_index'] &&
+        data.officialUrl is string && data.officialUrl.size() >= 8 && data.officialUrl.size() <= 600 &&
+        data.permissions is string && data.permissions.size() >= 2 && data.permissions.size() <= 400 &&
+        data.verificationDate is string && data.verificationDate.size() >= 4 && data.verificationDate.size() <= 32 &&
+        data.healthStatus in ['healthy', 'degraded', 'moved', 'offline', 'pending_verification'] &&
+        isOptionalString(data, 'replacementHistory', 1000) &&
+        isOptionalString(data, 'notes', 1000) &&
+        data.status in ['draft', 'active', 'superseded', 'withdrawn'] &&
+        data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPrecedentRecord(data, precedentId) {
+      return data.keys().hasAll([
+          'precedentId', 'slug', 'court', 'caseTypeNumberYear', 'title',
+          'decisionDate', 'coram', 'applicableLaw', 'facts', 'issues',
+          'petitionerArguments', 'respondentArguments', 'reasoning', 'ratio',
+          'disposition', 'pinpoints', 'subsequentTreatment', 'reviewedBindingStatus',
+          'punjabRelevance', 'unavailableFields', 'redactedOrConfidential',
+          'collectionTag', 'revisionLabel', 'reviewState', 'isSample',
+          'authorUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'precedentId', 'slug', 'court', 'caseTypeNumberYear', 'title',
+          'decisionDate', 'coram', 'neutralCitation', 'reportedCitation',
+          'applicableLaw', 'facts', 'issues', 'petitionerArguments',
+          'respondentArguments', 'reasoning', 'ratio', 'obiter', 'disposition',
+          'pinpoints', 'subsequentTreatment', 'reviewedBindingStatus',
+          'punjabRelevance', 'officialUrl', 'pdfUrl', 'unavailableFields',
+          'redactedOrConfidential', 'redactionNotice', 'collectionTag',
+          'revisionLabel', 'reviewState', 'withdrawalReason', 'isSample',
+          'authorUid', 'reviewerUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.precedentId == precedentId &&
+        data.slug is string && data.slug.size() >= 3 && data.slug.size() <= 140 && data.slug.matches('^[a-z0-9-]+$') &&
+        data.court is string && data.court.size() >= 3 && data.court.size() <= 180 &&
+        data.caseTypeNumberYear is string && data.caseTypeNumberYear.size() >= 3 && data.caseTypeNumberYear.size() <= 160 &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 260 &&
+        data.decisionDate is string && data.decisionDate.size() >= 4 && data.decisionDate.size() <= 32 &&
+        data.coram is string && data.coram.size() >= 2 && data.coram.size() <= 240 &&
+        isOptionalString(data, 'neutralCitation', 160) &&
+        isOptionalString(data, 'reportedCitation', 160) &&
+        data.applicableLaw is list && data.applicableLaw.size() >= 1 && data.applicableLaw.size() <= 15 && data.applicableLaw[0] is string &&
+        data.facts is string && data.facts.size() >= 10 && data.facts.size() <= 6000 &&
+        data.issues is string && data.issues.size() >= 10 && data.issues.size() <= 4000 &&
+        data.petitionerArguments is string && data.petitionerArguments.size() >= 5 && data.petitionerArguments.size() <= 4000 &&
+        data.respondentArguments is string && data.respondentArguments.size() >= 5 && data.respondentArguments.size() <= 4000 &&
+        data.reasoning is string && data.reasoning.size() >= 10 && data.reasoning.size() <= 8000 &&
+        data.ratio is string && data.ratio.size() >= 10 && data.ratio.size() <= 4000 &&
+        isOptionalString(data, 'obiter', 3000) &&
+        data.disposition is string && data.disposition.size() >= 3 && data.disposition.size() <= 1000 &&
+        data.pinpoints is list && data.pinpoints.size() >= 1 && data.pinpoints.size() <= 25 && data.pinpoints[0] is map &&
+        data.subsequentTreatment is string && data.subsequentTreatment.size() >= 3 && data.subsequentTreatment.size() <= 1200 &&
+        data.reviewedBindingStatus in [
+          'binding_reviewed', 'distinguished', 'doubted_pending_review',
+          'overruled_reviewed', 'persuasive_hc', 'sample_preview_unverified'
+        ] &&
+        data.punjabRelevance is string && data.punjabRelevance.size() >= 3 && data.punjabRelevance.size() <= 1200 &&
+        isOptionalString(data, 'officialUrl', 600) &&
+        isOptionalString(data, 'pdfUrl', 600) &&
+        data.unavailableFields is list && data.unavailableFields.size() <= 15 &&
+        data.redactedOrConfidential is bool &&
+        isOptionalString(data, 'redactionNotice', 600) &&
+        data.collectionTag in [
+          'supreme_court_landmark', 'constitution_bench', 'punjab_haryana_hc',
+          'recent_order', 'subject_collection'
+        ] &&
+        data.revisionLabel is string && data.revisionLabel.size() >= 1 && data.revisionLabel.size() <= 32 &&
+        data.reviewState in ['draft', 'in_review', 'approved', 'withdrawn'] &&
+        isOptionalString(data, 'withdrawalReason', 600) &&
+        data.isSample is bool &&
+        data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+        isOptionalString(data, 'reviewerUid', 128) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStudyChangeNotice(data, noticeId) {
+      return data.keys().hasAll([
+          'noticeId', 'targetType', 'targetId', 'targetTitle', 'changeType',
+          'revisionFrom', 'revisionTo', 'summary', 'affectedLessons',
+          'affectedTranslations', 'affectedDiagrams', 'editorialStatus',
+          'authorUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'noticeId', 'targetType', 'targetId', 'targetTitle', 'changeType',
+          'revisionFrom', 'revisionTo', 'summary', 'beforeText', 'afterText',
+          'affectedLessons', 'affectedTranslations', 'affectedDiagrams',
+          'editorialStatus', 'authorUid', 'reviewerUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.noticeId == noticeId &&
+        data.targetType in ['precedent', 'judgment', 'lesson', 'sourceRegistry', 'statute'] &&
+        data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128 &&
+        data.targetTitle is string && data.targetTitle.size() >= 3 && data.targetTitle.size() <= 260 &&
+        data.changeType in [
+          'pinpoint_repair', 'textual_correction', 'subsequent_treatment',
+          'source_replacement', 'withdrawal', 'local_variation'
+        ] &&
+        data.revisionFrom is string && data.revisionFrom.size() >= 1 && data.revisionFrom.size() <= 32 &&
+        data.revisionTo is string && data.revisionTo.size() >= 1 && data.revisionTo.size() <= 32 &&
+        data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 2000 &&
+        isOptionalString(data, 'beforeText', 3000) &&
+        isOptionalString(data, 'afterText', 3000) &&
+        data.affectedLessons is list && data.affectedLessons.size() <= 20 &&
+        data.affectedTranslations is list && data.affectedTranslations.size() <= 10 &&
+        data.affectedDiagrams is list && data.affectedDiagrams.size() <= 10 &&
+        data.editorialStatus in ['pending_review', 'approved', 'rejected'] &&
+        data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+        isOptionalString(data, 'reviewerUid', 128) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidResearchCard(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'precedentId', 'precedentTitle', 'proposition',
+          'passageLocator', 'sourceVersion', 'sourceRevisionStatus',
+          'accessDate', 'contentClassification', 'learnerComment',
+          'redactedOrConfidential', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'precedentId', 'precedentTitle', 'proposition',
+          'passageLocator', 'sourceVersion', 'sourceRevisionStatus',
+          'accessDate', 'officialSourceUrl', 'contentClassification',
+          'learnerComment', 'redactedOrConfidential', 'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId == userId &&
+        data.precedentId is string && data.precedentId.size() >= 1 && data.precedentId.size() <= 128 &&
+        data.precedentTitle is string && data.precedentTitle.size() >= 3 && data.precedentTitle.size() <= 260 &&
+        data.proposition is string && data.proposition.size() >= 3 && data.proposition.size() <= 1500 &&
+        data.passageLocator is string && data.passageLocator.size() >= 1 && data.passageLocator.size() <= 160 &&
+        data.sourceVersion is string && data.sourceVersion.size() >= 1 && data.sourceVersion.size() <= 64 &&
+        data.sourceRevisionStatus in ['active', 'corrected', 'superseded', 'withdrawn'] &&
+        data.accessDate is string && data.accessDate.size() >= 4 && data.accessDate.size() <= 32 &&
+        isOptionalString(data, 'officialSourceUrl', 600) &&
+        data.contentClassification in ['quotation', 'paraphrase', 'commentary', 'local_practice', 'fictional_illustration'] &&
+        data.learnerComment is string && data.learnerComment.size() <= 4000 &&
+        data.redactedOrConfidential is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCourtAdapter(data, adapterId) {
+      return data.keys().hasAll([
+          'adapterId', 'tabKey', 'courtCode', 'courtName', 'baseUrl', 'directSearchUrl',
+          'mode', 'enabled', 'allowAutomation', 'healthStatus', 'circuitState',
+          'consecutiveFailures', 'lookbackDays', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'adapterId', 'tabKey', 'courtCode', 'courtName', 'baseUrl', 'directSearchUrl',
+          'mode', 'enabled', 'allowAutomation', 'healthStatus', 'circuitState',
+          'consecutiveFailures', 'lookbackDays', 'lastAttemptAt', 'lastSuccessAt',
+          'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.adapterId == adapterId &&
+        data.tabKey in ['sci', 'phhc', 'sangrur', 'statutes'] &&
+        data.courtCode is string && data.courtCode.size() >= 2 && data.courtCode.size() <= 40 &&
+        data.courtName is string && data.courtName.size() >= 3 && data.courtName.size() <= 180 &&
+        data.baseUrl is string && data.baseUrl.size() >= 8 && data.baseUrl.size() <= 600 &&
+        data.directSearchUrl is string && data.directSearchUrl.size() >= 8 && data.directSearchUrl.size() <= 600 &&
+        data.mode in ['link_manual', 'official_feed', 'manual_manifest'] &&
+        data.enabled is bool &&
+        data.allowAutomation is bool &&
+        data.healthStatus in ['healthy', 'degraded', 'offline', 'circuit_open'] &&
+        data.circuitState in ['closed', 'half_open', 'open'] &&
+        data.consecutiveFailures is int && data.consecutiveFailures >= 0 && data.consecutiveFailures <= 1000 &&
+        data.lookbackDays is int && data.lookbackDays >= 1 && data.lookbackDays <= 30 &&
+        isOptionalString(data, 'lastAttemptAt', 64) &&
+        isOptionalString(data, 'lastSuccessAt', 64) &&
+        data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPublicCourtStatus(data, adapterId) {
+      return data.keys().hasAll([
+          'adapterId', 'tabKey', 'courtName', 'jurisdiction', 'portalUrl',
+          'directSearchUrl', 'directSearchLabel', 'mode', 'enabled', 'healthStatus',
+          'lastAttemptAt', 'lastSuccessAt', 'reviewedPublishedCount',
+          'pendingReviewCount', 'neverAssumeEmptyNotice', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'adapterId', 'tabKey', 'courtName', 'jurisdiction', 'portalUrl',
+          'directSearchUrl', 'directSearchLabel', 'mode', 'enabled', 'healthStatus',
+          'lastAttemptAt', 'lastSuccessAt', 'reviewedPublishedCount',
+          'pendingReviewCount', 'neverAssumeEmptyNotice', 'updatedAt'
+        ]) &&
+        data.adapterId == adapterId &&
+        data.tabKey in ['sci', 'phhc', 'sangrur', 'statutes'] &&
+        data.courtName is string && data.courtName.size() >= 3 && data.courtName.size() <= 180 &&
+        data.jurisdiction is string && data.jurisdiction.size() >= 3 && data.jurisdiction.size() <= 180 &&
+        data.portalUrl is string && data.portalUrl.size() >= 8 && data.portalUrl.size() <= 600 &&
+        data.directSearchUrl is string && data.directSearchUrl.size() >= 8 && data.directSearchUrl.size() <= 600 &&
+        data.directSearchLabel is string && data.directSearchLabel.size() >= 3 && data.directSearchLabel.size() <= 160 &&
+        data.mode in ['link_manual', 'official_feed', 'manual_manifest'] &&
+        data.enabled is bool &&
+        data.healthStatus in ['healthy', 'degraded', 'offline', 'circuit_open'] &&
+        data.lastAttemptAt is string && data.lastAttemptAt.size() <= 64 &&
+        data.lastSuccessAt is string && data.lastSuccessAt.size() <= 64 &&
+        data.reviewedPublishedCount is int && data.reviewedPublishedCount >= 0 && data.reviewedPublishedCount <= 100000 &&
+        data.pendingReviewCount is int && data.pendingReviewCount >= 0 && data.pendingReviewCount <= 100000 &&
+        data.neverAssumeEmptyNotice is string && data.neverAssumeEmptyNotice.size() >= 10 && data.neverAssumeEmptyNotice.size() <= 500 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidIntakeItem(data, intakeId) {
+      return data.keys().hasAll([
+          'intakeId', 'adapterId', 'tabKey', 'courtCode', 'courtName', 'documentClass',
+          'slug', 'caseTitle', 'citation', 'caseNumbers', 'bench', 'decisionDate',
+          'statutes', 'headnote', 'fullSummary', 'officialSourceUrl', 'contentHash',
+          'canonicalKey', 'revisionNumber', 'isSample', 'affectedLessonSlugs',
+          'intakeStatus', 'authorUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'intakeId', 'adapterId', 'tabKey', 'courtCode', 'courtName', 'documentClass',
+          'slug', 'caseTitle', 'citation', 'caseNumbers', 'orderSeries', 'bench', 'decisionDate',
+          'sourcePostingDate', 'academyPublicationDate', 'gazettePublicationDate',
+          'commencementDate', 'effectiveDate', 'statutes', 'headnote', 'headnotePa', 'headnoteHi',
+          'fullSummary', 'officialSourceUrl', 'pdfUrl', 'contentHash', 'canonicalKey',
+          'revisionNumber', 'isSample', 'affectedLessonSlugs', 'intakeStatus',
+          'supersededIntakeId', 'rejectionReason', 'withdrawalReason',
+          'authorUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.intakeId == intakeId &&
+        data.adapterId is string && data.adapterId.size() >= 2 && data.adapterId.size() <= 128 &&
+        data.tabKey in ['sci', 'phhc', 'sangrur', 'statutes'] &&
+        data.courtCode is string && data.courtCode.size() >= 2 && data.courtCode.size() <= 40 &&
+        data.courtName is string && data.courtName.size() >= 3 && data.courtName.size() <= 180 &&
+        data.documentClass in ['judgment', 'daily_order', 'circular', 'statutory_amendment', 'commencement_notification'] &&
+        data.slug is string && data.slug.size() >= 3 && data.slug.size() <= 140 && data.slug.matches('^[a-z0-9-]+$') &&
+        data.caseTitle is string && data.caseTitle.size() >= 3 && data.caseTitle.size() <= 240 &&
+        data.citation is string && data.citation.size() >= 3 && data.citation.size() <= 160 &&
+        data.caseNumbers is list && data.caseNumbers.size() <= 10 && (data.caseNumbers.size() == 0 || data.caseNumbers[0] is string) &&
+        isOptionalString(data, 'orderSeries', 80) &&
+        data.bench is string && data.bench.size() >= 2 && data.bench.size() <= 200 &&
+        data.decisionDate is string && data.decisionDate.size() >= 4 && data.decisionDate.size() <= 32 &&
+        isOptionalString(data, 'sourcePostingDate', 32) &&
+        isOptionalString(data, 'academyPublicationDate', 32) &&
+        isOptionalString(data, 'gazettePublicationDate', 32) &&
+        isOptionalString(data, 'commencementDate', 32) &&
+        isOptionalString(data, 'effectiveDate', 32) &&
+        data.statutes is list && data.statutes.size() >= 1 && data.statutes.size() <= 10 && data.statutes[0] is string &&
+        data.headnote is string && data.headnote.size() >= 10 && data.headnote.size() <= 4000 &&
+        isOptionalString(data, 'headnotePa', 4000) &&
+        isOptionalString(data, 'headnoteHi', 4000) &&
+        data.fullSummary is string && data.fullSummary.size() >= 10 && data.fullSummary.size() <= 16000 &&
+        data.officialSourceUrl is string && data.officialSourceUrl.size() >= 8 && data.officialSourceUrl.size() <= 600 &&
+        isOptionalString(data, 'pdfUrl', 600) &&
+        data.contentHash is string && data.contentHash.size() == 64 &&
+        data.canonicalKey is string && data.canonicalKey.size() >= 4 && data.canonicalKey.size() <= 240 &&
+        data.revisionNumber is int && data.revisionNumber >= 1 && data.revisionNumber <= 1000 &&
+        data.isSample is bool &&
+        data.affectedLessonSlugs is list && data.affectedLessonSlugs.size() <= 10 && (data.affectedLessonSlugs.size() == 0 || data.affectedLessonSlugs[0] is string) &&
+        data.intakeStatus in ['staged_pending_review', 'revision_queued', 'duplicate_skipped', 'approved_published', 'rejected', 'withdrawn'] &&
+        isOptionalString(data, 'supersededIntakeId', 128) &&
+        isOptionalString(data, 'rejectionReason', 600) &&
+        isOptionalString(data, 'withdrawalReason', 600) &&
+        data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidReaderAlertSubscription(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'optedIn', 'courtTabs', 'topics', 'includeStatutes', 'frequency', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'optedIn', 'courtTabs', 'topics', 'includeStatutes', 'frequency', 'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId == userId &&
+        data.optedIn is bool &&
+        data.courtTabs is list && data.courtTabs.size() <= 4 && (data.courtTabs.size() == 0 || data.courtTabs[0] is string) &&
+        data.topics is list && data.topics.size() <= 10 && (data.topics.size() == 0 || data.topics[0] is string) &&
+        data.includeStatutes is bool &&
+        data.frequency in ['daily_digest', 'immediate_owner_verified'] &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
     }
@@ -360,7 +695,11 @@ service cloud.firestore {
         incoming().diff(existing()).affectedKeys().hasOnly([
           'slug', 'caseTitle', 'citation', 'courtName', 'bench',
           'decisionDate', 'statutes', 'headnote', 'headnotePa', 'headnoteHi',
-          'fullSummary', 'pdfUrl', 'officialSourceUrl', 'status', 'isSample', 'updatedAt'
+          'fullSummary', 'pdfUrl', 'officialSourceUrl',
+          'documentClass', 'caseNumbers', 'orderSeries',
+          'sourcePostingDate', 'academyPublicationDate', 'gazettePublicationDate',
+          'commencementDate', 'effectiveDate', 'contentHash', 'revisionNumber',
+          'affectedLessonSlugs', 'withdrawalReason', 'status', 'isSample', 'updatedAt'
         ]);
       allow delete: if isValidId(judgmentId) && isAdmin();
     }
@@ -473,7 +812,7 @@ service cloud.firestore {
         incoming().reporterUid == existing().reporterUid &&
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewerNotes', 'updatedAt']);
       allow delete: if isValidId(correctionId) && isAdmin();
     }
 
@@ -563,6 +902,106 @@ service cloud.firestore {
           ]);
         allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(attemptId) && (isOwner(userId) || isAdmin());
       }
+
+      // Phase 07 Private Learner Research Reference Cards (Strictly Owner-Only)
+      match /researchCards/{cardId} {
+        allow get: if isValidId(userId) && isValidId(cardId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() && isValidId(userId) && isValidId(cardId) &&
+          isOwner(userId) &&
+          isValidResearchCard(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser() && isValidId(userId) && isValidId(cardId) &&
+          isOwner(userId) &&
+          isValidResearchCard(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().precedentId == existing().precedentId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'precedentTitle', 'proposition', 'passageLocator', 'sourceVersion',
+            'sourceRevisionStatus', 'accessDate', 'officialSourceUrl',
+            'contentClassification', 'learnerComment', 'redactedOrConfidential', 'updatedAt'
+          ]);
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(cardId) && isOwner(userId);
+      }
+    }
+
+    // Phase 07 Owner-Editable Official Source Registry (P07.01-P07.04)
+    match /sourceRegistry/{sourceId} {
+      allow get: if isValidId(sourceId) && (existing().status != 'draft' || isAdmin());
+      allow list: if existing().status != 'draft' || isAdmin();
+      allow create: if isSignedIn() && isValidId(sourceId) && isValidSourceRegistry(incoming(), sourceId) &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isSignedIn() && isValidId(sourceId) && isValidSourceRegistry(incoming(), sourceId) &&
+        isAdmin() &&
+        incoming().sourceId == existing().sourceId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'issuer', 'jurisdiction', 'sourceClass', 'officialUrl',
+          'permissions', 'verificationDate', 'healthStatus', 'replacementHistory',
+          'notes', 'status', 'updatedByUid', 'updatedAt'
+        ]);
+      allow delete: if isValidId(sourceId) && isAdmin();
+    }
+
+    // Phase 07 Versioned Precedent Library (P07.05-P07.12)
+    match /precedents/{precedentId} {
+      allow get: if isValidId(precedentId) && (existing().reviewState in ['approved', 'withdrawn'] || isAdmin());
+      allow list: if existing().reviewState in ['approved', 'withdrawn'] || isAdmin();
+      allow create: if isSignedIn() && isValidId(precedentId) && isValidPrecedentRecord(incoming(), precedentId) &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isSignedIn() && isValidId(precedentId) && isValidPrecedentRecord(incoming(), precedentId) &&
+        isAdmin() &&
+        incoming().precedentId == existing().precedentId &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        (!('reviewerUid' in incoming()) || incoming().reviewerUid == request.auth.uid) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'court', 'caseTypeNumberYear', 'title', 'decisionDate', 'coram',
+          'neutralCitation', 'reportedCitation', 'applicableLaw', 'facts', 'issues',
+          'petitionerArguments', 'respondentArguments', 'reasoning', 'ratio', 'obiter',
+          'disposition', 'pinpoints', 'subsequentTreatment', 'reviewedBindingStatus',
+          'punjabRelevance', 'officialUrl', 'pdfUrl', 'unavailableFields',
+          'redactedOrConfidential', 'redactionNotice', 'collectionTag', 'revisionLabel',
+          'reviewState', 'withdrawalReason', 'isSample', 'reviewerUid', 'updatedAt'
+        ]);
+      allow delete: if isValidId(precedentId) && isAdmin();
+    }
+
+    // Phase 07 Editorially Approved Study Change Notices (P07.16-P07.17)
+    match /studyChangeNotices/{noticeId} {
+      allow get: if isValidId(noticeId) && (existing().editorialStatus == 'approved' || isAdmin());
+      allow list: if existing().editorialStatus == 'approved' || isAdmin();
+      allow create: if isSignedIn() && isValidId(noticeId) && isValidStudyChangeNotice(incoming(), noticeId) &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isSignedIn() && isValidId(noticeId) && isValidStudyChangeNotice(incoming(), noticeId) &&
+        isAdmin() &&
+        incoming().noticeId == existing().noticeId &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        (!('reviewerUid' in incoming()) || incoming().reviewerUid == request.auth.uid) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'targetType', 'targetId', 'targetTitle', 'changeType',
+          'revisionFrom', 'revisionTo', 'summary', 'beforeText', 'afterText',
+          'affectedLessons', 'affectedTranslations', 'affectedDiagrams',
+          'editorialStatus', 'reviewerUid', 'updatedAt'
+        ]);
+      allow delete: if isValidId(noticeId) && isAdmin();
     }
 
     // Sole-Owner Admin Registry (Exclusive Delegation by Bootstrapped Sole Owner Only)
@@ -615,6 +1054,98 @@ service cloud.firestore {
           'reviewNotes', 'status', 'reviewerUid', 'updatedAt'
         ]);
       allow delete: if isValidId(revisionId) && isBootstrappedOwner() && existing().status == 'draft';
+    }
+
+    // Phase 08 Official Court Connectors (Admin-Only Internal Configuration)
+    match /courtAdapters/{adapterId} {
+      allow get: if isValidId(adapterId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && isValidId(adapterId) && isValidCourtAdapter(incoming(), adapterId) &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isSignedIn() && isValidId(adapterId) && isValidCourtAdapter(incoming(), adapterId) &&
+        isAdmin() &&
+        incoming().adapterId == existing().adapterId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'tabKey', 'courtCode', 'courtName', 'baseUrl', 'directSearchUrl',
+          'mode', 'enabled', 'allowAutomation', 'healthStatus', 'circuitState',
+          'consecutiveFailures', 'lookbackDays', 'lastAttemptAt', 'lastSuccessAt',
+          'updatedByUid', 'updatedAt'
+        ]);
+      allow delete: if isValidId(adapterId) && isAdmin();
+    }
+
+    // Phase 08 Public Court Connector Status Desk (Public Read-Only; Admin Write)
+    match /publicCourtStatuses/{adapterId} {
+      allow get: if isValidId(adapterId);
+      allow list: if true;
+      allow create: if isSignedIn() && isValidId(adapterId) && isValidPublicCourtStatus(incoming(), adapterId) &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isSignedIn() && isValidId(adapterId) && isValidPublicCourtStatus(incoming(), adapterId) &&
+        isAdmin() &&
+        incoming().adapterId == existing().adapterId &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'tabKey', 'courtName', 'jurisdiction', 'portalUrl', 'directSearchUrl',
+          'directSearchLabel', 'mode', 'enabled', 'healthStatus', 'lastAttemptAt',
+          'lastSuccessAt', 'reviewedPublishedCount', 'pendingReviewCount',
+          'neverAssumeEmptyNotice', 'updatedAt'
+        ]);
+      allow delete: if isValidId(adapterId) && isAdmin();
+    }
+
+    // Phase 08 Staged Intake Items (Strictly Admin-Only Prior to Owner Publish)
+    match /intakeItems/{intakeId} {
+      allow get: if isValidId(intakeId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && isValidId(intakeId) && isValidIntakeItem(incoming(), intakeId) &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isSignedIn() && isValidId(intakeId) && isValidIntakeItem(incoming(), intakeId) &&
+        isAdmin() &&
+        incoming().intakeId == existing().intakeId &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'adapterId', 'tabKey', 'courtCode', 'courtName', 'documentClass',
+          'slug', 'caseTitle', 'citation', 'caseNumbers', 'orderSeries', 'bench', 'decisionDate',
+          'sourcePostingDate', 'academyPublicationDate', 'gazettePublicationDate',
+          'commencementDate', 'effectiveDate', 'statutes', 'headnote', 'headnotePa', 'headnoteHi',
+          'fullSummary', 'officialSourceUrl', 'pdfUrl', 'contentHash', 'canonicalKey',
+          'revisionNumber', 'isSample', 'affectedLessonSlugs', 'intakeStatus',
+          'supersededIntakeId', 'rejectionReason', 'withdrawalReason', 'updatedAt'
+        ]);
+      allow delete: if isValidId(intakeId) && isAdmin();
+    }
+
+    // Phase 08 Opt-In Reader Alerts (Strictly Owner-Only & Explicit Consent)
+    match /readerAlertSubscriptions/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isVerifiedUser() && isValidId(userId) &&
+        isOwner(userId) &&
+        isValidReaderAlertSubscription(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(userId) &&
+        isOwner(userId) &&
+        isValidReaderAlertSubscription(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'optedIn', 'courtTabs', 'topics', 'includeStatutes', 'frequency', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(userId) && (isOwner(userId) || isAdmin());
     }
   }
 }

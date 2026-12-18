@@ -22,6 +22,7 @@ const SECONDARY_DESTINATIONS: Array<{
   label: string;
   status: 'available' | 'pending';
 }> = [
+  { href: '/advanced-practice', label: 'Advanced Punjab Practice · Phases 20–30', status: 'available' },
   { href: '/practice-lab', label: 'Punjab Practice Lab (Tracker, Drafting & Courtroom)', status: 'available' },
   { href: '/evidence-workbench', label: 'Evidence Workbench (BSA 2023 & IEA 1872)', status: 'available' },
   { href: '/law-comparison', label: 'IPC/BNS · CrPC/BNSS · IEA/BSA Comparison', status: 'available' as const },
@@ -29,6 +30,7 @@ const SECONDARY_DESTINATIONS: Array<{
   { href: '/courses', label: 'Criminal Practice Modules (00–10)', status: 'available' as const },
   { href: '/#roadmap', label: 'Criminal Case Roadmap (00–17)', status: 'available' as const },
   { href: '/daily-judgments', label: 'Daily Judgments & Official Court Portals', status: 'available' as const },
+  { href: '/precedents', label: 'Precedent Library, Citation Inspector & Sources', status: 'available' as const },
   { href: '/judgments', label: 'Judgments Digest Archive', status: 'available' as const },
   { href: '/#glossary', label: 'Multilingual Legal Terminology Glossary', status: 'available' as const },
   { href: '/settings', label: 'Display Modes, Language & Motion Settings', status: 'available' as const },

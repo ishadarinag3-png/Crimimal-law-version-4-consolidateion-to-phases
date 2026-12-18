@@ -12,6 +12,7 @@ import {
   type PracticalLesson,
 } from '@/lib/legal-data';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { ReportErrorPanel } from '@/components/phase07/ReportErrorPanel';
 
 export function LessonDetailClient({
   course,
@@ -178,7 +179,7 @@ export function LessonDetailClient({
           <p className="text-lg text-[var(--accent-burgundy)] mt-1.5">{lesson.titlePa}</p>
         )}
         <p className="text-sm sm:text-base text-[var(--ink-secondary)] mt-3">
-          {language === 'pa' ? lesson.summaryPa : lesson.summary}
+          {language === 'pa' ? lesson.summaryPa : language === 'hi' ? 'English summary · '+lesson.summary : lesson.summary}
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -391,6 +392,17 @@ export function LessonDetailClient({
             </span>
           )}
         </div>
+      </section>
+
+      {/* Report an Error or Punjab Local Variation (P07.14-P07.15) */}
+      <section className="pt-4 border-t border-[var(--border-hairline)]">
+        <ReportErrorPanel
+          targetType="lesson"
+          targetId={lesson.id}
+          targetTitle={lesson.title}
+          currentRevision="v2.0"
+          defaultAffectedLabel={`Module ${moduleCode} · ${lesson.slug}`}
+        />
       </section>
     </article>
   );

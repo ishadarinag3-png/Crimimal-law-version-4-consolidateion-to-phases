@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { CheckSquare, ExternalLink, Scale, SearchCheck, Square } from 'lucide-react';
 import {
   inspectIndianCitationFormat,
@@ -60,6 +61,7 @@ export function PrecedentInspectorPanel() {
         <span className="text-xs font-mono-legal text-[var(--ink-muted)] shrink-0">
           Checklist: {completedCount}/{PRECEDENT_INSPECTION_CHECKLIST.length} checked
         </span>
+        <Link className="text-sm underline text-[var(--link-color)]" href="/precedents">Precedent Library &amp; Source Registry</Link>
       </div>
 
       {/* Neutral Citation Structural Parser */}

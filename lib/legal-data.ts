@@ -69,6 +69,13 @@ export interface RoadmapStageItem {
   practicalTip: string;
 }
 
+export type JudgmentDocumentClass =
+  | 'judgment'
+  | 'daily_order'
+  | 'circular'
+  | 'statutory_amendment'
+  | 'commencement_notification';
+
 export interface JudgmentRecord {
   id: string;
   slug: string;
@@ -86,6 +93,18 @@ export interface JudgmentRecord {
   officialSourceUrl: string;
   status: 'draft' | 'published' | 'archived';
   isSample: boolean;
+  documentClass?: JudgmentDocumentClass;
+  caseNumbers?: string[];
+  orderSeries?: string;
+  sourcePostingDate?: string;
+  academyPublicationDate?: string;
+  gazettePublicationDate?: string;
+  commencementDate?: string;
+  effectiveDate?: string;
+  contentHash?: string;
+  revisionNumber?: number;
+  affectedLessonSlugs?: string[];
+  withdrawalReason?: string;
 }
 
 export interface StatuteTransitionRow {

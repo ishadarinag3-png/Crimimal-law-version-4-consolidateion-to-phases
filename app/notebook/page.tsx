@@ -12,11 +12,32 @@ import {
   deleteDoc,
   doc,
   serverTimestamp,
+  updateDoc,
 } from 'firebase/firestore';
-import { Trash2, Plus, BookOpen, CheckCircle2 } from 'lucide-react';
+import {
+  Trash2,
+  Plus,
+  BookOpen,
+  CheckCircle2,
+  Download,
+  AlertTriangle,
+  ExternalLink,
+  Scale,
+} from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '@/lib/firebase';
 import { useAcademy } from '@/components/AcademyProvider';
 import { ACADEMY_COURSES } from '@/lib/legal-data';
+import {
+  CONTENT_CLASSIFICATION_LABELS,
+  SAMPLE_PRECEDENT_RECORDS,
+  SAMPLE_STUDY_CHANGE_NOTICES,
+  exportResearchCardsRestricted,
+  filterApprovedStudyNotices,
+  propagateCorrectionOrWithdrawal,
+  type PrecedentRecord,
+  type PrivateResearchCard,
+  type StudyChangeNotice,
+} from '@/lib/phase07/precedent-data';
 
 interface NoteItem {
   id: string;
@@ -29,8 +50,20 @@ interface NoteItem {
 export default function NotebookPage() {
   const { user, authReady, signIn, progressMap } = useAcademy();
   const [notes, setNotes] = useState<NoteItem[]>([]);
+  const [researchCards, setResearchCards] = useState<PrivateResearchCard[]>([]);
+  const [precedents, setPrecedents] = useState<PrecedentRecord[]>(SAMPLE_PRECEDENT_RECORDS);
+  const [notices, setNotices] = useState<StudyChangeNotice[]>(() =>
+    filterApprovedStudyNotices(SAMPLE_STUDY_CHANGE_NOTICES)
+  );
   const [loadedUid, setLoadedUid] = useState<string | null>(null);
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
+
+  // Research card comment editing & export preview
+  const [editingCardId, setEditingCardId] = useState<string | null>(null);
+  const [editingComment, setEditingComment] = useState('');
+  const [exportFormat, setExportFormat] = useState<'markdown' | 'text'>('markdown');
+  const [exportPreview, setExportPreview] = useState<string | null>(null);
+  const [exportSummary, setExportSummary] = useState<string | null>(null);
 
   // New note form
   const [title, setTitle] = useState('');
@@ -68,26 +101,142 @@ export default function NotebookPage() {
     return list;
   }, []);
 
+  const fetchResearchCardsList = useCallback(async (targetUid: string): Promise<PrivateResearchCard[]> => {
+    const q = query(
+      collection(db, 'users', targetUid, 'researchCards'),
+      where('ownerId', '==', targetUid),
+      limit(50)
+    );
+    const snap = await getDocs(q);
+    const cards: PrivateResearchCard[] = [];
+    snap.forEach((docSnap) => {
+      const d = docSnap.data();
+      cards.push({
+        id: docSnap.id,
+        ownerId: String(d.ownerId || targetUid),
+        precedentId: String(d.precedentId || ''),
+        precedentTitle: String(d.precedentTitle || ''),
+        proposition: String(d.proposition || ''),
+        passageLocator: String(d.passageLocator || ''),
+        sourceVersion: String(d.sourceVersion || 'v1.0'),
+        sourceRevisionStatus:
+          d.sourceRevisionStatus === 'corrected' ||
+          d.sourceRevisionStatus === 'superseded' ||
+          d.sourceRevisionStatus === 'withdrawn'
+            ? d.sourceRevisionStatus
+            : 'active',
+        accessDate: String(d.accessDate || ''),
+        officialSourceUrl: d.officialSourceUrl ? String(d.officialSourceUrl) : undefined,
+        contentClassification:
+          d.contentClassification === 'quotation' ||
+          d.contentClassification === 'paraphrase' ||
+          d.contentClassification === 'commentary' ||
+          d.contentClassification === 'local_practice'
+            ? d.contentClassification
+            : 'fictional_illustration',
+        learnerComment: String(d.learnerComment || ''),
+        redactedOrConfidential: Boolean(d.redactedOrConfidential),
+      });
+    });
+    return cards;
+  }, []);
+
   const loadNotes = useCallback(async () => {
     if (!uid) return;
     try {
-      const list = await fetchNotesList(uid);
+      const [list, cards] = await Promise.all([
+        fetchNotesList(uid),
+        fetchResearchCardsList(uid),
+      ]);
       setNotes(list);
+      setResearchCards(cards);
       setLoadedUid(uid);
     } catch (error) {
       handleFirestoreError(error, OperationType.LIST, `users/${uid}/notes`);
     }
-  }, [uid, fetchNotesList]);
+  }, [uid, fetchNotesList, fetchResearchCardsList]);
 
   useEffect(() => {
     if (!authReady || !uid) return;
     let cancelled = false;
-    fetchNotesList(uid)
-      .then((list) => {
-        if (!cancelled) {
-          setNotes(list);
-          setLoadedUid(uid);
+    Promise.all([
+      fetchNotesList(uid),
+      fetchResearchCardsList(uid),
+      getDocs(
+        query(
+          collection(db, 'precedents'),
+          where('reviewState', 'in', ['approved', 'withdrawn']),
+          limit(40)
+        )
+      ).catch(() => null),
+      getDocs(
+        query(
+          collection(db, 'studyChangeNotices'),
+          where('editorialStatus', '==', 'approved'),
+          limit(30)
+        )
+      ).catch(() => null),
+    ])
+      .then(([list, cards, precSnap, noticeSnap]) => {
+        if (cancelled) return;
+        setNotes(list);
+        setResearchCards(cards);
+
+        if (precSnap && !precSnap.empty) {
+          const merged = new Map<string, PrecedentRecord>(
+            SAMPLE_PRECEDENT_RECORDS.map((p) => [p.precedentId, p])
+          );
+          precSnap.forEach((docSnap) => {
+            const d = docSnap.data();
+            merged.set(docSnap.id, {
+              ...(SAMPLE_PRECEDENT_RECORDS[0]),
+              precedentId: String(d.precedentId || docSnap.id),
+              slug: String(d.slug || docSnap.id),
+              title: String(d.title || ''),
+              revisionLabel: String(d.revisionLabel || 'v1.0'),
+              reviewState:
+                d.reviewState === 'withdrawn' || d.reviewState === 'draft' || d.reviewState === 'in_review'
+                  ? d.reviewState
+                  : 'approved',
+              withdrawalReason: d.withdrawalReason ? String(d.withdrawalReason) : undefined,
+              redactedOrConfidential: Boolean(d.redactedOrConfidential),
+            });
+          });
+          setPrecedents(Array.from(merged.values()));
         }
+
+        if (noticeSnap && !noticeSnap.empty) {
+          const mergedNotices = new Map<string, StudyChangeNotice>(
+            filterApprovedStudyNotices(SAMPLE_STUDY_CHANGE_NOTICES).map((n) => [n.noticeId, n])
+          );
+          noticeSnap.forEach((docSnap) => {
+            const d = docSnap.data();
+            if (d.editorialStatus === 'approved') {
+              mergedNotices.set(docSnap.id, {
+                noticeId: String(d.noticeId || docSnap.id),
+                targetType: 'precedent',
+                targetId: String(d.targetId || ''),
+                targetTitle: String(d.targetTitle || ''),
+                changeType:
+                  d.changeType === 'withdrawal' ||
+                  d.changeType === 'textual_correction' ||
+                  d.changeType === 'local_variation'
+                    ? d.changeType
+                    : 'pinpoint_repair',
+                revisionFrom: String(d.revisionFrom || 'v1.0'),
+                revisionTo: String(d.revisionTo || 'v1.1'),
+                summary: String(d.summary || ''),
+                affectedLessons: Array.isArray(d.affectedLessons) ? d.affectedLessons.map(String) : [],
+                affectedTranslations: Array.isArray(d.affectedTranslations) ? d.affectedTranslations.map(String) : [],
+                affectedDiagrams: Array.isArray(d.affectedDiagrams) ? d.affectedDiagrams.map(String) : [],
+                editorialStatus: 'approved',
+              });
+            }
+          });
+          setNotices(Array.from(mergedNotices.values()));
+        }
+
+        setLoadedUid(uid);
       })
       .catch((error) => {
         if (!cancelled) {
@@ -98,7 +247,7 @@ export default function NotebookPage() {
     return () => {
       cancelled = true;
     };
-  }, [authReady, uid, fetchNotesList]);
+  }, [authReady, uid, fetchNotesList, fetchResearchCardsList]);
 
   const handleCreateNote = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -141,6 +290,41 @@ export default function NotebookPage() {
     } catch (error) {
       handleFirestoreError(error, OperationType.DELETE, `users/${uid}/notes/${noteId}`);
     }
+  };
+
+  const handleUpdateCardComment = async (card: PrivateResearchCard) => {
+    if (!uid) return;
+    try {
+      await updateDoc(doc(db, 'users', uid, 'researchCards', card.id), {
+        learnerComment: editingComment.trim().slice(0, 4000),
+        updatedAt: serverTimestamp(),
+      });
+      setResearchCards((prev) =>
+        prev.map((c) => (c.id === card.id ? { ...c, learnerComment: editingComment.trim() } : c))
+      );
+      setEditingCardId(null);
+      setEditingComment('');
+    } catch (error) {
+      handleFirestoreError(error, OperationType.UPDATE, `users/${uid}/researchCards/${card.id}`);
+    }
+  };
+
+  const handleDeleteCard = async (cardId: string) => {
+    if (!uid) return;
+    try {
+      await deleteDoc(doc(db, 'users', uid, 'researchCards', cardId));
+      setResearchCards((prev) => prev.filter((c) => c.id !== cardId));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, `users/${uid}/researchCards/${cardId}`);
+    }
+  };
+
+  const handleExportResearchCards = () => {
+    const result = exportResearchCardsRestricted(researchCards, precedents, notices, exportFormat);
+    setExportPreview(result.exportedText);
+    setExportSummary(
+      `Included ${result.includedCount} active card(s) · Blocked withdrawn: ${result.blockedWithdrawnIds.length} · Redacted suppressed: ${result.redactedCardIds.length}.`
+    );
   };
 
   if (!authReady) {
@@ -241,6 +425,201 @@ export default function NotebookPage() {
             );
           })}
         </div>
+      </section>
+
+      {/* Phase 07 Private Research Reference Cards & Restricted Citation Export (P07.13, P07.16-17, A07.01) */}
+      <section className="py-8 border-b border-[var(--border-hairline)] space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-burgundy)] mb-1">
+              Phase 07 · Pinpoint Citation Cards &amp; Propagation Alerts
+            </p>
+            <h2 className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
+              Private Research Reference Cards ({researchCards.length})
+            </h2>
+            <p className="text-xs text-[var(--ink-secondary)] mt-1">
+              Judicial holdings are strictly separated from your personal study comments. Withdrawn or confidential sources are automatically flagged and blocked from raw export.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              aria-label="Citation export format"
+              value={exportFormat}
+              onChange={(e) => setExportFormat(e.target.value as 'markdown' | 'text')}
+              className="px-3 py-2 text-xs border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] min-h-[40px]"
+            >
+              <option value="markdown">Markdown (.md)</option>
+              <option value="text">Plain Text (.txt)</option>
+            </select>
+            <button
+              type="button"
+              onClick={handleExportResearchCards}
+              disabled={researchCards.length === 0}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[var(--accent-navy)] text-white disabled:opacity-50 min-h-[40px]"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Export Restricted Citations</span>
+            </button>
+            <Link
+              href="/precedents"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] min-h-[40px]"
+            >
+              <Scale className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Browse Precedent Library</span>
+            </Link>
+          </div>
+        </div>
+
+        {exportPreview && (
+          <div className="p-4 border border-[var(--accent-navy)] bg-[var(--bg-surface)] space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-[var(--accent-navy)]">{exportSummary}</span>
+              <button
+                type="button"
+                onClick={() => setExportPreview(null)}
+                className="text-[var(--ink-muted)] hover:text-[var(--ink-primary)] underline"
+              >
+                Close Export Preview
+              </button>
+            </div>
+            <pre className="p-3 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs whitespace-pre-wrap font-mono-legal max-h-72 overflow-y-auto">
+              {exportPreview}
+            </pre>
+          </div>
+        )}
+
+        {researchCards.length === 0 ? (
+          <div className="p-6 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-sm text-[var(--ink-muted)]">
+            No pinpoint research cards saved yet. Open the{' '}
+            <Link href="/precedents" className="text-[var(--link-color)] underline">
+              Precedent Library &amp; Citation Inspector
+            </Link>{' '}
+            to save structured propositions with passage locators and access dates.
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {propagateCorrectionOrWithdrawal(researchCards, precedents, notices).map((state) => {
+              const { card } = state;
+              const isWithdrawn = state.effectiveStatus === 'withdrawn';
+              const isCorrected = state.effectiveStatus === 'corrected';
+              return (
+                <article
+                  key={card.id}
+                  className="p-5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] space-y-3"
+                >
+                  <div className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-2">
+                    <div className="space-y-1">
+                      <p className="text-[11px] font-mono-legal text-[var(--accent-burgundy)]">
+                        {CONTENT_CLASSIFICATION_LABELS[card.contentClassification]} · Locator: {card.passageLocator} · Version {card.sourceVersion} · Accessed {card.accessDate}
+                      </p>
+                      <h3 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
+                        {card.precedentTitle}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      aria-label={`Delete research card ${card.precedentTitle}`}
+                      onClick={() => void handleDeleteCard(card.id)}
+                      className="p-1.5 text-[var(--ink-muted)] hover:text-[var(--accent-burgundy)]"
+                    >
+                      <Trash2 className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  {(isWithdrawn || isCorrected || card.redactedOrConfidential) && (
+                    <div
+                      className={`p-3 border text-xs flex items-start gap-2 ${
+                        isWithdrawn
+                          ? 'border-[var(--accent-burgundy)] bg-[var(--accent-burgundy)]/10 text-[var(--accent-burgundy)]'
+                          : 'border-[var(--accent-navy)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>
+                        <strong>
+                          {isWithdrawn
+                            ? 'WITHDRAWN SOURCE ALERT:'
+                            : card.redactedOrConfidential
+                              ? 'RESTRICTED / REDACTED SOURCE:'
+                              : 'STUDY CORRECTION NOTICE:'}
+                        </strong>{' '}
+                        {state.statusNote}
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="p-3.5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-sm">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)] mb-1">
+                      Judicial Proposition (Verified Source Text)
+                    </p>
+                    <p className="text-[var(--ink-primary)]">{card.proposition}</p>
+                  </div>
+
+                  <div className="p-3.5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/60 text-xs space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                        Learner Comment (Strictly Separate from Court Holding)
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingCardId(card.id);
+                          setEditingComment(card.learnerComment);
+                        }}
+                        className="text-[var(--link-color)] hover:underline"
+                      >
+                        Edit Comment
+                      </button>
+                    </div>
+                    {editingCardId === card.id ? (
+                      <div className="space-y-2">
+                        <textarea
+                          rows={2}
+                          maxLength={4000}
+                          value={editingComment}
+                          onChange={(e) => setEditingComment(e.target.value)}
+                          className="w-full px-3 py-2 text-xs border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)]"
+                        />
+                        <div className="flex gap-2">
+                          <button
+                            type="button"
+                            onClick={() => void handleUpdateCardComment(card)}
+                            className="px-3 py-1.5 text-xs font-semibold bg-[var(--accent-navy)] text-white"
+                          >
+                            Save Comment
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setEditingCardId(null)}
+                            className="px-3 py-1.5 text-xs border border-[var(--border-hairline)] text-[var(--ink-secondary)]"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="text-[var(--ink-secondary)]">
+                        {card.learnerComment || 'No personal study note added yet.'}
+                      </p>
+                    )}
+                  </div>
+
+                  {card.officialSourceUrl && (
+                    <a
+                      href={card.officialSourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--link-color)] hover:underline"
+                    >
+                      <span>Verify Official Source URL</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       {/* Private Notes & Bookmarks */}

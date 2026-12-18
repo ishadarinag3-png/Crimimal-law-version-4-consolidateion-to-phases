@@ -54,7 +54,7 @@ function resolveActor(actor: User | AuditActor): AuditActor {
 }
 
 export function addAuditEventToBatch(
-  batch: WriteBatch,
+  batch: { set(ref: import('firebase/firestore').DocumentReference, data: Record<string,unknown>): unknown },
   actor: User | AuditActor,
   params: AuditEventInput
 ): string {

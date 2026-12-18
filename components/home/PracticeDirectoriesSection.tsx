@@ -53,7 +53,7 @@ export function PracticeDirectoriesSection() {
                 Frequently Used Practice Directories
               </h2>
               <p className="text-sm text-[var(--ink-secondary)] mt-2">
-                Existing approved modules open directly; directories scheduled for Phase 03–06 link to transparent scope previews without creating duplicate records.
+                All 14 core directories link directly to active curriculum chapters, Punjab practice workspaces, or transparent scope previews without creating duplicate records.
               </p>
             </div>
 
