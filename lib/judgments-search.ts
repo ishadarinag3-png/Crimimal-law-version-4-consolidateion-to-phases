@@ -1,8 +1,16 @@
-import type { JudgmentRecord } from '@/lib/legal-data';
+import type { JudgmentDocumentClass, JudgmentRecord } from '@/lib/legal-data';
+import type { CourtDeskTabKey } from '@/lib/phase08/daily-judgments-adapters';
 
 export type JudgmentVerificationFilter = 'all' | 'verified' | 'sample';
 
-export type JudgmentSortOption = 'date-desc' | 'date-asc' | 'title-asc' | 'relevance';
+export type JudgmentDocumentClassFilter = 'all' | JudgmentDocumentClass;
+
+export type JudgmentSortOption =
+  | 'date-desc'
+  | 'publication-desc'
+  | 'date-asc'
+  | 'title-asc'
+  | 'relevance';
 
 export type JudgmentDatePresetId =
   | 'all'
@@ -15,6 +23,7 @@ export type JudgmentDatePresetId =
 export type JudgmentMatchField =
   | 'Case Title'
   | 'Citation'
+  | 'Case Number'
   | 'Court'
   | 'Bench / Coram'
   | 'Statutes'
@@ -27,11 +36,14 @@ export interface JudgmentSearchFilter {
   query: string;
   titleQuery: string;
   citationQuery: string;
+  caseNumberQuery: string;
   benchQuery: string;
   statuteQuery: string;
   headnoteQuery: string;
+  courtTab: CourtDeskTabKey;
   courtFilter: string;
   statuteFilter: string;
+  docClassFilter: JudgmentDocumentClassFilter;
   verificationFilter: JudgmentVerificationFilter;
   dateFrom: string;
   dateTo: string;
@@ -64,11 +76,14 @@ export const DEFAULT_JUDGMENT_FILTER: JudgmentSearchFilter = {
   query: '',
   titleQuery: '',
   citationQuery: '',
+  caseNumberQuery: '',
   benchQuery: '',
   statuteQuery: '',
   headnoteQuery: '',
+  courtTab: 'all',
   courtFilter: 'All Courts',
   statuteFilter: 'All',
+  docClassFilter: 'all',
   verificationFilter: 'all',
   dateFrom: '',
   dateTo: '',
@@ -226,6 +241,7 @@ export function filterAndSortJudgments(
   const globalTokens = tokenizeSearchTerms(filter.query);
   const titleTokens = tokenizeSearchTerms(filter.titleQuery);
   const citationTokens = tokenizeSearchTerms(filter.citationQuery);
+  const caseNumberTokens = tokenizeSearchTerms(filter.caseNumberQuery);
   const benchTokens = tokenizeSearchTerms(filter.benchQuery);
   const statuteTokens = tokenizeSearchTerms(filter.statuteQuery);
   const headnoteTokens = tokenizeSearchTerms(filter.headnoteQuery);
@@ -237,7 +253,49 @@ export function filterAndSortJudgments(
   const results: FilteredJudgmentResult[] = [];
 
   for (const j of judgments) {
-    // 1. Court filter
+    // 1. Court desk tab filter (Phase 08)
+    if (filter.courtTab !== 'all') {
+      const courtLower = j.courtName.toLowerCase();
+      const docClass = j.documentClass || 'judgment';
+      if (filter.courtTab === 'sci' && !courtLower.includes('supreme court')) {
+        continue;
+      }
+      if (
+        filter.courtTab === 'phhc' &&
+        !courtLower.includes('punjab and haryana') &&
+        !courtLower.includes('p&h')
+      ) {
+        continue;
+      }
+      if (
+        filter.courtTab === 'sangrur' &&
+        !courtLower.includes('sangrur') &&
+        !courtLower.includes('sunam')
+      ) {
+        continue;
+      }
+      if (
+        filter.courtTab === 'statutes' &&
+        docClass !== 'statutory_amendment' &&
+        docClass !== 'commencement_notification' &&
+        docClass !== 'circular' &&
+        !courtLower.includes('india code') &&
+        !courtLower.includes('egazette') &&
+        !courtLower.includes('ministry of home')
+      ) {
+        continue;
+      }
+    }
+
+    // 2. Document class filter (Phase 08)
+    if (filter.docClassFilter !== 'all') {
+      const effectiveClass = j.documentClass || 'judgment';
+      if (effectiveClass !== filter.docClassFilter) {
+        continue;
+      }
+    }
+
+    // 3. Court dropdown filter
     if (
       filter.courtFilter !== 'All Courts' &&
       !j.courtName.toLowerCase().includes(filter.courtFilter.toLowerCase())
@@ -245,12 +303,12 @@ export function filterAndSortJudgments(
       continue;
     }
 
-    // 2. Quick statute dropdown filter
+    // 4. Quick statute dropdown filter
     if (filter.statuteFilter !== 'All' && !j.statutes.includes(filter.statuteFilter)) {
       continue;
     }
 
-    // 3. Verification status filter
+    // 5. Verification status filter
     if (filter.verificationFilter === 'verified' && j.isSample) {
       continue;
     }
@@ -258,12 +316,12 @@ export function filterAndSortJudgments(
       continue;
     }
 
-    // 4. Attached PDF filter
+    // 6. Attached PDF filter
     if (filter.hasPdfOnly && (!j.pdfUrl || !j.pdfUrl.trim())) {
       continue;
     }
 
-    // 5. Decision date range filter
+    // 7. Decision date range filter
     if (hasDateBounds) {
       const normalizedDate = normalizeJudgmentDecisionDate(j.decisionDate);
       if (!normalizedDate) {
@@ -277,7 +335,7 @@ export function filterAndSortJudgments(
       }
     }
 
-    // 6. Dedicated multi-field checks
+    // 8. Dedicated multi-field checks
     const matchedFieldsSet = new Set<JudgmentMatchField>();
     let relevanceScore = j.isSample ? 0 : 15;
 
@@ -291,6 +349,17 @@ export function filterAndSortJudgments(
       if (!matchesAllTokens(j.citation, citationTokens)) continue;
       matchedFieldsSet.add('Citation');
       relevanceScore += 35;
+    }
+
+    const caseNumbersJoined = [
+      ...(j.caseNumbers || []),
+      j.orderSeries || '',
+      j.citation,
+    ].join(' ');
+    if (caseNumberTokens.length > 0) {
+      if (!matchesAllTokens(caseNumbersJoined, caseNumberTokens)) continue;
+      matchedFieldsSet.add('Case Number');
+      relevanceScore += 34;
     }
 
     if (benchTokens.length > 0) {
@@ -324,11 +393,12 @@ export function filterAndSortJudgments(
       relevanceScore += 22;
     }
 
-    // 7. Global keyword search (every token must appear in at least one searchable field)
+    // 9. Global keyword search (every token must appear in at least one searchable field)
     if (globalTokens.length > 0) {
       const fieldPairs: Array<{ field: JudgmentMatchField; value: string; weight: number }> = [
         { field: 'Case Title', value: j.caseTitle.toLowerCase(), weight: 24 },
         { field: 'Citation', value: j.citation.toLowerCase(), weight: 28 },
+        { field: 'Case Number', value: caseNumbersJoined.toLowerCase(), weight: 26 },
         { field: 'Court', value: j.courtName.toLowerCase(), weight: 14 },
         { field: 'Bench / Coram', value: j.bench.toLowerCase(), weight: 14 },
         { field: 'Statutes', value: statutesJoined.toLowerCase(), weight: 22 },
@@ -366,12 +436,27 @@ export function filterAndSortJudgments(
     });
   }
 
-  // 8. Sort results deterministically
+  // 10. Sort results deterministically
   results.sort((a, b) => {
     const dateA = normalizeJudgmentDecisionDate(a.judgment.decisionDate) ?? a.judgment.decisionDate;
     const dateB = normalizeJudgmentDecisionDate(b.judgment.decisionDate) ?? b.judgment.decisionDate;
+    const pubA =
+      normalizeJudgmentDecisionDate(
+        a.judgment.academyPublicationDate || a.judgment.sourcePostingDate || a.judgment.decisionDate
+      ) ?? dateA;
+    const pubB =
+      normalizeJudgmentDecisionDate(
+        b.judgment.academyPublicationDate || b.judgment.sourcePostingDate || b.judgment.decisionDate
+      ) ?? dateB;
 
     switch (filter.sortBy) {
+      case 'publication-desc':
+        return (
+          Number(a.judgment.isSample) - Number(b.judgment.isSample) ||
+          pubB.localeCompare(pubA) ||
+          dateB.localeCompare(dateA) ||
+          a.judgment.caseTitle.localeCompare(b.judgment.caseTitle)
+        );
       case 'date-asc':
         return dateA.localeCompare(dateB) || a.judgment.caseTitle.localeCompare(b.judgment.caseTitle);
       case 'title-asc':
@@ -407,6 +492,9 @@ export function getActiveFilterDescriptors(
 ): ActiveFilterDescriptor[] {
   const active: ActiveFilterDescriptor[] = [];
 
+  if (filter.courtTab !== 'all') {
+    active.push({ key: 'courtTab', label: 'Court Desk', value: filter.courtTab.toUpperCase() });
+  }
   if (filter.query.trim()) {
     active.push({ key: 'query', label: 'Keyword', value: filter.query.trim() });
   }
@@ -415,6 +503,9 @@ export function getActiveFilterDescriptors(
   }
   if (filter.citationQuery.trim()) {
     active.push({ key: 'citationQuery', label: 'Citation', value: filter.citationQuery.trim() });
+  }
+  if (filter.caseNumberQuery.trim()) {
+    active.push({ key: 'caseNumberQuery', label: 'Case Number', value: filter.caseNumberQuery.trim() });
   }
   if (filter.benchQuery.trim()) {
     active.push({ key: 'benchQuery', label: 'Bench / Coram', value: filter.benchQuery.trim() });
@@ -430,6 +521,9 @@ export function getActiveFilterDescriptors(
   }
   if (filter.statuteFilter !== 'All') {
     active.push({ key: 'statuteFilter', label: 'Statute Tag', value: filter.statuteFilter });
+  }
+  if (filter.docClassFilter !== 'all') {
+    active.push({ key: 'docClassFilter', label: 'Doc Class', value: filter.docClassFilter });
   }
   if (filter.verificationFilter !== 'all') {
     active.push({
@@ -461,9 +555,11 @@ export function countAdvancedFilters(filter: JudgmentSearchFilter): number {
   let count = 0;
   if (filter.titleQuery.trim()) count += 1;
   if (filter.citationQuery.trim()) count += 1;
+  if (filter.caseNumberQuery.trim()) count += 1;
   if (filter.benchQuery.trim()) count += 1;
   if (filter.statuteQuery.trim()) count += 1;
   if (filter.headnoteQuery.trim()) count += 1;
+  if (filter.docClassFilter !== 'all') count += 1;
   if (filter.dateFrom.trim() || filter.dateTo.trim()) count += 1;
   if (filter.hasPdfOnly) count += 1;
   return count;
@@ -482,11 +578,28 @@ export function parseJudgmentFilterFromSearchParams(
   if (str('q')) next.query = str('q');
   if (str('title')) next.titleQuery = str('title');
   if (str('citation')) next.citationQuery = str('citation');
+  if (str('case')) next.caseNumberQuery = str('case');
   if (str('bench')) next.benchQuery = str('bench');
   if (str('section')) next.statuteQuery = str('section');
   if (str('headnote')) next.headnoteQuery = str('headnote');
   if (str('court')) next.courtFilter = str('court');
   if (str('statute')) next.statuteFilter = str('statute');
+
+  const tab = str('tab');
+  if (tab === 'all' || tab === 'sci' || tab === 'phhc' || tab === 'sangrur' || tab === 'statutes') {
+    next.courtTab = tab;
+  }
+
+  const docClass = str('class');
+  if (
+    docClass === 'judgment' ||
+    docClass === 'daily_order' ||
+    docClass === 'circular' ||
+    docClass === 'statutory_amendment' ||
+    docClass === 'commencement_notification'
+  ) {
+    next.docClassFilter = docClass;
+  }
 
   const verification = str('verification');
   if (verification === 'verified' || verification === 'sample' || verification === 'all') {
@@ -510,6 +623,7 @@ export function parseJudgmentFilterFromSearchParams(
   const sort = str('sort');
   if (
     sort === 'date-desc' ||
+    sort === 'publication-desc' ||
     sort === 'date-asc' ||
     sort === 'title-asc' ||
     sort === 'relevance'
@@ -527,14 +641,17 @@ export function serializeJudgmentFilterToSearchParams(
   filter: JudgmentSearchFilter
 ): URLSearchParams {
   const params = new URLSearchParams();
+  if (filter.courtTab !== 'all') params.set('tab', filter.courtTab);
   if (filter.query.trim()) params.set('q', filter.query.trim());
   if (filter.titleQuery.trim()) params.set('title', filter.titleQuery.trim());
   if (filter.citationQuery.trim()) params.set('citation', filter.citationQuery.trim());
+  if (filter.caseNumberQuery.trim()) params.set('case', filter.caseNumberQuery.trim());
   if (filter.benchQuery.trim()) params.set('bench', filter.benchQuery.trim());
   if (filter.statuteQuery.trim()) params.set('section', filter.statuteQuery.trim());
   if (filter.headnoteQuery.trim()) params.set('headnote', filter.headnoteQuery.trim());
   if (filter.courtFilter !== 'All Courts') params.set('court', filter.courtFilter);
   if (filter.statuteFilter !== 'All') params.set('statute', filter.statuteFilter);
+  if (filter.docClassFilter !== 'all') params.set('class', filter.docClassFilter);
   if (filter.verificationFilter !== 'all') params.set('verification', filter.verificationFilter);
   if (filter.dateFrom.trim()) params.set('from', filter.dateFrom.trim());
   if (filter.dateTo.trim()) params.set('to', filter.dateTo.trim());

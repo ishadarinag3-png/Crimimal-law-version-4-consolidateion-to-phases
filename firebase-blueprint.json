@@ -18,6 +18,21 @@
         "fullSummary": { "type": "string", "minLength": 10, "maxLength": 16000 },
         "pdfUrl": { "type": "string", "maxLength": 600 },
         "officialSourceUrl": { "type": "string", "maxLength": 600 },
+        "documentClass": {
+          "type": "string",
+          "enum": ["judgment", "daily_order", "circular", "statutory_amendment", "commencement_notification"]
+        },
+        "caseNumbers": { "type": "array", "description": "Bounded list of up to 10 criminal appeal/misc/case numbers." },
+        "orderSeries": { "type": "string", "maxLength": 80 },
+        "sourcePostingDate": { "type": "string", "maxLength": 32 },
+        "academyPublicationDate": { "type": "string", "maxLength": 32 },
+        "gazettePublicationDate": { "type": "string", "maxLength": 32 },
+        "commencementDate": { "type": "string", "maxLength": 32 },
+        "effectiveDate": { "type": "string", "maxLength": 32 },
+        "contentHash": { "type": "string", "maxLength": 128 },
+        "revisionNumber": { "type": "integer" },
+        "affectedLessonSlugs": { "type": "array", "description": "Bounded list of up to 10 impacted canonical lesson slugs." },
+        "withdrawalReason": { "type": "string", "maxLength": 600 },
         "status": { "type": "string", "enum": ["draft", "published", "archived"] },
         "isSample": { "type": "boolean" },
         "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
@@ -268,7 +283,11 @@
         },
         "entityType": {
           "type": "string",
-          "enum": ["judgment", "course", "lesson", "roadmapStage", "correction", "contentRevision", "adminGrant", "localityFact", "sourceRegistry", "precedent", "studyChangeNotice"]
+          "enum": [
+            "judgment", "course", "lesson", "roadmapStage", "correction", "contentRevision",
+            "adminGrant", "localityFact", "sourceRegistry", "precedent", "studyChangeNotice",
+            "courtAdapter", "intakeItem", "publicCourtStatus", "readerAlertSubscription"
+          ]
         },
         "entityId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "summary": { "type": "string", "minLength": 3, "maxLength": 500 },
@@ -585,6 +604,141 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "CourtAdapter": {
+      "title": "CourtAdapter",
+      "description": "Official Indian court or statutory connector configuration governed solely by the Owner (Phase 08).",
+      "type": "object",
+      "properties": {
+        "adapterId": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tabKey": { "type": "string", "enum": ["sci", "phhc", "sangrur", "statutes"] },
+        "courtCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "courtName": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "baseUrl": { "type": "string", "minLength": 8, "maxLength": 600 },
+        "directSearchUrl": { "type": "string", "minLength": 8, "maxLength": 600 },
+        "mode": { "type": "string", "enum": ["link_manual", "official_feed", "manual_manifest"] },
+        "enabled": { "type": "boolean" },
+        "allowAutomation": { "type": "boolean" },
+        "healthStatus": { "type": "string", "enum": ["healthy", "degraded", "offline", "circuit_open"] },
+        "circuitState": { "type": "string", "enum": ["closed", "half_open", "open"] },
+        "consecutiveFailures": { "type": "integer" },
+        "lookbackDays": { "type": "integer" },
+        "lastAttemptAt": { "type": "string", "maxLength": 64 },
+        "lastSuccessAt": { "type": "string", "maxLength": 64 },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "adapterId", "tabKey", "courtCode", "courtName", "baseUrl", "directSearchUrl",
+        "mode", "enabled", "allowAutomation", "healthStatus", "circuitState",
+        "consecutiveFailures", "lookbackDays", "updatedByUid", "createdAt", "updatedAt"
+      ]
+    },
+    "PublicCourtStatus": {
+      "title": "PublicCourtStatus",
+      "description": "Publicly readable non-sensitive health indicator and direct court search desk status (Phase 08).",
+      "type": "object",
+      "properties": {
+        "adapterId": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tabKey": { "type": "string", "enum": ["sci", "phhc", "sangrur", "statutes"] },
+        "courtName": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "jurisdiction": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "portalUrl": { "type": "string", "minLength": 8, "maxLength": 600 },
+        "directSearchUrl": { "type": "string", "minLength": 8, "maxLength": 600 },
+        "directSearchLabel": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "mode": { "type": "string", "enum": ["link_manual", "official_feed", "manual_manifest"] },
+        "enabled": { "type": "boolean" },
+        "healthStatus": { "type": "string", "enum": ["healthy", "degraded", "offline", "circuit_open"] },
+        "lastAttemptAt": { "type": "string", "maxLength": 64 },
+        "lastSuccessAt": { "type": "string", "maxLength": 64 },
+        "reviewedPublishedCount": { "type": "integer" },
+        "pendingReviewCount": { "type": "integer" },
+        "neverAssumeEmptyNotice": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "adapterId", "tabKey", "courtName", "jurisdiction", "portalUrl",
+        "directSearchUrl", "directSearchLabel", "mode", "enabled", "healthStatus",
+        "lastAttemptAt", "lastSuccessAt", "reviewedPublishedCount",
+        "pendingReviewCount", "neverAssumeEmptyNotice", "updatedAt"
+      ]
+    },
+    "IntakeItem": {
+      "title": "IntakeItem",
+      "description": "Staged official order, judgment, or statutory notification awaiting Sole-Owner deduplication and review (Phase 08).",
+      "type": "object",
+      "properties": {
+        "intakeId": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adapterId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "tabKey": { "type": "string", "enum": ["sci", "phhc", "sangrur", "statutes"] },
+        "courtCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "courtName": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "documentClass": {
+          "type": "string",
+          "enum": ["judgment", "daily_order", "circular", "statutory_amendment", "commencement_notification"]
+        },
+        "slug": { "type": "string", "minLength": 3, "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "caseTitle": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "citation": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "caseNumbers": { "type": "array", "description": "Bounded list of up to 10 case/appeal numbers." },
+        "orderSeries": { "type": "string", "maxLength": 80 },
+        "bench": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "decisionDate": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "sourcePostingDate": { "type": "string", "maxLength": 32 },
+        "academyPublicationDate": { "type": "string", "maxLength": 32 },
+        "gazettePublicationDate": { "type": "string", "maxLength": 32 },
+        "commencementDate": { "type": "string", "maxLength": 32 },
+        "effectiveDate": { "type": "string", "maxLength": 32 },
+        "statutes": { "type": "array", "description": "Bounded list of up to 10 statutory provisions." },
+        "headnote": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "headnotePa": { "type": "string", "maxLength": 4000 },
+        "headnoteHi": { "type": "string", "maxLength": 4000 },
+        "fullSummary": { "type": "string", "minLength": 10, "maxLength": 16000 },
+        "officialSourceUrl": { "type": "string", "minLength": 8, "maxLength": 600 },
+        "pdfUrl": { "type": "string", "maxLength": 600 },
+        "contentHash": { "type": "string", "minLength": 64, "maxLength": 64 },
+        "canonicalKey": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "revisionNumber": { "type": "integer" },
+        "isSample": { "type": "boolean" },
+        "affectedLessonSlugs": { "type": "array", "description": "Bounded list of up to 10 impacted canonical lesson slugs." },
+        "intakeStatus": {
+          "type": "string",
+          "enum": ["staged_pending_review", "revision_queued", "duplicate_skipped", "approved_published", "rejected", "withdrawn"]
+        },
+        "supersededIntakeId": { "type": "string", "maxLength": 128 },
+        "rejectionReason": { "type": "string", "maxLength": 600 },
+        "withdrawalReason": { "type": "string", "maxLength": 600 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "intakeId", "adapterId", "tabKey", "courtCode", "courtName", "documentClass",
+        "slug", "caseTitle", "citation", "caseNumbers", "bench", "decisionDate",
+        "statutes", "headnote", "fullSummary", "officialSourceUrl", "contentHash",
+        "canonicalKey", "revisionNumber", "isSample", "affectedLessonSlugs",
+        "intakeStatus", "authorUid", "createdAt", "updatedAt"
+      ]
+    },
+    "ReaderAlertSubscription": {
+      "title": "ReaderAlertSubscription",
+      "description": "Explicitly opted-in learner topic/court subscription preferences for verified Daily Judgments alerts (Phase 08).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "optedIn": { "type": "boolean" },
+        "courtTabs": { "type": "array", "description": "Bounded list of up to 4 subscribed court tabs." },
+        "topics": { "type": "array", "description": "Bounded list of up to 10 legal topics." },
+        "includeStatutes": { "type": "boolean" },
+        "frequency": { "type": "string", "enum": ["daily_digest", "immediate_owner_verified"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "optedIn", "courtTabs", "topics", "includeStatutes",
+        "frequency", "createdAt", "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -655,6 +809,22 @@
     "/contentRevisions/{revisionId}": {
       "schema": { "$ref": "#/entities/ContentRevision" },
       "description": "Editorial revision proposals and approval governance records (Phase 04)."
+    },
+    "/courtAdapters/{adapterId}": {
+      "schema": { "$ref": "#/entities/CourtAdapter" },
+      "description": "Sole-Owner official court and statutory connector configurations (Phase 08)."
+    },
+    "/publicCourtStatuses/{adapterId}": {
+      "schema": { "$ref": "#/entities/PublicCourtStatus" },
+      "description": "Public read-only non-sensitive connector health status cards (Phase 08)."
+    },
+    "/intakeItems/{intakeId}": {
+      "schema": { "$ref": "#/entities/IntakeItem" },
+      "description": "Admin-only staged official court orders and statutory alerts awaiting review (Phase 08)."
+    },
+    "/readerAlertSubscriptions/{userId}": {
+      "schema": { "$ref": "#/entities/ReaderAlertSubscription" },
+      "description": "Explicit opt-in reader alert preferences keyed strictly by owner userId (Phase 08)."
     }
   }
 }

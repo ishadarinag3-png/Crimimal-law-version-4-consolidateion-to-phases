@@ -14,10 +14,10 @@ Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 ide
 | M06 | Editable criminal case roadmap | **Verified (Phase 03 Upgraded)** | Stages 00–17 with full 9-field trilingual Admin editor (`updateDoc`/`setDoc`) + Revert-to-Default (`deleteDoc`) |
 | M07 | Office and locality practice | **Partially implemented (Phase 06 Locality Planner Live)** | Sangrur, Sunam & P&H High Court profiles + Visit Planner + Owner single-fact withdrawal live; physical counter assignments kept `Pending local verification` |
 | M08 | Student dashboard and notebook | **Working and verified (Phase 07 Research Cards Live)** | `/notebook`, Continue Learning, isolated `/users/{uid}/practiceAttempts`, `/users/{uid}/researchCards`, live correction/withdrawal alerts & restricted citation export |
-| M09 | Owner Administration Studio | **Working and verified (Phase 07 — 10 Governance Tabs)** | 10-tab `/admin` Studio adding `Precedents (P07)` & `Source Registry` + 1-click `Draft Study Notice` from Corrections Queue logged atomically to `/auditEvents` |
+| M09 | Owner Administration Studio | **Working and verified (Phase 08 — 11 Governance Tabs)** | 11-tab `/admin` Studio adding `Daily Intake (P08)` (connectors, SSRF verifier, dry-run, staging & atomic publish/reject/withdraw queue) logged atomically to `/auditEvents` |
 | M10 | Precedent and citation inspection | **Working and verified (Phase 07 Full Engine Live)** | `/precedents` versioned library (`isSample: true`), Neutral/Reported citation separation, side-by-side comparator, Sentence-to-Source Citation Inspector & speaker-role caution |
 | M11 | Sources and corrections | **Working and verified (Phase 07 Governance Live)** | 12 Primary Official + 5 Non-Primary Discovery Indexes (`/sourceRegistry`), structured `ReportErrorPanel` across lessons/judgments/precedents, approved `/studyChangeNotices` & urgent withdrawal propagation |
-| M12 | Daily Judgments | **Implemented but awaiting external integration** | `/daily-judgments` & `/judgments` with verified official portal links; automated court intake deferred to Phase 08 |
+| M12 | Daily Judgments | **Working and verified (Phase 08 Manual-First Governance)** | 6 official connectors (`link_manual` default), `PublicCourtStatusDesk`, `/daily-judgments`, `/judgments` court tabs, case number/doc class search, separated dates & Opt-In Reader Alerts |
 | M13 | Languages and search | **Working and verified (Phase 06 Indexed)** | UTF-8 `en`/`pa`/`hi`/`bilingual` + `GlobalSearchDialog` indexing Phase 06 workbenches, 18 special statutes & 3 locality profiles |
 | M14 | Practical pedagogy | **Working and verified (Mechanics) / Awaiting legal review (Phase 06 Fixtures)** | 11 canonical modules + 7-pillar matrix + Phase 06 end-to-end fictional matter journey (`MATTER-PB-SYN-001`) |
 | M15 | Simulations and drafting | **Working and verified (Mechanics) / Awaiting legal review (Templates & Scenarios)** | Judicial File Movement Tracker, 10 drafting template families, 8 server-evaluated Virtual Courtroom events, Next-Hearing Desk & Evidence Workbench active as Private Mechanics Tests |
@@ -26,10 +26,10 @@ Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 ide
 | M18 | Commercial strategy | **Not implemented (Proposed UI Only)** | Paid commercial tiers remain strictly `proposed` with zero payments or paywalls |
 | M19 | Technical integrity | **Working and verified** | Strict TypeScript, ESLint 0 errors, Zod validation, server-only rubrics, unit + live HTTP smoke suites |
 | M20 | Offline learning | **Not implemented (Later Phase)** | Deferred to authorized offline/PWA phase |
-| M21 | Security, privacy and ethics | **Working and verified (Phase 07 Rules Deployed)** | Pillar 0 default-deny rules (`practiceAttempts`, `localityFacts`, `sourceRegistry`, `precedents`, `studyChangeNotices`, `researchCards`), draft/in_review public blocking, real upload block (`403`) |
-| M22 | Order and phase gates | **Working and verified** | Halting cleanly at End of Phase 07 handoff; no auto-advance to Phase 08 |
+| M21 | Security, privacy and ethics | **Working and verified (Phase 08 Rules Deployed)** | Pillar 0 default-deny rules incl. `/courtAdapters`, `/publicCourtStatuses`, `/intakeItems`, `/readerAlertSubscriptions` + SSRF allowlist guard on `/api/daily-judgments/intake` |
+| M22 | Order and phase gates | **Working and verified** | Halting cleanly at End of Phase 08 handoff; no auto-advance to Phase 09 |
 | M23 | Independent acceptance | **Partially implemented (Sequential Review; No Headless Browser)** | Truthful test reporting with sandbox constraints disclosed |
-| M24 | Owner handover | **Working and verified (Phase 01–07 Docs)** | Complete `PHASE-07-REPORT.md`, traceability, status & resumable handoff docs |
+| M24 | Owner handover | **Working and verified (Phase 01–08 Docs)** | Complete `PHASE-08-REPORT.md`, traceability, status & resumable handoff docs |
 
 ## 2. Phase 01 Requirements (P01.01–P01.11, E01.01–E01.12, A01.01–A01.03)
 *All Phase 01 requirement IDs remain preserved verbatim; see `docs/phases/PHASE-01-REPORT.md` and `docs/operations/BACKUP-RESTORE.md` for full baseline records.*
@@ -160,3 +160,15 @@ Preserves all permanent Master Mandate identifiers (`M01`–`M24`), Phase 01 ide
 
 
 
+## 10. Phase 08 Requirements (`P08.01`–`P08.27`, `A08.01`–`A08.03`)
+
+| ID | Requirement | Master-Plan Status | Changed Paths | Evidence |
+|---|---|---|---|---|
+| P08.01–P08.06 | Safe manual-first official court connector defaults (`link_manual`, disabled automation), direct order/date search links, configured court desk tabs & never-assume-empty notices | **Working and verified** | `lib/phase08/daily-judgments-adapters.ts`, `lib/navigation/catalogue.ts`, `components/PublicCourtStatusDesk.tsx`, `app/daily-judgments/page.tsx` | `phase08-daily-judgments.test.ts`, live `/daily-judgments` & `/` SSR |
+| P08.07–P08.11 | Server intake guard (`401`/`403`/`413` `no-store`) & strict HTTPS + domain-allowlist SSRF protection rejecting HTTP, localhost, RFC1918 & metadata IPs | **Working and verified** | `app/api/daily-judgments/intake/route.ts`, `lib/phase08/daily-judgments-adapters.ts` | `verifyOfficialDestination` unit tests & live `POST /api/daily-judgments/intake` 401 smoke |
+| P08.12–P08.16 | IST (`Asia/Kolkata`) lookback windows across midnight, exponential backoff, exclusive adapter locks, circuit/health alerts & public connector status desk | **Working and verified** | `lib/phase08/daily-judgments-adapters.ts`, `components/PublicCourtStatusDesk.tsx`, `firestore.rules` | `phase08-daily-judgments.test.ts`, `DeployRules` |
+| P08.17–P08.23 | Synthetic dry-run staging (`isSample: true`), FIPS 180-4 SHA-256 deduplication, revision queueing (`rev 2`), lesson impact flagging & Owner Daily Intake Studio | **Working and verified** *(Mechanics)* | `components/admin/DailyIntakePanel.tsx`, `app/admin/page.tsx`, `lib/phase08/daily-judgments-adapters.ts` | `phase08-daily-judgments.test.ts`, `audit-remediation.test.ts` |
+| P08.24–P08.27 | Case Number & Document Class filters, separated Decision/Source/Academy/Gazette/Commencement dates, Opt-In Reader Alerts (`/readerAlertSubscriptions`) & atomic `/auditEvents` | **Working and verified** | `lib/judgments-search.ts`, `components/JudgmentsPortalClient.tsx`, `components/JudgmentDetailClient.tsx`, `firestore.rules` | `phase08-daily-judgments.test.ts`, live `/judgments` SSR & `DeployRules` |
+| A08.01 | Synthetic dry-run & duplicate/revision handling without external scraping or fabricated citations | **Working and verified** | `lib/phase08/daily-judgments-adapters.ts`, `components/admin/DailyIntakePanel.tsx` | Verified by `tests/unit/phase08-daily-judgments.test.ts` |
+| A08.02 | Archive filtering by configured court tabs, case numbers, document classes & separated legal dates | **Working and verified** | `lib/judgments-search.ts`, `components/JudgmentsPortalClient.tsx` | Verified by `tests/unit/phase08-daily-judgments.test.ts` & `/judgments?case=CRM-M&tab=phhc` |
+| A08.03 | SSRF blocking, strict Owner-only intake rules, opt-in alert gating & deployed Firestore rules | **Working and verified** | `firestore.rules`, `app/api/daily-judgments/intake/route.ts` | `npx eslint firestore.rules`, `DeployRules`, `http-smoke.test.ts` |

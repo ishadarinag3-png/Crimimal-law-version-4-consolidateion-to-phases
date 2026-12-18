@@ -36,3 +36,8 @@
 18. **Public Draft Precedent & Unapproved Study Change Notice Leak (Phase 07 / P07.17)**: Public or non-admin learner attempts `get` or unfiltered `list` on a `draft`/`in_review` `/precedents/{id}` or `pending_review` `/studyChangeNotices/{id}`.
 19. **Cross-Tenant Private Research Card Access (Phase 07 / P07.13)**: Authenticated User B attempts `get`, `list`, `create`, `update`, or `delete` on `/users/userA/researchCards/{cardId}`.
 20. **Non-Admin Source Registry or Precedent Mutation (Phase 07 / P07.01, P07.09)**: Authenticated learner attempts `create`, `update`, or `delete` on `/sourceRegistry/{sourceId}` or `/precedents/{precedentId}`.
+21. **Public Scrape of Staged Intake Items (Phase 08 / P08.16)**: Public or standard authenticated learner attempts `get`, `list`, `create`, or `update` on `/intakeItems/{intakeId}` or `/courtAdapters/{adapterId}` before Sole-Owner review/publication.
+22. **Fake Connector Health Spoof (Phase 08 / P08.10)**: Non-admin user attempts `create` or `update` on `/publicCourtStatuses/{adapterId}` to falsify court health or reviewed counts.
+23. **Cross-User Reader Alert Tampering (Phase 08 / P08.27)**: User B attempts to `get`, `create`, or `update` `/readerAlertSubscriptions/userA`, or User A attempts `create` with mismatched `ownerId: "userB"`.
+24. **Unapproved SSRF Intake Target (`POST /api/daily-judgments/intake`) (Phase 08 / P08.05, P08.13)**: Caller submits `http://127.0.0.1:8080/`, `http://169.254.169.254/`, or an unapproved domain to the intake verification endpoint.
+

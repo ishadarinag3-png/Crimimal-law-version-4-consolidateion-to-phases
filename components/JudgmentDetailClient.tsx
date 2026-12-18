@@ -17,10 +17,13 @@ import {
   Flag,
   Check,
   FileText,
+  BookOpen,
+  AlertTriangle,
 } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '@/lib/firebase';
 import { useAcademy } from '@/components/AcademyProvider';
-import { SAMPLE_JUDGMENTS, type JudgmentRecord } from '@/lib/legal-data';
+import { ACADEMY_COURSES, SAMPLE_JUDGMENTS, type JudgmentDocumentClass, type JudgmentRecord } from '@/lib/legal-data';
+import { DOCUMENT_CLASS_LABELS } from '@/lib/phase08/daily-judgments-adapters';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 import { ReportErrorPanel } from '@/components/phase07/ReportErrorPanel';
@@ -77,6 +80,18 @@ export function JudgmentDetailClient({ slug }: { slug: string }) {
             fullSummary: String(d.fullSummary || ''),
             pdfUrl: d.pdfUrl ? String(d.pdfUrl) : undefined,
             officialSourceUrl: String(d.officialSourceUrl || ''),
+            documentClass: d.documentClass ? (String(d.documentClass) as JudgmentDocumentClass) : undefined,
+            caseNumbers: Array.isArray(d.caseNumbers) ? d.caseNumbers.map(String) : undefined,
+            orderSeries: d.orderSeries ? String(d.orderSeries) : undefined,
+            sourcePostingDate: d.sourcePostingDate ? String(d.sourcePostingDate) : undefined,
+            academyPublicationDate: d.academyPublicationDate ? String(d.academyPublicationDate) : undefined,
+            gazettePublicationDate: d.gazettePublicationDate ? String(d.gazettePublicationDate) : undefined,
+            commencementDate: d.commencementDate ? String(d.commencementDate) : undefined,
+            effectiveDate: d.effectiveDate ? String(d.effectiveDate) : undefined,
+            contentHash: d.contentHash ? String(d.contentHash) : undefined,
+            revisionNumber: typeof d.revisionNumber === 'number' ? d.revisionNumber : undefined,
+            affectedLessonSlugs: Array.isArray(d.affectedLessonSlugs) ? d.affectedLessonSlugs.map(String) : undefined,
+            withdrawalReason: d.withdrawalReason ? String(d.withdrawalReason) : undefined,
             status: 'published',
             isSample: Boolean(d.isSample),
           });
@@ -165,6 +180,11 @@ export function JudgmentDetailClient({ slug }: { slug: string }) {
             kind={judgment.isSample ? 'unverified' : 'verified'}
             label={judgment.isSample ? 'Sample preview record' : 'Owner verified judgment'}
           />
+          {judgment.documentClass && (
+            <span className="px-2 py-0.5 text-[11px] font-mono-legal border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]">
+              {DOCUMENT_CLASS_LABELS[judgment.documentClass]}
+            </span>
+          )}
           <p className="text-xs font-mono-legal text-[var(--link-color)]">
             {judgment.courtName} · {judgment.citation} · Decided {judgment.decisionDate}
           </p>
@@ -173,11 +193,79 @@ export function JudgmentDetailClient({ slug }: { slug: string }) {
           {judgment.caseTitle}
         </h1>
         <p className="text-sm text-[var(--ink-muted)] mt-2">
-          Bench / Coram: {judgment.bench}
+          Bench / Authority: {judgment.bench}
+          {judgment.caseNumbers && judgment.caseNumbers.length > 0
+            ? ` · Case Nos: ${judgment.caseNumbers.join(', ')}`
+            : ''}
+          {judgment.orderSeries ? ` · Series: ${judgment.orderSeries}` : ''}
         </p>
         <p className="text-xs font-mono-legal text-[var(--ink-secondary)] mt-2">
           Key Statutes: {judgment.statutes.join(' · ')}
         </p>
+
+        {/* Separated Legal, Source Posting, Gazette & Commencement Dates (P08.24–P08.25) */}
+        {(judgment.sourcePostingDate ||
+          judgment.academyPublicationDate ||
+          judgment.gazettePublicationDate ||
+          judgment.commencementDate ||
+          judgment.effectiveDate ||
+          judgment.revisionNumber) && (
+          <dl className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 p-3.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-xs">
+            <div>
+              <dt className="text-[var(--ink-muted)]">Decision Date</dt>
+              <dd className="font-mono-legal text-[var(--ink-primary)]">{judgment.decisionDate}</dd>
+            </div>
+            {judgment.sourcePostingDate && (
+              <div>
+                <dt className="text-[var(--ink-muted)]">Source Posting</dt>
+                <dd className="font-mono-legal text-[var(--ink-primary)]">{judgment.sourcePostingDate}</dd>
+              </div>
+            )}
+            {judgment.academyPublicationDate && (
+              <div>
+                <dt className="text-[var(--ink-muted)]">Academy Published</dt>
+                <dd className="font-mono-legal text-[var(--ink-primary)]">{judgment.academyPublicationDate}</dd>
+              </div>
+            )}
+            {judgment.gazettePublicationDate && (
+              <div>
+                <dt className="text-[var(--ink-muted)]">Gazette Date</dt>
+                <dd className="font-mono-legal text-[var(--ink-primary)]">{judgment.gazettePublicationDate}</dd>
+              </div>
+            )}
+            {judgment.commencementDate && (
+              <div>
+                <dt className="text-[var(--ink-muted)]">Commencement Date</dt>
+                <dd className="font-mono-legal text-[var(--ink-primary)]">{judgment.commencementDate}</dd>
+              </div>
+            )}
+            {judgment.effectiveDate && (
+              <div>
+                <dt className="text-[var(--ink-muted)]">Effective Date</dt>
+                <dd className="font-mono-legal text-[var(--ink-primary)]">{judgment.effectiveDate}</dd>
+              </div>
+            )}
+            {judgment.revisionNumber && (
+              <div>
+                <dt className="text-[var(--ink-muted)]">Revision</dt>
+                <dd className="font-mono-legal text-[var(--ink-primary)]">
+                  Rev. {judgment.revisionNumber}
+                  {judgment.contentHash ? ` (${judgment.contentHash.slice(0, 8)})` : ''}
+                </dd>
+              </div>
+            )}
+          </dl>
+        )}
+
+        {judgment.withdrawalReason && (
+          <div className="mt-3 p-3.5 border border-[var(--accent-burgundy)] bg-[var(--bg-surface)] text-xs text-[var(--accent-burgundy)] flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <p className="font-semibold">Notice of Editorial Withdrawal / Clarification</p>
+              <p className="mt-0.5 text-[var(--ink-primary)]">{judgment.withdrawalReason}</p>
+            </div>
+          </div>
+        )}
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button
@@ -268,6 +356,42 @@ export function JudgmentDetailClient({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {/* Flagged Academy Chapters (P08.24) */}
+      {judgment.affectedLessonSlugs && judgment.affectedLessonSlugs.length > 0 && (
+        <section className="py-6 border-b border-[var(--border-hairline)] space-y-3">
+          <h2 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
+            Connected Academy Lessons Flagged for Review
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {judgment.affectedLessonSlugs.map((lessonSlug) => {
+              const found = ACADEMY_COURSES.flatMap((c) =>
+                c.lessons.map((l) => ({ courseSlug: c.slug, lesson: l }))
+              ).find((pair) => pair.lesson.slug === lessonSlug);
+              if (!found) {
+                return (
+                  <span
+                    key={lessonSlug}
+                    className="px-2.5 py-1 text-xs font-mono-legal border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]"
+                  >
+                    {lessonSlug}
+                  </span>
+                );
+              }
+              return (
+                <Link
+                  key={lessonSlug}
+                  href={`/courses/${found.courseSlug}/${found.lesson.slug}`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--link-color)] hover:border-[var(--accent-burgundy)]"
+                >
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{found.lesson.title}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Source Correction & Local Variation Form (M11 / P07.14-P07.15) */}
       {showReport && (
         <div className="mt-8">
@@ -275,7 +399,7 @@ export function JudgmentDetailClient({ slug }: { slug: string }) {
             targetType="judgment"
             targetId={judgment.id}
             targetTitle={judgment.caseTitle}
-            currentRevision="v1.0"
+            currentRevision={judgment.revisionNumber ? `Rev. ${judgment.revisionNumber}` : 'v1.0'}
             defaultAffectedLabel={judgment.citation}
             defaultOpen={true}
           />

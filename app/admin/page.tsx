@@ -37,9 +37,11 @@ import {
   PrecedentGovernancePanel,
   type PrefillNoticeFromCorrection,
 } from '@/components/admin/PrecedentGovernancePanel';
+import { DailyIntakePanel } from '@/components/admin/DailyIntakePanel';
 
 type AdminTab =
   | 'judgments'
+  | 'daily-intake'
   | 'precedents'
   | 'sources'
   | 'roadmap'
@@ -815,6 +817,7 @@ export default function OwnerAdminPage() {
           {(
             [
               { id: 'judgments', label: 'Daily Judgments' },
+              { id: 'daily-intake', label: 'Daily Intake (P08)' },
               { id: 'precedents', label: 'Precedents (P07)' },
               { id: 'sources', label: 'Source Registry' },
               { id: 'roadmap', label: 'Roadmap (00–17)' },
@@ -1513,6 +1516,15 @@ export default function OwnerAdminPage() {
           revisions={revisions}
           onRefresh={loadAdminData}
           onFeedback={setFeedback}
+        />
+      )}
+
+      {/* TAB: PHASE 08 OFFICIAL COURT INTAKE GOVERNANCE */}
+      {activeTab === 'daily-intake' && (
+        <DailyIntakePanel
+          actorUid={user.uid}
+          actorEmail={user.email || SOLE_OWNER_EMAIL}
+          onAuditRecorded={loadAdminData}
         />
       )}
 

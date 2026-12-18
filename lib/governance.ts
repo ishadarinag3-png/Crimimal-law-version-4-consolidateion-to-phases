@@ -29,6 +29,10 @@ export const AUDIT_ENTITY_TYPES = [
   'sourceRegistry',
   'precedent',
   'studyChangeNotice',
+  'courtAdapter',
+  'intakeItem',
+  'publicCourtStatus',
+  'readerAlertSubscription',
 ] as const;
 export type AuditEntityType = (typeof AUDIT_ENTITY_TYPES)[number];
 

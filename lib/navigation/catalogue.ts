@@ -65,6 +65,8 @@ export interface DailyCourtPortalEntry {
   courtName: string;
   jurisdiction: string;
   portalUrl: string;
+  directSearchUrl?: string;
+  directSearchLabel?: string;
   sourceStatus: 'official-source-available' | 'integration-pending';
   feedStatus: 'integration-pending' | 'no-reviewed-judgments';
   lastSourceCheckLabel: string;
@@ -482,9 +484,11 @@ export const DAILY_JUDGMENT_PORTALS: DailyCourtPortalEntry[] = [
     courtName: 'Supreme Court of India',
     jurisdiction: 'National Appellate & Constitutional Criminal Jurisdiction',
     portalUrl: 'https://www.sci.gov.in/',
+    directSearchUrl: 'https://www.sci.gov.in/judgements-judgement-date/',
+    directSearchLabel: 'Search SCI Daily Judgments by Date',
     sourceStatus: 'official-source-available',
     feedStatus: 'integration-pending',
-    lastSourceCheckLabel: 'Not yet automated (Manual verification only — Phase 08)',
+    lastSourceCheckLabel: 'Verified manual link · Automation off by default (Phase 08)',
     scopeNote: 'Official judgments, daily orders, neutral citations, and constitution bench pronouncements.',
   },
   {
@@ -492,9 +496,11 @@ export const DAILY_JUDGMENT_PORTALS: DailyCourtPortalEntry[] = [
     courtName: 'Punjab and Haryana High Court, Chandigarh',
     jurisdiction: 'Punjab, Haryana & U.T. Chandigarh High Court',
     portalUrl: 'https://highcourtchd.gov.in/',
+    directSearchUrl: 'https://highcourtchd.gov.in/?trs=judgements',
+    directSearchLabel: 'Search P&H High Court Orders & Judgments',
     sourceStatus: 'official-source-available',
     feedStatus: 'integration-pending',
-    lastSourceCheckLabel: 'Not yet automated (Manual verification only — Phase 08)',
+    lastSourceCheckLabel: 'Verified manual link · Automation off by default (Phase 08)',
     scopeNote: 'Official criminal bail orders, Section 528 BNSS / 482 CrPC quashing judgments, NDPS rulings, and cause lists.',
   },
   {
@@ -502,9 +508,11 @@ export const DAILY_JUDGMENT_PORTALS: DailyCourtPortalEntry[] = [
     courtName: 'eCourts India Services Portal',
     jurisdiction: 'District & Taluka Criminal Courts Across India',
     portalUrl: 'https://ecourts.gov.in/',
+    directSearchUrl: 'https://ecourts.gov.in/ecourts_home/',
+    directSearchLabel: 'Search eCourts CNR & Daily Orders',
     sourceStatus: 'official-source-available',
     feedStatus: 'integration-pending',
-    lastSourceCheckLabel: 'Not yet automated (Manual verification only — Phase 08)',
+    lastSourceCheckLabel: 'Verified manual link · Automation off by default (Phase 08)',
     scopeNote: 'CNR status lookup, daily zimni orders, and district court cause lists.',
   },
   {
@@ -512,9 +520,11 @@ export const DAILY_JUDGMENT_PORTALS: DailyCourtPortalEntry[] = [
     courtName: 'District Courts, Sangrur (incl. Sunam Sub-Division)',
     jurisdiction: 'Sangrur District & Sessions Division, Punjab',
     portalUrl: 'https://sangrur.dcourts.gov.in/',
+    directSearchUrl: 'https://sangrur.dcourts.gov.in/court-orders/',
+    directSearchLabel: 'Open Sangrur / Sunam Court Orders Desk',
     sourceStatus: 'official-source-available',
     feedStatus: 'no-reviewed-judgments',
-    lastSourceCheckLabel: 'Not yet automated (Direct official reference link)',
+    lastSourceCheckLabel: 'Verified official district reference link (Phase 08)',
     scopeNote: 'Official district court notices, court complex roster, and judicial officer postings for Sangrur & Sunam.',
   },
 ];

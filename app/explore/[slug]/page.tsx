@@ -177,13 +177,22 @@ export default async function ExploreTopicPage({
               Visit our verified Daily Judgments Entry Portal or browse the complete 11-module curriculum.
             </p>
           </div>
-          <Link
-            href="/daily-judgments"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--link-color)] hover:underline whitespace-nowrap"
-          >
-            <span>Open Daily Judgments Portal</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/judgments"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-burgundy)] hover:underline whitespace-nowrap"
+            >
+              <span>Search Judgments Archive</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/daily-judgments"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--link-color)] hover:underline whitespace-nowrap"
+            >
+              <span>Open Daily Judgments Portal</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>

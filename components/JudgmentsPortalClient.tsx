@@ -2,30 +2,44 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { collection, query, where, limit, getDocs } from 'firebase/firestore';
 import {
-  Search,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  query,
+  serverTimestamp,
+  setDoc,
+  updateDoc,
+  where,
+} from 'firebase/firestore';
+import {
+  Activity,
+  AlertTriangle,
+  ArrowUpDown,
+  Bell,
+  Calendar,
   ExternalLink,
+  FileText,
+  RotateCcw,
   Scale,
+  Search,
   ShieldCheck,
   SlidersHorizontal,
-  Calendar,
   X,
-  RotateCcw,
-  AlertTriangle,
-  FileText,
-  ArrowUpDown,
 } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '@/lib/firebase';
 import { useAcademy } from '@/components/AcademyProvider';
 import {
-  SAMPLE_JUDGMENTS,
   OFFICIAL_AUTHORITATIVE_SOURCES,
+  SAMPLE_JUDGMENTS,
+  type JudgmentDocumentClass,
   type JudgmentRecord,
 } from '@/lib/legal-data';
 import {
-  DEFAULT_JUDGMENT_FILTER,
   BNS_CUTOFF_ISO_DATE,
+  DEFAULT_JUDGMENT_FILTER,
   PRE_BNS_END_ISO_DATE,
   countAdvancedFilters,
   filterAndSortJudgments,
@@ -35,11 +49,21 @@ import {
   serializeJudgmentFilterToSearchParams,
   type ActiveFilterDescriptor,
   type JudgmentDatePresetId,
+  type JudgmentDocumentClassFilter,
   type JudgmentSearchFilter,
   type JudgmentSortOption,
   type JudgmentVerificationFilter,
 } from '@/lib/judgments-search';
+import {
+  DOCUMENT_CLASS_LABELS,
+  OFFICIAL_COURT_ADAPTERS,
+  READER_ALERT_TOPIC_OPTIONS,
+  filterConfiguredCourtTabs,
+  type CourtDeskTabKey,
+  type ReaderAlertSubscription,
+} from '@/lib/phase08/daily-judgments-adapters';
 import { PrecedentInspectorPanel } from '@/components/PrecedentInspectorPanel';
+import { PublicCourtStatusDesk } from '@/components/PublicCourtStatusDesk';
 
 const BASE_COURT_FILTERS = [
   'All Courts',
@@ -59,10 +83,13 @@ const DATE_PRESETS: Array<{ id: JudgmentDatePresetId; label: string }> = [
 
 const SORT_LABELS: Record<JudgmentSortOption, string> = {
   'date-desc': 'Newest Decision First',
+  'publication-desc': 'Latest Published / Updated First',
   'date-asc': 'Oldest Decision First',
   relevance: 'Best Match / Relevance',
   'title-asc': 'Case Title (A–Z)',
 };
+
+const CONFIGURED_COURT_TABS = filterConfiguredCourtTabs(OFFICIAL_COURT_ADAPTERS);
 
 interface JudgmentsPortalClientProps {
   initialFilter?: Partial<JudgmentSearchFilter>;
@@ -83,8 +110,92 @@ function resolveInitialDatePreset(
   return 'all';
 }
 
+async function fetchPublishedJudgmentsArchive(): Promise<JudgmentRecord[]> {
+  const q = query(
+    collection(db, 'judgments'),
+    where('status', '==', 'published'),
+    limit(100)
+  );
+  const snap = await getDocs(q);
+  const liveItems: JudgmentRecord[] = [];
+  snap.forEach((docSnap) => {
+    const d = docSnap.data();
+    liveItems.push({
+      id: docSnap.id,
+      slug: String(d.slug || docSnap.id),
+      caseTitle: String(d.caseTitle || ''),
+      citation: String(d.citation || ''),
+      courtName: String(d.courtName || ''),
+      bench: String(d.bench || ''),
+      decisionDate: String(d.decisionDate || ''),
+      statutes: Array.isArray(d.statutes) ? d.statutes.map(String) : [],
+      headnote: String(d.headnote || ''),
+      headnotePa: String(d.headnotePa || ''),
+      headnoteHi: String(d.headnoteHi || ''),
+      fullSummary: String(d.fullSummary || ''),
+      pdfUrl: d.pdfUrl ? String(d.pdfUrl) : undefined,
+      officialSourceUrl: String(d.officialSourceUrl || 'https://www.sci.gov.in/'),
+      documentClass: d.documentClass
+        ? (String(d.documentClass) as JudgmentDocumentClass)
+        : undefined,
+      caseNumbers: Array.isArray(d.caseNumbers) ? d.caseNumbers.map(String) : undefined,
+      orderSeries: d.orderSeries ? String(d.orderSeries) : undefined,
+      sourcePostingDate: d.sourcePostingDate ? String(d.sourcePostingDate) : undefined,
+      academyPublicationDate: d.academyPublicationDate
+        ? String(d.academyPublicationDate)
+        : undefined,
+      gazettePublicationDate: d.gazettePublicationDate
+        ? String(d.gazettePublicationDate)
+        : undefined,
+      commencementDate: d.commencementDate ? String(d.commencementDate) : undefined,
+      effectiveDate: d.effectiveDate ? String(d.effectiveDate) : undefined,
+      contentHash: d.contentHash ? String(d.contentHash) : undefined,
+      revisionNumber: typeof d.revisionNumber === 'number' ? d.revisionNumber : undefined,
+      affectedLessonSlugs: Array.isArray(d.affectedLessonSlugs)
+        ? d.affectedLessonSlugs.map(String)
+        : undefined,
+      withdrawalReason: d.withdrawalReason ? String(d.withdrawalReason) : undefined,
+      status: 'published',
+      isSample: Boolean(d.isSample),
+    });
+  });
+
+  const liveSlugs = new Set(liveItems.map((i) => i.slug));
+  return [
+    ...liveItems.sort((a, b) => b.decisionDate.localeCompare(a.decisionDate)),
+    ...SAMPLE_JUDGMENTS.filter((s) => !liveSlugs.has(s.slug)),
+  ];
+}
+
+async function fetchReaderSubscription(
+  uid: string
+): Promise<{ exists: boolean; subscription: ReaderAlertSubscription } | null> {
+  const snap = await getDoc(doc(db, 'readerAlertSubscriptions', uid));
+  if (!snap.exists()) return null;
+  const d = snap.data();
+  const rawTabs = Array.isArray(d.courtTabs) ? d.courtTabs.map(String) : [];
+  const validTabs = rawTabs.filter(
+    (t): t is Exclude<CourtDeskTabKey, 'all'> =>
+      t === 'sci' || t === 'phhc' || t === 'sangrur' || t === 'statutes'
+  );
+  return {
+    exists: true,
+    subscription: {
+      ownerId: uid,
+      optedIn: Boolean(d.optedIn),
+      courtTabs: validTabs,
+      topics: Array.isArray(d.topics) ? d.topics.map(String).slice(0, 10) : [],
+      includeStatutes: Boolean(d.includeStatutes),
+      frequency:
+        d.frequency === 'immediate_owner_verified'
+          ? 'immediate_owner_verified'
+          : 'daily_digest',
+    },
+  };
+}
+
 export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientProps = {}) {
-  const { language, isOwner } = useAcademy();
+  const { language, isOwner, user, signIn } = useAcademy();
   const [judgments, setJudgments] = useState<JudgmentRecord[]>(SAMPLE_JUDGMENTS);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<JudgmentSearchFilter>(() => ({
@@ -94,9 +205,25 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
   const [showAdvanced, setShowAdvanced] = useState<boolean>(
     () => countAdvancedFilters({ ...DEFAULT_JUDGMENT_FILTER, ...initialFilter }) > 0
   );
+  const [showConnectorDesk, setShowConnectorDesk] = useState(false);
   const [activeDatePreset, setActiveDatePreset] = useState<JudgmentDatePresetId | 'custom'>(() =>
     resolveInitialDatePreset({ ...DEFAULT_JUDGMENT_FILTER, ...initialFilter })
   );
+
+  // Opt-In Reader Alerts State (P08.26)
+  const [hasExistingSubscription, setHasExistingSubscription] = useState(false);
+  const [alertOptedIn, setAlertOptedIn] = useState(false);
+  const [alertTabs, setAlertTabs] = useState<Array<Exclude<CourtDeskTabKey, 'all'>>>([
+    'sci',
+    'phhc',
+  ]);
+  const [alertTopics, setAlertTopics] = useState<string[]>(['bail-anticipatory']);
+  const [alertIncludeStatutes, setAlertIncludeStatutes] = useState(true);
+  const [alertFrequency, setAlertFrequency] = useState<
+    'daily_digest' | 'immediate_owner_verified'
+  >('daily_digest');
+  const [alertSaving, setAlertSaving] = useState(false);
+  const [alertFeedback, setAlertFeedback] = useState<string | null>(null);
 
   // Keep URL query string cleanly synchronized for shareable/bookmarkable searches
   useEffect(() => {
@@ -111,56 +238,53 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
 
   // Single bounded Firestore read for published judgments on mount
   useEffect(() => {
-    const loadPublished = async () => {
-      try {
-        const q = query(
-          collection(db, 'judgments'),
-          where('status', '==', 'published'),
-          limit(100)
-        );
-        const snap = await getDocs(q);
-        const liveItems: JudgmentRecord[] = [];
-        snap.forEach((docSnap) => {
-          const d = docSnap.data();
-          liveItems.push({
-            id: docSnap.id,
-            slug: String(d.slug || docSnap.id),
-            caseTitle: String(d.caseTitle || ''),
-            citation: String(d.citation || ''),
-            courtName: String(d.courtName || ''),
-            bench: String(d.bench || ''),
-            decisionDate: String(d.decisionDate || ''),
-            statutes: Array.isArray(d.statutes) ? d.statutes.map(String) : [],
-            headnote: String(d.headnote || ''),
-            headnotePa: String(d.headnotePa || ''),
-            headnoteHi: String(d.headnoteHi || ''),
-            fullSummary: String(d.fullSummary || ''),
-            pdfUrl: d.pdfUrl ? String(d.pdfUrl) : undefined,
-            officialSourceUrl: String(d.officialSourceUrl || 'https://www.sci.gov.in/'),
-            status: 'published',
-            isSample: Boolean(d.isSample),
-          });
-        });
-
-        const liveSlugs = new Set(liveItems.map((i) => i.slug));
-        const combined = [
-          ...liveItems.sort((a, b) => b.decisionDate.localeCompare(a.decisionDate)),
-          ...SAMPLE_JUDGMENTS.filter((s) => !liveSlugs.has(s.slug)),
-        ];
-        setJudgments(combined);
-      } catch (error) {
+    let cancelled = false;
+    void fetchPublishedJudgmentsArchive()
+      .then((combined) => {
+        if (!cancelled) {
+          setJudgments(combined);
+        }
+      })
+      .catch((error) => {
         try {
           handleFirestoreError(error, OperationType.LIST, 'judgments');
         } catch {
           // Non-fatal fallback for unauthenticated preview if rules check fails
         }
-      } finally {
-        setLoading(false);
-      }
-    };
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      });
 
-    void loadPublished();
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
+  // Load signed-in reader's opt-in alert preferences if present
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    void fetchReaderSubscription(user.uid)
+      .then((loaded) => {
+        if (cancelled || !loaded) return;
+        setHasExistingSubscription(true);
+        setAlertOptedIn(loaded.subscription.optedIn);
+        setAlertTabs(loaded.subscription.courtTabs);
+        setAlertTopics(loaded.subscription.topics);
+        setAlertIncludeStatutes(loaded.subscription.includeStatutes);
+        setAlertFrequency(loaded.subscription.frequency);
+      })
+      .catch(() => {
+        // Leave default opt-in state cleanly untouched
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   const courtOptions = useMemo(() => {
     const set = new Set<string>(BASE_COURT_FILTERS);
@@ -173,7 +297,10 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
   }, [judgments]);
 
   const allStatutes = useMemo(
-    () => Array.from(new Set(judgments.flatMap((j) => j.statutes))).sort((a, b) => a.localeCompare(b)),
+    () =>
+      Array.from(new Set(judgments.flatMap((j) => j.statutes))).sort((a, b) =>
+        a.localeCompare(b)
+      ),
     [judgments]
   );
 
@@ -203,7 +330,9 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
   };
 
   const handleDateInputChange = (field: 'dateFrom' | 'dateTo', value: string) => {
-    setActiveDatePreset(value || (field === 'dateFrom' ? filter.dateTo : filter.dateFrom) ? 'custom' : 'all');
+    setActiveDatePreset(
+      value || (field === 'dateFrom' ? filter.dateTo : filter.dateFrom) ? 'custom' : 'all'
+    );
     updateFilter(field, value);
   };
 
@@ -233,6 +362,74 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
     setActiveDatePreset('all');
   };
 
+  const toggleAlertTab = (tab: Exclude<CourtDeskTabKey, 'all'>) => {
+    setAlertTabs((prev) =>
+      prev.includes(tab) ? prev.filter((t) => t !== tab) : [...prev, tab].slice(0, 4)
+    );
+  };
+
+  const toggleAlertTopic = (topicId: string) => {
+    setAlertTopics((prev) =>
+      prev.includes(topicId)
+        ? prev.filter((t) => t !== topicId)
+        : [...prev, topicId].slice(0, 10)
+    );
+  };
+
+  const handleSaveReaderAlerts = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user) {
+      await signIn();
+      return;
+    }
+
+    setAlertSaving(true);
+    setAlertFeedback(null);
+    const ref = doc(db, 'readerAlertSubscriptions', user.uid);
+    try {
+      if (hasExistingSubscription) {
+        await updateDoc(ref, {
+          optedIn: alertOptedIn,
+          courtTabs: alertTabs,
+          topics: alertTopics,
+          includeStatutes: alertIncludeStatutes,
+          frequency: alertFrequency,
+          updatedAt: serverTimestamp(),
+        });
+      } else {
+        await setDoc(ref, {
+          ownerId: user.uid,
+          optedIn: alertOptedIn,
+          courtTabs: alertTabs,
+          topics: alertTopics,
+          includeStatutes: alertIncludeStatutes,
+          frequency: alertFrequency,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+        setHasExistingSubscription(true);
+      }
+      setAlertFeedback(
+        alertOptedIn
+          ? 'Opt-in alert preferences saved. Notifications trigger only on Owner-verified releases.'
+          : 'Alert subscription paused (opted out).'
+      );
+    } catch (error) {
+      setAlertFeedback('Could not save reader alert preferences. Verify your signed-in account.');
+      try {
+        handleFirestoreError(
+          error,
+          hasExistingSubscription ? OperationType.UPDATE : OperationType.CREATE,
+          `readerAlertSubscriptions/${user.uid}`
+        );
+      } catch {
+        // Logged
+      }
+    } finally {
+      setAlertSaving(false);
+    }
+  };
+
   const canSwapDates =
     Boolean(evaluation.dateRangeError) &&
     isStrictIsoDate(filter.dateFrom) &&
@@ -243,13 +440,22 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
     <div className="mx-auto max-w-[1240px] px-4 sm:px-6 py-10">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)] border-b border-[var(--border-hairline)] pb-3">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2">
-          <Link href="/" className="hover:text-[var(--link-color)]">Home</Link>
+          <Link href="/" className="hover:text-[var(--link-color)]">
+            Home
+          </Link>
           <span aria-hidden="true">/</span>
-          <Link href="/daily-judgments" className="hover:text-[var(--link-color)]">Daily Judgments Entry Portal</Link>
+          <Link href="/daily-judgments" className="hover:text-[var(--link-color)]">
+            Daily Judgments Entry Portal
+          </Link>
           <span aria-hidden="true">/</span>
-          <span aria-current="page" className="font-medium text-[var(--ink-primary)]">Judgments Archive</span>
+          <span aria-current="page" className="font-medium text-[var(--ink-primary)]">
+            Judgments Archive
+          </span>
         </nav>
-        <Link href="/daily-judgments" className="font-semibold text-[var(--link-color)] hover:underline">
+        <Link
+          href="/daily-judgments"
+          className="font-semibold text-[var(--link-color)] hover:underline"
+        >
           Up to Official Court Portals ↑
         </Link>
       </div>
@@ -257,31 +463,102 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[var(--border-hairline)]">
         <div className="max-w-2xl">
           <p className="text-xs font-medium tracking-wider uppercase text-[var(--link-color)] mb-2">
-            Daily Judgments Portal · Verified Criminal Precedents
+            Daily Judgments Portal · Verified Criminal Precedents &amp; Court Desks
           </p>
           <h1 className="type-chapter-heading text-3xl sm:text-4xl lg:text-5xl">
             Indian Criminal Law Judgments &amp; Multilingual Headnotes
           </h1>
           <p className="mt-3 text-sm sm:text-base text-[var(--ink-secondary)]">
-            Filter verified rulings by court, statutory section (BNS, BNSS, BSA, NDPS, NI Act), case title, neutral citation, bench, multilingual headnote, and decision date range. Preview records remain explicitly marked until replaced by the Sole Owner.
+            Filter verified rulings by configured court desk, document class, case number, statutory
+            section (BNS, BNSS, BSA, NDPS, NI Act), case title, neutral citation, bench,
+            multilingual headnote, and decision date range. Preview records remain explicitly marked
+            until replaced by the Sole Owner.
           </p>
         </div>
 
-        {isOwner && (
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium bg-[var(--accent-burgundy)] text-white hover:bg-[var(--accent-burgundy-hover)] whitespace-nowrap shrink-0 self-start"
+        <div className="flex flex-wrap items-center gap-2 self-start">
+          <button
+            type="button"
+            aria-expanded={showConnectorDesk}
+            onClick={() => setShowConnectorDesk((prev) => !prev)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] whitespace-nowrap"
           >
-            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-            <span>Publish Judgment in Owner Studio</span>
-          </Link>
-        )}
+            <Activity className="w-4 h-4 text-[var(--accent-burgundy)]" aria-hidden="true" />
+            <span>
+              {showConnectorDesk
+                ? 'Hide Official Connector Status'
+                : 'Connector Health & Direct Search'}
+            </span>
+          </button>
+
+          {isOwner && (
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium bg-[var(--accent-burgundy)] text-white hover:bg-[var(--accent-burgundy-hover)] whitespace-nowrap shrink-0"
+            >
+              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+              <span>Publish Judgment in Owner Studio</span>
+            </Link>
+          )}
+        </div>
       </div>
+
+      {/* Phase 08 Configured Court Desk Tabs */}
+      <nav
+        aria-label="Configured Official Court Desk Tabs"
+        className="mt-6 flex flex-wrap items-center gap-2"
+      >
+        {CONFIGURED_COURT_TABS.map((tab) => {
+          const isActive = filter.courtTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() => updateFilter('courtTab', tab.id)}
+              className={`px-3.5 py-2 text-xs font-semibold border transition-colors min-h-[40px] ${
+                isActive
+                  ? 'border-[var(--accent-navy)] bg-[var(--accent-navy)] text-white'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Collapsible Official Connector Status Desk */}
+      {showConnectorDesk && (
+        <section
+          aria-label="Official Court Connector Health and Direct Search Desk"
+          className="mt-6 p-5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
+                Official Court Connectors &amp; Direct Primary Portals
+              </h2>
+              <p className="text-xs text-[var(--ink-muted)]">
+                All connectors default safely to manual link verification until enabled by the Sole
+                Owner.
+              </p>
+            </div>
+            <Link
+              href="/daily-judgments"
+              className="text-xs font-semibold text-[var(--link-color)] hover:underline"
+            >
+              Full Daily Portal →
+            </Link>
+          </div>
+          <PublicCourtStatusDesk activeTab={filter.courtTab} compact />
+        </section>
+      )}
 
       {/* Primary + Advanced Multi-Field Search & Date Range Panel */}
       <section
         aria-label="Daily Judgments Archive Search and Filters"
-        className="my-8 border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+        className="my-6 border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
       >
         <div className="p-5 space-y-4">
           {/* Primary Search & Facet Row */}
@@ -296,7 +573,7 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
                 aria-label="Keyword search across all judgment fields"
                 value={filter.query}
                 onChange={(e) => updateFilter('query', e.target.value)}
-                placeholder='Search title, citation, bench, section, or EN/PA/HI headnote (use "exact phrase")...'
+                placeholder='Search title, citation, case number, bench, or EN/PA/HI headnote (use "exact phrase")...'
                 className="w-full pl-10 pr-9 py-2.5 text-sm border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent-burgundy)] min-h-[42px]"
               />
               {filter.query && (
@@ -377,7 +654,9 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>
-                  {showAdvanced ? 'Hide Multi-Field & Date Filters' : 'Multi-Field Search & Date Range'}
+                  {showAdvanced
+                    ? 'Hide Multi-Field & Date Filters'
+                    : 'Multi-Field Search & Date Range'}
                   {advancedFilterCount > 0 ? ` (${advancedFilterCount})` : ''}
                 </span>
               </button>
@@ -395,8 +674,14 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
             </div>
 
             <div className="flex items-center gap-2 pt-2">
-              <ArrowUpDown className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
-              <label htmlFor="judgments-sort" className="text-xs text-[var(--ink-muted)] whitespace-nowrap">
+              <ArrowUpDown
+                className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0"
+                aria-hidden="true"
+              />
+              <label
+                htmlFor="judgments-sort"
+                className="text-xs text-[var(--ink-muted)] whitespace-nowrap"
+              >
                 Sort by
               </label>
               <select
@@ -429,7 +714,8 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
                   Multi-Field Legal Search
                 </h2>
                 <p className="text-xs text-[var(--ink-muted)]">
-                  All populated fields combine with AND logic; wrap phrases in quotes for exact matches.
+                  All populated fields combine with AND logic; wrap phrases in quotes for exact
+                  matches.
                 </p>
               </div>
 
@@ -470,6 +756,23 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
 
                 <div>
                   <label
+                    htmlFor="filter-case-number"
+                    className="block text-xs font-medium text-[var(--ink-secondary)] mb-1.5"
+                  >
+                    Case Number / Appeal No.
+                  </label>
+                  <input
+                    id="filter-case-number"
+                    type="text"
+                    value={filter.caseNumberQuery}
+                    onChange={(e) => updateFilter('caseNumberQuery', e.target.value)}
+                    placeholder="e.g., CRM-M, CRA-S, Crl. Appeal..."
+                    className="w-full px-3 py-2 text-sm font-mono-legal border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent-burgundy)] min-h-[40px]"
+                  />
+                </div>
+
+                <div>
+                  <label
                     htmlFor="filter-bench"
                     className="block text-xs font-medium text-[var(--ink-secondary)] mb-1.5"
                   >
@@ -502,7 +805,34 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
                   />
                 </div>
 
-                <div className="sm:col-span-2">
+                <div>
+                  <label
+                    htmlFor="filter-doc-class"
+                    className="block text-xs font-medium text-[var(--ink-secondary)] mb-1.5"
+                  >
+                    Document Class
+                  </label>
+                  <select
+                    id="filter-doc-class"
+                    value={filter.docClassFilter}
+                    onChange={(e) =>
+                      updateFilter(
+                        'docClassFilter',
+                        e.target.value as JudgmentDocumentClassFilter
+                      )
+                    }
+                    className="w-full px-3 py-2 text-sm border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] min-h-[40px]"
+                  >
+                    <option value="all">All Document Classes</option>
+                    {Object.entries(DOCUMENT_CLASS_LABELS).map(([key, label]) => (
+                      <option key={key} value={key}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2 lg:col-span-3">
                   <label
                     htmlFor="filter-headnote"
                     className="block text-xs font-medium text-[var(--ink-secondary)] mb-1.5"
@@ -645,7 +975,7 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
       {/* Phase 05 Precedent & Neutral Citation Inspector */}
       <PrecedentInspectorPanel />
 
-      {/* Main List + Official Links Sidebar */}
+      {/* Main List + Official Links & Opt-In Alerts Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-8 space-y-5">
           {/* Results Summary & Removable Active Filter Controls */}
@@ -734,12 +1064,14 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
               </div>
             </div>
           ) : evaluation.items.length === 0 ? (
-            <div className="p-10 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-center">
+            <div className="p-10 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-center space-y-2">
               <p className="font-display text-xl text-[var(--ink-primary)]">
                 No Judgments Match Your Filter
               </p>
-              <p className="text-sm text-[var(--ink-muted)] mt-2">
-                Adjust or clear one of your active search fields, statutory filters, or decision date bounds to inspect published judgments.
+              <p className="text-sm text-[var(--ink-muted)] mt-2 max-w-lg mx-auto">
+                An empty Academy list means no reviewed entries match your active criteria yet —
+                never that the selected court issued zero orders. Adjust your search fields or check
+                official court portals directly.
               </p>
               <button
                 type="button"
@@ -755,11 +1087,18 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
                 key={j.id}
                 className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6"
               >
-                <p className="text-xs text-[var(--ink-muted)]">
-                  {j.courtName} · Decided {j.decisionDate} · {j.citation}
-                  {j.isSample ? ' · Sample Preview Record' : ' · Owner Verified'}
-                  {j.pdfUrl ? ' · PDF Attached' : ''}
-                </p>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
+                  {j.documentClass && (
+                    <span className="px-2 py-0.5 text-[11px] font-mono-legal border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+                      {DOCUMENT_CLASS_LABELS[j.documentClass]}
+                    </span>
+                  )}
+                  <span>
+                    {j.courtName} · Decided {j.decisionDate} · {j.citation}
+                    {j.isSample ? ' · Sample Preview Record' : ' · Owner Verified'}
+                    {j.pdfUrl ? ' · PDF Attached' : ''}
+                  </span>
+                </div>
                 <h2 className="font-display text-2xl font-semibold text-[var(--ink-primary)] mt-1.5 leading-snug">
                   <Link
                     href={`/judgments/${j.slug}`}
@@ -769,7 +1108,13 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
                   </Link>
                 </h2>
                 <p className="text-xs text-[var(--ink-muted)] mt-1">
-                  Bench / Coram: {j.bench}
+                  Bench / Authority: {j.bench}
+                  {j.caseNumbers && j.caseNumbers.length > 0
+                    ? ` · Case Nos: ${j.caseNumbers.join(', ')}`
+                    : ''}
+                  {j.academyPublicationDate
+                    ? ` · Academy Published: ${j.academyPublicationDate}`
+                    : ''}
                 </p>
                 <p className="text-sm text-[var(--ink-secondary)] mt-3 leading-relaxed">
                   {language === 'pa' && j.headnotePa
@@ -820,36 +1165,168 @@ export function JudgmentsPortalClient({ initialFilter }: JudgmentsPortalClientPr
           )}
         </div>
 
-        {/* Official Court Links Sidebar (M12) */}
-        <aside className="lg:col-span-4 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 space-y-5">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-burgundy)] mb-1">
-              Official Court Portals (M12)
-            </p>
-            <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
-              Direct Primary Verification
-            </h3>
-            <p className="text-xs text-[var(--ink-muted)] mt-1">
-              Always cross-check daily orders, neutral citations, and cause lists on official Indian court repositories.
-            </p>
+        {/* Right Sidebar: Official Links (M12) + Opt-In Reader Alerts (P08.26) */}
+        <aside className="lg:col-span-4 space-y-6">
+          <div className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 space-y-5">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-burgundy)] mb-1">
+                Official Court Portals (M12)
+              </p>
+              <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
+                Direct Primary Verification
+              </h3>
+              <p className="text-xs text-[var(--ink-muted)] mt-1">
+                Always cross-check daily orders, neutral citations, and cause lists on official
+                Indian court repositories.
+              </p>
+            </div>
+
+            <ul className="divide-y divide-[var(--border-hairline)]">
+              {OFFICIAL_AUTHORITATIVE_SOURCES.map((src) => (
+                <li key={src.url} className="py-3">
+                  <a
+                    href={src.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)] hover:text-[var(--accent-burgundy)]"
+                  >
+                    <span>{src.name}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                  <p className="text-xs text-[var(--ink-muted)] mt-0.5">{src.scope}</p>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <ul className="divide-y divide-[var(--border-hairline)]">
-            {OFFICIAL_AUTHORITATIVE_SOURCES.map((src) => (
-              <li key={src.url} className="py-3">
-                <a
-                  href={src.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)] hover:text-[var(--accent-burgundy)]"
-                >
-                  <span>{src.name}</span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                </a>
-                <p className="text-xs text-[var(--ink-muted)] mt-0.5">{src.scope}</p>
-              </li>
-            ))}
-          </ul>
+          {/* Opt-In Reader Alerts (P08.26) */}
+          <form
+            onSubmit={(e) => void handleSaveReaderAlerts(e)}
+            aria-label="Opt-In Reader Alerts Configuration"
+            className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 space-y-4"
+          >
+            <div className="flex items-start gap-2.5">
+              <Bell
+                className="w-4 h-4 text-[var(--accent-burgundy)] shrink-0 mt-1"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-burgundy)]">
+                  Phase 08 · Explicit Consent
+                </p>
+                <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
+                  Opt-In Reader Alerts
+                </h3>
+                <p className="text-xs text-[var(--ink-muted)] mt-1">
+                  Disabled by default. Alerts fire only for Sole-Owner verified releases matching
+                  your chosen courts or statutory topics.
+                </p>
+              </div>
+            </div>
+
+            <label className="flex items-center gap-2.5 text-xs font-semibold text-[var(--ink-primary)] cursor-pointer p-2.5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+              <input
+                type="checkbox"
+                checked={alertOptedIn}
+                onChange={(e) => setAlertOptedIn(e.target.checked)}
+                className="w-4 h-4 accent-[var(--accent-burgundy)]"
+              />
+              <span>Opt in to Owner-verified judgment &amp; statute alerts</span>
+            </label>
+
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-[var(--ink-secondary)]">Court Desks</p>
+              <div className="grid grid-cols-2 gap-2">
+                {CONFIGURED_COURT_TABS.filter(
+                  (t): t is { id: Exclude<CourtDeskTabKey, 'all'>; label: string; shortLabel: string } =>
+                    t.id !== 'all'
+                ).map((tab) => (
+                  <label
+                    key={tab.id}
+                    className="flex items-center gap-2 text-xs text-[var(--ink-primary)] cursor-pointer"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={alertTabs.includes(tab.id)}
+                      onChange={() => toggleAlertTab(tab.id)}
+                      className="w-3.5 h-3.5 accent-[var(--accent-burgundy)]"
+                    />
+                    <span>{tab.shortLabel}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-[var(--ink-secondary)]">Topics</p>
+              <div className="space-y-1.5">
+                {READER_ALERT_TOPIC_OPTIONS.map((topic) => (
+                  <label
+                    key={topic.id}
+                    className="flex items-center gap-2 text-xs text-[var(--ink-primary)] cursor-pointer"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={alertTopics.includes(topic.id)}
+                      onChange={() => toggleAlertTopic(topic.id)}
+                      className="w-3.5 h-3.5 accent-[var(--accent-burgundy)]"
+                    />
+                    <span>{topic.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <label className="flex items-center gap-2 text-xs text-[var(--ink-secondary)] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={alertIncludeStatutes}
+                onChange={(e) => setAlertIncludeStatutes(e.target.checked)}
+                className="w-3.5 h-3.5 accent-[var(--accent-burgundy)]"
+              />
+              <span>Include commencement &amp; statutory amendment notices</span>
+            </label>
+
+            <div>
+              <label
+                htmlFor="alert-frequency"
+                className="block text-xs font-medium text-[var(--ink-secondary)] mb-1"
+              >
+                Delivery Cadence
+              </label>
+              <select
+                id="alert-frequency"
+                value={alertFrequency}
+                onChange={(e) =>
+                  setAlertFrequency(
+                    e.target.value as 'daily_digest' | 'immediate_owner_verified'
+                  )
+                }
+                className="w-full px-3 py-2 text-xs border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
+              >
+                <option value="daily_digest">Daily Summary Digest</option>
+                <option value="immediate_owner_verified">Immediate on Owner Verification</option>
+              </select>
+            </div>
+
+            {alertFeedback && (
+              <p className="text-xs text-[var(--accent-navy)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-2.5">
+                {alertFeedback}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={alertSaving}
+              className="w-full px-4 py-2.5 text-xs font-semibold bg-[var(--accent-navy)] text-white hover:opacity-95 min-h-[40px]"
+            >
+              {!user
+                ? 'Sign In to Save Alert Preferences'
+                : alertSaving
+                  ? 'Saving Preferences...'
+                  : 'Save Opt-In Alert Preferences'}
+            </button>
+          </form>
         </aside>
       </div>
     </div>

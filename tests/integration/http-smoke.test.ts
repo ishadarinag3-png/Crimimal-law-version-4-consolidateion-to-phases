@@ -194,14 +194,23 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
   );
 
   it(
-    'serves /judgments with Phase 05 Neutral Citation Format Validator and Verification Status filter (P05.03)',
-    { timeout: 15000 },
+    'serves /judgments with Phase 05–08 Neutral Citation Format Validator, Court Desk Tabs, Case Number search, Document Class filter, and Opt-In Reader Alerts',
+    { timeout: 20000 },
     async () => {
       const res = await fetchWithTimeout(`${BASE_URL}/judgments`);
       assert.equal(res.status, 200);
       const html = (await res.text()).replace(/<!--[\s\S]*?-->/g, '');
       assert.ok(html.includes('Neutral Citation Format Validator'), 'Missing Precedent Inspector panel');
       assert.ok(html.includes('Owner Verified Only'), 'Missing Verification Status filter');
+      assert.ok(html.includes('All Configured Courts'), 'Missing Phase 08 court desk tabs');
+      assert.ok(html.includes('case number'), 'Missing case number search prompt');
+      assert.ok(html.includes('Opt-In Reader Alerts'), 'Missing Phase 08 opt-in reader alerts panel');
+
+      const filteredRes = await fetchWithTimeout(`${BASE_URL}/judgments?case=CRM-M&tab=phhc`);
+      assert.equal(filteredRes.status, 200);
+      const filteredHtml = (await filteredRes.text()).replace(/<!--[\s\S]*?-->/g, '');
+      assert.ok(filteredHtml.includes('Case Number / Appeal No.'), 'Expected expanded Case Number filter');
+      assert.ok(filteredHtml.includes('Document Class'), 'Expected expanded Document Class filter');
     }
   );
 
@@ -287,6 +296,10 @@ describe('E01.10 & E02.10 — Live Application Routing, Branding, Navigation & P
         { path: '/api/ai/semantic-search', body: { query: 'default bail' } },
         { path: '/api/ai/deep-research', body: { query: 'Sec. 531 BNSS savings' } },
         { path: '/api/ai/diagram-layers', body: { topic: 'Remand workflow' } },
+        {
+          path: '/api/daily-judgments/intake',
+          body: { action: 'check_destination', url: 'https://www.sci.gov.in/' },
+        },
       ];
 
       for (const ep of postEndpoints) {
