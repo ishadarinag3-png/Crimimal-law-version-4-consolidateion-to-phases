@@ -1,5 +1,7 @@
 # PROJECT-STATUS.md — Criminal Law Practice Academy (CLPA)
 
+> **Roman application continuation (18 December 2026):** [Native roadmap and Roman artwork restoration](phases/ROMAN-INTEGRATION-2026-12-18.md). Original application remains primary; deployment of the full backend remains unauthorized.
+
 > **Phase 30–40 safe demonstration:** Owner authorized a separated static browser demo on 18 December 2026. See [Phase 30–40 implementation and acceptance matrix](phases/PHASES-30-40-DEMONSTRATION.md). Legal, owner, live and independent production gates remain open. No main merge or live database changes.
 
 > **Update 18 December 2026 (private integration):** See [Phases 20–30 implementation report](phases/PHASES-20-30-IMPLEMENTATION.md). Eleven academic phase workspaces and their local mechanical tests are implemented; all legal/owner/live acceptance remains open. The older status below describes the supplied main snapshot, not a new claim of acceptance. The separate development-branch history is preserved in source-reconciliation/branch. Owner authorized upload to private clpav4 on 18 December 2026. No production release or legal acceptance.

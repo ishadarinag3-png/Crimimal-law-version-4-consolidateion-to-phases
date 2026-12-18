@@ -37,6 +37,12 @@ export function HomeWorkbenchClient() {
           <p className="text-sm mt-2">Phases 20–30 · Court offices, vernacular, case files, drafting and cross-examination · Private practice preview</p>
           <span className="block underline mt-2">Explore advanced workspaces</span>
         </Link>
+        <Link className="mt-3 block rounded-lg border border-[var(--border-ornamental)] bg-[var(--bg-surface)] p-5 hover:border-[var(--accent-burgundy)]" href="/development-roadmap">
+          <p className="font-display text-2xl font-semibold">40-phase development roadmap</p>
+          <p lang="pa" className="mt-1">ਅਕੈਡਮੀ ਦੇ 40 ਪੜਾਅ</p>
+          <p className="text-sm mt-2">Explore academic workspaces, engineering requirements and fictional training in the original Roman-themed academy.</p>
+          <span className="block underline mt-2">Open the roadmap and training workbenches</span>
+        </Link>
       </section>
 
       {/* Section 3: Practical Question Launcher — "Where Does This File Go Next?" */}

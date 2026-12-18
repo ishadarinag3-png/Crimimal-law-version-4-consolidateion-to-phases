@@ -21,6 +21,7 @@ export function applyPayment(state,event){
   if(!['paid','refunded','failed','cancelled'].includes(kind))return current;
   if(current.status==='refunded'||current.status==='cancelled')return current;
   if(current.status==='paid'&&kind==='failed')return current;
+  if(kind==='refunded'&&current.status!=='paid')return current;
   return {status:kind,entitled:kind==='paid',seen:[...current.seen,event.id]};
 }
 export function summarizeMetrics(events,consent){

@@ -20,6 +20,7 @@
     <aside class="sidebar">
       <nav aria-label="Demo navigation">
         <a href="#overview">Overview</a>
+        <a href="#academy-artwork">Academy artwork</a>
         <a href="#phase-directory">40-phase directory</a>
         <a href="#chapter-reader">Chapter workspaces</a>
         <a href="#lexicon">Court vocabulary</a>
@@ -42,10 +43,20 @@
           <p class="hero-intro">Explore the Academy’s 40-phase development roadmap, bilingual criminal-practice workspaces, and interactive fictional exercises.</p>
           <div class="hero-actions"><a class="button primary" href="#phase-directory">Explore the roadmap</a><a class="button secondary" href="#case-lab">Start a fictional exercise</a></div>
         </div>
-        <div class="hero-mark" aria-hidden="true">⚖</div>
+        <figure class="hero-art"><img src="artwork/lady_justice_roman.webp" width="871" height="650" alt="Original painting of Lady Justice with bronze scales in a Roman colonnade"><figcaption>Lady Justice · Original Academy Artwork</figcaption></figure>
       </section>
       <div class="notice" role="note"><strong>Draft teaching material — not legal advice</strong><p>No live accounts, real payments, or external AI. This public demonstration uses fictional exercises and a reading registry; it is not the production academy. Local court practices and legal statements require verification before use.</p></div>
       <div class="stats" aria-label="Catalogue coverage"><div><strong id="stat-phases">40</strong><span>Roadmap phases</span></div><div><strong id="stat-chapters">—</strong><span>Draft workspaces</span></div><div><strong id="stat-terms">—</strong><span>Court terms</span></div><div><strong id="stat-cases">—</strong><span>Fictional case exercises</span></div></div>
+      <section class="section academy-artwork" id="academy-artwork" aria-labelledby="artwork-title">
+        <div class="section-head"><div><h2 id="artwork-title">Original academy artwork</h2></div><p>Preserved illustrations from the Roman-themed academy. Court and practice settings are fictional.</p></div>
+        <figure class="forum-art"><img src="artwork/julius_caesar_forum.webp" width="900" height="502" loading="lazy" alt="Imagined historical illustration of Julius Caesar speaking in the Roman Forum"><figcaption>Roman civic discourse · Imagined historical illustration; not a documentary record or a claim about modern Indian criminal procedure.</figcaption></figure>
+        <div class="artwork-grid">
+          <figure><img src="artwork/hero_lady_justice.webp" width="900" height="502" loading="lazy" alt="Classical Lady Justice marble artwork"><figcaption>Lady Justice · Academy illustration</figcaption></figure>
+          <figure><img src="artwork/punjab_court_complex.webp" width="871" height="650" loading="lazy" alt="Illustrated contemporary Punjab court complex"><figcaption>Punjab court practice · Fictional setting</figcaption></figure>
+          <figure><img src="artwork/advocate_chamber_desk.webp" width="871" height="650" loading="lazy" alt="Illustrated advocate’s desk with legal books and fictional briefs"><figcaption>Advocate's chamber · Anonymised illustration</figcaption></figure>
+          <figure><img src="artwork/forensic_evidence_lab.webp" width="871" height="650" loading="lazy" alt="Illustrated forensic evidence workbench"><figcaption>Forensic evidence lab · Fictional illustration</figcaption></figure>
+        </div>
+      </section>
       <section id="phase-directory" class="section" aria-labelledby="directory-title">
         <div class="section-head"><div><p class="kicker">CURRICULUM ROADMAP</p><h2 id="directory-title">Explore all 40 phases</h2></div><p>Phase status distinguishes implemented demonstration components from unresolved acceptance requirements.</p></div>
         <div class="toolbar"><label class="search-field">Search phase title or number<input type="search" id="phase-search" placeholder="e.g. 37, bail, evidence" autocomplete="off"></label><label>Phase range<select id="phase-range"><option value="all">All phases</option><option value="early">01–19 · Earlier foundations</option><option value="advanced">20–30 · Advanced practice</option><option value="final" selected>31–40 · Final development</option></select></label></div>
@@ -64,7 +75,7 @@
       </section>
       <section id="retrieval" class="section" aria-labelledby="retrieval-title">
         <div class="section-head"><div><p class="kicker">PHASE 30</p><h2 id="retrieval-title">Record-bound source retrieval</h2></div><p>Search the approved demonstration corpus. Withdrawn or restricted items must not become answers. This is local lexical retrieval, not an AI legal opinion.</p></div>
-        <form id="retrieval-form" class="inline-form"><label class="search-field">Source or question<input id="source-search" type="search" maxlength="160" placeholder="e.g. repeal, record, section 531" autocomplete="off" required></label><button class="button primary" type="submit">Search records</button></form>
+        <form id="retrieval-form" class="inline-form"><label class="search-field">Source or question<input id="source-search" type="search" maxlength="160" placeholder="e.g. complaint, bail, witness" autocomplete="off" required></label><button class="button primary" type="submit">Search records</button></form>
         <p class="small">Do not enter actual client information; searches are not stored or transmitted.</p><div id="source-result" class="result" role="status" aria-live="polite">Enter a query to inspect eligible records or see an abstention.</div>
       </section>
       <section id="technical-requirements" class="section" aria-labelledby="tech-title">

@@ -22,6 +22,7 @@ const SECONDARY_DESTINATIONS: Array<{
   label: string;
   status: 'available' | 'pending';
 }> = [
+  { href: '/development-roadmap', label: '40-phase Development Roadmap', status: 'available' },
   { href: '/advanced-practice', label: 'Advanced Punjab Practice · Phases 20–30', status: 'available' },
   { href: '/practice-lab', label: 'Punjab Practice Lab (Tracker, Drafting & Courtroom)', status: 'available' },
   { href: '/evidence-workbench', label: 'Evidence Workbench (BSA 2023 & IEA 1872)', status: 'available' },

@@ -30,6 +30,7 @@ export function DesktopSidebar() {
 
   const items = [
     { href: '/', label: strings.nav.home, icon: Home, matchExact: true },
+    { href: '/development-roadmap', label: '40-phase Roadmap', icon: Compass, matchPrefix: ['/development-roadmap'] },
     { href: '/advanced-practice', label: 'Advanced Practice 20–30', icon: GraduationCap, matchPrefix: ['/advanced-practice'] },
     { href: '/practice-lab', label: 'Punjab Practice Lab', icon: FileSignature, matchPrefix: ['/practice-lab'] },
     { href: '/evidence-workbench', label: strings.nav.evidenceAcademy, icon: Scale, matchPrefix: ['/evidence-workbench'] },

@@ -180,7 +180,7 @@ $('case-select').addEventListener('change',renderCase);renderCase();
 
 let payment={status:'unpaid',entitled:false,seen:[]};
 function renderPayment(note='Initial mock entitlement state.'){setText('payment-result',`${note} State: ${payment.status}. Demo entitlement: ${payment.entitled?'granted':'not granted'}. Unique accepted events: ${payment.seen.length}. No money has moved.`);}
-function sendPayment(event,note){payment=applyPayment(payment,event);renderPayment(note);}
+function sendPayment(event,note){const previous=payment;payment=applyPayment(payment,event);renderPayment(event.type==='refunded'&&previous.status!=='paid'?'Refund rejected: no paid entitlement exists.':note);}
 $('payment-paid').addEventListener('click',()=>sendPayment({id:'fixture-pay-1',type:'paid',verified:true},'Mock verified paid event evaluated.'));
 $('payment-duplicate').addEventListener('click',()=>sendPayment({id:'fixture-pay-1',type:'paid',verified:true},'The same payment event was sent; after first delivery, replays cannot duplicate entitlement.'));
 $('payment-failed').addEventListener('click',()=>sendPayment({id:'fixture-forged-1',type:'paid',verified:false},'Unverified fixture evaluated; no access granted by this event.'));

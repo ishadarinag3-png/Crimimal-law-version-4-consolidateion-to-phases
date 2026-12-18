@@ -113,6 +113,10 @@ export function GlobalSearchDialog({
 
     const hits: SearchHit[] = [];
 
+    if (['40-phase development roadmap', 'engineering milestones', 'ਅਕੈਡਮੀ ਦੇ 40 ਪੜਾਅ', 'phase 40'].some(term=>term.includes(q))) {
+      hits.push({id:'academy-development-roadmap',category:'Academy tools',title:'40-phase Development Roadmap',subtitle:'Academic workspaces and engineering acceptance requirements',href:'/development-roadmap',status:'available'});
+    }
+
     for (const course of ACADEMY_COURSES) {
       const modCode = String(course.moduleNumber).padStart(2, '0');
       if (

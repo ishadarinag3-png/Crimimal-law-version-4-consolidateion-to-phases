@@ -180,3 +180,6 @@ ADV20.01–ADV30.10 is a stable additional set, not a replacement for P/A/R/X re
 
 ## Phase 30–40 technical extension
 Exact original X30–40 and XA acceptance text is preserved in lib/final-phase-plan.json; evidence and open gates in docs/phases/PHASES-30-40-DEMONSTRATION.md. No requirement marked accepted by phase count.
+
+## Roman continuity iteration (M03, M04, P02.09–P02.15, X27, X30–X40)
+Native `/development-roadmap` links to existing academic phases, original foundations and separately identified engineering requirements, with shared fictional workbench mechanics; original image SHA-256 regression and HTTP checks added. Original acceptance remains open. The previously authorized isolated demo restores registered artwork derivatives and rejects out-of-order mock refunds. No full application deployment or independent legal acceptance.

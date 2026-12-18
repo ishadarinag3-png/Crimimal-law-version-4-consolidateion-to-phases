@@ -291,6 +291,7 @@ jobs:
           }
           JS
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/clpav4-browser/node_modules/playwright/index.mjs" node tests/browser/phase06-private-mechanics.mjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/clpav4-browser/node_modules/playwright/index.mjs" node tests/browser/roman-roadmap.mjs
       - name: Record acceptance limitations
         if: always()
         run: echo 'CI covers compilation, unit tests, source archive recovery, synthetic Firestore/Auth recovery, local HTTP smoke tests and private browser regressions. Actual cloud backup/restore, live Firebase authorization, full browser/device acceptance, legal review and production acceptance remain separate.' >> "$GITHUB_STEP_SUMMARY"

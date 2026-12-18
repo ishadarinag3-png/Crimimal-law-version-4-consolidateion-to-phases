@@ -35,3 +35,6 @@ Owner explicitly authorized uploading the tested Phases 20–30 draft implementa
 
 ## Phases 30–40 owner-approved safe demonstration
 See docs/phases/PHASES-30-40-DEMONSTRATION.md. Source-control scope clpav4 only; actual production release remains blocked. Publish static demo allowlist only. Do not treat successful CI as legal acceptance.
+
+## Original Roman application continuation (18 December 2026)
+Owner approved continuation of the original academy. See [Roman integration blueprint and acceptance limits](phases/ROMAN-INTEGRATION-2026-12-18.md). Preserve original home and the six registered JPEGs. The native `/development-roadmap` is distinct from the isolated static demo. No main merge, live database writes, real payments, production release, or legal acceptance.
