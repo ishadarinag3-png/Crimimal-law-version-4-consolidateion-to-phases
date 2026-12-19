@@ -1,6 +1,6 @@
-# CLPAV4 — 55-Phase Engineering, Content & Verification Audit (`PHASE-AUDIT.md`)
+# CLPAV4 — 65-Phase Engineering, Content & Verification Audit (`PHASE-AUDIT.md`)
 
-**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30) · **Updated:** Phase 57 — Digital Advocate Diary (65-Phase Roadmap Frozen)  
+**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30) · **Updated:** Sunday, 20 December 2026 (IST) · Phase 60 — Virtual Courtroom Simulator (65-Phase Roadmap Frozen; Phases 58–65 Numbering Aligned)  
 **Repository:** `https://github.com/ishadarinag3-png/Crimimal-law-version-4-consolidateion-to-phases`  
 **Source Branch (`clpav4`) HEAD SHA:** `821f84c3ffc24fd52c0db22f734b03f4fc3d6ab5` (`docs: extend autonomous development mandate to phase 40`)  
 **Isolated Development Branch:** `glow-development` (branched from `clpav4`; no merge to `clpav4`/`main`, no production deployment)  
@@ -48,6 +48,17 @@
 - **Ralph TDD Loop:** `exit_code: 0`, `reason: "tests_passed"`, 1 iteration.
 - **Live HTTP Integration:** **30 pass, 0 fail** (3 files).
 - **Semgrep (Full Repo):** **159 paths scanned, 0 findings, 0 errors**.
+
+---
+
+### Phase 60 Verification (on `glow-development`)
+- **Addressed:** Phase 60 — Interactive Fictional Courtroom Simulator (`lib/courtroom-simulator.ts`, `app/api/courtroom-simulator/route.ts`, `components/courtroom/CourtroomSimulatorClient.tsx`, `app/courtroom-simulator/page.tsx`), wired into both `DesktopSidebar.tsx` and `MobileNavigation.tsx`, plus Phases 58–65 numbering alignment in `PHASE-AUDIT.md`.
+- **Unit Tests:** **184 pass, 0 fail** (35 files; 6 new regression tests in `tests/unit/courtroom-simulator.test.ts`).
+- **Ralph TDD Loop:** `exit_code: 0`, `reason: "tests_passed"`, 1 iteration.
+- **Live HTTP Integration:** **43 pass, 0 fail** (7 files; 3 new live tests in `tests/integration/courtroom-simulator-http.test.ts`).
+- **Typecheck / Lint / Firestore Rules / Build:** All exited `0` (`39/39` static pages + `/api/courtroom-simulator` + `/courtroom-simulator`).
+- **Playwright Desktop & Mobile Verification:** Verified desktop (`1280×720`) and mobile (`390×844`) navigation from `/` via `DesktopSidebar` and `MobileNavigation`, full 3-step scenario run & debrief scorecard (`75/75`), EN/PA/HI/bilingual switching, **0 console errors**, **0 broken links** (17/17 checked), and **no horizontal overflow** (`/workspace/test-results/clpav4-phase60-simulator-desktop.png`, `/workspace/test-results/clpav4-phase60-simulator-mobile.png`).
+- **Semgrep & Secret Check:** **0 findings, 0 errors** across all repo & new Phase 60 files; secret check clean on all changed/new files.
 
 ---
 
@@ -151,23 +162,23 @@
 
 ---
 
-### Phases 56–65: Proposed Commercial Extensions Backlog *(Reconciled — Payments, Live Subscriptions & Paid AI Disabled)*
-> **Reconciliation note:** Commercial extensions are tracked separately from Phases 01–55 with zero duplication; existing Phase 06/26/30/41–45 foundations are reused rather than rebuilt. All paid tiers, checkouts, and external paid AI remain strictly disabled pending Owner approval.
+### Phases 56–65: Proposed Commercial Extensions Backlog *(Reconciled & Numbering-Aligned — Payments, Live Subscriptions & Paid AI Disabled)*
+> **Reconciliation note:** Commercial extensions are tracked separately from Phases 01–55 with zero duplication; existing Phase 06/20/26–30/37/41–45 foundations are reused rather than rebuilt. Numbering strictly matches the Owner's approved 65-phase roadmap (`58 = FIR & Charge-Sheet Intelligence`, `59 = Evidence & Contradiction Analysis`, `60 = Virtual Courtroom Simulator`). All paid tiers, checkouts, and external paid AI remain strictly disabled pending Owner approval.
 
-| Phase | Prioritized Commercial Feature | Reconciled Scope (Non-Duplicated) | Classification |
+| Phase | Approved Commercial Feature | Reconciled Scope (Non-Duplicated) | Classification |
 |---:|---|---|---|
-| **56** | Intelligent Legal Drafting Studio (Priority #1) | Working `/drafting-studio` UI (wired into DesktopSidebar & MobileNavigation), `/api/drafting-studio`, `lib/drafting-studio.ts` (3 Punjab templates, EN/PA/HI/bilingual, live Phase 41 cross-checks, `filingReady: false`, memory-only PII guard); pending formal Owner legal sign-off | `PARTIALLY IMPLEMENTED` |
-| **57** | Digital Advocate Diary (Priority #2) | Working `/advocate-diary` UI (wired into DesktopSidebar & MobileNavigation), `/api/advocate-diary`, `lib/advocate-diary.ts` (synthetic Punjab matters across Sangrur Sessions, Sunam SDJM & P&H HC; cause-list calendar buckets; chronological adjournment log; practice tasks/limitation reminders; EN/PA/HI/bilingual; `canPersistToUnencryptedLocalStorage` strictly enforced); pending encrypted per-user cloud sync & formal Owner legal sign-off | `PARTIALLY IMPLEMENTED` |
-| **58** | Virtual Courtroom Practice Simulator (Priority #3) | Interactive Sangrur/Sunam/P&H HC argument & objection drill studio extending Phase 06/30 scripted trainers | `NOT IMPLEMENTED` |
-| **59** | Punjabi–English Legal Intelligence (Priority #4) | Gurmukhi/Roman-Punjabi/English criminal terminology & court-phrase translation workbench extending Phase 23 | `NOT IMPLEMENTED` |
-| **60** | FIR & Charge-Sheet Analysis Workbench (Priority #5) | Structured checklist & chronology analyzer for fictional/sanitized FIRs and Sec. 193 BNSS / 173 CrPC challans | `NOT IMPLEMENTED` |
-| **61** | Evidence Comparison Workbench (Priority #6) | Side-by-side witness statement, exhibit, and BSA Sec. 63 / IEA Sec. 65B contradiction matrix extending Phase 06/29 | `NOT IMPLEMENTED` |
-| **62** | Advocate Research & Chamber Management (Priority #7) | Matter-linked precedent folders, brief compilation (non-filing-ready gate) & chamber workflow hub extending Phase 45 | `NOT IMPLEMENTED` |
-| **63** | Multi-User Chamber Roles & Access Governance | Junior/senior advocate workspace isolation & audit logging under Sole-Owner oversight | `NOT IMPLEMENTED` |
-| **64** | Commercial Entitlement & Compliance Readiness | Tax/ethics/Bar-compliance review & sandbox-only billing readiness (extending Phase 33; live checkout disabled) | `NOT IMPLEMENTED` |
-| **65** | Commercial Launch Gate & Production SLA Handover | Blocked pending Phases 01–64 independent legal, security & Owner release sign-off | `BLOCKED` |
+| **56** | Intelligent Legal Drafting Studio (Commercial Priority C1) | Working `/drafting-studio` UI (wired into DesktopSidebar & MobileNavigation), `/api/drafting-studio`, `lib/drafting-studio.ts` (3 Punjab templates, EN/PA/HI/bilingual, live Phase 41 cross-checks, `filingReady: false`, memory-only PII guard); pending formal Owner legal sign-off | `PARTIALLY IMPLEMENTED` |
+| **57** | Digital Advocate Diary (Commercial Priority C2) | Working `/advocate-diary` UI (wired into DesktopSidebar & MobileNavigation), `/api/advocate-diary`, `lib/advocate-diary.ts` (synthetic Punjab matters across Sangrur Sessions, Sunam SDJM & P&H HC; cause-list calendar buckets; chronological adjournment log; practice tasks/limitation reminders; EN/PA/HI/bilingual; `canPersistToUnencryptedLocalStorage` strictly enforced); pending encrypted per-user cloud sync & formal Owner legal sign-off | `PARTIALLY IMPLEMENTED` |
+| **58** | FIR and Charge-Sheet Intelligence (Commercial Priority C5) | Structured checklist & chronology analyzer for fictional/sanitized FIRs and Sec. 193 BNSS / 173 CrPC challans extending Phase 11 & Phase 25 | `NOT IMPLEMENTED` |
+| **59** | Evidence and Contradiction Analysis (Commercial Priority C6) | Side-by-side witness statement, exhibit, and BSA Sec. 63 / IEA Sec. 65B contradiction matrix extending Phase 06, Phase 14 & Phase 29 | `NOT IMPLEMENTED` |
+| **60** | Virtual Courtroom Simulator (Commercial Priority C3) | Working `/courtroom-simulator` UI (wired into DesktopSidebar & MobileNavigation), `/api/courtroom-simulator`, `lib/courtroom-simulator.ts` (3 multi-step fictional Punjab scenarios: Sangrur Sessions Anticipatory Bail, Sunam SDJM First Remand, Punjab Trial Cross-Examination & Evidence Objections; live Phase 41 statutory links; EN/PA/HI/bilingual; debrief scorecard; `filingReady: false`, `notLegalAdvice: true`, memory-only PII guard); pending formal Owner legal sign-off | `PARTIALLY IMPLEMENTED` |
+| **61** | Digital Chamber Management (Commercial Priority C7) | Multi-seat chamber workspace, matter-linked precedent folders, brief compilation (non-filing-ready gate) & role-based audit trail extending Phase 04, Phase 45 & Phase 57 | `NOT IMPLEMENTED` |
+| **62** | Court Procedure and Document Automation | Guided Punjab District Court procedural packet checklists (Vakalatnama, Bail Bond, Talbana, Certified Copy) grounded in verified P&H HC Rules & Orders extending Phases 21–22, 27–28, 56–57 | `NOT IMPLEMENTED` |
+| **63** | Advanced AI Legal Tutor and Verification (Commercial Priority C4 — Punjabi-English Legal Intelligence) | Gurmukhi/Devanagari/English criminal terminology, citation/section verifier & Socratic tutor extending Phase 09 (401-gated routes), Phases 23–24, Phase 49 & Phase 52 (paid AI hard-disabled) | `NOT IMPLEMENTED` |
+| **64** | Professional Courses and Institutional Plans | Owner-configurable 5-tier entitlement engine (`Free`, `Student`, `Advocate`, `Chamber`, `Institutional`) & institutional cohort administration extending Phase 03, Phase 04, Phase 33 & Phase 38 (payments hard-disabled) | `NOT IMPLEMENTED` |
+| **65** | Commercial Readiness, Privacy and Quality Assurance | Blocked pending Phases 01–64 independent legal, DPDP/BCI Rule 36 ethics, security & Owner release sign-off | `BLOCKED` |
 
 ---
 
 ## 5. Next Queued Feature (Accelerated Implementation Order)
-- **Phase 60 / Virtual Courtroom Practice Simulator (Next Queued Feature):** Build interactive fictional courtroom practice simulator extending existing courtroom drill foundations, wired into website navigation, with bounded TDD (`ralph-tdd-loop`), live HTTP integration tests, desktop/mobile Playwright verification, and Semgrep scan.
+- **Phase 42 — Advanced Judgment & Citation Search (Next Queued Feature):** Build citation, court, bench, and year faceted precedent search engine with evidence-gated treatment badges (strictly rejecting `good_law` per `lib/legal-verification.ts`), wired into website navigation, with bounded TDD (`ralph-tdd-loop`), live HTTP integration tests, desktop/mobile Playwright verification, and Semgrep scan.

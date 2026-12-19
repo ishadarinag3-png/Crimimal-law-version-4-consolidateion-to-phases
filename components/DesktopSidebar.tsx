@@ -36,6 +36,7 @@ export function DesktopSidebar() {
     { href: '/practice-lab', label: 'Punjab Practice Lab', icon: FileSignature, matchPrefix: ['/practice-lab'] },
     { href: '/drafting-studio', label: 'Drafting Studio', icon: FileSignature, matchPrefix: ['/drafting-studio'] },
     { href: '/advocate-diary', label: 'Advocate Diary', icon: CalendarDays, matchPrefix: ['/advocate-diary'] },
+    { href: '/courtroom-simulator', label: 'Courtroom Simulator', icon: Gavel, matchPrefix: ['/courtroom-simulator'] },
     { href: '/evidence-workbench', label: strings.nav.evidenceAcademy, icon: Scale, matchPrefix: ['/evidence-workbench'] },
     { href: '/law-comparison', label: strings.nav.criminalStatutes, icon: BookOpen, matchPrefix: ['/law-comparison'] },
     { href: '/special-statutes', label: '18 Special Statutes', icon: Compass, matchPrefix: ['/special-statutes'] },
