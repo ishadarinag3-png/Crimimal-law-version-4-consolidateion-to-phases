@@ -254,5 +254,11 @@
 
 ---
 
-## 5. Next Queued Feature (Accelerated Implementation Order)
-- **Core Academy Phase 01–40 Deep Hardening — Module Content Integrity, Bilingual Completeness & Practice-Lab Verification (Next Queued Feature):** Audit and harden Core Academy modules 00–10, bilingual EN/PA/HI/EN+PA completeness, and Practice Lab workflows on `glow-development` while keeping production deployment, payments, paid AI, and real client-data processing hard-disabled.
+## 5. Core Academy Phases 01–40 Deep Hardening (Verified 20 Dec 2026)
+- **Practice-Lab Unencrypted `localStorage` Guard (Correction #4):** Added `evaluatePracticeBranchStoragePolicy` in `lib/practice-lab/matter-workflow.ts` backed by `canPersistToUnencryptedLocalStorage` (`lib/legal-verification.ts`), and wired it into `components/practice-lab/usePracticeBranch.ts` so any confidential/client note or 10+ digit PII is strictly blocked from unencrypted `localStorage` and held in memory only.
+- **Practice-Lab & Phase 07 Research-Card Export Readiness Gate (Correction #6):** Added `evaluatePracticeLabExportReadiness` in `lib/practice-lab/matter-workflow.ts`, wired live `filingReady=false` banners into both printable exports in `components/practice-lab/PunjabPracticeLabClient.tsx`, and wired `evaluateBriefExportReadiness` (`filingReady: false`) into `exportResearchCardsRestricted` in `lib/phase07/precedent-data.ts`.
+- **Curriculum, Bilingual EN/PA/HI & Navigation Audit:** Verified 11 courses, 15 lessons, all canonical workflow steps & drafting templates have non-empty EN/PA/HI translations, zero broken `linkedLessonHref` links, and zero `good_law` classifications.
+- **Verification:** `ralph-tdd-loop` passed; **250/250 unit tests** (47 files) & **79/79 live HTTP integration tests** (19 files) passed; `typecheck`, `lint`, `firestore.rules`, and `npm run build` exited `0`; Playwright desktop (`1280×720`) & mobile (`390×844`) verified 8 Core Academy routes (16/16 HTTP 200, 0 page errors, 0 non-Firestore console errors, 0 overflow, 88/88 links OK, Roman artwork/Scales/cream theme intact, EN/PA/HI switching live, `filingReady=false` export gate visible); Semgrep **0 findings across 267 files**.
+
+## 6. Next Queued Feature (Accelerated Implementation Order)
+- **Comprehensive Cross-Platform End-to-End Accessibility, Bilingual & Navigation Polish Sweep (Core + New Phases):** Audit ARIA landmarks, keyboard navigation, focus states, EN/PA/HI/EN+PA consistency, and sidebar/mobile navigation parity across all Core (01–40) and New (41–65) routes on `glow-development`, while keeping production deployment, payments, paid AI, and real client-data processing hard-disabled.

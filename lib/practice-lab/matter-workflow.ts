@@ -1,3 +1,10 @@
+import {
+  canPersistToUnencryptedLocalStorage,
+  evaluateBriefExportReadiness,
+  type BriefCandidateItem,
+  type BriefExportReadiness,
+} from '../legal-verification';
+
 function hasWholeWordCaseInsensitive(haystack: string, needle: string): boolean {
   const lowerNeedle = needle.toLowerCase();
   if (!lowerNeedle) return false;
@@ -1663,4 +1670,142 @@ export function applyBranchOperation(
   }
 
   return { ok: true, state: current, deduplicated: false };
+}
+
+/**
+ * Core Academy Phase 06 Hardening — Legal-Verification Storage & Export Gates
+ * Enforces Mandatory Corrections #4 (block confidential client notes from unencrypted localStorage)
+ * and #6 (evaluateBriefExportReadiness -> filingReady: false always).
+ */
+export interface PracticeBranchStorageDecision {
+  allowed: boolean;
+  storageMode: 'synthetic-local-allowed' | 'encrypted-allowed' | 'memory-only';
+  reason: string;
+  detectedConfidentialMarkers: string[];
+}
+
+const CONFIDENTIAL_CLIENT_PHRASES = [
+  'confidential',
+  'privileged',
+  'real client',
+  'client note',
+  'client phone',
+  'actual accused',
+  'actual victim',
+  'whatsapp',
+  'aadhaar',
+  'pan card',
+] as const;
+
+function hasLongDigitSequence(text: string, minDigits = 10): boolean {
+  let run = 0;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch >= '0' && ch <= '9') {
+      run += 1;
+      if (run >= minDigits) return true;
+    } else {
+      run = 0;
+    }
+  }
+  return false;
+}
+
+function scanBranchForConfidentialMarkers(branch: MatterBranchState): string[] {
+  const found = new Set<string>();
+  const texts: string[] = [
+    branch.draftBody || '',
+    ...Object.values(branch.draftFields || {}),
+    ...branch.submittedRevisions.map((r) => r.bodyText || ''),
+    ...branch.submittedRevisions.flatMap((r) => Object.values(r.fields || {})),
+  ];
+
+  for (const raw of texts) {
+    const lower = raw.toLowerCase();
+    for (const phrase of CONFIDENTIAL_CLIENT_PHRASES) {
+      if (lower.includes(phrase)) {
+        found.add(phrase);
+      }
+    }
+    if (hasLongDigitSequence(raw, 10)) {
+      found.add('10_plus_digit_identifier');
+    }
+  }
+
+  return Array.from(found);
+}
+
+export function evaluatePracticeBranchStoragePolicy(
+  branch: MatterBranchState,
+  options?: {
+    containsConfidentialClientData?: boolean;
+    isEncrypted?: boolean;
+  }
+): PracticeBranchStorageDecision {
+  const detectedConfidentialMarkers = scanBranchForConfidentialMarkers(branch);
+  const containsConfidentialClientData =
+    Boolean(options?.containsConfidentialClientData) ||
+    detectedConfidentialMarkers.length > 0;
+  const isEncrypted = Boolean(options?.isEncrypted);
+
+  const guard = canPersistToUnencryptedLocalStorage({
+    recordType: containsConfidentialClientData ? 'client_note' : 'ui_preference',
+    containsConfidentialClientData,
+    isEncrypted,
+  });
+
+  if (!guard.allowed) {
+    return {
+      allowed: false,
+      storageMode: 'memory-only',
+      reason: guard.reason,
+      detectedConfidentialMarkers,
+    };
+  }
+
+  return {
+    allowed: true,
+    storageMode: isEncrypted ? 'encrypted-allowed' : 'synthetic-local-allowed',
+    reason: guard.reason,
+    detectedConfidentialMarkers,
+  };
+}
+
+export function evaluatePracticeLabExportReadiness(
+  branch: MatterBranchState
+): BriefExportReadiness {
+  const candidates: BriefCandidateItem[] = [
+    {
+      id: `${branch.branchId}-active-draft`,
+      title: `Practice Lab Draft (${branch.branchLabel})`,
+      editorialStage: 'draft',
+      verification: {
+        officialSourceUrl: 'https://ecourts.gov.in/',
+        documentVerified: false,
+        caseIdentityVerified: false,
+        relevantParagraphsVerified: false,
+        subsequentTreatmentChecked: false,
+        verifiedParagraphRefs: [],
+        reviewerId: '',
+        reviewedAt: '',
+      },
+    },
+    ...branch.submittedRevisions.map((rev) => ({
+      id: `${branch.branchId}-${rev.revisionLabel}`,
+      title: `Submitted Revision ${rev.revisionLabel} (${rev.templateId})`,
+      editorialStage: 'draft' as const,
+      verification: {
+        officialSourceUrl: 'https://ecourts.gov.in/',
+        documentVerified: false,
+        caseIdentityVerified: false,
+        relevantParagraphsVerified: false,
+        subsequentTreatmentChecked: false,
+        verifiedParagraphRefs: [],
+        reviewerId: '',
+        reviewedAt: '',
+      },
+    })),
+  ];
+
+  return evaluateBriefExportReadiness(candidates);
 }

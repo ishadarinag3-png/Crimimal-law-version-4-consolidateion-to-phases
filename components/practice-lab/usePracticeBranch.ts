@@ -17,6 +17,7 @@ import { useAcademy } from '@/components/AcademyProvider';
 import {
   applyBranchOperation,
   createInitialBranchState,
+  evaluatePracticeBranchStoragePolicy,
   type MatterBranchState,
 } from '@/lib/practice-lab/matter-workflow';
 import type { LocalityFactOverride } from '@/lib/practice-lab/localities';
@@ -195,6 +196,21 @@ export function usePracticeBranch() {
 
   const persistStore = useCallback(
     (nextStore: BranchStoreMap, changedBranch?: MatterBranchState): boolean => {
+      const branchesToCheck = changedBranch
+        ? [changedBranch]
+        : Object.values(nextStore.branches);
+      for (const candidate of branchesToCheck) {
+        const storageDecision = evaluatePracticeBranchStoragePolicy(candidate);
+        if (!storageDecision.allowed) {
+          setStore(nextStore);
+          setSaveNotice({
+            kind: 'error',
+            message: `Memory-only privacy guard active: ${storageDecision.reason}`,
+          });
+          return false;
+        }
+      }
+
       try {
         localStorage.setItem(storageKey, JSON.stringify(nextStore));
         setStore(nextStore);

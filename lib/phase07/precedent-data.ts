@@ -1,3 +1,8 @@
+import {
+  evaluateBriefExportReadiness,
+  type BriefExportReadiness,
+} from '../legal-verification';
+
 /**
  * Phase 07 — Official Source Registry, Versioned Precedent Library,
  * Sentence-to-Source Citation Inspector, Private Research Cards & Corrections Propagation.
@@ -196,6 +201,8 @@ export interface ExportedCitationResult {
   includedCount: number;
   blockedWithdrawnIds: string[];
   redactedCardIds: string[];
+  filingReady: false;
+  exportReadiness: BriefExportReadiness;
 }
 
 export const SPEAKER_ROLE_LABELS: Record<SpeakerRole, string> = {
@@ -1056,15 +1063,35 @@ export function exportResearchCardsRestricted(
     }
   }
 
+  const exportReadiness = evaluateBriefExportReadiness(
+    cards.map((card) => ({
+      id: card.id,
+      title: card.precedentTitle,
+      editorialStage: 'draft' as const,
+      verification: {
+        officialSourceUrl: card.officialSourceUrl || 'https://www.sci.gov.in/',
+        documentVerified: false,
+        caseIdentityVerified: false,
+        relevantParagraphsVerified: false,
+        subsequentTreatmentChecked: false,
+        verifiedParagraphRefs: [],
+        reviewerId: '',
+        reviewedAt: '',
+      },
+    }))
+  );
+
   const header =
     format === 'markdown'
-      ? `# CLPA Private Research Citation Export\n\n_Generated for personal study. Verify all citations against official primary portals before court filing._\n\n`
-      : `CLPA PRIVATE RESEARCH CITATION EXPORT\nGenerated for personal study. Verify all citations against official primary portals before court filing.\n\n`;
+      ? `# CLPA Private Research Citation Export\n\n_${exportReadiness.disclaimer}_\n\n`
+      : `CLPA PRIVATE RESEARCH CITATION EXPORT\n${exportReadiness.disclaimer}\n\n`;
 
   return {
     exportedText: header + blocks.join('\n\n---\n\n'),
     includedCount: cards.length - blockedWithdrawnIds.length - redactedCardIds.length,
     blockedWithdrawnIds,
     redactedCardIds,
+    filingReady: false,
+    exportReadiness,
   };
 }

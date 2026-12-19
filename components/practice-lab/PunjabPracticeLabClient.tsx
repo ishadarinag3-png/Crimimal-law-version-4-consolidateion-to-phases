@@ -33,6 +33,7 @@ import {
   DRAFTING_TEMPLATE_FAMILIES,
   SYNTHETIC_ATTACHMENTS,
   buildDocumentIndex,
+  evaluatePracticeLabExportReadiness,
   validateDraftSubmission,
   type DraftValidationIssue,
 } from '@/lib/practice-lab/matter-workflow';
@@ -65,6 +66,11 @@ export function PunjabPracticeLabClient({ initialTab }: { initialTab?: PracticeT
     createNewBranch,
     resetActiveBranchOnly,
   } = usePracticeBranch();
+
+  const exportReadiness = useMemo(
+    () => evaluatePracticeLabExportReadiness(activeBranch),
+    [activeBranch]
+  );
 
   const [activeTab, setActiveTab] = useState<PracticeTab>(initialTab || 'tracker');
   const [trackerView, setTrackerView] = useState<'swimlanes' | 'list' | 'checklist'>('swimlanes');
@@ -862,6 +868,9 @@ export function PunjabPracticeLabClient({ initialTab }: { initialTab?: PracticeT
                   <span>Print Workflow Checklist</span>
                 </button>
               </div>
+              <p className="text-[11px] font-mono-legal border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-[var(--ink-secondary)]">
+                Export Gate: filingReady={String(exportReadiness.filingReady)} · {exportReadiness.disclaimer}
+              </p>
               <ul className="divide-y divide-[var(--border-hairline)] text-xs">
                 {CANONICAL_WORKFLOW_STEPS.filter((s) => !s.isAlternativeEnding).map((st) => (
                   <li key={st.stepId} className="py-3 space-y-1">
@@ -1462,6 +1471,12 @@ export function PunjabPracticeLabClient({ initialTab }: { initialTab?: PracticeT
                 <Printer className="w-4 h-4" aria-hidden="true" />
                 <span>Print / Export Educational Sheet</span>
               </button>
+            </div>
+            <div className="border border-[var(--accent-burgundy)] bg-[var(--bg-canvas)] p-3 text-xs space-y-1">
+              <p className="font-mono-legal font-semibold text-[var(--accent-burgundy)]">
+                Legal-Verification Export Gate: filingReady={String(exportReadiness.filingReady)} · requiresAdvocateVerification={String(exportReadiness.requiresAdvocateVerification)}
+              </p>
+              <p className="text-[var(--ink-secondary)]">{exportReadiness.disclaimer}</p>
             </div>
 
             {/* Latest Order, Communication, Compliance & Next Date (Never Fabricated!) */}
