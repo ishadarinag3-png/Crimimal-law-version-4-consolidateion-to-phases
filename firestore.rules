@@ -1289,6 +1289,44 @@ service cloud.firestore {
       allow delete: if isValidId(ruleId) && (isBootstrappedOwner() || (isSignedIn() && existing().ownerUid == request.auth.uid));
     }
 
+    // ---------------------------------------------------------
+    // Phase 53 & 54 — Sole-Owner Editorial Review Queue Guards
+    // Owner-only admin access (isAdmin()), forbids good_law, requires 4-part verification
+    // for positively_verified_with_evidence, and blocks confidential client-note fields.
+    // ---------------------------------------------------------
+    function isValidEditorialReview(data, reviewId) {
+      return data.id == reviewId &&
+        data.recordId is string && data.recordId.size() >= 1 && data.recordId.size() <= 160 &&
+        data.moduleKey in ['statutory_mapping', 'judgment', 'precedent', 'punjab_update', 'bilingual_term', 'workflow'] &&
+        data.targetStatus != 'good_law' &&
+        isValidPrecedentTreatment(data.targetStatus) &&
+        data.reviewerId is string && data.reviewerId.size() >= 2 && data.reviewerId.size() <= 160 &&
+        data.sourceReference is string && data.sourceReference.size() >= 3 && data.sourceReference.size() <= 500 &&
+        data.reviewedAt is string && data.reviewedAt.size() >= 10 && data.reviewedAt.size() <= 64 &&
+        (data.targetStatus != 'positively_verified_with_evidence' || (
+          data.documentVerified == true &&
+          data.caseIdentityVerified == true &&
+          data.relevantParagraphsVerified == true &&
+          data.subsequentTreatmentChecked == true
+        )) &&
+        !('clientNote' in data) &&
+        !('clientNotes' in data) &&
+        !('confidentialNotes' in data) &&
+        (!('containsConfidentialClientNotes' in data) || data.containsConfidentialClientNotes != true) &&
+        (!('containsConfidentialClientData' in data) || data.containsConfidentialClientData != true) &&
+        (!('filingReady' in data) || data.filingReady == false) &&
+        (!('paidAiEnabled' in data) || data.paidAiEnabled == false) &&
+        (!('paymentProcessingEnabled' in data) || data.paymentProcessingEnabled == false);
+    }
+
+    match /editorialReviews/{reviewId} {
+      allow get: if isValidId(reviewId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(reviewId) && isValidEditorialReview(incoming(), reviewId);
+      allow delete: if isAdmin() && isValidId(reviewId);
+    }
+
+
 
   }
 }
