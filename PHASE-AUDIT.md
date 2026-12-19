@@ -1,6 +1,6 @@
 # CLPAV4 — 55-Phase Engineering, Content & Verification Audit (`PHASE-AUDIT.md`)
 
-**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30) · **Updated:** Cycle 2 (55-Phase Tracker)  
+**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30) · **Updated:** Priority #1 — Verified Legal-Data Core & 55-Phase Reconciliation  
 **Repository:** `https://github.com/ishadarinag3-png/Crimimal-law-version-4-consolidateion-to-phases`  
 **Source Branch (`clpav4`) HEAD SHA:** `821f84c3ffc24fd52c0db22f734b03f4fc3d6ab5` (`docs: extend autonomous development mandate to phase 40`)  
 **Isolated Development Branch:** `glow-development` (branched from `clpav4`; no merge to `clpav4`/`main`, no production deployment)  
@@ -42,6 +42,15 @@
 
 ---
 
+### Priority #1 Verification (on `glow-development`)
+- **Addressed:** Verified Legal-Data Infrastructure & Sole-Owner Editorial Approval Core (`lib/legal-verification.ts`, `tests/unit/legal-verification.test.ts`) + reconciliation of `LAW-FINDER-RESEARCH.md`, `LIVELAW-RESEARCH.md`, and `PHASE-AUDIT.md` with all **7 Mandatory Architecture Corrections** (no assumed `good_law`, evidence-backed precedent links, 4-part verification beyond official URL, no unencrypted confidential client notes in `localStorage`, 4-way statutory correspondence, non-filing-ready courtroom brief gate, and Phase 41–55 reconciliation).
+- **Unit Tests:** **160 pass, 0 fail** (31 files; 7 new unit/regression tests in `tests/unit/legal-verification.test.ts`).
+- **Ralph TDD Loop:** `exit_code: 0`, `reason: "tests_passed"`, 1 iteration.
+- **Live HTTP Integration:** **30 pass, 0 fail** (3 files).
+- **Semgrep (Full Repo):** **159 paths scanned, 0 findings, 0 errors**.
+
+---
+
 ## 2. 55-Phase Classification Summary (Phases 01–40 Authorized + Phases 41–55 Proposed)
 
 | Classification | Count | Phases |
@@ -49,8 +58,8 @@
 | `COMPLETE AND VERIFIED` | **0** | *(None — independent legal, real-device, live-owner, and recovery acceptance remain open per `AGENTS.md`)* |
 | `IMPLEMENTED BUT UNVERIFIED` | **5** | 01, 02, 06, 07, 08 |
 | `PARTIALLY IMPLEMENTED` | **17** | 03, 04, 05, 09, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 37 |
-| `INFRASTRUCTURE ONLY` | **6** | 31, 33, 34, 36, 38, 39 |
-| `NOT IMPLEMENTED` | **24** | 10–19 (core subject/handover) · 41–45 (proposed Law Finder-inspired research) · 46–50 (proposed LiveLaw-inspired legal news/digests) · 51–54 (proposed integration/scale) |
+| `INFRASTRUCTURE ONLY` | **7** | 31, 33, 34, 36, 38, 39, 49 (Priority #1 verification core in `lib/legal-verification.ts`) |
+| `NOT IMPLEMENTED` | **23** | 10–19 (core subject/handover) · 41–45 (Law Finder-inspired research) · 46–48, 50 (LiveLaw-inspired intelligence/topic hubs) · 51–54 (integration/bilingual/offline/audit) |
 | `BLOCKED` | **3** | 35, 40, 55 |
 | **Total** | **55** | Phases 01–40 (Authorized Scope) + Phases 41–55 (Proposed Roadmap) |
 
@@ -128,8 +137,8 @@
 | **46** | Daily Criminal Law Digest Desk (Official Court Sources Only) | `NOT IMPLEMENTED` | Builds on Phase 08 status desk (not started) | None | Not started | None | Pending editorial & legal review |
 | **47** | Structured Judgment Explainer Cards & Order-Summary Workflow | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending editorial & legal review |
 | **48** | Statutory Amendment, Gazette & Notification Intelligence Tracker | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending editorial & legal review |
-| **49** | Punjab District Courts (Sangrur/Sunam) & P&H HC Practice Bulletin | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending locality & legal review |
-| **50** | Editorial Governance, Source Attribution & Opt-In Digest Delivery | `NOT IMPLEMENTED` | Not started (delivery inactive) | None | Not started | None | Pending privacy, ethics & owner review |
+| **49** | Owner-Only Editorial Workflow (Draft → Legal Review → Verified Gate) & Punjab Practice Bulletin | `INFRASTRUCTURE ONLY` | `lib/legal-verification.ts` (3-stage Sole-Owner gate, 4-part verification, evidence-gated treatment, client-note storage guard, non-filing-ready brief gate) | None (bulletin content pending) | Core engine implemented (`lib/legal-verification.ts`); UI/Firestore wiring pending | 7 unit tests passing (`legal-verification.test.ts`) | Pending Owner & Punjab locality review |
+| **50** | Criminal Law Topic Hubs, Source Attribution & Course/Practice Lab Cross-Linking *(reconciled: unified cross-academy search consolidated in Phase 51)* | `NOT IMPLEMENTED` | Not started (delivery inactive) | None | Not started | None | Pending privacy, ethics & owner review |
 
 ### Phases 51–55: Academy Integration, Verification & Scale
 | Phase | Proposed Scope | Classification | Infrastructure | Educational Content | Implementation | Testing | Legal Verification |
@@ -142,5 +151,5 @@
 
 ---
 
-## 5. Next Recommended Bounded Cycle (Cycle 3)
-- **Phase 08 (`components/JudgmentsPortalClient.tsx` & `components/admin/DailyIntakePanel.tsx` — Repair Queue #5):** Add explicit pagination/cap awareness, partial-results warning banners, and deterministic count helpers when published judgments or staged intake items reach query limits, backed by unit tests via `ralph-tdd-loop`, Playwright MCP verification, and Semgrep scan.
+## 5. Next Selected Requirement (Priority #2)
+- **Phase 41 — BNS/IPC, BNSS/CrPC, BSA/IEA Statutory Comparison Engine:** Implement bidirectional criminal statute concordance engine using the 4-way correspondence classification (`equivalent`, `partial_correspondence`, `newly_introduced`, `repealed`) validated by `lib/legal-verification.ts`, with strict unit tests via `ralph-tdd-loop`, Playwright MCP UI verification, and Semgrep scan.
