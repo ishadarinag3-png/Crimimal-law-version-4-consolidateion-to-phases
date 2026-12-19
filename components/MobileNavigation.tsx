@@ -25,6 +25,7 @@ const SECONDARY_DESTINATIONS: Array<{
   { href: '/development-roadmap', label: '40-phase Development Roadmap', status: 'available' },
   { href: '/advanced-practice', label: 'Advanced Punjab Practice · Phases 20–30', status: 'available' },
   { href: '/practice-lab', label: 'Punjab Practice Lab (Tracker, Drafting & Courtroom)', status: 'available' },
+  { href: '/drafting-studio', label: 'Intelligent Legal Drafting Studio (Phase 56)', status: 'available' },
   { href: '/evidence-workbench', label: 'Evidence Workbench (BSA 2023 & IEA 1872)', status: 'available' },
   { href: '/law-comparison', label: 'IPC/BNS · CrPC/BNSS · IEA/BSA Comparison', status: 'available' as const },
   { href: '/special-statutes', label: 'Special Criminal Statutes (18 Subjects)', status: 'available' as const },
