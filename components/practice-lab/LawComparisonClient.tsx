@@ -135,7 +135,7 @@ export function LawComparisonClient() {
       <header className="border-b border-[var(--border-hairline)] pb-6 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <StatusIndicator kind="available" label="Private mechanics test · Phase 06 (P06.15)" />
-          <StatusIndicator kind="pending" label="01 July 2024 Transitional Savings · Verify P&H HC Rulings" />
+          <StatusIndicator kind="pending" label={'01 July 2024 Transitional Savings · Verify P&H HC Rulings'} />
         </div>
         <h1 className="type-chapter-heading text-3xl sm:text-4xl">
           IPC/BNS, CrPC/BNSS &amp; IEA/BSA Comparison Workbench

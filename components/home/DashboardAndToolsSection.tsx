@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { ArrowRight, Landmark } from 'lucide-react';
 import { useAcademy } from '@/components/AcademyProvider';
 import { ACADEMY_COURSES } from '@/lib/legal-data';
+import { summarizeCanonicalProgress } from '@/lib/learner-progress';
 import {
   PRACTICE_TOOLS,
   COMMERCIAL_TIERS_PROPOSED,
@@ -17,10 +18,8 @@ export function DashboardAndToolsSection() {
   const { user, progressMap } = useAcademy();
   const [caesarImgErr, setCaesarImgErr] = useState(false);
 
-  const totalLessons = ACADEMY_COURSES.reduce((sum, c) => sum + c.lessons.length, 0);
-  const completedLessons = new Set(ACADEMY_COURSES.flatMap(c => c.lessons.map(l => l.id))).size === 0 ? 0 : new Set(ACADEMY_COURSES.flatMap(c => c.lessons.filter(l => progressMap[l.id]?.completed).map(l => l.id))).size;
-  const remainingLessons = Math.max(0, totalLessons - completedLessons);
-  const progressPct = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
+  const { totalLessons, completedLessons, remainingLessons, progressPct } =
+    summarizeCanonicalProgress(ACADEMY_COURSES, progressMap);
 
   // Truthful metrics: zero fabricated stats; upcoming metrics marked transparently
   const dashboardCards = [

@@ -1,0 +1,101 @@
+# CLPAV4 — 40-Phase Engineering & Content Audit (`PHASE-AUDIT.md`)
+
+**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30)  
+**Repository:** `https://github.com/ishadarinag3-png/Crimimal-law-version-4-consolidateion-to-phases`  
+**Source Branch (`clpav4`) HEAD SHA:** `821f84c3ffc24fd52c0db22f734b03f4fc3d6ab5` (`docs: extend autonomous development mandate to phase 40`)  
+**Isolated Development Branch:** `glow-development` (branched from `clpav4`; no merge to `clpav4`/`main`, no production deployment)  
+**Jurisdiction & Brand:** Criminal Law Practice Academy · *Learn the Law. Understand the Courts. Practise Independently.* · Developed by Shergill · India — Punjab (Sangrur District Courts, Sunam Court Complex, Punjab & Haryana High Court, Chandigarh)
+
+---
+
+## 1. Baseline & Cycle 1 Verification Evidence
+
+### Baseline Checks (on `clpav4` HEAD `821f84c3ffc24fd52c0db22f734b03f4fc3d6ab5`)
+| Check | Command | Exit Code | Result |
+|---|---|---:|---|
+| Dependency Install | `bun install --frozen-lockfile` | `0` | 1,039 packages installed |
+| TypeScript Check | `bun run typecheck` (`tsc --noEmit`) | `0` | 0 errors |
+| ESLint | `bun run lint` (`eslint .`) | `0` | 0 errors |
+| Firestore Rules Audit | `npx eslint firestore.rules` | `0` | 0 errors |
+| Unit Tests | `bun test tests/unit` | `0` | **140 pass, 0 fail** (28 files) |
+| Production Build | `npm run build` (`next build`) | `0` | 31/31 static pages generated |
+| Live HTTP Integration | `bun test tests/integration` (local port 3000) | `0` | **30 pass, 0 fail** (3 files; includes 401 anonymous AI route rejection & 404 noindex checks) |
+| Semgrep Security Scan | `semgrep --metrics=off --config p/typescript --config p/react --config p/security-audit` | `0` | **0 findings**, 155 paths scanned (1 partial-parse warning on `LawComparisonClient.tsx:138`) |
+
+### Cycle 1 Verification (on `glow-development`)
+- **Addressed:** Phase 05 / Phase 03 Learner Assessment Completion Gating & Centralized Canonical Progress Integrity (Repair Queue #8 & #9 from `INITIAL-40-PHASE-AUDIT.md`), plus Semgrep full-parse fix on `LawComparisonClient.tsx:138`.
+- **Unit Tests:** **147 pass, 0 fail** (29 files; 7 new regression tests in `tests/unit/progress-and-assessment.test.ts`).
+- **Ralph TDD Loop:** `exit_code: 0`, `reason: "tests_passed"`, 1 iteration.
+- **Live HTTP Integration:** **30 pass, 0 fail** (3 files).
+- **Semgrep (Full Repo):** **156 paths scanned, 0 findings, 0 errors**.
+- **Playwright MCP Visual Verification:** Captured `/workspace/test-results/clpav4-home-cycle1.png` (1280×720, 409 KB) and `/workspace/test-results/clpav4-module00-cycle1.png` (1280×720, 141 KB); confirmed Roman Lady Justice artwork (`CLPA-ART-001`), animated scales (`ਤੱਕੜੀ`), cream & biscuit theme, and EN/PA/HI/Parallel switcher preserved.
+
+---
+
+## 2. 40-Phase Classification Summary
+
+| Classification | Count | Phases |
+|---|---:|---|
+| `COMPLETE AND VERIFIED` | **0** | *(None — independent legal, real-device, live-owner, and recovery acceptance remain open per `AGENTS.md`)* |
+| `IMPLEMENTED BUT UNVERIFIED` | **5** | 01, 02, 06, 07, 08 |
+| `PARTIALLY IMPLEMENTED` | **17** | 03, 04, 05, 09, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 37 |
+| `INFRASTRUCTURE ONLY` | **6** | 31, 33, 34, 36, 38, 39 |
+| `NOT IMPLEMENTED` | **10** | 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 |
+| `BLOCKED` | **2** | 35, 40 |
+| **Total** | **40** | Phases 01–40 |
+
+### Website Infrastructure vs. Educational Content Overview
+- **Website Infrastructure:** Substantially built across Phases 01–08, 20–30 (`/advanced-practice`), and 31–40 (`/development-roadmap` & isolated workbenches), with 31 static/dynamic Next.js routes, 147 passing unit tests, 30 passing HTTP integration tests, strict Firebase project isolation (`lib/env.ts`), Sole-Owner Firestore rules, and 0 Semgrep findings.
+- **Educational Content:** Concise foundational & draft corpus only — 11 canonical modules containing **15 short lessons** (overview bodies 36–65 words; full lesson fields with EN/PA/HI titles & summaries), **18** roadmap stages, **12** IPC/BNS–CrPC/BNSS–IEA/BSA transition rows, **10** Punjab court glossary terms, **3** drafting templates, **3** sample judgments (`isSample: true`), **4** sample precedents (`isSample: true`), plus **110 draft chapter workspaces**, **75** Punjabi/English/Latin vocabulary terms, and **14** source entries under `lib/advanced-practice/` (all explicitly unverified drafts awaiting qualified legal, Punjabi/Hindi, and Sangrur/Sunam/P&H HC locality review).
+
+---
+
+## 3. Detailed Phase-by-Phase Audit (Phases 01–40)
+
+| Phase | Scope | Classification | Website Infrastructure Evidence | Educational Content Status | Outstanding Acceptance / Requirements |
+|---:|---|---|---|---|---|
+| **01** | Baseline, Isolation, Routes & Core Tests | `IMPLEMENTED BUT UNVERIFIED` | `lib/env.ts` Firebase isolation, `firestore.rules` (eslint 0 errors), core App Router shell, `isolation-and-env.test.ts`, 147/147 unit + 30/30 HTTP tests pass | N/A (platform foundation) | Isolated database, file, and identity restore rehearsals; independent handover sign-off |
+| **02** | Roman Design System, Artwork, Reading Modes & Navigation | `IMPLEMENTED BUT UNVERIFIED` | 9 hex tokens, 3 modes (Classical Light / Imperial Dark / Focused Reading), 6 JPEGs (`src/assets/images/`), `LadyJusticeArtwork`, Pause/Resume `ਤੱਕੜੀ` scales, `Breadcrumbs`, `MobileNavigation`, `useModalFocusTrap`, `phase02-*.test.ts` pass; Playwright verified | UI chrome trilingual labels (`en`/`pa`/`hi`/parallel) | Real-device iOS Safari, screen-reader/VoiceOver, and full keyboard/navigation acceptance |
+| **03** | Canonical 11-Module Curriculum, 18-Stage Roadmap & Search | `PARTIALLY IMPLEMENTED` | `/courses`, `/courses/[courseSlug]/[lessonSlug]`, `/explore/*`, 18-stage roadmap, `SEARCHABLE_KNOWLEDGE_CORPUS` (55 items), `phase03-curriculum-and-roadmap.test.ts` pass | 11 modules, 15 short lessons, 12 statute transition rows; Hindi summary still falls back to English with label | Original register `P03.09`–`P03.26`, full A–I destination mapping, saved Gurmukhi/Roman Punjabi queries, full-depth verified bilingual lessons |
+| **04** | Owner Admin Studio, Governance & Audit Trail | `PARTIALLY IMPLEMENTED` | 11-tab `/admin` Studio, `lib/governance.ts`, atomic `commitAtomicAdminWrite`, Sole-Owner rules (`BabbuShergill73@gmail.com`), `phase04-governance-and-audit.test.ts` pass | Supports owner-authored Firestore supplemental briefings (no live prod writes) | Original register `P04.07`–`P04.21`, live Google Auth owner session, concurrent edit conflict & interrupted-publication recovery tests |
+| **05** | Glossary, Notebook, Learner Progress & Punjab Laws | `PARTIALLY IMPLEMENTED` | `/notebook`, `/explore/punjab-criminal-laws`, `lib/learner-progress.ts` (**Cycle 1**: gated assessment completion & centralized canonical progress separating retired IDs), `phase05-*.test.ts` + `progress-and-assessment.test.ts` pass | 10 Punjab court glossary entries, 3 drafting templates, 3 sample judgments (`isSample: true`), Punjab laws summary | Original register `P05.07`–`P05.15`, full lesson template standard, save retry/offline rollback (`AcademyProvider.tsx`), expanded verified glossary & casebook |
+| **06** | Punjab Practice Lab, Evidence Workbench, Law Comparison & Special Statutes | `IMPLEMENTED BUT UNVERIFIED` | `/practice-lab`, `/evidence-workbench`, `/law-comparison`, `/special-statutes`, `lib/practice-lab/*`, server-side rubrics, 10 drafting families, 3-axis transitional analyzer, `phase06-practice-lab.test.ts` pass; Semgrep 100% parse fixed in Cycle 1 | Fictional matter workflow, synthetic CCTV/evidence drills; Sangrur/Sunam/P&H HC locality counters marked pending | Independent runtime, browser/device, legal accuracy, and separate Sangrur/Sunam/P&H HC locality verification (`AGENTS.md`) |
+| **07** | Precedent Library, Citation Inspector & Source Registry | `IMPLEMENTED BUT UNVERIFIED` | `/precedents`, `lib/phase07/precedent-data.ts`, 17-entry source registry, Citation Inspector, precedent comparison, revision/withdrawal propagation, 6 `phase07-*.test.ts` suites pass | 4 sample precedents (`isSample: true`) & 3 sample study-change notices; real curated precedent corpus pending | End-to-end official-paragraph pinpoint trace, live correction/withdrawal propagation, and verified legal precedent curation |
+| **08** | Official Court Connectors, Public Status Desk & Daily Judgments | `IMPLEMENTED BUT UNVERIFIED` | `/daily-judgments`, `/judgments`, `/judgments/[slug]`, `/api/daily-judgments/intake`, `DailyIntakePanel`, 6 connectors disabled (`link_manual`), `phase08-daily-judgments.test.ts` & `owner-plan-repairs.test.ts` pass | Synthetic fixtures + 3 sample judgments; automation off by default | Live Owner Auth dry-run/approve/withdraw round-trip, per-source `A08.01`–`A08.03` checks, paginated archive/intake counts beyond cap, inactive alert delivery verification |
+| **09** | Hardening, Offline Support, AI Tutor & Study Plans | `PARTIALLY IMPLEMENTED` | 5 `/api/ai/*` routes with HTTP 401 anonymous rejection & `Cache-Control: no-store`; HMAC poll tokens; bounded request size; synthetic offline eligibility helper | No verified tutor corpus or live study plans | Real offline cache/invalidation/logout testing, tutor source grounding verification, hardening acceptance |
+| **10** | Independent Handover & Recovery Rehearsal | `NOT IMPLEMENTED` | `docs/operations/BACKUP-RESTORE.md` & release-rehearsal simulator only | N/A | Independent acceptance audit and executed database/storage/auth recovery rehearsal |
+| **11** | Complaint to Police Report (Subject Phase) | `NOT IMPLEMENTED` | High-level mapping in `CLPA-CURRICULUM-AND-WEBSITE-REGISTER.md` & `/development-roadmap` | No dedicated Phase 11 bilingual file journey, source locators, or verified assessment | Full reviewed bilingual file journey, source locators, practical records & assessment |
+| **12** | Custody, Bail & Court Offices (Subject Phase) | `NOT IMPLEMENTED` | Overlapping foundation routes in Phases 03/06/28 | No dedicated Phase 12 bilingual file journey or verified locality records | Full reviewed bilingual file journey, verified office workflows & assessment |
+| **13** | Medical & Forensic Records (Subject Phase) | `NOT IMPLEMENTED` | Roadmap entry only | No dedicated Phase 13 forensic/MLR bilingual file journey | Full reviewed bilingual medical/forensic record journey & assessment |
+| **14** | Exhibits & Electronic Evidence (Subject Phase) | `NOT IMPLEMENTED` | Overlapping `/evidence-workbench` in Phase 06 | No dedicated Phase 14 complete bilingual case journey | Full reviewed bilingual exhibits & BSA electronic-evidence file journey |
+| **15** | Trial Advocacy (Subject Phase) | `NOT IMPLEMENTED` | Overlapping Module 06/08 routes | No dedicated Phase 15 trial advocacy bilingual file journey | Full reviewed bilingual trial advocacy journey & courtroom assessment |
+| **16** | Vigilance, NDPS & Arms Act (Subject Phase) | `NOT IMPLEMENTED` | Overlapping `/special-statutes` framework in Phase 06 | No dedicated Phase 16 verified bilingual case files | Subject-specific legal review, linked fictional files & assessment |
+| **17** | Matrimonial & Protective Remedies (Subject Phase) | `NOT IMPLEMENTED` | Roadmap entry only | No dedicated Phase 17 bilingual case files | Subject-specific legal review, linked fictional files & assessment |
+| **18** | Accidents & MACT (Subject Phase) | `NOT IMPLEMENTED` | Roadmap entry only | No dedicated Phase 18 bilingual case files | Subject-specific legal review, linked fictional files & assessment |
+| **19** | Punjab, Cyber & Financial Files (Subject Phase) | `NOT IMPLEMENTED` | Overlapping `/explore/punjab-criminal-laws` | No dedicated Phase 19 cyber/financial bilingual case files | Subject-specific legal review, linked fictional files & assessment |
+| **20** | Appeals, Complete Bilingual Trial & Learning Pilot | `PARTIALLY IMPLEMENTED` | `/advanced-practice/20`, `lib/advanced-practice/*`, `advanced-practice*.test.ts` pass; fictional collision portfolio, role doc review, export | 10 draft bilingual chapter workspaces (unverified) | Full appeal/trial materials, validated limitation computation, owner-reviewed remedies, observed learner pilot |
+| **21** | District Court Practical Orientation | `PARTIALLY IMPLEMENTED` | `/advanced-practice/21`, locality selector, official court links, navigation trainer | 10 draft bilingual chapter workspaces (unverified) | Verified local office maps, working hours, filing windows confirmed for Sangrur & Sunam |
+| **22** | Court Staff & Ministerial Procedure | `PARTIALLY IMPLEMENTED` | `/advanced-practice/22`, file movement decision trainer, role vocabulary | 10 draft bilingual chapter workspaces (unverified) | Reviewed office workflows, register samples, locality-specific scrutiny/return drills |
+| **23** | Punjabi Court Language & Legal Vocabulary | `PARTIALLY IMPLEMENTED` | `/advanced-practice/23`, searchable 75-term English/Punjabi/Latin glossary (`lib/advanced-practice/glossary.ts`) | 10 draft chapter workspaces + 75 draft vocab terms | Expanded vocabulary targets, verified Punjabi/Hindi terminology variants & audio |
+| **24** | Legal English, Latin Maxims & Communication | `PARTIALLY IMPLEMENTED` | `/advanced-practice/24`, 8 bilingual communication exercises & language decision trainer | 10 draft chapter workspaces + 8 synthetic exercises | Full oral practice corpus, reviewed pronunciation/audio, expanded maxims & translation assessment |
+| **25** | Criminal Case File Reading & Management | `PARTIALLY IMPLEMENTED` | `/advanced-practice/25`, read-only synthetic case viewer (6 docs, 5 facts, missing-record detection) | 10 draft chapter workspaces + 1 synthetic case packet | Full fictional files across case types, versioned record index & completeness checks |
+| **26** | Criminal Applications & Practical Drafting | `PARTIALLY IMPLEMENTED` | `/advanced-practice/26`, 10 application-family research checklists & scaffold download | 10 draft chapter workspaces + non-filing scaffolds | Owner-reviewed pleadings/forms, exact statute/forum/relief checks & verified templates |
+| **27** | Summons, Warrants & Coercive Processes | `PARTIALLY IMPLEMENTED` | `/advanced-practice/27`, branching process decision trainer | 10 draft chapter workspaces + synthetic branching drill | Reviewed statutory prerequisites, service/execution evidence (no coercive automation) |
+| **28** | Bail, Sureties, Bonds & Actual Release | `PARTIALLY IMPLEMENTED` | `/advanced-practice/28`, bail-to-release decision trainer separating orders, bonds, acceptance & release | 10 draft chapter workspaces + synthetic trainer | Reviewed standalone drills across bail types, surety verification, special statutes & local release process |
+| **29** | Evidence, Exhibits & Trial Objections | `PARTIALLY IMPLEMENTED` | `/advanced-practice/29`, synthetic exhibit analysis trainer with separate proof questions | 10 draft chapter workspaces + synthetic exhibit drill | Reviewed exhibit sources, procedural exceptions, BSA electronic evidence & case assessments |
+| **30** | Examination, Cross-Examination & Record Retrieval | `PARTIALLY IMPLEMENTED` | `/advanced-practice/30`, 10 witness categories, scripted answers keyed to fictional record, safe abstention; provenance/withdrawal filtering | 10 draft chapter workspaces + fictional scripted record (no live AI/model) | Complete case packets per witness, licensed approved real corpus, semantic benchmark & legal review |
+| **31** | SEO & Private Indexing Controls | `INFRASTRUCTURE ONLY` | `app/robots.ts`, `app/sitemap.ts` (empty), `noindex` metadata on draft routes, static demo headers | N/A | Approved public lesson URL inventory, `hreflang` & canonical strategy before enabling indexing |
+| **32** | Accessibility, Bilingual Reader & Offline Eligibility | `PARTIALLY IMPLEMENTED` | Responsive bilingual reader, Focus mode, print styles, keyboard-focusable scroll regions, synthetic offline eligibility workbench | UI reader controls only; full bilingual audio/screen-reader content pending | Genuine offline cache/expiry/logout testing, screen-reader & real-device accessibility audit |
+| **33** | Commercial Value Prototype & Mock Payments | `INFRASTRUCTURE ONLY` | `lib/revenue-preview.ts`, `revenue-preview.test.ts` (4/4 pass), deterministic mock payment/refund & development-only product catalogue | Synthetic preview tiers (explicitly inactive/unapproved) | Server-created orders, webhook cryptography, live payment provider, ethics/tax review & owner commercial approval |
+| **34** | CI/CD, Security Headers & Isolated Static Host | `INFRASTRUCTURE ONLY` | `.github/workflows/clpav4-quality.yml`, `next.config.ts` headers, source/fixture checks, Semgrep clean | N/A | Production monitoring, live backup/rollback & loss-of-access drills |
+| **35** | Release Checklist & Independent Acceptance Gate | `BLOCKED` | Fail-closed release checklist workbench in `/development-roadmap` | N/A | Blocked on Phases 01–34 acceptance, live owner journey, and independent legal review |
+| **36** | Curriculum Commissioning & S01–S25 Checklist | `INFRASTRUCTURE ONLY` | 40-phase roadmap, `lib/advanced-practice/commissioning.ts` (S01–S25 checklist), 14 source locators | Preserved 110 draft chapter workspaces (uncommissioned) | Complete T01–T25 & P/A source-to-lesson crosswalk, qualified legal/scientific/language review |
+| **37** | Six Synthetic Case-File Simulations | `PARTIALLY IMPLEMENTED` | Case-assessment workbench with 6 synthetic files (complaint, bail, evidence, trial, special statute, appeal), partial-credit alternatives & missing-fact checks | 6 synthetic case files (draft, unreviewed) | Independent qualified case review & full branching exercise coverage |
+| **38** | Opt-In Device-Only Learner Metrics & Support | `INFRASTRUCTURE ONLY` | Session/device-only attempt metrics, duplicate exclusion, empty-sample handling, export/deletion in `/development-roadmap` | N/A | Observed learner pilot, support workflow, data-subject privacy review & accessibility feedback |
+| **39** | Bounded Maintenance Eligibility Workbench | `INFRASTRUCTURE ONLY` | Bounded maintenance eligibility checker with branch, authority, single-task, time/cost & failure caps | N/A | Real scheduler/locking/retry demonstration, owner kill-switch controls & automation CI tracking |
+| **40** | Controlled Handover & Launch-Gate Simulator | `BLOCKED` | Launch-gate simulator & evidence/open-requirement matrix in `/development-roadmap` (`X40.06`, `XA40.04`) | N/A | Blocked on independent Phases 01–39 audit, cloud owner access, legal review, recovery rehearsal & Owner release decision |
+
+---
+
+## 4. Next Recommended Bounded Cycle (Cycle 2)
+- **Phase 05 / Phase 04 (`AcademyProvider.tsx` — Repair Queue #10):** Add explicit save status (`idle` / `saving` / `saved` / `failed`), error rollback, and retry queue for signed-in Firestore progress writes so failed writes never silently show as saved, backed by unit tests via `ralph-tdd-loop`, Playwright MCP verification, and Semgrep scan.

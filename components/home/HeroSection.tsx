@@ -6,12 +6,13 @@ import { useAcademy } from '@/components/AcademyProvider';
 import { LadyJusticeArtwork } from '@/components/LadyJusticeArtwork';
 import { getUiStrings } from '@/lib/i18n/ui-strings';
 import { ACADEMY_COURSES } from '@/lib/legal-data';
+import { summarizeCanonicalProgress } from '@/lib/learner-progress';
 
 export function HeroSection() {
   const { language, progressMap } = useAcademy();
   const strings = getUiStrings(language);
-  const completedCount = new Set(ACADEMY_COURSES.flatMap(c => c.lessons.map(l => l.id))).size === 0 ? 0 : new Set(ACADEMY_COURSES.flatMap(c => c.lessons.filter(l => progressMap[l.id]?.completed).map(l => l.id))).size;
-  const totalLessons = ACADEMY_COURSES.reduce((sum, c) => sum + c.lessons.length, 0);
+  const { completedLessons: completedCount, totalLessons } =
+    summarizeCanonicalProgress(ACADEMY_COURSES, progressMap);
 
   return (
     <section

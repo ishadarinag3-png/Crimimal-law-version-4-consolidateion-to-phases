@@ -5,14 +5,14 @@ import Link from 'next/link';
 import { ArrowRight, BookOpenCheck, FolderOpen } from 'lucide-react';
 import { useAcademy } from '@/components/AcademyProvider';
 import { ACADEMY_COURSES } from '@/lib/legal-data';
+import { summarizeCanonicalProgress } from '@/lib/learner-progress';
 import { EmptyState } from '@/components/ui/States';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 
 export function ContinueLearningSection() {
   const { user, lastVisited, progressMap } = useAcademy();
-  const totalLessons = ACADEMY_COURSES.reduce((sum, c) => sum + c.lessons.length, 0);
-  const completedCount = new Set(ACADEMY_COURSES.flatMap(c => c.lessons.map(l => l.id))).size === 0 ? 0 : new Set(ACADEMY_COURSES.flatMap(c => c.lessons.filter(l => progressMap[l.id]?.completed).map(l => l.id))).size;
-  const pct = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
+  const { totalLessons, completedLessons: completedCount, progressPct: pct } =
+    summarizeCanonicalProgress(ACADEMY_COURSES, progressMap);
 
   return (
     <section

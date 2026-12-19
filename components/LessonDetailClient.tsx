@@ -11,6 +11,7 @@ import {
   type AcademyCourse,
   type PracticalLesson,
 } from '@/lib/legal-data';
+import { evaluateLessonAssessment } from '@/lib/learner-progress';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ReportErrorPanel } from '@/components/phase07/ReportErrorPanel';
 
@@ -67,17 +68,17 @@ export function LessonDetailClient({
     currentIdx >= 0 && currentIdx < allLessons.length - 1 ? allLessons[currentIdx + 1] : null;
 
   const handleSubmitMcq = async () => {
-    if (!lesson.mcqs.length || lesson.mcqs.some(q => mcqAnswers[q.id] == null)) return;
+    const result = evaluateLessonAssessment(lesson.mcqs, mcqAnswers);
+    if (!result.allAnswered || result.total === 0) return;
     setMcqSubmitted(true);
-    const total = lesson.mcqs.length;
-    const score = lesson.mcqs.reduce(
-      (sum, q) => sum + (mcqAnswers[q.id] === q.correctIndex ? 1 : 0),
-      0
-    );
     setSaveState("Saving…");
     try {
-      await saveLessonProgress(lesson.id, course.slug, true, score, total);
-      setSaveState("Progress saved");
+      await saveLessonProgress(lesson.id, course.slug, result.completed, result.score, result.total);
+      setSaveState(
+        result.completed
+          ? `Progress saved (${result.score}/${result.total} — Completed)`
+          : `Assessment recorded (${result.score}/${result.total}) — review explanations and retake to mark complete`
+      );
     } catch { setSaveState("Save failed. Submit again to retry."); }
   };
 
