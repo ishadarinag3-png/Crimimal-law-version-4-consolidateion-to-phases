@@ -1,3 +1,26 @@
+function hasWholeWordCaseInsensitive(haystack: string, needle: string): boolean {
+  const lowerNeedle = needle.toLowerCase();
+  if (!lowerNeedle) return false;
+  const lowerHaystack = haystack.toLowerCase();
+  const isWordChar = (ch: string | undefined): boolean =>
+    ch !== undefined &&
+    ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch === '_');
+
+  let index = lowerHaystack.indexOf(lowerNeedle);
+  while (index !== -1) {
+    const before = index > 0 ? lowerHaystack[index - 1] : undefined;
+    const after =
+      index + lowerNeedle.length < lowerHaystack.length
+        ? lowerHaystack[index + lowerNeedle.length]
+        : undefined;
+    if (!isWordChar(before) && !isWordChar(after)) {
+      return true;
+    }
+    index = lowerHaystack.indexOf(lowerNeedle, index + 1);
+  }
+  return false;
+}
+
 /**
  * Phase 06 (P06.01–P06.04, P06.07–P06.13) — Shared Fictional Matter,
  * Canonical Court-Office Workflow, Drafting Template Registry, Validation Engine,
@@ -1092,9 +1115,7 @@ export function buildDocumentIndex(
 
   for (const att of template.syntheticAttachments) {
     const isAttached = attachedIds.includes(att.id);
-    const isReferencedInBody = new RegExp(`\\b${att.code.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(
-      bodyText
-    );
+    const isReferencedInBody = hasWholeWordCaseInsensitive(bodyText, att.code);
     if (isAttached || isReferencedInBody) {
       entries.push({
         srNo: sr++,

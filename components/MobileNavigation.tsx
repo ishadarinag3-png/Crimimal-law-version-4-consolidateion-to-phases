@@ -43,6 +43,7 @@ const SECONDARY_DESTINATIONS: Array<{
   { href: '/court-workflows', label: 'Citation Alerts & Court Workflows (Phase 44 & 62)', status: 'available' as const },
   { href: '/practice-tutor', label: 'Practice Tutor & Study Analytics (Phase 63 & 52)', status: 'available' as const },
   { href: '/verification-audit', label: 'Verification Audit & Editorial Queue (Phase 53 & 54)', status: 'available' as const },
+  { href: '/release-readiness', label: 'Release Readiness Gate (Phase 55 & 65)', status: 'available' as const },
   { href: '/daily-judgments', label: 'Daily Judgments & Official Court Portals', status: 'available' as const },
   { href: '/precedents', label: 'Precedent Library, Citation Inspector & Sources', status: 'available' as const },
   { href: '/judgments', label: 'Judgments Digest Archive', status: 'available' as const },

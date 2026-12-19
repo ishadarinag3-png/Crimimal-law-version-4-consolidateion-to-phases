@@ -57,6 +57,7 @@ export function DesktopSidebar() {
     { href: '/court-workflows', label: 'Alerts & Workflows', icon: ClipboardCheck, matchPrefix: ['/court-workflows'] },
     { href: '/practice-tutor', label: 'Practice Tutor & Analytics', icon: GraduationCap, matchPrefix: ['/practice-tutor'] },
     { href: '/verification-audit', label: 'Verification Audit', icon: ShieldCheck, matchPrefix: ['/verification-audit'] },
+    { href: '/release-readiness', label: 'Release Readiness', icon: ShieldCheck, matchPrefix: ['/release-readiness'] },
     { href: '/daily-judgments', label: strings.nav.judgments, icon: Newspaper, matchPrefix: ['/daily-judgments', '/judgments'] },
     { href: '/precedents', label: 'Precedents & Sources', icon: Scale, matchPrefix: ['/precedents'] },
     { href: '/#glossary', label: strings.nav.terminology, icon: Languages },
