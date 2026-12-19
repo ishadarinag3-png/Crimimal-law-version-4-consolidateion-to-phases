@@ -40,6 +40,7 @@ const SECONDARY_DESTINATIONS: Array<{
   { href: '/legal-updates', label: 'Punjab Legal Updates (Phase 46)', status: 'available' as const },
   { href: '/legal-digests', label: 'Legal Digests & Punjabi-English Hub (Phase 47–48)', status: 'available' as const },
   { href: '/practice-hub', label: 'Unified Search & Topic Hubs (Phase 50–51)', status: 'available' as const },
+  { href: '/court-workflows', label: 'Citation Alerts & Court Workflows (Phase 44 & 62)', status: 'available' as const },
   { href: '/daily-judgments', label: 'Daily Judgments & Official Court Portals', status: 'available' as const },
   { href: '/precedents', label: 'Precedent Library, Citation Inspector & Sources', status: 'available' as const },
   { href: '/judgments', label: 'Judgments Digest Archive', status: 'available' as const },

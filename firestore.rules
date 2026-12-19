@@ -1268,6 +1268,28 @@ service cloud.firestore {
       allow delete: if isBootstrappedOwner() && isValidId(configId);
     }
 
+    function isValidCitationAlertRule(data, ruleId) {
+      return data.id == ruleId &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        data.targetType in ['statute', 'precedent', 'court_update'] &&
+        data.watchQuery is string && data.watchQuery.size() >= 2 && data.watchQuery.size() <= 160 &&
+        data.cadence in ['daily', 'weekly', 'immediate_demo'] &&
+        (!('treatmentStatus' in data) || (data.treatmentStatus != 'good_law' && isValidPrecedentTreatment(data.treatmentStatus))) &&
+        (!('containsConfidentialClientNotes' in data) || data.containsConfidentialClientNotes != true) &&
+        (!('paidAiEnabled' in data) || data.paidAiEnabled == false) &&
+        (!('filingReady' in data) || data.filingReady == false);
+    }
+
+    match /citationAlertRules/{ruleId} {
+      allow get: if isValidId(ruleId) && (isBootstrappedOwner() || (isSignedIn() && existing().ownerUid == request.auth.uid));
+      allow list: if isBootstrappedOwner() || (isSignedIn() && existing().ownerUid == request.auth.uid);
+      allow create, update: if isValidId(ruleId) &&
+        (isBootstrappedOwner() || (isSignedIn() && incoming().ownerUid == request.auth.uid)) &&
+        isValidCitationAlertRule(incoming(), ruleId);
+      allow delete: if isValidId(ruleId) && (isBootstrappedOwner() || (isSignedIn() && existing().ownerUid == request.auth.uid));
+    }
+
+
   }
 }
 
