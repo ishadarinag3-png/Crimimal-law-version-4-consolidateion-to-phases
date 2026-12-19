@@ -45,6 +45,7 @@ export function DesktopSidebar() {
     { href: '/courses', label: strings.nav.criminalPractice, icon: Gavel, matchPrefix: ['/courses'] },
     { href: '/judgment-search', label: 'Judgment Search', icon: Search, matchPrefix: ['/judgment-search'] },
     { href: '/precedent-intelligence', label: 'Precedent Intelligence', icon: GitBranch, matchPrefix: ['/precedent-intelligence'] },
+    { href: '/legal-updates', label: 'Legal Updates', icon: Newspaper, matchPrefix: ['/legal-updates'] },
     { href: '/daily-judgments', label: strings.nav.judgments, icon: Newspaper, matchPrefix: ['/daily-judgments', '/judgments'] },
     { href: '/precedents', label: 'Precedents & Sources', icon: Scale, matchPrefix: ['/precedents'] },
     { href: '/#glossary', label: strings.nav.terminology, icon: Languages },

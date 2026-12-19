@@ -1233,6 +1233,22 @@ service cloud.firestore {
       allow create, update: if isBootstrappedOwner() && isValidId(linkId) && isValidPrecedentRelationship(incoming(), linkId);
       allow delete: if isBootstrappedOwner() && isValidId(linkId);
     }
+
+    function isValidLegalUpdate(data, updateId) {
+      return data.id == updateId &&
+        data.court in ['phhc', 'supreme-court', 'sangrur-sunam-district'] &&
+        data.editorialStage in ['draft', 'legal_review', 'verified'] &&
+        data.precedentTreatment != 'good_law' &&
+        isValidPrecedentTreatment(data.precedentTreatment) &&
+        (data.editorialStage != 'verified' || hasValidFourPartVerification(data));
+    }
+
+    match /legalUpdates/{updateId} {
+      allow get: if isValidId(updateId) && (existing().editorialStage == 'verified' || isBootstrappedOwner());
+      allow list: if isBootstrappedOwner() || existing().editorialStage == 'verified';
+      allow create, update: if isBootstrappedOwner() && isValidId(updateId) && isValidLegalUpdate(incoming(), updateId);
+      allow delete: if isBootstrappedOwner() && isValidId(updateId);
+    }
   }
 }
 
