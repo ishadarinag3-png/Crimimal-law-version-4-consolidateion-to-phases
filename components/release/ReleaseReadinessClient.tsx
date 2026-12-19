@@ -319,21 +319,21 @@ export function ReleaseReadinessClient() {
         </div>
       </section>
 
-      {/* Integrated 15-Route Academy Inventory & Firestore Collections */}
+      {/* Dynamically Synced Cross-Academy Route Inventory & Firestore Collections */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <section className="rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-card)] p-5 shadow-sm lg:col-span-2">
           <h2 className="font-serif text-lg font-bold text-[var(--text-primary)]">
             {formatReleaseText(
               {
-                en: 'Integrated Cross-Academy Route Inventory (15 Routes)',
-                pa: 'ਏਕੀਕ੍ਰਿਤ ਅਕੈਡਮੀ ਰੂਟ ਸੂਚੀ (15 ਰੂਟ)',
-                hi: 'एकीकृत अकादमी रूट सूची (15 रूट)',
+                en: `Synced Cross-Academy Navigation Inventory (${report.navigationParity.totalGroupedEntries} Entries · ${report.navigationParity.groupCount} Groups · ${report.navigationParity.uniquePublicRouteCount} Unique Routes)`,
+                pa: `ਸਮਾਨ ਅਕੈਡਮੀ ਨੈਵੀਗੇਸ਼ਨ ਸੂਚੀ (${report.navigationParity.totalGroupedEntries} ਐਂਟਰੀਆਂ · ${report.navigationParity.groupCount} ਸਮੂਹ · ${report.navigationParity.uniquePublicRouteCount} ਰੂਟ)`,
+                hi: `समन्वयित अकादमी नेविगेशन सूची (${report.navigationParity.totalGroupedEntries} प्रविष्टियाँ · ${report.navigationParity.groupCount} समूह · ${report.navigationParity.uniquePublicRouteCount} रूट)`,
               },
               language
             )}
           </h2>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            Every route below is wired into both DesktopSidebar and MobileNavigation with staging noindex protection.
+            Dynamically synced from lib/navigation-groups.ts — every Core (01–40) and Phase 41–65 route below is wired into both DesktopSidebar and MobileNavigation with staging noindex protection.
           </p>
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {report.routeInventory.map((route) => (
@@ -347,7 +347,7 @@ export function ReleaseReadinessClient() {
                     {formatReleaseText(route.title, language)}
                   </div>
                   <div className="text-[11px] text-[var(--text-secondary)]">
-                    {route.phaseLabel} · {route.href}
+                    {route.groupTitle} · {route.phaseLabel} · {route.href}
                   </div>
                 </div>
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--accent-burgundy)]" />

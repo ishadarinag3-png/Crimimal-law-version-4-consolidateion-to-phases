@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { getGroupedNavigation } from '@/lib/navigation-groups';
 import {
   RELEASE_READINESS_POLICY,
   INTEGRATED_ACADEMY_ROUTES,
@@ -126,6 +127,36 @@ describe('Phase 55 & 65: Release Readiness Gate & Cross-Module Audit', () => {
     if (!blocked.ok) {
       assert.equal(blocked.httpStatus, 422);
     }
+  });
+
+  it('Gate #4 dynamically syncs routeInventory and navigationParity with getGroupedNavigation("en") (zero hardcoded drift)', () => {
+    const groups = getGroupedNavigation('en');
+    const allEntries = groups.flatMap((g) => g.items);
+    const uniqueNonHashHrefs = Array.from(
+      new Set(allEntries.map((i) => i.href).filter((href) => !href.includes('#')))
+    );
+
+    const report = evaluateReleaseReadinessGate();
+    assert.equal(report.navigationParity.groupCount, groups.length);
+    assert.equal(report.navigationParity.groupCount, 4);
+    assert.equal(report.navigationParity.totalGroupedEntries, allEntries.length);
+    assert.equal(report.navigationParity.totalGroupedEntries, 32);
+    assert.equal(report.navigationParity.uniquePublicRouteCount, uniqueNonHashHrefs.length);
+    assert.equal(report.navigationParity.uniquePublicRouteCount, 29);
+    assert.equal(report.navigationParity.allEntriesHaveDesktopAndMobileLabels, true);
+    assert.equal(report.navigationParity.allIntegratedRoutesPresentInNav, true);
+    assert.equal(report.routeInventory.length, allEntries.length);
+    assert.deepEqual(
+      report.routeInventory.map((r) => r.href),
+      allEntries.map((i) => i.href)
+    );
+
+    const gate4 = report.gates.find((g) => g.id === 'gate-4-route-nav-parity');
+    assert.ok(gate4);
+    assert.equal(gate4.status, 'pass');
+    assert.ok(gate4.evidenceSummary.en.includes(`${allEntries.length}`));
+    assert.ok(gate4.evidenceSummary.en.includes(`${groups.length}`));
+    assert.ok(gate4.evidenceSummary.en.includes(`${uniqueNonHashHrefs.length}`));
   });
 
   it('formatReleaseText supports en, pa, hi, and en-pa bilingual rendering', () => {

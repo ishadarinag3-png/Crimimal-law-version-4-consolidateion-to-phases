@@ -5,6 +5,10 @@ import {
 } from '@/lib/legal-verification';
 import { runLegalVerificationAudit } from '@/lib/verification-audit-queue';
 import { COMMERCIAL_SAFETY_POLICY } from '@/lib/chamber-workspace';
+import {
+  getGroupedNavigation,
+  type NavigationGroupId,
+} from '@/lib/navigation-groups';
 
 export type ReleaseLanguageMode = 'en' | 'pa' | 'hi' | 'en-pa';
 
@@ -41,194 +45,253 @@ export const RELEASE_READINESS_POLICY = Object.freeze({
 export interface AcademyRouteRecord {
   href: string;
   phaseLabel: string;
+  groupId: NavigationGroupId;
+  groupTitle: string;
   title: LocalizedReleaseText;
   desktopNavLabel: string;
   mobileNavLabel: string;
   stagingNoindex: boolean;
 }
 
-export const INTEGRATED_ACADEMY_ROUTES: ReadonlyArray<AcademyRouteRecord> = [
-  {
-    href: '/law-comparison',
+export interface NavigationGroupParityCount {
+  id: NavigationGroupId;
+  title: string;
+  entryCount: number;
+}
+
+export interface NavigationParitySummary {
+  groupCount: number;
+  totalGroupedEntries: number;
+  uniquePublicRouteCount: number;
+  hashAnchorCount: number;
+  phase41To65RouteCount: number;
+  coreAcademyRouteCount: number;
+  allEntriesHaveDesktopAndMobileLabels: boolean;
+  allIntegratedRoutesPresentInNav: boolean;
+  groups: ReadonlyArray<NavigationGroupParityCount>;
+}
+
+const PHASE_41_65_ROUTE_METADATA: Record<
+  string,
+  { phaseLabel: string; title: LocalizedReleaseText }
+> = {
+  '/law-comparison': {
     phaseLabel: 'Phase 41',
     title: {
       en: 'IPC / CrPC / IEA ↔ BNS / BNSS / BSA Comparison',
       pa: 'IPC / CrPC / IEA ↔ BNS / BNSS / BSA ਤੁਲਨਾ',
       hi: 'IPC / CrPC / IEA ↔ BNS / BNSS / BSA तुलना',
     },
-    desktopNavLabel: 'Criminal Statutes',
-    mobileNavLabel: 'BNS / BNSS / BSA Comparison',
-    stagingNoindex: true,
   },
-  {
-    href: '/drafting-studio',
+  '/drafting-studio': {
     phaseLabel: 'Phase 42 & 43',
     title: {
       en: 'Criminal Drafting Studio (Non-Filing-Ready)',
       pa: 'ਫੌਜਦਾਰੀ ਡ੍ਰਾਫਟਿੰਗ ਸਟੂਡੀਓ (ਫਾਈਲਿੰਗ-ਤਿਆਰ ਨਹੀਂ)',
       hi: 'फौजदारी ड्राफ्टिंग स्टूडियो (फाइलिंग-तैयार नहीं)',
     },
-    desktopNavLabel: 'Drafting Studio',
-    mobileNavLabel: 'Criminal Drafting Studio',
-    stagingNoindex: true,
   },
-  {
-    href: '/advocate-diary',
+  '/advocate-diary': {
     phaseLabel: 'Phase 49 & 60',
     title: {
       en: 'Advocate Diary & Punjab Hearing Calendar',
       pa: 'ਵਕੀਲ ਡਾਇਰੀ ਅਤੇ ਪੰਜਾਬ ਸੁਣਵਾਈ ਕੈਲੰਡਰ',
       hi: 'अधिवक्ता डायरी और पंजाब सुनवाई कैलेंडर',
     },
-    desktopNavLabel: 'Advocate Diary',
-    mobileNavLabel: 'Advocate Diary & Calendar',
-    stagingNoindex: true,
   },
-  {
-    href: '/courtroom-simulator',
+  '/courtroom-simulator': {
     phaseLabel: 'Phase 58 & 59',
     title: {
       en: 'Punjab Courtroom Simulator & Punjabi Glossary',
       pa: 'ਪੰਜਾਬ ਅਦਾਲਤ ਸਿਮੂਲੇਟਰ ਅਤੇ ਪੰਜਾਬੀ ਸ਼ਬਦਾਵਲੀ',
       hi: 'पंजाब न्यायालय सिम्युलेटर और पंजाबी शब्दावली',
     },
-    desktopNavLabel: 'Courtroom Simulator',
-    mobileNavLabel: 'Courtroom Simulator',
-    stagingNoindex: true,
   },
-  {
-    href: '/judgment-search',
+  '/judgment-search': {
     phaseLabel: 'Phase 56',
     title: {
       en: 'Judgment Search & Official Court Portals',
       pa: 'ਫੈਸਲਾ ਖੋਜ ਅਤੇ ਅਧਿਕਾਰਤ ਅਦਾਲਤ ਪੋਰਟਲ',
       hi: 'निर्णय खोज और आधिकारिक न्यायालय पोर्टल',
     },
-    desktopNavLabel: 'Judgment Search',
-    mobileNavLabel: 'Judgment Search',
-    stagingNoindex: true,
   },
-  {
-    href: '/precedent-intelligence',
+  '/precedent-intelligence': {
     phaseLabel: 'Phase 57',
     title: {
       en: 'Precedent Intelligence & Treatment Graph',
       pa: 'ਨਜ਼ੀਰ ਇੰਟੈਲੀਜੈਂਸ ਅਤੇ ਟ੍ਰੀਟਮੈਂਟ ਗ੍ਰਾਫ਼',
       hi: 'नज़ीर इंटेलिजेंस और ट्रीटमेंट ग्राफ़',
     },
-    desktopNavLabel: 'Precedent Intelligence',
-    mobileNavLabel: 'Precedent Intelligence',
-    stagingNoindex: true,
   },
-  {
-    href: '/legal-updates',
+  '/legal-updates': {
     phaseLabel: 'Phase 46',
     title: {
       en: 'Legal Updates & Amendment Tracker',
       pa: 'ਕਾਨੂੰਨੀ ਅਪਡੇਟਸ ਅਤੇ ਸੋਧ ਟ੍ਰੈਕਰ',
       hi: 'कानूनी अपडेट्स और संशोधन ट्रैकर',
     },
-    desktopNavLabel: 'Legal Updates',
-    mobileNavLabel: 'Legal Updates',
-    stagingNoindex: true,
   },
-  {
-    href: '/fir-evidence-analysis',
+  '/fir-evidence-analysis': {
     phaseLabel: 'Phase 43 & 59',
     title: {
       en: 'FIR & Evidence Analysis Workbench',
       pa: 'FIR ਅਤੇ ਸਬੂਤ ਵਿਸ਼ਲੇਸ਼ਣ ਵਰਕਬੈਂਚ',
       hi: 'FIR और साक्ष्य विश्लेषण वर्कबेंच',
     },
-    desktopNavLabel: 'FIR & Evidence',
-    mobileNavLabel: 'FIR & Evidence Analysis',
-    stagingNoindex: true,
   },
-  {
-    href: '/chamber-workspace',
+  '/chamber-workspace': {
     phaseLabel: 'Phase 45, 61 & 64',
     title: {
       en: 'Private Research Folders & Chamber Tiers',
       pa: 'ਨਿੱਜੀ ਖੋਜ ਫੋਲਡਰ ਅਤੇ ਚੈਂਬਰ ਟੀਅਰ',
       hi: 'निजी शोध फ़ोल्डर और चैंबर टियर',
     },
-    desktopNavLabel: 'Chamber & Folders',
-    mobileNavLabel: 'Chamber & Folders',
-    stagingNoindex: true,
   },
-  {
-    href: '/legal-digests',
+  '/legal-digests': {
     phaseLabel: 'Phase 47 & 48',
     title: {
       en: 'Personalised Legal Digests & Bilingual Hub',
       pa: 'ਨਿੱਜੀ ਕਾਨੂੰਨੀ ਡਾਇਜੈਸਟ ਅਤੇ ਦੋ-ਭਾਸ਼ੀ ਹੱਬ',
       hi: 'व्यक्तिगत कानूनी डाइजेस्ट और द्विभाषी हब',
     },
-    desktopNavLabel: 'Digests & Bilingual',
-    mobileNavLabel: 'Digests & Bilingual Hub',
-    stagingNoindex: true,
   },
-  {
-    href: '/practice-hub',
+  '/practice-hub': {
     phaseLabel: 'Phase 50 & 51',
     title: {
       en: 'Unified Cross-Academy Search & Topic Hubs',
       pa: 'ਏਕੀਕ੍ਰਿਤ ਖੋਜ ਅਤੇ ਅਭਿਆਸ ਵਿਸ਼ਾ ਹੱਬ',
       hi: 'एकीकृत खोज और अभ्यास विषय हब',
     },
-    desktopNavLabel: 'Practice Hub & Search',
-    mobileNavLabel: 'Practice Hub & Search',
-    stagingNoindex: true,
   },
-  {
-    href: '/court-workflows',
+  '/court-workflows': {
     phaseLabel: 'Phase 44 & 62',
     title: {
       en: 'Case Citation Alerts & Punjab Court Workflows',
       pa: 'ਕੇਸ ਹਵਾਲਾ ਅਲਰਟ ਅਤੇ ਪੰਜਾਬ ਅਦਾਲਤ ਕਾਰਜ-ਪ੍ਰਣਾਲੀ',
       hi: 'केस उद्धरण अलर्ट और पंजाब न्यायालय कार्यप्रणाली',
     },
-    desktopNavLabel: 'Alerts & Workflows',
-    mobileNavLabel: 'Alerts & Court Workflows',
-    stagingNoindex: true,
   },
-  {
-    href: '/practice-tutor',
+  '/practice-tutor': {
     phaseLabel: 'Phase 63 & 52',
     title: {
       en: 'Deterministic Practice Tutor & Study Analytics',
       pa: 'ਸਥਾਨਕ ਅਭਿਆਸ ਟਿਊਟਰ ਅਤੇ ਅਧਿਐਨ ਵਿਸ਼ਲੇਸ਼ਣ',
       hi: 'स्थानीय अभ्यास ट्यूटर और अध्ययन विश्लेषण',
     },
-    desktopNavLabel: 'Practice Tutor & Analytics',
-    mobileNavLabel: 'Practice Tutor & Study Analytics',
-    stagingNoindex: true,
   },
-  {
-    href: '/verification-audit',
+  '/verification-audit': {
     phaseLabel: 'Phase 53 & 54',
     title: {
       en: 'Legal-Verification Audit & Editorial Queue',
       pa: 'ਕਾਨੂੰਨੀ-ਤਸਦੀਕ ਆਡਿਟ ਅਤੇ ਸੰਪਾਦਕੀ ਕਤਾਰ',
       hi: 'कानूनी-सत्यापन ऑडिट और संपादकीय कतार',
     },
-    desktopNavLabel: 'Verification Audit',
-    mobileNavLabel: 'Verification Audit & Editorial Queue',
-    stagingNoindex: true,
   },
-  {
-    href: '/release-readiness',
+  '/release-readiness': {
     phaseLabel: 'Phase 55 & 65',
     title: {
       en: 'Release Readiness Gate & Security Hardening',
       pa: 'ਰਿਲੀਜ਼ ਤਿਆਰੀ ਗੇਟ ਅਤੇ ਸੁਰੱਖਿਆ ਮਜ਼ਬੂਤੀ',
       hi: 'रिलीज़ तैयारी गेट और सुरक्षा सुदृढ़ीकरण',
     },
-    desktopNavLabel: 'Release Readiness',
-    mobileNavLabel: 'Release Readiness Gate (Phase 55 & 65)',
-    stagingNoindex: true,
   },
-];
+};
+
+function buildSyncedAcademyRoutes(): {
+  routes: ReadonlyArray<AcademyRouteRecord>;
+  navigationParity: NavigationParitySummary;
+} {
+  const enGroups = getGroupedNavigation('en');
+  const paGroups = getGroupedNavigation('pa');
+  const hiGroups = getGroupedNavigation('hi');
+
+  const paLabelByHref = new Map<string, string>();
+  const hiLabelByHref = new Map<string, string>();
+
+  for (const g of paGroups) {
+    for (const item of g.items) {
+      paLabelByHref.set(item.href, item.label);
+    }
+  }
+  for (const g of hiGroups) {
+    for (const item of g.items) {
+      hiLabelByHref.set(item.href, item.label);
+    }
+  }
+
+  const routes: AcademyRouteRecord[] = [];
+  const uniqueNonHashHrefs = new Set<string>();
+  const navHrefs = new Set<string>();
+  let hashAnchorCount = 0;
+  let phase41To65RouteCount = 0;
+  let coreAcademyRouteCount = 0;
+  let allEntriesHaveDesktopAndMobileLabels = true;
+
+  for (const group of enGroups) {
+    for (const item of group.items) {
+      navHrefs.add(item.href);
+      if (item.href.includes('#')) {
+        hashAnchorCount += 1;
+      } else {
+        uniqueNonHashHrefs.add(item.href);
+      }
+
+      if (!item.label.trim() || !item.mobileLabel.trim()) {
+        allEntriesHaveDesktopAndMobileLabels = false;
+      }
+
+      const phaseMeta = PHASE_41_65_ROUTE_METADATA[item.href];
+      if (phaseMeta) {
+        phase41To65RouteCount += 1;
+      } else {
+        coreAcademyRouteCount += 1;
+      }
+
+      routes.push({
+        href: item.href,
+        phaseLabel: phaseMeta ? phaseMeta.phaseLabel : 'Core Academy (01–40)',
+        groupId: group.id,
+        groupTitle: group.title,
+        title: phaseMeta
+          ? phaseMeta.title
+          : {
+              en: item.mobileLabel || item.label,
+              pa: paLabelByHref.get(item.href) || item.label,
+              hi: hiLabelByHref.get(item.href) || item.label,
+            },
+        desktopNavLabel: item.label,
+        mobileNavLabel: item.mobileLabel,
+        stagingNoindex: true,
+      });
+    }
+  }
+
+  const allIntegratedRoutesPresentInNav = Object.keys(PHASE_41_65_ROUTE_METADATA).every(
+    (href) => navHrefs.has(href)
+  );
+
+  return {
+    routes,
+    navigationParity: {
+      groupCount: enGroups.length,
+      totalGroupedEntries: routes.length,
+      uniquePublicRouteCount: uniqueNonHashHrefs.size,
+      hashAnchorCount,
+      phase41To65RouteCount,
+      coreAcademyRouteCount,
+      allEntriesHaveDesktopAndMobileLabels,
+      allIntegratedRoutesPresentInNav,
+      groups: enGroups.map((g) => ({
+        id: g.id,
+        title: g.title,
+        entryCount: g.items.length,
+      })),
+    },
+  };
+}
+
+export const INTEGRATED_ACADEMY_ROUTES: ReadonlyArray<AcademyRouteRecord> =
+  buildSyncedAcademyRoutes().routes;
 
 export const ENFORCED_FIRESTORE_COLLECTIONS: ReadonlyArray<string> = [
   '/statutoryMappings',
@@ -380,6 +443,7 @@ export interface ReleaseReadinessReport {
     unverifiedDraftCount: number;
   };
   routeInventory: ReadonlyArray<AcademyRouteRecord>;
+  navigationParity: NavigationParitySummary;
   firestoreCollections: ReadonlyArray<string>;
   entitlementTiers: ReadonlyArray<EntitlementTierSummary>;
   ownerSignOffBlockers: ReadonlyArray<OwnerSignOffBlocker>;
@@ -389,6 +453,7 @@ export interface ReleaseReadinessReport {
 
 export function evaluateReleaseReadinessGate(): ReleaseReadinessReport {
   const legalAudit = runLegalVerificationAudit();
+  const { routes: syncedRoutes, navigationParity } = buildSyncedAcademyRoutes();
 
   const briefExportCheck = evaluateBriefExportReadiness([
     {
@@ -428,6 +493,13 @@ export function evaluateReleaseReadinessGate(): ReleaseReadinessReport {
 
   const exportPrivacyPass =
     briefExportCheck.filingReady === false && unencryptedClientNotesBlocked === true;
+
+  const routeNavParityPass =
+    navigationParity.groupCount === 4 &&
+    navigationParity.totalGroupedEntries > 0 &&
+    navigationParity.totalGroupedEntries === syncedRoutes.length &&
+    navigationParity.allEntriesHaveDesktopAndMobileLabels &&
+    navigationParity.allIntegratedRoutesPresentInNav;
 
   const gates: ReleaseGateCheck[] = [
     {
@@ -486,12 +558,12 @@ export function evaluateReleaseReadinessGate(): ReleaseReadinessReport {
         pa: 'ਕ੍ਰਾਸ-ਅਕੈਡਮੀ ਰੂਟ ਅਤੇ ਨੈਵੀਗੇਸ਼ਨ ਸਮਾਨਤਾ ਸੂਚੀ',
         hi: 'क्रॉस-अकादमी रूट और नेविगेशन समता सूची',
       },
-      status: 'pass',
-      blocking: false,
+      status: routeNavParityPass ? 'pass' : 'hold_pending_owner_signoff',
+      blocking: !routeNavParityPass,
       evidenceSummary: {
-        en: `${INTEGRATED_ACADEMY_ROUTES.length} academy routes wired into both DesktopSidebar and MobileNavigation with staging noindex metadata.`,
-        pa: `${INTEGRATED_ACADEMY_ROUTES.length} ਅਕੈਡਮੀ ਰੂਟ DesktopSidebar ਅਤੇ MobileNavigation ਦੋਵਾਂ ਵਿੱਚ noindex ਸਮੇਤ ਜੁੜੇ ਹਨ।`,
-        hi: `${INTEGRATED_ACADEMY_ROUTES.length} अकादमी रूट DesktopSidebar और MobileNavigation दोनों में noindex सहित जुड़े हैं।`,
+        en: `${navigationParity.totalGroupedEntries} public grouped navigation entries (${navigationParity.uniquePublicRouteCount} unique routes + ${navigationParity.hashAnchorCount} section anchors) across ${navigationParity.groupCount} semantic groups dynamically synced with DesktopSidebar and MobileNavigation.`,
+        pa: `${navigationParity.totalGroupedEntries} ਜਨਤਕ ਨੈਵੀਗੇਸ਼ਨ ਐਂਟਰੀਆਂ (${navigationParity.uniquePublicRouteCount} ਵਿਲੱਖਣ ਰੂਟ) ${navigationParity.groupCount} ਸਮੂਹਾਂ ਵਿੱਚ DesktopSidebar ਅਤੇ MobileNavigation ਨਾਲ ਗਤੀਸ਼ੀਲ ਤੌਰ ’ਤੇ ਸਮਾਨ ਹਨ।`,
+        hi: `${navigationParity.totalGroupedEntries} सार्वजनिक नेविगेशन प्रविष्टियाँ (${navigationParity.uniquePublicRouteCount} अद्वितीय रूट) ${navigationParity.groupCount} समूहों में DesktopSidebar और MobileNavigation के साथ गतिशील रूप से समन्वयित हैं।`,
       },
     },
     {
@@ -611,7 +683,8 @@ export function evaluateReleaseReadinessGate(): ReleaseReadinessReport {
       unverifiedDraftCount:
         legalAudit.stageSummary.draft + legalAudit.stageSummary.legal_review,
     },
-    routeInventory: INTEGRATED_ACADEMY_ROUTES,
+    routeInventory: syncedRoutes,
+    navigationParity,
     firestoreCollections: ENFORCED_FIRESTORE_COLLECTIONS,
     entitlementTiers: DEMO_ENTITLEMENT_TIERS,
     ownerSignOffBlockers: OWNER_SIGNOFF_BLOCKERS,
@@ -786,7 +859,7 @@ export function compileReleaseReadinessDossier(
     `Technical Gates Passed: ${report.technicalGatesPassed}/${report.totalTechnicalGates}`,
     `Gate #10 Status: HOLD — PENDING SOLE-OWNER SIGN-OFF`,
     `Legal-Verification Audit: ${report.legalAuditSummary.rulesPassed}/${report.legalAuditSummary.totalRules} PASS (${report.legalAuditSummary.totalRecordsAudited} records, ${report.legalAuditSummary.goodLawViolations} good_law)`,
-    `Integrated Routes (Desktop + Mobile, noindex): ${report.routeInventory.length}`,
+    `Integrated Navigation Entries (Desktop + Mobile, noindex): ${report.navigationParity.totalGroupedEntries} across ${report.navigationParity.groupCount} groups (${report.navigationParity.uniquePublicRouteCount} unique routes)`,
     `Enforced Firestore Collections: ${report.firestoreCollections.join(', ')}`,
     '',
     '--- 10-POINT RELEASE READINESS MATRIX ---',

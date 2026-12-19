@@ -286,3 +286,25 @@
 | Screenshots | `/workspace/test-results/clpav4-nav-a11y-desktop.png`, `/workspace/test-results/clpav4-nav-a11y-mobile.png` |
 | Application-Code Semgrep | **0 findings** across 269 scanned files (`--exclude='.github/workflows/*'`) |
 | Secret Check | `SECRET_CHECK_CLEAN` |
+
+---
+
+## Final Pre-Morning Verification & Synchronization Pass — Release-Gate Route Parity Sync & Full 29-Route × 2-Viewport Audit (Sunday, 20 December 2026 IST)
+
+### Changes Implemented
+- **Eliminated Route-Inventory Drift (`lib/release-readiness-gate.ts` ↔ `lib/navigation-groups.ts`):**
+  - Wired `lib/release-readiness-gate.ts` directly to `getGroupedNavigation('en' | 'pa' | 'hi')` so `INTEGRATED_ACADEMY_ROUTES`, `navigationParity`, and Gate #4 (**Cross-Academy Route & Navigation Parity Inventory**) dynamically report all **32 public grouped navigation entries** (**29 unique public routes** + **3 section anchors**) across **4 semantic groups** (**Core Academy**, **Legal Research & Intelligence**, **Practice & Courtroom Tools**, **Governance & Readiness**) with zero hardcoded drift.
+  - Updated `components/release/ReleaseReadinessClient.tsx` and `compileReleaseReadinessDossier()` to render dynamic counts and group titles while keeping Gate #10 hard-locked to `readyForProductionDeploy: false` and `filingReady: false` pending Sole-Owner sign-off.
+  - Added TDD parity regression test in `tests/unit/release-readiness-gate.test.ts` (RED → GREEN).
+
+### Final Synchronized 65-Phase & 58-Check Verification Results
+| Check | Result |
+|---|---|
+| `ralph-tdd-loop` | Passed (`iterations=1`, `0.387s`) |
+| Typecheck / Lint / Firestore Rules / Build | All exit `0` (`tsc --noEmit`, `eslint .`, `npx eslint firestore.rules`, `npm run build`) |
+| Unit Tests (`bun test tests/unit`) | **261/261 pass** (0 fail, across 48 files) |
+| Live HTTP Integration Tests (`bun test tests/integration`, port `3058`) | **79/79 pass** (0 fail, across 19 files) |
+| Full 29-Unique-Route × 2-Viewport Playwright Sweep (`1280×720` Desktop & `390×844` Mobile) | **58/58 checks PASS**: 29/29 unique public routes HTTP `200` on both viewports, **0 page errors**, **0 non-Firestore app console errors**, **0 Firestore console errors**, **0 horizontal overflow** (`scrollWidth <= innerWidth`) |
+| Verification Screenshots (`/release-readiness`) | `/workspace/test-results/clpav4-final-premorning-desktop.png`, `/workspace/test-results/clpav4-final-premorning-mobile.png` |
+| Application-Code Semgrep (`--exclude='.github/workflows/*'`) | **0 findings** across **269 files** (227 rules) |
+| Secret Check | `SECRET_CHECK_CLEAN` |
