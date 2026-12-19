@@ -60,7 +60,8 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
+                aria-current={active ? 'page' : undefined}
+                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-burgundy)] ${
                   active
                     ? 'border-[var(--accent-burgundy)] text-[var(--ink-primary)]'
                     : 'border-transparent hover:text-[var(--ink-primary)] hover:border-[var(--border-ornamental)]'
@@ -79,7 +80,7 @@ export function SiteHeader() {
             suppressHydrationWarning
             onClick={() => setSearchOpen(true)}
             aria-label="Open global academy search"
-            className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] transition-colors min-h-[40px] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--accent-burgundy)] transition-colors min-h-[40px] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-burgundy)]"
           >
             <Search className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">{strings.nav.search}</span>

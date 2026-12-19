@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { buildPracticePack, isPackFixture, moveEntry, PRODUCT_IDEAS, type PracticeRecord } from '@/lib/revenue-preview';
+import { buildNonFilingReadyExportText } from '@/lib/storage-privacy-guard';
 
 const button = 'min-h-11 rounded border border-[var(--border-ornamental)] bg-[var(--bg-subtle)] px-3 py-2 text-sm font-medium disabled:opacity-50';
 
@@ -12,7 +13,8 @@ export function RevenuePreview({ records }: { records: PracticeRecord[] }) {
 
   function downloadPack() {
     if (!pack) return;
-    const url = URL.createObjectURL(new Blob([pack.text], { type: 'text/plain;charset=utf-8' }));
+    const packet = buildNonFilingReadyExportText({ itemId: 'revenue-preview-pack', title: 'CLPA Fictional Training Compilation', body: pack.text, editorialStage: 'draft' });
+    const url = URL.createObjectURL(new Blob([packet.text], { type: 'text/plain;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url;
     link.download = 'CLPA-fictional-training-compilation.txt';

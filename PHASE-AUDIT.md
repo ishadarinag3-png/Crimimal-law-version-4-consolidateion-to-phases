@@ -262,3 +262,27 @@
 
 ## 6. Next Queued Feature (Accelerated Implementation Order)
 - **Comprehensive Cross-Platform End-to-End Accessibility, Bilingual & Navigation Polish Sweep (Core + New Phases):** Audit ARIA landmarks, keyboard navigation, focus states, EN/PA/HI/EN+PA consistency, and sidebar/mobile navigation parity across all Core (01–40) and New (41–65) routes on `glow-development`, while keeping production deployment, payments, paid AI, and real client-data processing hard-disabled.
+
+---
+
+## Cross-Platform Accessibility, Remaining Privacy (`localStorage`) & Grouped Navigation Polish Sweep (20 Dec 2026 IST)
+
+### Summary of Hardening & Polish
+- **Centralized Privacy & Export Guard (`lib/storage-privacy-guard.ts`):** Added `detectConfidentialOrPiiContent`, `evaluateClientStorageWrite`, `safeSetLocalStorageItem` (enforcing `canPersistToUnencryptedLocalStorage` from `lib/legal-verification.ts`, blocking confidential client notes and 10+ digit PII/email strings from unencrypted `localStorage`), and `buildNonFilingReadyExportText` (enforcing `evaluateBriefExportReadiness` with `filingReady: false` and the 4-item mandatory advocate verification checklist).
+- **Remaining Core Storage & Export Paths Hardened:**
+  - Routed all `localStorage.setItem` writes in `components/AcademyProvider.tsx`, `components/advanced-practice/Progress.tsx`, and `components/advanced-practice/StudyTime.tsx` through `safeSetLocalStorageItem`.
+  - Wired `buildNonFilingReadyExportText` (`filingReady: false`) into `components/DraftingLabSection.tsx` (also correcting its heading from "Court-Ready Criminal Pleadings" to "Training Criminal Pleadings & Filing Checklists"), `components/advanced-practice/Studio.tsx` (`DraftLab`), and `components/development/RevenuePreview.tsx`.
+- **Grouped, Accessible Navigation Architecture (`lib/navigation-groups.ts`, `components/DesktopSidebar.tsx`, `components/MobileNavigation.tsx`, `components/SiteHeader.tsx`):**
+  - Unified all 32 public Core (01–40) and New (41–65) routes (plus owner-only `/admin`) into 4 semantically labeled groups (**Core Academy**, **Legal Research & Intelligence**, **Practice & Courtroom Tools**, **Governance & Readiness**) with EN/PA/HI/bilingual localization, `aria-labelledby`, `aria-current="page"`, and keyboard `focus-visible:ring-2` rings across both desktop sidebar and mobile Explore drawer — zero dropped links.
+
+### Verification Results
+| Check | Result |
+|---|---|
+| `ralph-tdd-loop` | Passed (`iterations=1`) |
+| Unit Tests (`bun test tests/unit`) | **260/260 pass** (0 fail, across 48 files, including 10 new tests in `tests/unit/accessibility-privacy-nav-audit.test.ts`) |
+| Live Integration Tests (`bun test tests/integration`, port `3057`) | **79/79 pass** (0 fail, across 19 files) |
+| Typecheck / Lint / Firestore Rules / Build | All exit `0` (`tsc --noEmit`, `eslint .`, `npx eslint firestore.rules`, `npm run build`) |
+| Playwright Desktop (`1280×720`) & Mobile (`390×844`) | Tested `/`, `/notebook`, `/practice-hub`, `/release-readiness`: **0 page errors**, **0 non-Firestore app console errors**, **0 broken links (29/29 unique routes HTTP 200, 32/32 sidebar & drawer links)**, **0 horizontal overflow**, Roman cream/biscuit contrast & Lady Justice intact |
+| Screenshots | `/workspace/test-results/clpav4-nav-a11y-desktop.png`, `/workspace/test-results/clpav4-nav-a11y-mobile.png` |
+| Application-Code Semgrep | **0 findings** across 269 scanned files (`--exclude='.github/workflows/*'`) |
+| Secret Check | `SECRET_CHECK_CLEAN` |

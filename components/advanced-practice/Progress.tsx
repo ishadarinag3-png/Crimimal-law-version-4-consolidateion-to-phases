@@ -4,10 +4,11 @@ import {useSyncExternalStore,useState} from 'react';
 const KEY='clpa-advanced-practice-v1';
 const EVENT='clpa-advanced-practice-change';
 import {parsePracticeProgress} from "@/lib/advanced-practice/progress";
+import {safeSetLocalStorageItem} from "@/lib/storage-privacy-guard";
 const getSnapshot=()=>{try{return localStorage.getItem(KEY)||'[]'}catch{return '[]'}};
 const getServerSnapshot=()=> '[]';
 function subscribe(fn:()=>void){window.addEventListener('storage',fn);window.addEventListener(EVENT,fn);return()=>{window.removeEventListener('storage',fn);window.removeEventListener(EVENT,fn)}}
-function save(ids:string[]){try{localStorage.setItem(KEY,JSON.stringify(ids));window.dispatchEvent(new Event(EVENT));return true}catch{return false}}
+function save(ids:string[]){const res=safeSetLocalStorageItem({key:KEY,value:JSON.stringify(ids),dataKind:'bookmark_metadata'});if(res.persisted){window.dispatchEvent(new Event(EVENT));return true}return false}
 export function PracticeProgress({id,total=110}:{id?:string;total?:number}){
  const ids=parsePracticeProgress(useSyncExternalStore(subscribe,getSnapshot,getServerSnapshot));
  const [error,setError]=useState('');

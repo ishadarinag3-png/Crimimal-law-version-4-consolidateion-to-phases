@@ -11,6 +11,7 @@ import {
   type ProgressSaveStatus,
   type ProgressSyncState,
 } from '@/lib/progress-sync';
+import { safeSetLocalStorageItem } from '@/lib/storage-privacy-guard';
 import {
   doc,
   getDoc,
@@ -136,12 +137,11 @@ function readGuestProgressFromStorage(): LessonProgressMap {
 }
 
 function writeGuestProgressToStorage(map: LessonProgressMap): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, JSON.stringify(map));
-  } catch {
-    // Ignore storage quota / privacy-mode errors
-  }
+  safeSetLocalStorageItem({
+    key: GUEST_PROGRESS_STORAGE_KEY,
+    value: JSON.stringify(map),
+    dataKind: 'bookmark_metadata',
+  });
 }
 
 const AcademyContext = createContext<AcademyContextValue | undefined>(undefined);
@@ -529,11 +529,7 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
   const setLanguage = useCallback(
     (nextLang: LanguageMode) => {
       setLanguageState(nextLang);
-      try {
-        localStorage.setItem('clpa_lang', nextLang);
-      } catch {
-        // Ignore
-      }
+      safeSetLocalStorageItem({ key: 'clpa_lang', value: nextLang, dataKind: 'ui_preference' });
       if (user && user.emailVerified) {
         const userRef = doc(db, 'users', user.uid);
         updateDoc(userRef, {
@@ -548,11 +544,7 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
   const setTheme = useCallback(
     (nextTheme: ThemeMode) => {
       setThemeState(nextTheme);
-      try {
-        localStorage.setItem('clpa_theme', nextTheme);
-      } catch {
-        // Ignore storage restrictions
-      }
+      safeSetLocalStorageItem({ key: 'clpa_theme', value: nextTheme, dataKind: 'ui_preference' });
       if (user && user.emailVerified) {
         const userRef = doc(db, 'users', user.uid);
         updateDoc(userRef, {
@@ -566,41 +558,25 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
 
   const setReadingWidth = useCallback((width: ReadingWidthMode) => {
     setReadingWidthState(width);
-    try {
-      localStorage.setItem('clpa_reading_width', width);
-    } catch {
-      // Ignore storage restrictions
-    }
+    safeSetLocalStorageItem({ key: 'clpa_reading_width', value: width, dataKind: 'ui_preference' });
   }, []);
 
   const setReadingFontSize = useCallback((size: ReadingFontSizeMode) => {
     setReadingFontSizeState(size);
-    try {
-      localStorage.setItem('clpa_reading_size', size);
-    } catch {
-      // Ignore storage restrictions
-    }
+    safeSetLocalStorageItem({ key: 'clpa_reading_size', value: size, dataKind: 'ui_preference' });
   }, []);
 
   const toggleScalesMotion = useCallback(() => {
     setScalesMotionEnabled((prev) => {
       const next = !prev;
-      try {
-        localStorage.setItem('clpa_scales_motion', next ? 'running' : 'paused');
-      } catch {
-        // Ignore
-      }
+      safeSetLocalStorageItem({ key: 'clpa_scales_motion', value: next ? 'running' : 'paused', dataKind: 'ui_preference' });
       return next;
     });
   }, []);
 
   const setSidebarCollapsed = useCallback((collapsed: boolean) => {
     setSidebarCollapsedState(collapsed);
-    try {
-      localStorage.setItem('clpa_sidebar_collapsed', String(collapsed));
-    } catch {
-      // Ignore
-    }
+    safeSetLocalStorageItem({ key: 'clpa_sidebar_collapsed', value: String(collapsed), dataKind: 'ui_preference' });
   }, []);
 
   const recordVisit = useCallback((visit: Omit<LastVisitedRecord, 'visitedAt'>) => {
@@ -609,11 +585,7 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
       visitedAt: new Date().toISOString(),
     };
     setLastVisited(entry);
-    try {
-      localStorage.setItem('clpa_last_visited', JSON.stringify(entry));
-    } catch {
-      // Ignore
-    }
+    safeSetLocalStorageItem({ key: 'clpa_last_visited', value: JSON.stringify(entry), dataKind: 'bookmark_metadata' });
   }, []);
 
   const signIn = useCallback(async () => {
@@ -654,7 +626,7 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
 
       if (!user || !user.emailVerified) {
         const guest = { ...readGuestProgressFromStorage(), [safeLessonId]: nextEntry };
-        window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, JSON.stringify(guest));
+        writeGuestProgressToStorage(guest);
         setProgressMap(guest);
         setProgressSync((prev) => ({
           ...prev,

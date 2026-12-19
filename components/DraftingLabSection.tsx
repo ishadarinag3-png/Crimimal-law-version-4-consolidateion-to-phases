@@ -6,6 +6,7 @@ import { Copy, Check, Download, BookmarkPlus } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '@/lib/firebase';
 import { useAcademy } from '@/components/AcademyProvider';
 import { DRAFTING_TEMPLATES } from '@/lib/legal-data';
+import { buildNonFilingReadyExportText } from '@/lib/storage-privacy-guard';
 
 export function DraftingLabSection() {
   const { user, signIn, language } = useAcademy();
@@ -22,9 +23,16 @@ export function DraftingLabSection() {
     return acc.replaceAll(`{{${field.key}}}`, val);
   }, template.templateBody);
 
+  const exportPacket = buildNonFilingReadyExportText({
+    itemId: template.id,
+    title: template.title,
+    body: compiledDraft,
+    editorialStage: 'draft',
+  });
+
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(compiledDraft);
+      await navigator.clipboard.writeText(exportPacket.text);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -33,11 +41,11 @@ export function DraftingLabSection() {
   };
 
   const handleDownload = () => {
-    const blob = new Blob([compiledDraft], { type: 'text/plain;charset=utf-8' });
+    const blob = new Blob([exportPacket.text], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${template.id}.txt`;
+    a.download = `${template.id}-non-filing-training-draft.txt`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -76,10 +84,10 @@ export function DraftingLabSection() {
               Legal Drafting Laboratory · Punjab Trial Practice
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink-primary)] text-balance">
-              Court-Ready Criminal Pleadings &amp; Filing Checklists
+              Training Criminal Pleadings &amp; Filing Checklists
             </h2>
             <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-              Draft structured training applications tailored to Sangrur Sessions Court and Sunam Sub-Divisional Judicial Magistrates with mandatory annexure checklists.
+              Draft structured training applications tailored to Sangrur Sessions Court and Sunam Sub-Divisional Judicial Magistrates with mandatory annexure checklists. All exports remain <strong className="text-[var(--ink-primary)]">non-filing-ready</strong> until independently verified by an enrolled advocate.
             </p>
           </div>
 
