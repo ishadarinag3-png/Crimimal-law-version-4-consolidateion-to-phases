@@ -1,6 +1,6 @@
 # CLPAV4 — 65-Phase Engineering, Content & Verification Audit (`PHASE-AUDIT.md`)
 
-**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30) · **Updated:** Sunday, 20 December 2026 (IST) · Phase 60 — Virtual Courtroom Simulator (65-Phase Roadmap Frozen; Phases 58–65 Numbering Aligned)  
+**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30) · **Updated:** Sunday, 20 December 2026 (IST) · Phase 42 — Advanced Judgment & Citation Search (65-Phase Roadmap Frozen)  
 **Repository:** `https://github.com/ishadarinag3-png/Crimimal-law-version-4-consolidateion-to-phases`  
 **Source Branch (`clpav4`) HEAD SHA:** `821f84c3ffc24fd52c0db22f734b03f4fc3d6ab5` (`docs: extend autonomous development mandate to phase 40`)  
 **Isolated Development Branch:** `glow-development` (branched from `clpav4`; no merge to `clpav4`/`main`, no production deployment)  
@@ -60,6 +60,15 @@
 - **Playwright Desktop & Mobile Verification:** Verified desktop (`1280×720`) and mobile (`390×844`) navigation from `/` via `DesktopSidebar` and `MobileNavigation`, full 3-step scenario run & debrief scorecard (`75/75`), EN/PA/HI/bilingual switching, **0 console errors**, **0 broken links** (17/17 checked), and **no horizontal overflow** (`/workspace/test-results/clpav4-phase60-simulator-desktop.png`, `/workspace/test-results/clpav4-phase60-simulator-mobile.png`).
 - **Semgrep & Secret Check:** **0 findings, 0 errors** across all repo & new Phase 60 files; secret check clean on all changed/new files.
 
+### Phase 42 Verification (on `glow-development`)
+- **Addressed:** Phase 42 — Advanced Judgment & Citation Search (`lib/judgment-search.ts`, `app/api/judgment-search/route.ts`, `components/research/JudgmentSearchClient.tsx`, `app/judgment-search/page.tsx`), indexing all 7 existing repository sample judgments/precedents plus 2 clearly badged `SYNTHETIC DEMO — NOT A REAL JUDGMENT` facet fixtures, strictly enforcing `lib/legal-verification.ts` (forbidding `good_law`, requiring 4-part Sole-Owner verification and evidence-backed precedent links, blocking unencrypted client notes in `localStorage`), linking Phase 41 statutory mappings, and wired into both `DesktopSidebar.tsx` (`Judgment Search`) and `MobileNavigation.tsx` (`Judgment & Citation Search (Phase 42)`).
+- **Unit Tests:** **189 pass, 0 fail** (36 files; 5 new regression tests in `tests/unit/judgment-search.test.ts`).
+- **Ralph TDD Loop:** `exit_code: 0`, `reason: "tests_passed"`, 1 iteration.
+- **Live HTTP Integration:** **46 pass, 0 fail** (8 files; 3 new live tests in `tests/integration/judgment-search-http.test.ts`).
+- **Typecheck / Lint / Firestore Rules / Build:** All exited `0` (`/judgment-search` + `/api/judgment-search` built cleanly).
+- **Playwright Desktop & Mobile Verification:** Verified desktop (`1280×720`) and mobile (`390×844`) navigation from `/` via `DesktopSidebar` and `MobileNavigation`, search & court/bench/treatment/year/statute facets, expandable 4-part verification breakdown, EN/PA/HI/bilingual switching, **0 console errors**, **0 broken links** (18/18 checked), and **no horizontal overflow** (`/workspace/test-results/clpav4-phase42-judgment-search-desktop.png`, `/workspace/test-results/clpav4-phase42-judgment-search-mobile.png`).
+- **Semgrep & Secret Check:** **0 findings, 0 errors** across 228 tracked repo files + all 6 new Phase 42 files; `SECRET_CHECK_CLEAN`.
+
 ---
 
 ## 2. 55-Phase Classification Summary (Phases 01–40 Authorized + Phases 41–55 Proposed)
@@ -68,9 +77,9 @@
 |---|---:|---|
 | `COMPLETE AND VERIFIED` | **0** | *(None — independent legal, real-device, live-owner, and recovery acceptance remain open per `AGENTS.md`)* |
 | `IMPLEMENTED BUT UNVERIFIED` | **5** | 01, 02, 06, 07, 08 |
-| `PARTIALLY IMPLEMENTED` | **19** | 03, 04, 05, 09, 20–30, 32, 37, 41, **56** |
+| `PARTIALLY IMPLEMENTED` | **22** | 03, 04, 05, 09, 20–30, 32, 37, 41, **42**, **56**, **57**, **60** |
 | `INFRASTRUCTURE ONLY` | **7** | 31, 33, 34, 36, 38, 39, 49 (Priority #1 verification core in `lib/legal-verification.ts`) |
-| `NOT IMPLEMENTED` | **30** | 10–19 · 42–45 · 46–48, 50 · 51–54 · 57–64 (commercial extensions backlog; payments disabled) |
+| `NOT IMPLEMENTED` | **27** | 10–19 · 43–45 · 46–48, 50 · 51–54 · 58–59, 61–64 (commercial extensions backlog; payments disabled) |
 | `BLOCKED` | **4** | 35, 40, 55, 65 |
 | **Total** | **65** | Phases 01–40 (Authorized) + Phases 41–55 (Research/Intelligence/Scale) + Phases 56–65 (Commercial Extensions Backlog — Payments Disabled) |
 
@@ -137,7 +146,7 @@
 | Phase | Proposed Scope | Classification | Infrastructure | Educational Content | Implementation | Testing | Legal Verification |
 |---:|---|---|---|---|---|---|---|
 | **41** | Bidirectional Statutory Comparison Engine (BNS↔IPC, BNSS↔CrPC, BSA↔IEA) | `PARTIALLY IMPLEMENTED` | `lib/statutory-comparison.ts`, `/api/statutory-comparison`, `/api/legal-verification`, `firestore.rules` guards, `LawComparisonClient.tsx` | 8 draft bidirectional mappings (1:1, 1:many, many:1, many:many, new, repealed; EN/PA/HI/bilingual; marked unverified) | Core engine, APIs, UI, and DB rules implemented | 6 unit + 4 HTTP integration + Playwright verified | Pending Sole-Owner 4-part legal verification |
-| **42** | Structured Headnote, Ratio Decidendi & Proposition Search | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
+| **42** | Advanced Judgment & Citation Search (Court, Bench, Year, Statute & Evidence-Gated Treatment) | `PARTIALLY IMPLEMENTED` | `lib/judgment-search.ts`, `/api/judgment-search`, `JudgmentSearchClient.tsx`, `/judgment-search` wired into Desktop & Mobile nav | 7 existing repo sample records + 2 synthetic demo fixtures (all `draft` / `unverified` or evidence-backed; zero fabricated real judgments; `good_law` forbidden) | Multi-facet search, 4-part verification breakdown, Phase 41 cross-links, EN/PA/HI/bilingual, memory-only privacy guard | 5 unit + 3 live HTTP + desktop/mobile Playwright verified | Pending Sole-Owner 4-part legal verification |
 | **43** | Multi-Statute Criminal Research & Boolean/Phrase Query Workbench | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
 | **44** | Punjab & Haryana HC / SCI Bench, Coram & Subject Filter Suite | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
 | **45** | Research Folders, Annotated Pinpoint Clips & Chamber Brief Export | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
@@ -181,4 +190,4 @@
 ---
 
 ## 5. Next Queued Feature (Accelerated Implementation Order)
-- **Phase 42 — Advanced Judgment & Citation Search (Next Queued Feature):** Build citation, court, bench, and year faceted precedent search engine with evidence-gated treatment badges (strictly rejecting `good_law` per `lib/legal-verification.ts`), wired into website navigation, with bounded TDD (`ralph-tdd-loop`), live HTTP integration tests, desktop/mobile Playwright verification, and Semgrep scan.
+- **Phase 43 — Evidence-Backed Precedent Intelligence (Next Queued Feature):** Build evidence-backed precedent relationship graph & treatment intelligence workbench (requiring full citing/target/excerpt/verification metadata, strictly rejecting `good_law` and URL-only verification per `lib/legal-verification.ts`), wired into website navigation, with bounded TDD (`ralph-tdd-loop`), live HTTP integration tests, desktop/mobile Playwright verification, and Semgrep scan.
