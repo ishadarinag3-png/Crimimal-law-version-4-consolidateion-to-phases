@@ -34,6 +34,7 @@ const SECONDARY_DESTINATIONS: Array<{
   { href: '/courses', label: 'Criminal Practice Modules (00–10)', status: 'available' as const },
   { href: '/#roadmap', label: 'Criminal Case Roadmap (00–17)', status: 'available' as const },
   { href: '/judgment-search', label: 'Judgment & Citation Search (Phase 42)', status: 'available' as const },
+  { href: '/precedent-intelligence', label: 'Precedent Intelligence (Phase 43)', status: 'available' as const },
   { href: '/daily-judgments', label: 'Daily Judgments & Official Court Portals', status: 'available' as const },
   { href: '/precedents', label: 'Precedent Library, Citation Inspector & Sources', status: 'available' as const },
   { href: '/judgments', label: 'Judgments Digest Archive', status: 'available' as const },

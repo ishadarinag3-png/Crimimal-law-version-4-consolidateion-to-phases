@@ -475,15 +475,23 @@ export function JudgmentSearchClient() {
                     {copy.verificationBreakdownLabel}
                   </button>
 
-                  <a
-                    href={record.officialSourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--link-color)] hover:underline break-all"
-                  >
-                    Official Portal Reference
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Link
+                      href={'/precedent-intelligence?caseId=' + encodeURIComponent(record.id)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-burgundy)] hover:underline"
+                    >
+                      Precedent Chain (Phase 43)
+                    </Link>
+                    <a
+                      href={record.officialSourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--link-color)] hover:underline break-all"
+                    >
+                      Official Portal Reference
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
 
                 {isExpanded && (

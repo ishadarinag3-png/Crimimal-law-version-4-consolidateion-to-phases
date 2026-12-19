@@ -1198,11 +1198,40 @@ service cloud.firestore {
       allow delete: if isBootstrappedOwner() && isValidId(mappingId);
     }
 
+    function isValidPrecedentRelationship(data, linkId) {
+      return data.id == linkId &&
+        data.citingCaseId is string && data.citingCaseId.size() >= 1 && data.citingCaseId.size() <= 160 &&
+        data.targetCaseId is string && data.targetCaseId.size() >= 1 && data.targetCaseId.size() <= 160 &&
+        data.citingCaseId != data.targetCaseId &&
+        data.relationshipType != 'good_law' &&
+        data.relationshipType in [
+          'positively_verified_with_evidence',
+          'distinguished',
+          'doubted',
+          'overruled_in_part',
+          'overruled'
+        ] &&
+        data.sourceReference is string && data.sourceReference.size() >= 3 && data.sourceReference.size() <= 500 &&
+        data.paragraphOrExcerptRef is string && data.paragraphOrExcerptRef.size() >= 2 && data.paragraphOrExcerptRef.size() <= 1000 &&
+        data.verificationRecordId is string && data.verificationRecordId.size() >= 2 && data.verificationRecordId.size() <= 160 &&
+        data.reviewerId is string && data.reviewerId.size() >= 2 && data.reviewerId.size() <= 160 &&
+        data.reviewedAt is string && data.reviewedAt.size() >= 10 && data.reviewedAt.size() <= 64 &&
+        data.editorialStage in ['draft', 'legal_review', 'verified'] &&
+        (data.editorialStage != 'verified' || hasValidFourPartVerification(data));
+    }
+
     match /verifiedLegalRecords/{recordId} {
       allow get: if isValidId(recordId) && (existing().editorialStage == 'verified' || isBootstrappedOwner());
       allow list: if isBootstrappedOwner() || existing().editorialStage == 'verified';
       allow create, update: if isBootstrappedOwner() && isValidId(recordId) && isValidVerifiedLegalRecord(incoming(), recordId);
       allow delete: if isBootstrappedOwner() && isValidId(recordId);
+    }
+
+    match /precedentRelationships/{linkId} {
+      allow get: if isValidId(linkId) && (existing().editorialStage == 'verified' || isBootstrappedOwner());
+      allow list: if isBootstrappedOwner() || existing().editorialStage == 'verified';
+      allow create, update: if isBootstrappedOwner() && isValidId(linkId) && isValidPrecedentRelationship(incoming(), linkId);
+      allow delete: if isBootstrappedOwner() && isValidId(linkId);
     }
   }
 }
