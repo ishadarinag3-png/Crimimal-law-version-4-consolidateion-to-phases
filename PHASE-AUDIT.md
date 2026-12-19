@@ -1,6 +1,6 @@
 # CLPAV4 — 65-Phase Engineering, Content & Verification Audit (`PHASE-AUDIT.md`)
 
-**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30) · **Updated:** Sunday, 20 December 2026 (IST) · Phase 45, 61 & 64 — Research Folders, Chamber Management & Configurable Tiers (65-Phase Roadmap Frozen)  
+**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30) · **Updated:** Sunday, 20 December 2026 (IST) · Phase 47 & 48 — Personalised Legal Digests & Bilingual Punjabi-English Legal Assistance Hub (65-Phase Roadmap Frozen)  
 **Repository:** `https://github.com/ishadarinag3-png/Crimimal-law-version-4-consolidateion-to-phases`  
 **Source Branch (`clpav4`) HEAD SHA:** `821f84c3ffc24fd52c0db22f734b03f4fc3d6ab5` (`docs: extend autonomous development mandate to phase 40`)  
 **Isolated Development Branch:** `glow-development` (branched from `clpav4`; no merge to `clpav4`/`main`, no production deployment)  
@@ -105,6 +105,15 @@
 - **Playwright Desktop & Mobile Verification:** Verified desktop (`1280×720`) and mobile (`390×844`) navigation from `/` via `DesktopSidebar` and `MobileNavigation`, folder creation, non-filing-ready brief compilation (`FILING-READY: FALSE`), synthetic chamber task delegation, 5-tier owner preview validation & live HTTP 422 payment-lock guardrail test, EN/PA/HI/EN+PA bilingual switching, **0 console errors**, **0 broken links** (22/22 internal links checked), and **no horizontal overflow** (`/workspace/test-results/clpav4-phase45-61-64-chamber-desktop.png`, `/workspace/test-results/clpav4-phase45-61-64-chamber-mobile.png`).
 - **Semgrep & Secret Check:** **0 findings, 0 errors** across 244 tracked repo files (`p/typescript`, `p/react`, `p/security-audit`); `SECRET_CHECK_CLEAN`.
 
+
+### Phase 47 & 48 Verification (on `glow-development`)
+- **Addressed:** Phase 47 & 48 — Personalised Legal Digests & Bilingual Punjabi-English Legal Assistance Hub (`lib/legal-digests-bilingual.ts`, `app/api/legal-digests/route.ts`, `components/digests/LegalDigestsBilingualClient.tsx`, `app/legal-digests/page.tsx`), extending Phase 46 (`lib/punjab-legal-updates.ts`), Phase 41 (`lib/statutory-comparison.ts`), Phase 58–59 (`lib/fir-evidence-analysis.ts`), and `lib/legal-verification.ts`. Wired into both `DesktopSidebar.tsx` (`Digests & Bilingual`) and `MobileNavigation.tsx` (`Legal Digests & Punjabi-English Hub (Phase 47–48)`). Hard-locks `paidAiEnabled: false`, `paymentProcessingEnabled: false`, `unencryptedClientNotesAllowed: false`, and `filingReadyAllowed: false` across UI and API (HTTP 422 + `Cache-Control: no-store`).
+- **Unit Tests:** **217 pass, 0 fail** (41 files; 5 new regression tests in `tests/unit/legal-digests-bilingual.test.ts`).
+- **Ralph TDD Loop:** `exit_code: 0`, `reason: "tests_passed"`, 1 iteration.
+- **Live HTTP Integration:** **61 pass, 0 fail** (13 files; 3 new live tests in `tests/integration/legal-digests-http.test.ts`).
+- **Typecheck / Lint / Firestore Rules / Build:** All exited `0` (`/legal-digests` + `/api/legal-digests` built cleanly).
+- **Playwright Desktop & Mobile Verification:** Verified desktop (`1280×720`) and mobile (`390×844`) navigation from `/` via `DesktopSidebar` and `MobileNavigation`, court/topic/cadence preference configuration & live digest compilation (`filingReady: false`), Gurmukhi (`ਅਗਾਊਂ ਜ਼ਮਾਨਤ`) & Romanized (`Jirah`) courtroom lexicon search, EN/PA/HI/EN+PA switching, **0 console errors**, **0 page errors**, **0 broken links** (23/23 checked), and **no horizontal overflow** (`/workspace/test-results/clpav4-phase47-48-digests-desktop.png`, `/workspace/test-results/clpav4-phase47-48-digests-mobile.png`).
+- **Semgrep & Secret Check:** **0 findings, 0 blocking** across 318 repo files (174 rules via `p/typescript`, `p/react`, `p/security-audit`); `SECRET_CHECK_CLEAN`.
 ---
 
 ## 2. 55-Phase Classification Summary (Phases 01–40 Authorized + Phases 41–55 Proposed)
@@ -191,8 +200,8 @@
 | Phase | Proposed Scope | Classification | Infrastructure | Educational Content | Implementation | Testing | Legal Verification |
 |---:|---|---|---|---|---|---|---|
 | **46** | Punjab Legal News & Judgment Intelligence Centre (Official Court Sources Only) | `PARTIALLY IMPLEMENTED` | `/legal-updates`, `/api/punjab-legal-updates`, `lib/punjab-legal-updates.ts`, `firestore.rules` `/legalUpdates/{updateId}`, `DesktopSidebar` & `MobileNavigation` wiring | 6 clearly badged `SYNTHETIC EDITORIAL DEMO` templates (0 fabricated orders) | Multi-facet filtering (court/topic/stage), 3-stage Sole-Owner 4-part gate, EN/PA/HI/EN+PA switcher, Phase 41/42/43 cross-links | 6 unit + 3 live HTTP + Desktop/Mobile Playwright + 0 Semgrep findings | Pending live official-source curation & Owner 4-part sign-off |
-| **47** | Structured Judgment Explainer Cards & Order-Summary Workflow | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending editorial & legal review |
-| **48** | Statutory Amendment, Gazette & Notification Intelligence Tracker | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending editorial & legal review |
+| **47** | Personalised Legal Digests & Structured Order-Summary Workflow | `PARTIALLY IMPLEMENTED` | `/legal-digests`, `/api/legal-digests`, `lib/legal-digests-bilingual.ts`, `DesktopSidebar` & `MobileNavigation` wiring | Synthetic practice digests compiled from Phase 46 & Phase 41 (`DRAFT · SYNTHETIC DEMO`) | Configurable court/topic/cadence digest compiler, printable preview (`filingReady: false`), non-sensitive preference storage guard (`canPersistToUnencryptedLocalStorage`) | 5 unit + 3 live HTTP + Desktop/Mobile Playwright + 0 Semgrep findings | Pending live official-source curation & Owner sign-off |
+| **48** | Bilingual Punjabi-English Legal Assistance Hub & Statutory Cross-Links | `PARTIALLY IMPLEMENTED` | `/legal-digests`, `/api/legal-digests`, `lib/legal-digests-bilingual.ts` (`BILINGUAL_LEGAL_LEXICON`, `paidAiEnabled: false`) | 12 deterministic offline-safe Gurmukhi/English/Hindi criminal-courtroom terms & phrases bridged with Phase 58–59 glossary | Instant & API search across Gurmukhi, Romanized Punjabi, English & Hindi with Phase 41 statutory cross-links and EN/PA/HI/EN+PA switcher | 5 unit + 3 live HTTP + Desktop/Mobile Playwright + 0 Semgrep findings | Pending independent Punjabi/legal editorial sign-off |
 | **49** | Owner-Only Editorial Workflow (Draft → Legal Review → Verified Gate) & Punjab Practice Bulletin | `INFRASTRUCTURE ONLY` | `lib/legal-verification.ts` (3-stage Sole-Owner gate, 4-part verification, evidence-gated treatment, client-note storage guard, non-filing-ready brief gate) | None (bulletin content pending) | Core engine implemented (`lib/legal-verification.ts`); UI/Firestore wiring pending | 7 unit tests passing (`legal-verification.test.ts`) | Pending Owner & Punjab locality review |
 | **50** | Criminal Law Topic Hubs, Source Attribution & Course/Practice Lab Cross-Linking *(reconciled: unified cross-academy search consolidated in Phase 51)* | `NOT IMPLEMENTED` | Not started (delivery inactive) | None | Not started | None | Pending privacy, ethics & owner review |
 
@@ -226,4 +235,4 @@
 ---
 
 ## 5. Next Queued Feature (Accelerated Implementation Order)
-- **Phase 47 & 48 — Personalised Legal Digests & Bilingual Punjabi-English Legal Assistance Hub (Next Queued Feature):** Build structured judgment explainer cards, statutory amendment & gazette tracker, and bilingual Punjabi-English criminal-practice assistance hub wired into website navigation with `lib/legal-verification.ts` enforcement, bounded TDD (`ralph-tdd-loop`), live HTTP integration tests, desktop/mobile Playwright verification, and Semgrep scan.
+- **Phase 50 & 51 — Unified Cross-Academy Search & Criminal-Practice Topic Hubs (Next Queued Feature):** Build unified cross-academy search across courses, Phase 41 statutory mappings, Phase 42–43 judgments/precedents, Phase 46 updates, Phase 47–48 bilingual lexicon, and criminal-practice topic hubs wired into website navigation with `lib/legal-verification.ts` enforcement, bounded TDD (`ralph-tdd-loop`), live HTTP integration tests, desktop/mobile Playwright verification, and Semgrep scan.
