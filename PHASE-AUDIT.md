@@ -116,6 +116,16 @@
 - **Semgrep & Secret Check:** **0 findings, 0 blocking** across 318 repo files (174 rules via `p/typescript`, `p/react`, `p/security-audit`); `SECRET_CHECK_CLEAN`.
 ---
 
+### Phase 63 & 52 — Deterministic Local Legal Practice Tutor & Guided Study Analytics (20 Dec 2026)
+- **Built & Wired:** `lib/practice-tutor-analytics.ts`, `app/api/practice-tutor/route.ts`, `components/tutor/PracticeTutorClient.tsx`, `app/practice-tutor/page.tsx` (`noindex`), extending Phase 41 (`lib/statutory-comparison.ts`), Phase 47–48 (`lib/legal-digests-bilingual.ts`), Phase 50–51, Phase 60, and `lib/legal-verification.ts`. Wired into both `DesktopSidebar.tsx` (`Practice Tutor & Analytics`) and `MobileNavigation.tsx` (`Practice Tutor & Study Analytics (Phase 63 & 52)`). Includes 5 synthetic Sangrur/Sunam/P&H High Court criminal-practice issue-spotting & viva drills, progressive Socratic hints, deterministic local rubric scoring, printable non-filing-ready feedback reports (`filingReady: false`), and Phase 52 Guided Study Analytics tracking readiness across all 5 tracks with weakest-track prioritization & internal module links. Hard-locks `paidAiEnabled: false`, `externalAiCallsAllowed: false`, `paymentProcessingEnabled: false`, `goodLawAllowed: false`, `filingReadyAllowed: false`, `unencryptedClientNotesAllowed: false`, and `realClientDataProcessingEnabled: false` across UI and API (HTTP 422 + `Cache-Control: no-store`).
+- **Unit Tests:** **234 pass, 0 fail** (44 files; 6 new regression tests in `tests/unit/practice-tutor-analytics.test.ts`).
+- **Ralph TDD Loop:** `exit_code: 0`, `status: passed`, `reason: tests_passed`, 1 iteration.
+- **Live HTTP Integration:** **70 pass, 0 fail** (16 files; 3 new live tests in `tests/integration/practice-tutor-http.test.ts`).
+- **Typecheck / Lint / Firestore Rules / Build:** All exited `0` (`npm run build` generated **54/54** static pages including `/practice-tutor` and `/api/practice-tutor`).
+- **Playwright Desktop & Mobile Verification:** Verified desktop (`1280×720`) and mobile (`390×844`) navigation from `/` via `DesktopSidebar` and `MobileNavigation`, drill switching (`electronic-evidence-bsa-63`), issue-spotting checkboxes, progressive Socratic hint reveal, live server rubric submission (`FILING-READY: FALSE`), study analytics readiness update, EN/PA/HI/EN+PA switching, **0 console errors**, **0 page errors**, **0 broken links** (26/26 checked), and **no horizontal overflow** (`/workspace/test-results/clpav4-phase63-52-tutor-desktop.png`, `/workspace/test-results/clpav4-phase63-52-tutor-mobile.png`).
+- **Semgrep & Secret Check:** **0 findings, 0 errors** across all 8 new/changed files (`SEMGREP_CLEAN`); `SECRET_CHECK_CLEAN`.
+---
+
 ## 2. 55-Phase Classification Summary (Phases 01–40 Authorized + Phases 41–55 Proposed)
 
 | Classification | Count | Phases |
