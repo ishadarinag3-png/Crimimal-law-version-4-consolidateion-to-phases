@@ -27,6 +27,7 @@ const SECONDARY_DESTINATIONS: Array<{
   { href: '/practice-lab', label: 'Punjab Practice Lab (Tracker, Drafting & Courtroom)', status: 'available' },
   { href: '/drafting-studio', label: 'Intelligent Legal Drafting Studio (Phase 56)', status: 'available' },
   { href: '/advocate-diary', label: 'Digital Advocate Diary (Phase 57)', status: 'available' },
+  { href: '/chamber-workspace', label: 'Chamber, Folders & Tiers (Phase 45/61/64)', status: 'available' },
   { href: '/courtroom-simulator', label: 'Virtual Courtroom Simulator (Phase 60)', status: 'available' },
   { href: '/evidence-workbench', label: 'Evidence Workbench (BSA 2023 & IEA 1872)', status: 'available' },
   { href: '/fir-evidence-analysis', label: 'FIR & Evidence Analysis (Phase 58–59)', status: 'available' },

@@ -1249,6 +1249,25 @@ service cloud.firestore {
       allow create, update: if isBootstrappedOwner() && isValidId(updateId) && isValidLegalUpdate(incoming(), updateId);
       allow delete: if isBootstrappedOwner() && isValidId(updateId);
     }
+
+    function isValidChamberConfig(data, configId) {
+      return data.id == configId &&
+        data.tierId in ['free', 'student', 'advocate', 'chamber', 'institutional'] &&
+        data.monthlyPriceInr is number && data.monthlyPriceInr >= 0 && data.monthlyPriceInr <= 100000 &&
+        data.paymentProcessingEnabled == false &&
+        data.paidAiEnabled == false &&
+        data.realClientDataProcessingEnabled == false &&
+        data.paidClientReferralsAllowed == false &&
+        data.advocateAdvertisingAllowed == false;
+    }
+
+    match /chamberConfig/{configId} {
+      allow get: if isValidId(configId) && isBootstrappedOwner();
+      allow list: if isBootstrappedOwner();
+      allow create, update: if isBootstrappedOwner() && isValidId(configId) && isValidChamberConfig(incoming(), configId);
+      allow delete: if isBootstrappedOwner() && isValidId(configId);
+    }
+
   }
 }
 
