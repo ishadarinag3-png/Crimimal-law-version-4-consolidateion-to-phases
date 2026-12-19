@@ -21,6 +21,18 @@ import {
 } from '@/lib/practice-lab/evidence-and-comparison';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
+import { useAcademy } from '@/components/AcademyProvider';
+import {
+  STATUTORY_CORRESPONDENCE_CATEGORIES,
+  type StatutoryCorrespondenceCategory,
+} from '@/lib/legal-verification';
+import {
+  CORRESPONDENCE_BADGE_LABELS,
+  getLocalizedMappingText,
+  searchStatutoryMappings,
+  type LookupDirection,
+  type StatuteAxis,
+} from '@/lib/statutory-comparison';
 
 const WORKBENCH_TABS: Array<{
   id: ComparisonWorkbenchAxis;
@@ -44,7 +56,25 @@ const RELATIONSHIP_LABELS: Record<ComparisonRelationshipType, string> = {
 };
 
 export function LawComparisonClient() {
+  const { language, setLanguage } = useAcademy();
   const [activeWorkbench, setActiveWorkbench] = useState<ComparisonWorkbenchAxis>('ipc-bns');
+  const [engineQuery, setEngineQuery] = useState('');
+  const [engineAxis, setEngineAxis] = useState<StatuteAxis | 'all'>('all');
+  const [engineDirection, setEngineDirection] = useState<LookupDirection>('both');
+  const [engineCorrespondence, setEngineCorrespondence] = useState<
+    StatutoryCorrespondenceCategory | 'all'
+  >('all');
+
+  const engineResults = useMemo(
+    () =>
+      searchStatutoryMappings({
+        query: engineQuery,
+        axis: engineAxis,
+        direction: engineDirection,
+        correspondence: engineCorrespondence,
+      }),
+    [engineQuery, engineAxis, engineDirection, engineCorrespondence]
+  );
   const [relationshipFilter, setRelationshipFilter] = useState<
     ComparisonRelationshipType | 'all'
   >('all');
@@ -147,6 +177,222 @@ export function LawComparisonClient() {
           Compare versioned statutory sources across three separate workbenches, distinguish verified <strong>No Equivalent</strong> mappings from <strong>Unmapped</strong> items awaiting review, and test independent substantive, procedural, and evidentiary applicability without relying on section matches alone.
         </p>
       </header>
+
+      {/* Phase 41 — Bidirectional Statutory Comparison Engine (4-Way Correspondence & 1:Many / Many:1) */}
+      <section
+        aria-labelledby="phase41-engine-heading"
+        className="border border-[var(--border-ornamental)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusIndicator kind="available" label="Phase 41 · Bidirectional Statutory Engine" />
+              <StatusIndicator kind="pending" label="All entries Draft / Unverified until 4-part Sole-Owner verification" />
+            </div>
+            <h2
+              id="phase41-engine-heading"
+              className="font-display text-2xl font-semibold text-[var(--ink-primary)]"
+            >
+              Bidirectional Criminal Statute Lookup (BNS ↔ IPC · BNSS ↔ CrPC · BSA ↔ IEA)
+            </h2>
+            <p className="text-xs text-[var(--ink-secondary)] max-w-3xl">
+              Search either legacy or new section numbers (e.g. <code>420</code>, <code>318</code>, <code>438</code>, <code>482</code>, <code>65B</code>, <code>63</code>). Supports one-to-many splits, many-to-one consolidations, substantive change explanations, official sources, and 4-way correspondence tags.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Comparison language mode">
+            {(['en', 'pa', 'hi', 'bilingual'] as const).map((lang) => (
+              <button
+                key={lang}
+                type="button"
+                aria-pressed={language === lang}
+                onClick={() => setLanguage(lang)}
+                className={`px-2.5 py-1.5 text-xs font-medium border transition-colors ${
+                  language === lang
+                    ? 'bg-[var(--accent-burgundy)] text-white border-[var(--accent-burgundy)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                {lang === 'en' ? 'English' : lang === 'pa' ? 'ਪੰਜਾਬੀ' : lang === 'hi' ? 'हिन्दी' : 'EN + ਪੰਜਾਬੀ'}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label htmlFor="phase41-query" className="block text-xs font-medium text-[var(--ink-muted)] mb-1">
+              Section or Topic Search
+            </label>
+            <input
+              id="phase41-query"
+              type="search"
+              value={engineQuery}
+              onChange={(e) => setEngineQuery(e.target.value)}
+              placeholder="e.g. 420 IPC, 318 BNS, 438, 63 BSA"
+              className="w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--ink-primary)] min-h-[38px]"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="phase41-axis" className="block text-xs font-medium text-[var(--ink-muted)] mb-1">
+              Statute Pair
+            </label>
+            <select
+              id="phase41-axis"
+              value={engineAxis}
+              onChange={(e) => setEngineAxis(e.target.value as StatuteAxis | 'all')}
+              className="w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--ink-primary)] min-h-[38px]"
+            >
+              <option value="all">All Pairs (IPC/BNS · CrPC/BNSS · IEA/BSA)</option>
+              <option value="ipc-bns">IPC 1860 ↔ BNS 2023</option>
+              <option value="crpc-bnss">CrPC 1973 ↔ BNSS 2023</option>
+              <option value="iea-bsa">IEA 1872 ↔ BSA 2023</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="phase41-direction" className="block text-xs font-medium text-[var(--ink-muted)] mb-1">
+              Lookup Direction
+            </label>
+            <select
+              id="phase41-direction"
+              value={engineDirection}
+              onChange={(e) => setEngineDirection(e.target.value as LookupDirection)}
+              className="w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--ink-primary)] min-h-[38px]"
+            >
+              <option value="both">Bidirectional (Old ↔ New)</option>
+              <option value="legacy-to-new">Legacy → New (IPC/CrPC/IEA → BNS/BNSS/BSA)</option>
+              <option value="new-to-legacy">New → Legacy (BNS/BNSS/BSA → IPC/CrPC/IEA)</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="phase41-correspondence" className="block text-xs font-medium text-[var(--ink-muted)] mb-1">
+              4-Way Correspondence
+            </label>
+            <select
+              id="phase41-correspondence"
+              value={engineCorrespondence}
+              onChange={(e) =>
+                setEngineCorrespondence(e.target.value as StatutoryCorrespondenceCategory | 'all')
+              }
+              className="w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--ink-primary)] min-h-[38px]"
+            >
+              <option value="all">All 4 Categories</option>
+              {STATUTORY_CORRESPONDENCE_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {CORRESPONDENCE_BADGE_LABELS[cat].en}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <p className="text-xs text-[var(--ink-muted)]" role="status">
+          Showing {engineResults.length} statutory mapping{engineResults.length === 1 ? '' : 's'} · Commencement: 01 July 2024
+        </p>
+
+        <div className="space-y-4">
+          {engineResults.map((item) => {
+            const loc = getLocalizedMappingText(item, language);
+            return (
+              <article
+                key={item.id}
+                className="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 sm:p-5 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2 py-0.5 text-[11px] font-mono-legal font-semibold uppercase bg-[var(--accent-navy)] text-white">
+                      {loc.correspondenceLabel}
+                    </span>
+                    <span className="px-2 py-0.5 text-[11px] font-mono-legal border border-[var(--border-hairline)] text-[var(--ink-secondary)]">
+                      {item.cardinality}
+                    </span>
+                  </div>
+                  <StatusIndicator
+                    kind={item.verificationStatus === 'verified' ? 'verified' : 'pending'}
+                    label={item.verificationStatus === 'verified' ? 'Verified (4-Part)' : loc.unverifiedBadge}
+                  />
+                </div>
+
+                <div>
+                  <h3 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
+                    {loc.title}
+                  </h3>
+                  {loc.secondaryTitle && (
+                    <p lang="pa" className="type-punjabi-term text-sm text-[var(--accent-burgundy)] mt-0.5">
+                      {loc.secondaryTitle}
+                    </p>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  <div className="p-3 border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                    <p className="font-semibold uppercase tracking-wider text-[10px] text-[var(--ink-muted)] mb-1">
+                      Legacy Provision(s) — Pre-01.07.2024
+                    </p>
+                    {item.legacyProvisions.length === 0 ? (
+                      <p className="italic text-[var(--ink-muted)]">None (Newly introduced provision)</p>
+                    ) : (
+                      <ul className="space-y-0.5 font-mono-legal text-[var(--ink-primary)]">
+                        {item.legacyProvisions.map((p) => (
+                          <li key={`${p.statute}-${p.section}`}>{p.label}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  <div className="p-3 border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                    <p className="font-semibold uppercase tracking-wider text-[10px] text-[var(--ink-muted)] mb-1">
+                      New Provision(s) — w.e.f. {item.commencementDate}
+                    </p>
+                    {item.newProvisions.length === 0 ? (
+                      <p className="italic text-[var(--ink-muted)]">None (Repealed / omitted)</p>
+                    ) : (
+                      <ul className="space-y-0.5 font-mono-legal text-[var(--link-color)] font-semibold">
+                        {item.newProvisions.map((p) => (
+                          <li key={`${p.statute}-${p.section}`}>{p.label}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+
+                <div className="text-xs text-[var(--ink-secondary)] space-y-1.5 leading-relaxed">
+                  <p>
+                    <strong className="text-[var(--ink-primary)]">Substantive Change:</strong> {loc.substantiveChange}
+                  </p>
+                  {loc.secondarySubstantiveChange && (
+                    <p lang="pa" className="type-punjabi-term text-xs">
+                      {loc.secondarySubstantiveChange}
+                    </p>
+                  )}
+                  <p>
+                    <strong className="text-[var(--ink-primary)]">Commencement &amp; Transitional Savings:</strong>{' '}
+                    {loc.transitionalProvision}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[var(--border-hairline)] text-[11px]">
+                  <span className="font-semibold text-[var(--ink-muted)]">Official Sources:</span>
+                  {item.sourceReferences.map((src) => (
+                    <a
+                      key={src.citation}
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--link-color)] hover:underline"
+                    >
+                      <span>{src.citation}</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Part 1: Three Separate Comparison Workbenches */}
       <section aria-labelledby="comparison-tables-heading" className="space-y-4">

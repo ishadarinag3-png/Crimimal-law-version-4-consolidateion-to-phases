@@ -1,6 +1,6 @@
 # CLPAV4 — 55-Phase Engineering, Content & Verification Audit (`PHASE-AUDIT.md`)
 
-**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30) · **Updated:** Priority #1 — Verified Legal-Data Core & 55-Phase Reconciliation  
+**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30) · **Updated:** Priority #2 (Phase 41) & 65-Phase Backlog Reconciliation  
 **Repository:** `https://github.com/ishadarinag3-png/Crimimal-law-version-4-consolidateion-to-phases`  
 **Source Branch (`clpav4`) HEAD SHA:** `821f84c3ffc24fd52c0db22f734b03f4fc3d6ab5` (`docs: extend autonomous development mandate to phase 40`)  
 **Isolated Development Branch:** `glow-development` (branched from `clpav4`; no merge to `clpav4`/`main`, no production deployment)  
@@ -57,11 +57,11 @@
 |---|---:|---|
 | `COMPLETE AND VERIFIED` | **0** | *(None — independent legal, real-device, live-owner, and recovery acceptance remain open per `AGENTS.md`)* |
 | `IMPLEMENTED BUT UNVERIFIED` | **5** | 01, 02, 06, 07, 08 |
-| `PARTIALLY IMPLEMENTED` | **17** | 03, 04, 05, 09, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 37 |
+| `PARTIALLY IMPLEMENTED` | **18** | 03, 04, 05, 09, 20–30, 32, 37, **41** |
 | `INFRASTRUCTURE ONLY` | **7** | 31, 33, 34, 36, 38, 39, 49 (Priority #1 verification core in `lib/legal-verification.ts`) |
-| `NOT IMPLEMENTED` | **23** | 10–19 (core subject/handover) · 41–45 (Law Finder-inspired research) · 46–48, 50 (LiveLaw-inspired intelligence/topic hubs) · 51–54 (integration/bilingual/offline/audit) |
-| `BLOCKED` | **3** | 35, 40, 55 |
-| **Total** | **55** | Phases 01–40 (Authorized Scope) + Phases 41–55 (Proposed Roadmap) |
+| `NOT IMPLEMENTED` | **31** | 10–19 · 42–45 · 46–48, 50 · 51–54 · 56–64 (commercial extensions backlog; payments disabled) |
+| `BLOCKED` | **4** | 35, 40, 55, 65 |
+| **Total** | **65** | Phases 01–40 (Authorized) + Phases 41–55 (Research/Intelligence/Scale) + Phases 56–65 (Commercial Extensions Backlog — Payments Disabled) |
 
 ### Website Infrastructure vs. Educational Content Overview
 - **Website Infrastructure:** Substantially built across Phases 01–08, 20–30 (`/advanced-practice`), and 31–40 (`/development-roadmap` & isolated workbenches), with 31 static/dynamic Next.js routes, 147 passing unit tests, 30 passing HTTP integration tests, strict Firebase project isolation (`lib/env.ts`), Sole-Owner Firestore rules, and 0 Semgrep findings.
@@ -125,7 +125,7 @@
 ### Phases 41–45: Law Finder-Inspired Independent Legal Research Features
 | Phase | Proposed Scope | Classification | Infrastructure | Educational Content | Implementation | Testing | Legal Verification |
 |---:|---|---|---|---|---|---|---|
-| **41** | Citation, Statute & Section Cross-Index Engine (IPC/BNS, CrPC/BNSS, IEA/BSA) | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
+| **41** | Bidirectional Statutory Comparison Engine (BNS↔IPC, BNSS↔CrPC, BSA↔IEA) | `PARTIALLY IMPLEMENTED` | `lib/statutory-comparison.ts`, `/api/statutory-comparison`, `/api/legal-verification`, `firestore.rules` guards, `LawComparisonClient.tsx` | 8 draft bidirectional mappings (1:1, 1:many, many:1, many:many, new, repealed; EN/PA/HI/bilingual; marked unverified) | Core engine, APIs, UI, and DB rules implemented | 6 unit + 4 HTTP integration + Playwright verified | Pending Sole-Owner 4-part legal verification |
 | **42** | Structured Headnote, Ratio Decidendi & Proposition Search | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
 | **43** | Multi-Statute Criminal Research & Boolean/Phrase Query Workbench | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
 | **44** | Punjab & Haryana HC / SCI Bench, Coram & Subject Filter Suite | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
@@ -151,5 +151,23 @@
 
 ---
 
-## 5. Next Selected Requirement (Priority #2)
-- **Phase 41 — BNS/IPC, BNSS/CrPC, BSA/IEA Statutory Comparison Engine:** Implement bidirectional criminal statute concordance engine using the 4-way correspondence classification (`equivalent`, `partial_correspondence`, `newly_introduced`, `repealed`) validated by `lib/legal-verification.ts`, with strict unit tests via `ralph-tdd-loop`, Playwright MCP UI verification, and Semgrep scan.
+### Phases 56–65: Proposed Commercial Extensions Backlog *(Reconciled — Payments, Live Subscriptions & Paid AI Disabled)*
+> **Reconciliation note:** Commercial extensions are tracked separately from Phases 01–55 with zero duplication; existing Phase 06/26/30/41–45 foundations are reused rather than rebuilt. All paid tiers, checkouts, and external paid AI remain strictly disabled pending Owner approval.
+
+| Phase | Prioritized Commercial Feature | Reconciled Scope (Non-Duplicated) | Classification |
+|---:|---|---|---|
+| **56** | Intelligent Legal Drafting Studio (Priority #1) | Structured bail/quashing/application drafting assistant layered over Phase 06/26 templates with mandatory `filingReady: false` gate | `NOT IMPLEMENTED` |
+| **57** | Digital Advocate Diary (Priority #2) | Matter cause-list, next-date calendar, adjournment log & limitation reminder workspace (per-user Firestore isolated; no unencrypted confidential `localStorage`) | `NOT IMPLEMENTED` |
+| **58** | Virtual Courtroom Practice Simulator (Priority #3) | Interactive Sangrur/Sunam/P&H HC argument & objection drill studio extending Phase 06/30 scripted trainers | `NOT IMPLEMENTED` |
+| **59** | Punjabi–English Legal Intelligence (Priority #4) | Gurmukhi/Roman-Punjabi/English criminal terminology & court-phrase translation workbench extending Phase 23 | `NOT IMPLEMENTED` |
+| **60** | FIR & Charge-Sheet Analysis Workbench (Priority #5) | Structured checklist & chronology analyzer for fictional/sanitized FIRs and Sec. 193 BNSS / 173 CrPC challans | `NOT IMPLEMENTED` |
+| **61** | Evidence Comparison Workbench (Priority #6) | Side-by-side witness statement, exhibit, and BSA Sec. 63 / IEA Sec. 65B contradiction matrix extending Phase 06/29 | `NOT IMPLEMENTED` |
+| **62** | Advocate Research & Chamber Management (Priority #7) | Matter-linked precedent folders, brief compilation (non-filing-ready gate) & chamber workflow hub extending Phase 45 | `NOT IMPLEMENTED` |
+| **63** | Multi-User Chamber Roles & Access Governance | Junior/senior advocate workspace isolation & audit logging under Sole-Owner oversight | `NOT IMPLEMENTED` |
+| **64** | Commercial Entitlement & Compliance Readiness | Tax/ethics/Bar-compliance review & sandbox-only billing readiness (extending Phase 33; live checkout disabled) | `NOT IMPLEMENTED` |
+| **65** | Commercial Launch Gate & Production SLA Handover | Blocked pending Phases 01–64 independent legal, security & Owner release sign-off | `BLOCKED` |
+
+---
+
+## 5. Next Selected Requirement (Priority #3)
+- **Phase 42 — Citation, Court, Bench & Year Faceted Precedent Search Engine:** Implement structured multi-mode precedent search (Quick Search, Structured Multi-Field, Neutral Citation lookup) strictly integrated with `lib/legal-verification.ts` evidence-gated treatment badges (never `good_law`), unit tests via `ralph-tdd-loop`, Playwright MCP verification, and Semgrep scan.

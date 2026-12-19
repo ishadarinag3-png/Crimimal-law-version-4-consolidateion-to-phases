@@ -1147,5 +1147,63 @@ service cloud.firestore {
         ]);
       allow delete: if isVerifiedUser() && isValidId(userId) && (isOwner(userId) || isAdmin());
     }
+    // ---------------------------------------------------------
+    // Phase 41 & Phase 49 — Verified Legal-Data & Statutory Mapping Guards
+    // Enforces 7 Owner-mandated architecture corrections at the database layer.
+    // ---------------------------------------------------------
+    function isValidStatutoryCorrespondence(value) {
+      return value in ['equivalent', 'partial_correspondence', 'newly_introduced', 'repealed'];
+    }
+
+    function isValidPrecedentTreatment(value) {
+      return value != 'good_law' && value in [
+        'unverified',
+        'no_negative_treatment_found',
+        'positively_verified_with_evidence',
+        'distinguished',
+        'doubted',
+        'overruled_in_part',
+        'overruled'
+      ];
+    }
+
+    function hasValidFourPartVerification(data) {
+      return data.documentVerified == true &&
+        data.caseIdentityVerified == true &&
+        data.relevantParagraphsVerified == true &&
+        data.subsequentTreatmentChecked == true &&
+        data.reviewedBy is string && data.reviewedBy.size() >= 3 && data.reviewedBy.size() <= 160 &&
+        data.reviewedAt is string && data.reviewedAt.size() >= 10 && data.reviewedAt.size() <= 64;
+    }
+
+    function isValidVerifiedLegalRecord(data, recordId) {
+      return data.id == recordId &&
+        data.editorialStage in ['draft', 'legal_review', 'verified'] &&
+        (!('precedentTreatment' in data) || isValidPrecedentTreatment(data.precedentTreatment)) &&
+        (data.editorialStage != 'verified' || hasValidFourPartVerification(data));
+    }
+
+    function isValidStatutoryMapping(data, mappingId) {
+      return data.id == mappingId &&
+        data.axis in ['ipc-bns', 'crpc-bnss', 'iea-bsa'] &&
+        isValidStatutoryCorrespondence(data.correspondence) &&
+        data.editorialStage in ['draft', 'legal_review', 'verified'] &&
+        (data.editorialStage != 'verified' || hasValidFourPartVerification(data));
+    }
+
+    match /statutoryMappings/{mappingId} {
+      allow get: if isValidId(mappingId) && (existing().editorialStage == 'verified' || isBootstrappedOwner());
+      allow list: if isBootstrappedOwner() || existing().editorialStage == 'verified';
+      allow create, update: if isBootstrappedOwner() && isValidId(mappingId) && isValidStatutoryMapping(incoming(), mappingId);
+      allow delete: if isBootstrappedOwner() && isValidId(mappingId);
+    }
+
+    match /verifiedLegalRecords/{recordId} {
+      allow get: if isValidId(recordId) && (existing().editorialStage == 'verified' || isBootstrappedOwner());
+      allow list: if isBootstrappedOwner() || existing().editorialStage == 'verified';
+      allow create, update: if isBootstrappedOwner() && isValidId(recordId) && isValidVerifiedLegalRecord(incoming(), recordId);
+      allow delete: if isBootstrappedOwner() && isValidId(recordId);
+    }
   }
 }
+
