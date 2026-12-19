@@ -3,6 +3,15 @@
 import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
+  createInitialProgressSyncState,
+  enqueueProgressRetry,
+  flushProgressRetryQueue,
+  markProgressWriteSaved,
+  rollbackProgressMapEntry,
+  type ProgressSaveStatus,
+  type ProgressSyncState,
+} from '@/lib/progress-sync';
+import {
   doc,
   getDoc,
   setDoc,
@@ -81,6 +90,10 @@ interface AcademyContextValue {
   progressMap: LessonProgressMap;
   progressLoading: boolean;
   progressComplete: boolean;
+  progressSaveStatus: ProgressSaveStatus;
+  progressSaveError: string | null;
+  pendingProgressRetries: number;
+  retryPendingProgressWrites: () => Promise<{ succeeded: number; failed: number }>;
   saveLessonProgress: (
     lessonId: string,
     courseSlug: string,
@@ -197,8 +210,21 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
   const [progressMap, setProgressMap] = useState<LessonProgressMap>({});
   const [progressLoading, setProgressLoading] = useState(false);
   const [progressComplete, setProgressComplete] = useState(true);
+  const [progressSync, setProgressSync] = useState<ProgressSyncState>(() =>
+    createInitialProgressSyncState()
+  );
+  const progressMapRef = useRef<LessonProgressMap>({});
+  const progressSyncRef = useRef<ProgressSyncState>(progressSync);
   const authGenerationRef = useRef(0);
   const activeUidRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    progressMapRef.current = progressMap;
+  }, [progressMap]);
+
+  useEffect(() => {
+    progressSyncRef.current = progressSync;
+  }, [progressSync]);
 
   // Apply theme, reading width, and font size classes/attributes to <html> only after persisted preferences hydrate
   useEffect(() => {
@@ -602,6 +628,7 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
 
   const logOut = useCallback(async () => {
     setAuthError(null);
+    setProgressSync(createInitialProgressSyncState());
     await signOutUser();
   }, []);
 
@@ -626,13 +653,24 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
       };
 
       if (!user || !user.emailVerified) {
-        const guest = {...readGuestProgressFromStorage(),[safeLessonId]:nextEntry};
-        window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY,JSON.stringify(guest));
+        const guest = { ...readGuestProgressFromStorage(), [safeLessonId]: nextEntry };
+        window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, JSON.stringify(guest));
         setProgressMap(guest);
+        setProgressSync((prev) => ({
+          ...prev,
+          status: 'saved',
+          lastSavedLessonId: safeLessonId,
+          lastError: null,
+        }));
         return;
       }
       const targetUid = user.uid;
+      const previousEntry = progressMapRef.current[safeLessonId];
       const path = `users/${targetUid}/progress/${safeLessonId}`;
+
+      setProgressSync((prev) => ({ ...prev, status: 'saving', lastError: null }));
+      setProgressMap((prev) => ({ ...prev, [safeLessonId]: nextEntry }));
+
       try {
         await setDoc(doc(db, 'users', targetUid, 'progress', safeLessonId), {
           ownerId: targetUid,
@@ -644,13 +682,77 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
           updatedAt: serverTimestamp(),
         });
       } catch (error) {
+        const message =
+          error instanceof Error ? error.message : 'Unable to save progress to Chamber account.';
+        if (auth.currentUser?.uid === targetUid) {
+          setProgressMap((prev) => rollbackProgressMapEntry(prev, safeLessonId, previousEntry));
+          setProgressSync((prev) =>
+            enqueueProgressRetry(
+              prev,
+              targetUid,
+              {
+                lessonId: safeLessonId,
+                courseSlug: nextEntry.courseSlug,
+                completed: nextEntry.completed,
+                mcqScore: nextEntry.mcqScore,
+                mcqTotal: nextEntry.mcqTotal,
+              },
+              message
+            )
+          );
+        }
         handleFirestoreError(error, OperationType.WRITE, path);
         throw error;
       }
-      if(auth.currentUser?.uid===targetUid) setProgressMap(prev=>({...prev,[safeLessonId]:nextEntry}));
+      if (auth.currentUser?.uid === targetUid) {
+        setProgressMap((prev) => ({ ...prev, [safeLessonId]: nextEntry }));
+        setProgressSync((prev) => markProgressWriteSaved(prev, targetUid, safeLessonId));
+      }
     },
     [user]
   );
+
+  const retryPendingProgressWrites = useCallback(async () => {
+    if (!user || !user.emailVerified) {
+      return { succeeded: 0, failed: 0 };
+    }
+    const targetUid = user.uid;
+    setProgressSync((prev) => ({ ...prev, status: 'saving', lastError: null }));
+    const result = await flushProgressRetryQueue(progressSyncRef.current, targetUid, async (payload) => {
+      await setDoc(doc(db, 'users', targetUid, 'progress', payload.lessonId), {
+        ownerId: targetUid,
+        lessonId: payload.lessonId,
+        courseSlug: payload.courseSlug,
+        completed: payload.completed,
+        mcqScore: payload.mcqScore,
+        mcqTotal: payload.mcqTotal,
+        updatedAt: serverTimestamp(),
+      });
+    });
+
+    if (auth.currentUser?.uid === targetUid) {
+      if (result.succeededPayloads.length > 0) {
+        setProgressMap((prev) => {
+          const next = { ...prev };
+          for (const p of result.succeededPayloads) {
+            next[p.lessonId] = {
+              completed: p.completed,
+              mcqScore: p.mcqScore,
+              mcqTotal: p.mcqTotal,
+              courseSlug: p.courseSlug,
+            };
+          }
+          return next;
+        });
+      }
+      setProgressSync(result.nextState);
+    }
+
+    return {
+      succeeded: result.succeededPayloads.length,
+      failed: result.failedCount + result.exhaustedCount,
+    };
+  }, [user]);
 
   return (
     <AcademyErrorBoundary>
@@ -684,6 +786,12 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
           progressMap,
           progressLoading,
           progressComplete,
+          progressSaveStatus: progressSync.status,
+          progressSaveError: progressSync.lastError,
+          pendingProgressRetries: user
+            ? progressSync.pendingQueue.filter((item) => item.uid === user.uid).length
+            : 0,
+          retryPendingProgressWrites,
           saveLessonProgress,
         }}
       >

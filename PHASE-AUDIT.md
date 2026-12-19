@@ -1,6 +1,6 @@
-# CLPAV4 — 40-Phase Engineering & Content Audit (`PHASE-AUDIT.md`)
+# CLPAV4 — 55-Phase Engineering, Content & Verification Audit (`PHASE-AUDIT.md`)
 
-**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30)  
+**Generated:** Saturday, 19 December 2026 (Asia/Calcutta, UTC+5:30) · **Updated:** Cycle 2 (55-Phase Tracker)  
 **Repository:** `https://github.com/ishadarinag3-png/Crimimal-law-version-4-consolidateion-to-phases`  
 **Source Branch (`clpav4`) HEAD SHA:** `821f84c3ffc24fd52c0db22f734b03f4fc3d6ab5` (`docs: extend autonomous development mandate to phase 40`)  
 **Isolated Development Branch:** `glow-development` (branched from `clpav4`; no merge to `clpav4`/`main`, no production deployment)  
@@ -32,7 +32,17 @@
 
 ---
 
-## 2. 40-Phase Classification Summary
+### Cycle 2 Verification (on `glow-development`)
+- **Addressed:** Phase 05 / Phase 04 Signed-In Progress Save Status, Error Rollback & Bounded Retry Queue (`components/AcademyProvider.tsx`, `lib/progress-sync.ts`, `components/LessonDetailClient.tsx` — Repair Queue #10 from `INITIAL-40-PHASE-AUDIT.md`), plus 55-phase tracker expansion.
+- **Unit Tests:** **153 pass, 0 fail** (30 files; 6 new regression tests in `tests/unit/progress-sync.test.ts`).
+- **Ralph TDD Loop:** `exit_code: 0`, `reason: "tests_passed"`, 1 iteration.
+- **Live HTTP Integration:** **30 pass, 0 fail** (3 files).
+- **Semgrep (Full Repo):** **158 paths scanned, 0 findings, 0 errors**.
+- **Playwright MCP Visual Verification:** Captured `/workspace/test-results/clpav4-cycle2.png` (1280×720); Roman artwork, Lady Justice & scales, cream & biscuit theme, and EN/PA/HI switcher preserved.
+
+---
+
+## 2. 55-Phase Classification Summary (Phases 01–40 Authorized + Phases 41–55 Proposed)
 
 | Classification | Count | Phases |
 |---|---:|---|
@@ -40,9 +50,9 @@
 | `IMPLEMENTED BUT UNVERIFIED` | **5** | 01, 02, 06, 07, 08 |
 | `PARTIALLY IMPLEMENTED` | **17** | 03, 04, 05, 09, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 37 |
 | `INFRASTRUCTURE ONLY` | **6** | 31, 33, 34, 36, 38, 39 |
-| `NOT IMPLEMENTED` | **10** | 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 |
-| `BLOCKED` | **2** | 35, 40 |
-| **Total** | **40** | Phases 01–40 |
+| `NOT IMPLEMENTED` | **24** | 10–19 (core subject/handover) · 41–45 (proposed Law Finder-inspired research) · 46–50 (proposed LiveLaw-inspired legal news/digests) · 51–54 (proposed integration/scale) |
+| `BLOCKED` | **3** | 35, 40, 55 |
+| **Total** | **55** | Phases 01–40 (Authorized Scope) + Phases 41–55 (Proposed Roadmap) |
 
 ### Website Infrastructure vs. Educational Content Overview
 - **Website Infrastructure:** Substantially built across Phases 01–08, 20–30 (`/advanced-practice`), and 31–40 (`/development-roadmap` & isolated workbenches), with 31 static/dynamic Next.js routes, 147 passing unit tests, 30 passing HTTP integration tests, strict Firebase project isolation (`lib/env.ts`), Sole-Owner Firestore rules, and 0 Semgrep findings.
@@ -58,7 +68,7 @@
 | **02** | Roman Design System, Artwork, Reading Modes & Navigation | `IMPLEMENTED BUT UNVERIFIED` | 9 hex tokens, 3 modes (Classical Light / Imperial Dark / Focused Reading), 6 JPEGs (`src/assets/images/`), `LadyJusticeArtwork`, Pause/Resume `ਤੱਕੜੀ` scales, `Breadcrumbs`, `MobileNavigation`, `useModalFocusTrap`, `phase02-*.test.ts` pass; Playwright verified | UI chrome trilingual labels (`en`/`pa`/`hi`/parallel) | Real-device iOS Safari, screen-reader/VoiceOver, and full keyboard/navigation acceptance |
 | **03** | Canonical 11-Module Curriculum, 18-Stage Roadmap & Search | `PARTIALLY IMPLEMENTED` | `/courses`, `/courses/[courseSlug]/[lessonSlug]`, `/explore/*`, 18-stage roadmap, `SEARCHABLE_KNOWLEDGE_CORPUS` (55 items), `phase03-curriculum-and-roadmap.test.ts` pass | 11 modules, 15 short lessons, 12 statute transition rows; Hindi summary still falls back to English with label | Original register `P03.09`–`P03.26`, full A–I destination mapping, saved Gurmukhi/Roman Punjabi queries, full-depth verified bilingual lessons |
 | **04** | Owner Admin Studio, Governance & Audit Trail | `PARTIALLY IMPLEMENTED` | 11-tab `/admin` Studio, `lib/governance.ts`, atomic `commitAtomicAdminWrite`, Sole-Owner rules (`BabbuShergill73@gmail.com`), `phase04-governance-and-audit.test.ts` pass | Supports owner-authored Firestore supplemental briefings (no live prod writes) | Original register `P04.07`–`P04.21`, live Google Auth owner session, concurrent edit conflict & interrupted-publication recovery tests |
-| **05** | Glossary, Notebook, Learner Progress & Punjab Laws | `PARTIALLY IMPLEMENTED` | `/notebook`, `/explore/punjab-criminal-laws`, `lib/learner-progress.ts` (**Cycle 1**: gated assessment completion & centralized canonical progress separating retired IDs), `phase05-*.test.ts` + `progress-and-assessment.test.ts` pass | 10 Punjab court glossary entries, 3 drafting templates, 3 sample judgments (`isSample: true`), Punjab laws summary | Original register `P05.07`–`P05.15`, full lesson template standard, save retry/offline rollback (`AcademyProvider.tsx`), expanded verified glossary & casebook |
+| **05** | Glossary, Notebook, Learner Progress & Punjab Laws | `PARTIALLY IMPLEMENTED` | `/notebook`, `/explore/punjab-criminal-laws`, `lib/learner-progress.ts` (**Cycle 1**: gated assessment completion & centralized canonical progress separating retired IDs), `phase05-*.test.ts` + `progress-and-assessment.test.ts` pass | 10 Punjab court glossary entries, 3 drafting templates, 3 sample judgments (`isSample: true`), Punjab laws summary | Original register `P05.07`–`P05.15`, full lesson template standard, expanded verified glossary & casebook *(Cycle 2 closed Repair Queue #10: explicit `idle`/`saving`/`saved`/`failed` save status, rollback, and bounded retry queue in `lib/progress-sync.ts` & `AcademyProvider.tsx`)* |
 | **06** | Punjab Practice Lab, Evidence Workbench, Law Comparison & Special Statutes | `IMPLEMENTED BUT UNVERIFIED` | `/practice-lab`, `/evidence-workbench`, `/law-comparison`, `/special-statutes`, `lib/practice-lab/*`, server-side rubrics, 10 drafting families, 3-axis transitional analyzer, `phase06-practice-lab.test.ts` pass; Semgrep 100% parse fixed in Cycle 1 | Fictional matter workflow, synthetic CCTV/evidence drills; Sangrur/Sunam/P&H HC locality counters marked pending | Independent runtime, browser/device, legal accuracy, and separate Sangrur/Sunam/P&H HC locality verification (`AGENTS.md`) |
 | **07** | Precedent Library, Citation Inspector & Source Registry | `IMPLEMENTED BUT UNVERIFIED` | `/precedents`, `lib/phase07/precedent-data.ts`, 17-entry source registry, Citation Inspector, precedent comparison, revision/withdrawal propagation, 6 `phase07-*.test.ts` suites pass | 4 sample precedents (`isSample: true`) & 3 sample study-change notices; real curated precedent corpus pending | End-to-end official-paragraph pinpoint trace, live correction/withdrawal propagation, and verified legal precedent curation |
 | **08** | Official Court Connectors, Public Status Desk & Daily Judgments | `IMPLEMENTED BUT UNVERIFIED` | `/daily-judgments`, `/judgments`, `/judgments/[slug]`, `/api/daily-judgments/intake`, `DailyIntakePanel`, 6 connectors disabled (`link_manual`), `phase08-daily-judgments.test.ts` & `owner-plan-repairs.test.ts` pass | Synthetic fixtures + 3 sample judgments; automation off by default | Live Owner Auth dry-run/approve/withdraw round-trip, per-source `A08.01`–`A08.03` checks, paginated archive/intake counts beyond cap, inactive alert delivery verification |
@@ -97,5 +107,40 @@
 
 ---
 
-## 4. Next Recommended Bounded Cycle (Cycle 2)
-- **Phase 05 / Phase 04 (`AcademyProvider.tsx` — Repair Queue #10):** Add explicit save status (`idle` / `saving` / `saved` / `failed`), error rollback, and retry queue for signed-in Firestore progress writes so failed writes never silently show as saved, backed by unit tests via `ralph-tdd-loop`, Playwright MCP verification, and Semgrep scan.
+---
+
+## 4. Proposed Expansion Phases (Phases 41–55 — Tracked Separately)
+
+> **Governance note:** Phases 41–55 are proposed future phases tracked separately from the authorized Phases 01–40 development scope. All features must use independent original implementation and verified official public legal sources only (zero scraped third-party proprietary headnotes, zero invented citations).
+
+### Phases 41–45: Law Finder-Inspired Independent Legal Research Features
+| Phase | Proposed Scope | Classification | Infrastructure | Educational Content | Implementation | Testing | Legal Verification |
+|---:|---|---|---|---|---|---|---|
+| **41** | Citation, Statute & Section Cross-Index Engine (IPC/BNS, CrPC/BNSS, IEA/BSA) | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
+| **42** | Structured Headnote, Ratio Decidendi & Proposition Search | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
+| **43** | Multi-Statute Criminal Research & Boolean/Phrase Query Workbench | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
+| **44** | Punjab & Haryana HC / SCI Bench, Coram & Subject Filter Suite | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
+| **45** | Research Folders, Annotated Pinpoint Clips & Chamber Brief Export | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending qualified legal review |
+
+### Phases 46–50: LiveLaw-Inspired Independent Legal News, Intelligence & Digests
+| Phase | Proposed Scope | Classification | Infrastructure | Educational Content | Implementation | Testing | Legal Verification |
+|---:|---|---|---|---|---|---|---|
+| **46** | Daily Criminal Law Digest Desk (Official Court Sources Only) | `NOT IMPLEMENTED` | Builds on Phase 08 status desk (not started) | None | Not started | None | Pending editorial & legal review |
+| **47** | Structured Judgment Explainer Cards & Order-Summary Workflow | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending editorial & legal review |
+| **48** | Statutory Amendment, Gazette & Notification Intelligence Tracker | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending editorial & legal review |
+| **49** | Punjab District Courts (Sangrur/Sunam) & P&H HC Practice Bulletin | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending locality & legal review |
+| **50** | Editorial Governance, Source Attribution & Opt-In Digest Delivery | `NOT IMPLEMENTED` | Not started (delivery inactive) | None | Not started | None | Pending privacy, ethics & owner review |
+
+### Phases 51–55: Academy Integration, Verification & Scale
+| Phase | Proposed Scope | Classification | Infrastructure | Educational Content | Implementation | Testing | Legal Verification |
+|---:|---|---|---|---|---|---|---|
+| **51** | Unified Cross-Academy Search & Legal Knowledge Graph (Courses + Research + News) | `NOT IMPLEMENTED` | Not started | None | Not started | None | Pending cross-corpus legal audit |
+| **52** | Full Bilingual Punjabi (Gurmukhi) / Hindi (Devanagari) & Audio Accessibility Parity | `NOT IMPLEMENTED` | Partial UI chrome only | Pending verified PA/HI corpus | Not started | None | Pending native-language legal review |
+| **53** | Real-Device Mobile (iOS Safari/Android), Offline Cache & Sync Resilience | `NOT IMPLEMENTED` | Retry queue exists (Cycle 2); offline cache not started | N/A | Not started | None | Pending device/security sign-off |
+| **54** | Independent Legal, Locality (Sangrur/Sunam/P&H HC) & Security Acceptance Audit | `NOT IMPLEMENTED` | Not started | N/A | Not started | None | Required external qualified audit |
+| **55** | Controlled Production Launch, Observability & Disaster-Recovery Handover | `BLOCKED` | Blocked on Phases 01–54 | Blocked on verified curriculum | Blocked | Blocked | Blocked on Owner release approval |
+
+---
+
+## 5. Next Recommended Bounded Cycle (Cycle 3)
+- **Phase 08 (`components/JudgmentsPortalClient.tsx` & `components/admin/DailyIntakePanel.tsx` — Repair Queue #5):** Add explicit pagination/cap awareness, partial-results warning banners, and deterministic count helpers when published judgments or staged intake items reach query limits, backed by unit tests via `ralph-tdd-loop`, Playwright MCP verification, and Semgrep scan.

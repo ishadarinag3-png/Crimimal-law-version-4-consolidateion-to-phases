@@ -28,6 +28,9 @@ export function LessonDetailClient({
     user,
     signIn,
     progressMap,
+    progressSaveStatus,
+    pendingProgressRetries,
+    retryPendingProgressWrites,
     saveLessonProgress,
     recordVisit,
   } = useAcademy();
@@ -387,6 +390,23 @@ export function LessonDetailClient({
             {lesson.mcqs.some(q => mcqAnswers[q.id] == null) ? "Answer all questions to submit" : "Submit Assessment & Save Progress"}
           </button>
           <span role="status">{saveState}</span>
+          {progressSaveStatus === 'failed' && pendingProgressRetries > 0 && (
+            <button
+              type="button"
+              onClick={async () => {
+                setSaveState('Retrying sync…');
+                const res = await retryPendingProgressWrites();
+                setSaveState(
+                  res.failed === 0 && res.succeeded > 0
+                    ? 'Pending progress synced'
+                    : 'Sync still failing. Check connection and retry.'
+                );
+              }}
+              className="px-3 py-1.5 text-xs font-medium border border-[var(--accent-burgundy)] text-[var(--accent-burgundy)] hover:bg-[var(--bg-subtle)]"
+            >
+              Retry failed sync ({pendingProgressRetries})
+            </button>
+          )}
           {(!user || !user.emailVerified) && (
             <span className="text-xs text-[var(--ink-muted)]">
               Progress is saved locally in this browser; sign in with a verified Google account to sync it permanently to your Chamber account.
