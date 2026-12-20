@@ -2717,39 +2717,916 @@ FIR सं. 000/2026 (काल्पनिक), थाना काल्पन
         slug: 'bail-drafting-and-surety-robkar-workflow',
         courseSlug: 'module-2-bail-jurisprudence-punjab-practice',
         title: 'Structuring Bail Arguments, Parity, Custody & Robkar Release Workflow',
-        titlePa: 'ਜ਼ਮਾਨਤ ਬਹਿਸ, ਪੈਰਿਟੀ, ਹਿਰਾਸਤ ਅਤੇ ਰੋਬਕਾਰ ਰਿਹਾਈ ਪ੍ਰਕਿਰਿਆ',
-        titleHi: 'ज़मानत तर्क, समता (Parity), हिरासत एवं रोबकार प्रक्रिया',
-        summary: 'Complete end-to-end courtroom guide from bail filing to physical release from District Jail Sangrur.',
-        summaryPa: 'ਜ਼ਮਾਨਤ ਅਰਜ਼ੀ ਦਾਇਰ ਕਰਨ ਤੋਂ ਲੈ ਕੇ ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ ਤੋਂ ਰਿਹਾਈ (ਰੋਬਕਾਰ) ਤੱਕ ਦੀ ਪੂਰੀ ਪ੍ਰਕਿਰਿਆ।',
-        whoPerforms: 'Defence Advocate, Public Prosecutor, Sessions/High Court Judge, Illaqa Magistrate (for bonds), Ahlmad.',
-        whichOffice: 'Filing Counter Sessions Court Sangrur / CRM-M Registry P&H High Court / Illaqa Magistrate Ahlmad.',
-        requiredDocument: 'Bail Petition, Certified Copy of FIR & Lower Court Rejection Order, Affidavit, Power of Attorney, Surety Jamabandi/RC for Bonds.',
-        governingStatute: 'Sections 480, 482, 483, 484 & 187(3) BNSS 2023 (Old Sections 437, 438, 439, 441 & 167(2) CrPC 1973).',
-        nextStep: 'Once Bail Order is uploaded/certified, place order before Illaqa Magistrate with solvent surety -> obtain signed Robkar -> deliver to Jail Authorities.',
-        commonObjections: 'Suppression of prior bail petitions or pending criminal antecedents (criminal cases), or failure to annex rejection order of Sessions Court when moving High Court.',
-        remedyProcedure: 'Always include an explicit paragraph stating whether it is the 1st/2nd petition and annex clean custody & antecedent disclosures.',
+        titlePa: 'ਜ਼ਮਾਨਤ ਬਹਿਸ, ਸਮਾਨਤਾ (Parity), ਹਿਰਾਸਤ ਅਤੇ ਰੋਬਕਾਰ ਰਿਹਾਈ ਪ੍ਰਕਿਰਿਆ',
+        titleHi: 'ज़मानत तर्क, समानता (Parity), हिरासत एवं रोबकार रिहाई प्रक्रिया',
+        summary: 'Complete end-to-end courtroom guide from bail filing (BNSS ss. 187(3), 478–496) to surety verification and Robkar release from District Jail Sangrur (Draft — Legal Verification Pending).',
+        summaryPa: 'ਜ਼ਮਾਨਤ ਅਰਜ਼ੀ ਦਾਇਰ ਕਰਨ (BNSS ਧਾਰਾ 187(3), 478–496) ਤੋਂ ਲੈ ਕੇ ਜ਼ਾਮਨ ਤਸਦੀਕ ਅਤੇ ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ ਤੋਂ ਰੋਬਕਾਰ ਰਿਹਾਈ ਤੱਕ ਦੀ ਪੂਰੀ ਪ੍ਰਕਿਰਿਆ (ਖਰੜਾ — ਕਾਨੂੰਨੀ ਤਸਦੀਕ ਬਾਕੀ).',
+        whoPerforms: 'Defence Advocate, Public Prosecutor / APP, Sessions / High Court Judge, Illaqa / Duty Magistrate (for bonds & Robkar), Surety, Ahlmad (local role: PENDING LOCAL VERIFICATION), Jail Superintendent (Sec. 479(3) & Sec. 487 BNSS).',
+        whichOffice: 'District & Sessions Court Sangrur, CJM Sangrur, Taluka Courts (Sunam, Moonak, Dhuri), CRM-M Registry P&H High Court, and District Jail Sangrur (local Robkar desk & cut-off timings: PENDING LOCAL VERIFICATION).',
+        requiredDocument: 'Bail Petition with FIR copy, Custody/Remand details, Lower Court Rejection Order, Co-accused Bail Order (for parity), Official Sangrur Bail Bond & Address Form, Vakalatnama, Sec. 486 Surety Declaration, Solvency Affidavit (Sec. 485(4)), and Rule 9A Photos/ID for NDPS/>10-yr cases.',
+        governingStatute: 'Sections 2(1)(b),(d),(e), 187(3), 478–496 & 531 BNSS 2023 (Old Sections 167(2), 436–450 CrPC 1973; note Sec. 484 BNSS = Sec. 440 CrPC and Sec. 485 BNSS = Sec. 441 CrPC); P&H HC Rules & Orders Vol. III, Ch. 10 (Rules 1–16, incl. Rule 9A & Rule 15).',
+        nextStep: 'Obtain bail order copy on date of pronouncement (P&H HC Rules Vol. III, Ch. 10, Rule 15(iii)), audit every penal section, execute bonds & Sec. 486 declaration before concerned Magistrate, obtain signed Robkar (Sec. 487 BNSS), and track transmission to District Jail Sangrur (local timings: PENDING LOCAL VERIFICATION).',
+        commonObjections: 'Suppression of prior bail petitions or pending FIRs; moving High Court without first approaching Sessions Court (Vol. III, Ch. 10, Note (2) to Rule 14); missing added penal sections on bail order blocking Robkar release under Sec. 487(2) BNSS; bogus/stock surety objection; filing default bail after challan presentation.',
+        remedyProcedure: 'Include mandatory non-pendency and antecedent disclosures; annex certified Sessions rejection order; invoke Rule 15(ii)–(iii) for status report copy and 3–7 day disposal; move urgent section-correction before Robkar issue; tender genuine surety with Sec. 486 declaration, Sec. 485(4) affidavit (Rule 9), and Rule 9A photos/ID.',
         checklist: [
-          'Verify statutory bar (e.g., Sec. 37 NDPS commercial quantity or SC/ST Act Sec. 18 for anticipatory bail).',
-          'State exact date of arrest, custody period, stage of trial (Challan filed? Charges framed? PWs examined?).',
-          'Highlight parity with co-accused already granted bail (annex co-accused bail order).',
-          'For High Court CRM-M, strictly follow P&H HC Checklist: Index, Memo of Parties, Vernacular FIR + English Translation, Affidavit.',
-          'After grant of bail, verify surety Jamabandi/Fard or RC before the Illaqa Magistrate without delay.',
+          'Verify whether BNSS 2023 or CrPC 1973 applies under Sec. 531 BNSS (noting Sec. 479 BNSS applies retrospectively to pending pre-1-July-2024 undertrials per SC Order dated 19.11.2024).',
+          'Check statutory bars before drafting: Sec. 482(4) BNSS (BNS ss. 65, 70(2)), Sec. 37 NDPS (commercial quantity), or Sec. 18 SC/ST Act (verify special-statute text separately).',
+          'State exact date of arrest, judicial custody period, trial stage (Challan, Charges, PWs examined), and candidly disclose all prior bail applications and pending FIRs.',
+          'Check default bail (Sec. 187(3) BNSS: 60 days for offences punishable up to 10 years per Rakesh Kumar Paul; 90 days for death/life/minimum 10+ years) and Sec. 479 BNSS (1/3rd first-time offender; 1/2 others; check Sec. 479(2) multiple-case bar).',
+          'Highlight specific role attribution and annex certified co-accused bail order for disciplined parity analysis (Tarun Kumar, 2023 INSC 1006).',
+          'Exhaust Sessions Court remedy before approaching P&H High Court (Vol. III, Ch. 10, Note (2) below Rule 14) and invoke Rule 15(ii)–(iii) for prosecution reply copy, 3–7 day disposal, and same-day order copy.',
+          'Before tendering bonds, audit accused name, parentage, FIR details, and every added penal section on the bail order so Jail Superintendent does not refuse release under Sec. 487(2) BNSS.',
+          'Assemble official Sangrur Bail Bond & Address Form, Sec. 486 surety declaration, Sec. 485(4)/Rule 9 solvency affidavit, and Rule 9A 2 photos (<6 months) + photo ID for NDPS/>10-yr cases (local Jamabandi/RC/FDR thresholds & Jail Robkar timings: PENDING LOCAL VERIFICATION).',
+          'Status: Draft — Legal Verification Pending (Sole-Owner review required).',
         ],
         bareActRefs: [
-          { oldLaw: 'Sec. 438 CrPC 1973', newLaw: 'Sec. 482 BNSS 2023', note: 'Direction for grant of bail to person apprehending arrest.' },
-          { oldLaw: 'Sec. 439 CrPC 1973', newLaw: 'Sec. 483 BNSS 2023', note: 'Special powers of High Court or Court of Session regarding bail.' },
+          { oldLaw: 'No counterpart in Sec. 2 CrPC 1973', newLaw: 'Sec. 2(1)(b), (d), (e) BNSS 2023', note: 'newly_introduced: explicit statutory definitions of "bail", "bail bond" (with surety), and "bond" (personal bond without surety).' },
+          { oldLaw: 'Sec. 167(2) proviso (a) CrPC 1973', newLaw: 'Sec. 187(3) BNSS 2023', note: 'partial_correspondence: 90/60-day default bail corresponds, while Sec. 187(2) BNSS introduces staggered police custody within the initial 40/60 days.' },
+          { oldLaw: 'Sec. 436 CrPC 1973', newLaw: 'Sec. 478 BNSS 2023', note: 'equivalent: bail as a right in bailable offences; 1-week indigency presumption for release on personal bond without sureties.' },
+          { oldLaw: 'Sec. 436A CrPC 1973', newLaw: 'Sec. 479 BNSS 2023', note: 'partial_correspondence: retains 1/2 maximum-sentence rule; adds 1/3rd first-time offender proviso, Sec. 479(2) multiple-offence/multiple-case bar, and Sec. 479(3) Jail Superintendent written-application duty.' },
+          { oldLaw: 'Sec. 437 CrPC 1973', newLaw: 'Sec. 480 BNSS 2023', note: 'partial_correspondence: replaces "under 16 years" with "child" in 1st proviso and adds "or for police custody beyond the first fifteen days" to 3rd proviso; 60-day Magisterial trial rule retained in sub-s. (6).' },
+          { oldLaw: 'Sec. 438 CrPC 1973', newLaw: 'Sec. 482 BNSS 2023', note: 'partial_correspondence: anticipatory bail; omits 2005-inserted factors and sub-ss. (1A)/(1B); bars BNS ss. 65 and 70(2) in sub-s. (4).' },
+          { oldLaw: 'Sec. 439 CrPC 1973', newLaw: 'Sec. 483 BNSS 2023', note: 'partial_correspondence: special bail & cancellation powers of High Court / Court of Session; mandatory 15-day PP notice & obligatory informant presence for BNS ss. 65 and 70(2).' },
+          { oldLaw: 'Sec. 440, 441 & 441A CrPC 1973', newLaw: 'Sec. 484, 485 & 486 BNSS 2023', note: 'equivalent: non-excessive bond & reduction (s. 484 = s. 440 CrPC, NOT s. 441); bond of accused & sureties + affidavit proof (s. 485 = s. 441); mandatory surety declaration (s. 486 = s. 441A).' },
+          { oldLaw: 'Sec. 442 CrPC 1973', newLaw: 'Sec. 487 BNSS 2023', note: 'equivalent: discharge from custody — statutory basis for the Court issuing the Robkar (release order) to the Officer in Charge of the Jail.' },
+          { oldLaw: 'CrPC 1973 (whole Code)', newLaw: 'Sec. 531 BNSS 2023', note: 'repealed: repeals CrPC 1973 while saving pending appeals, applications, trials, inquiries, and investigations immediately before 1 July 2024.' },
         ],
-        contentEn: `Effective bail advocacy combines sharp factual chronology with procedural accuracy. Courts in Punjab—from Sessions Division Sangrur to the Punjab and Haryana High Court at Chandigarh—expect concise, candid petitions.\n\n**Core Pillars of a Strong Bail Petition:**\n1. **Exact Role Attribution:** Distinguish clearly between the principal accused and an accused named only on a co-accused disclosure statement (hit by Sec. 23 BSA / Sec. 25–27 IEA without independent recovery).\n2. **Custody & Trial Delay:** Specify total incarceration, whether investigation is complete (Challan presented), and how many prosecution witnesses remain unexamined.\n3. **No Flight Risk / Tampering:** Establish local roots, clean antecedents, and willingness to abide by bond conditions.\n\n**Post-Order Robkar Workflow (Critical Practical Step):**\nWinning bail in court does not release the client automatically. Obtain the certified/downloaded verified bail order, present bail bonds and surety bonds (personal bond *Muchalka* + solvent surety with Jamabandi/Fard or Vehicle RC/FDR as accepted by the Magistrate) before the Illaqa Magistrate, ensure the Ahlmad prepares the **Robkar (Release Warrant)**, and ensure timely transmission to District Jail Sangrur.`,
-        contentPa: `ਜ਼ਮਾਨਤ ਦੀ ਸਫ਼ਲ ਬਹਿਸ ਲਈ ਤੱਥਾਂ ਦੀ ਸਪੱਸ਼ਟਤਾ ਅਤੇ ਕਾਨੂੰਨੀ ਪ੍ਰਕਿਰਿਆ ਦੀ ਪੂਰੀ ਜਾਣਕਾਰੀ ਜ਼ਰੂਰੀ ਹੈ।\n\n**ਜ਼ਮਾਨਤ ਹੁਕਮ ਤੋਂ ਬਾਅਦ ਰੋਬਕਾਰ (Robkar) ਦੀ ਕਾਰਵਾਈ:** ਅਦਾਲਤ ਤੋਂ ਜ਼ਮਾਨਤ ਮਨਜ਼ੂਰ ਹੋਣ ਉਪਰੰਤ, ਤਸਦੀਕਸ਼ੁਦਾ ਹੁਕਮ ਇਲਾਕਾ ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ ਪੇਸ਼ ਕਰਕੇ ਜ਼ਮਾਨਤਨਾਮਾ (ਜਮ੍ਹਾਂਬੰਦੀ/RC ਸਮੇਤ) ਭਰਿਆ ਜਾਂਦਾ ਹੈ। ਅਹਿਲਮਦ ਵੱਲੋਂ **ਰੋਬਕਾਰ** ਤਿਆਰ ਕਰਕੇ ਮੈਜਿਸਟ੍ਰੇਟ ਦੇ ਦਸਤਖ਼ਤ ਉਪਰੰਤ ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ।`,
-        contentHi: `ज़मानत आदेश के बाद इलका मजिस्ट्रेट के समक्ष ज़मानत-पत्र एवं मुचलका प्रस्तुत कर रोबकार (रिहाई वारंट) जारी कराना अनिवार्य व्यावहारिक चरण है।`,
+        contentEn: `> **Draft — Legal Verification Pending.** This chapter is an educational draft prepared on 20 December 2026 under CLPAV4 Directives 2 and 3. It awaits Sole-Owner legal review and publication approval. It is not legal advice and must not be relied on for any live matter.
+
+### A. Chapter Identity, Scope and Research Guardrails
+
+This chapter develops Module 02, Chapter 01 (\`m02-l01\`) — **Structuring Bail Arguments, Parity, Custody & Robkar Release Workflow** — for criminal litigation practice in Punjab District Courts (with particular attention to the Sangrur Sessions Division) and the Punjab and Haryana High Court at Chandigarh under the Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS 2023; Act No. 46 of 2023, Gazette of India Extraordinary \`CG-DL-E-25122023-250884\`) and the repealed Code of Criminal Procedure, 1973 (CrPC 1973) as saved for pending proceedings under Section 531 BNSS.
+
+Every statutory rule, High Court instruction, and Supreme Court ratio in this chapter is verified against official primary sources: the BNSS 2023 Gazette text, the India Code CrPC 1973 text, Punjab and Haryana High Court Rules and Orders Volume III Chapter 10 (*Bail and recognizance*, Rules 1–16 including Rule 9A inserted vide Correction Slip No. 32 Rules/II.D4 dated 6 September 2007 and Rule 15 amended vide Correction Slip No. 40 Rules/II.D4 dated 10 December 2021), District Court Sangrur official portal listings (\`https://sangrur.dcourts.gov.in/forms/\`), and seven official Supreme Court of India PDFs retrieved directly from \`api.sci.gov.in\`. Any judgment not retrieved as a standalone official PDF is explicitly marked **VERIFICATION PENDING — official primary source retrieval pending**, and any unverified Sangrur/Sunam desk routine or District Jail Sangrur Robkar timing is explicitly marked **PENDING LOCAL VERIFICATION**.
+
+---
+
+## Level 1 — Beginner: Understanding Bail, Custody and Release from Jail
+
+When a person is accused of an offence, bail is the legal mechanism by which the person is released from the custody of law upon conditions fixed by a police officer or Court, backed by a personal undertaking (**bond**) or an undertaking with sureties (**bail bond**). For the first time in Indian criminal procedure, Section 2(1)(b), (d), and (e) BNSS 2023 expressly define **"bail"**, **"bail bond"** (an undertaking for release with surety), and **"bond"** (a personal bond or undertaking for release without surety).
+
+At the beginner level, four foundational ideas govern every bail matter:
+
+- **Bailable vs. Non-Bailable Offences:** In a bailable offence (First Schedule BNSS or declared bailable by special statute), bail is a matter of right under Section 478 BNSS (old Section 436 CrPC) and P&H High Court Rules and Orders Vol. III, Ch. 10, Rule 1 ("for every bailable offence bail is a right not a favour"). In a non-bailable offence, bail is governed by judicial discretion under Sections 480 and 483 BNSS (old Sections 437 and 439 CrPC), unless an indefeasible statutory right arises under Section 187(3) BNSS (default bail) or Section 479 BNSS (maximum undertrial detention).
+- **Custody vs. Pre-Arrest Protection:** Regular bail (Sections 480 and 483 BNSS) is sought when the accused is already in custody (or surrenders before the Court). Anticipatory bail (Section 482 BNSS, old Section 438 CrPC) is sought before arrest when a person has reason to believe they may be arrested on an accusation of a non-bailable offence.
+- **Court Hierarchy in Punjab:** A bail application in a Magisterial non-bailable case may first be moved before the Illaqa/Trial Magistrate under Section 480 BNSS; where refused or where the offence is Sessions-triable or carries death/life imprisonment, the accused moves the Court of Session under Section 483 BNSS, and thereafter the Punjab and Haryana High Court at Chandigarh under Section 483 BNSS. Under P&H High Court Rules and Orders Vol. III, Ch. 10, Note (2) below Rule 14, except in very special cases, High Court Judges decline to entertain bail applications unless the Sessions Judge or the Court trying the case has already been applied to and has rejected the application.
+- **A Bail Order Alone Does Not Open the Jail Gate:** Winning bail in the Sessions Court or High Court is only half the work. Release from District Jail Sangrur requires executing the personal bond and solvent surety bond before the concerned Magistrate (Section 485 BNSS), obtaining judicial acceptance of the surety, and getting the signed release order — locally called the **Robkar** (Section 487 BNSS, old Section 442 CrPC) — transmitted to the Officer in Charge of the Jail.
+
+---
+
+### B. Governing Statutory Framework (BNSS 2023 — Gazette Verified)
+
+Every section below has been verified directly against the official Gazette of India Extraordinary text of BNSS 2023 (\`CG-DL-E-25122023-250884\`):
+
+1. **Section 2(1)(b), (c), (d), (e) BNSS 2023 (Statutory Definitions — Newly Introduced):**
+   - **Section 2(1)(b):** *"bail"* means release of a person accused of or suspected of commission of an offence from the custody of law upon certain conditions imposed by an officer or Court on execution by such person of a bond or a bail bond.
+   - **Section 2(1)(d):** *"bail bond"* means an undertaking for release with surety.
+   - **Section 2(1)(e):** *"bond"* means a personal bond or an undertaking for release without surety.
+2. **Section 187(3) BNSS 2023 (Default / Statutory Bail):** No Magistrate shall authorise detention of the accused in custody under Section 187(3) for a total period exceeding **(i) ninety days**, where the investigation relates to an offence punishable with death, imprisonment for life, or imprisonment for a term of ten years or more; or **(ii) sixty days**, where the investigation relates to any other offence. On expiry of the 90-day or 60-day period without completion of investigation (filing of police report/challan), the accused person **shall be released on bail** if he is prepared to and does furnish bail, and every person so released is deemed released under Chapter XXXV.
+3. **Section 478 BNSS 2023 (Bail in Bailable Offences):** A person accused of a bailable offence who is arrested/detained without warrant or appears/is brought before a Court and is prepared to give bail shall be released on bail. If the officer or Court thinks fit, and **shall** if the person is indigent and unable to furnish surety, release him on execution of a bond for appearance without sureties. Under the Explanation to Section 478(1), inability to give bail within **one week** of arrest is sufficient ground to presume indigency.
+4. **Section 479 BNSS 2023 (Maximum Period for Which Undertrial Prisoner Can Be Detained):**
+   - **Sub-section (1) & First Proviso:** An undertrial detained for an offence not punishable with death or life imprisonment who has undergone detention extending up to **one-half** of the maximum prescribed imprisonment shall be released on bail. Under the newly added **first proviso**, a **first-time offender** (who has never been convicted of any offence in the past) shall be released on **bond** by the Court upon undergoing detention extending up to **one-third** of the maximum prescribed imprisonment. Under the second proviso, after hearing the Public Prosecutor and recording written reasons, the Court may order continued detention beyond one-half or release on bail bond instead of personal bond. Under the third proviso, no undertrial shall in any case be detained during investigation, inquiry, or trial for more than the maximum period of imprisonment provided for the offence.
+   - **Explanation:** Detention passed due to delay in proceedings caused by the accused is excluded when computing the detention period.
+   - **Sub-section (2) (Multiple-Case Bar):** Notwithstanding sub-section (1), and subject to the third proviso, where an investigation, inquiry, or trial in **more than one offence or in multiple cases** are pending against a person, he shall not be released on bail by the Court under Section 479.
+   - **Sub-section (3) (Jail Superintendent's Statutory Duty):** The Superintendent of jail where the accused is detained, on completion of one-half or one-third of the period mentioned in sub-section (1), as the case may be, **shall forthwith make an application in writing to the Court** to proceed under sub-section (1) for the release of such person on bail.
+5. **Section 480 BNSS 2023 (Bail in Non-Bailable Offences Before Courts Other Than High Court or Court of Session):**
+   - **Sub-section (1):** Prohibits a Magistrate from releasing an accused if (i) there appear reasonable grounds for believing he has been guilty of an offence punishable with death or imprisonment for life, or (ii) the offence is cognizable and he has prior convictions of the specified gravity (death/life/7+ years, or two or more convictions of cognizable offences carrying 3 to under 7 years).
+   - **First Proviso:** Allows release even in clauses (i) or (ii) if the person is a **child** (expanded from "under the age of sixteen years" in CrPC s. 437(1)), a **woman**, or **sick or infirm**.
+   - **Third Proviso (Crucial BNSS Addition):** The mere fact that an accused may be required for being identified by witnesses during investigation **or for police custody beyond the first fifteen days** shall not be sufficient ground for refusing bail if he is otherwise entitled to bail and gives an undertaking to comply with Court directions.
+   - **Fourth Proviso:** Mandatory opportunity of hearing to the Public Prosecutor where the alleged offence is punishable with death, imprisonment for life, or imprisonment for seven years or more.
+   - **Sub-sections (3), (5), (6), (7):** Mandatory conditions under sub-s. (3) for offences punishable with 7+ years or specified chapters; power of the Court which granted bail to cancel it and commit the person to custody under sub-s. (5); **60-day Magisterial trial bail rule** under sub-s. (6) (if trial of a non-bailable offence triable by a Magistrate is not concluded within 60 days from the first date fixed for taking evidence and the accused remained in custody throughout, he shall be released on bail unless the Magistrate records written reasons otherwise); and post-trial pre-judgment release under sub-s. (7).
+6. **Section 481 BNSS 2023 (Bail to Appear Before Next Appellate Court):** Requires execution of a bond or bail bond before conclusion of trial or disposal of appeal, remaining in force for **six months**.
+7. **Section 482 BNSS 2023 (Direction for Grant of Bail to Person Apprehending Arrest — Anticipatory Bail):**
+   - **Sub-section (1):** Any person with reason to believe he may be arrested on an accusation of a non-bailable offence may apply to the High Court or Court of Session for a direction that in the event of arrest he shall be released on bail. Unlike amended CrPC Section 438(1), (1A), and (1B), BNSS Section 482(1) omits the statutory list of four factors and the interim-order / mandatory-presence-at-final-hearing sub-sections.
+   - **Sub-section (2):** Authorises conditions including availability for police interrogation, non-inducement/non-threat to witnesses, not leaving India without previous permission of the Court, and conditions under Section 480(3).
+   - **Sub-section (3):** Directs release upon arrest without warrant if prepared to give bail, and mandates a bailable warrant in the first instance if a Magistrate taking cognizance decides to issue a warrant.
+   - **Sub-section (4):** Express statutory bar — Section 482 does not apply to accusations under **Section 65** or **Section 70(2)** of the Bharatiya Nyaya Sanhita, 2023 (BNS 2023).
+8. **Section 483 BNSS 2023 (Special Powers of High Court or Court of Session Regarding Bail):**
+   - **Sub-section (1):** Empowers the High Court or Court of Session to direct release on bail of any person accused of an offence and in custody, impose conditions under Section 480(3), or set aside/modify any condition imposed by a Magistrate. First proviso mandates notice to the Public Prosecutor for Sessions-triable or life-imprisonment offences unless written reasons record impracticability; second proviso mandates notice to the Public Prosecutor within 15 days for BNS Section 65 or Section 70(2) offences.
+   - **Sub-section (2):** Presence of the informant or an authorised person is **obligatory** at the hearing of a bail application for BNS Section 65 or Section 70(2) offences.
+   - **Sub-section (3):** Cancellation of bail — High Court or Court of Session may direct that any person released on bail under Chapter XXXV be arrested and committed to custody.
+9. **Sections 484–496 BNSS 2023 (Bonds, Sureties, Release Order / Robkar & Forfeiture — Exact Gazette Mapping):**
+   - **Section 484:** Amount of bond shall be fixed with due regard to circumstances and **shall not be excessive**; High Court or Court of Session may direct reduction of bail required by a police officer or Magistrate. *(Critical correction: Section 484 BNSS corresponds to old Section 440 CrPC, NOT Section 441 CrPC.)*
+   - **Section 485:** Bond of accused and sureties before release; under **Section 485(4)**, the Court may accept **affidavits** in proof of fitness or sufficiency of sureties, or hold an inquiry itself or through a subordinate Magistrate. *(Corresponds to old Section 441 CrPC.)*
+   - **Section 486:** Mandatory **declaration by sureties** stating the number of persons to whom the surety has stood surety including the accused, with all relevant particulars. *(Corresponds to old Section 441A CrPC.)*
+   - **Section 487:** **Discharge from custody (Statutory basis of the Robkar)** — as soon as the bond or bail bond is executed, the person shall be released, and when he is in jail, the Court admitting him to bail **shall issue an order of release to the officer in charge of the jail**, who on receipt of the order shall release him (unless liable to be detained for some other matter under Section 487(2)). *(Corresponds to old Section 442 CrPC.)*
+   - **Sections 488–496:** Insufficient sureties (s. 488), discharge of sureties on application (s. 489), cash or Government promissory note deposit in lieu of recognizance except good-behaviour bonds (s. 490), forfeiture procedure (s. 491), cancellation of bond on forfeiture (s. 492), insolvency/death of surety (s. 493), bond required from a **child** executed by surety alone (s. 494, updated from "minor" in CrPC s. 448), appeal from forfeiture orders (s. 495), and power to direct levy of amount due (s. 496).
+10. **Section 531 BNSS 2023 (Repeal and Savings):** Section 531(1) repeals CrPC 1973; Section 531(2)(a) saves any appeal, application, trial, inquiry, or investigation pending immediately before commencement (1 July 2024) to be disposed of, continued, held, or made in accordance with CrPC 1973. Note, however, that the Supreme Court has expressly held that the beneficial undertrial provision of **Section 479 BNSS** applies retrospectively to all undertrials in pending cases registered prior to 1 July 2024 (*In Re: Inhuman Conditions in 1382 Prisons*, W.P.(C) No. 406/2013, Order dated 19 November 2024).
+
+---
+
+## Level 2 — Law Student: Statutory Crosswalk, Transitional Law and Bail Categories
+
+### C. Four-Way Statutory Crosswalk (CrPC 1973 to BNSS 2023)
+
+All four crosswalk classifications are kept strictly distinct — \`equivalent\`, \`partial_correspondence\`, \`newly_introduced\`, and \`repealed\` — and verified against the BNSS 2023 Gazette and India Code CrPC 1973:
+
+- **Newly Introduced (\`newly_introduced\`):** Section 2(1)(b), (d), (e) BNSS 2023 — explicit definitions of *"bail"*, *"bail bond"* (with surety), and *"bond"* (without surety), which had no counterpart in Section 2 CrPC 1973.
+- **Partial Correspondence (\`partial_correspondence\`):**
+  - **Section 167(2) proviso (a) CrPC 1973 -> Section 187(3) BNSS 2023:** 90-day / 60-day default bail limits correspond, but Section 187(2) BNSS introduces "in parts" police custody within the initial 40/60 days of the 60/90-day detention period.
+  - **Section 436A CrPC 1973 -> Section 479 BNSS 2023:** Retains the 1/2 maximum-sentence rule, adds the newly introduced **1/3rd first-time offender** rule, adds the **sub-section (2) multiple-offence / multiple-case bar**, and adds the **sub-section (3) Jail Superintendent written-application duty**.
+  - **Section 437 CrPC 1973 -> Section 480 BNSS 2023:** Replaces "under the age of sixteen years" with **"child"** in the first proviso, and adds **"or for police custody beyond the first fifteen days"** to the third proviso so that potential staggered police custody cannot by itself be used to deny bail.
+  - **Section 438 CrPC 1973 -> Section 482 BNSS 2023:** Omits the 2005-inserted four statutory factors of CrPC s. 438(1)(i)–(iv) and omits CrPC s. 438(1A) and (1B); updates the statutory bar in sub-section (4) to BNS Sections 65 and 70(2).
+  - **Section 439 CrPC 1973 -> Section 483 BNSS 2023:** Substantially corresponds while updating mandatory PP notice and obligatory informant presence to BNS Sections 65 and 70(2).
+  - **Section 448 CrPC 1973 -> Section 494 BNSS 2023:** Replaces "minor" with **"child"**.
+- **Equivalent (\`equivalent\`):**
+  - Section 436 CrPC -> Section 478 BNSS (bailable offences & 1-week indigency presumption).
+  - Section 437A CrPC -> Section 481 BNSS (6-month appellate appearance bond).
+  - Section 440 CrPC -> Section 484 BNSS (non-excessive bond amount & reduction).
+  - Section 441 CrPC -> Section 485 BNSS (bond of accused and sureties; affidavit proof under s. 485(4)).
+  - Section 441A CrPC -> Section 486 BNSS (declaration by sureties).
+  - Section 442 CrPC -> Section 487 BNSS (discharge from custody / release order to jail officer).
+  - Sections 443–447, 449–450 CrPC -> Sections 488–493, 495–496 BNSS (insufficient sureties, discharge of sureties, cash deposit in lieu, forfeiture, cancellation of bond, insolvency/death, appeals, levy).
+- **Repealed (\`repealed\`):** CrPC 1973 as a whole is repealed by Section 531(1) BNSS 2023, subject to the pending-proceedings savings clause in Section 531(2)(a).
+
+### D. Five-Level Learning Progression Summary
+
+This chapter is structured across all five progressive levels:
+- **Level 1 — Beginner:** Core concepts of bail, bond vs. bail bond, court hierarchy, and why a Robkar is needed after a bail order.
+- **Level 2 — Law Student:** Exact BNSS–CrPC crosswalk, Section 531 transitional rule, and doctrinal separation of regular, anticipatory, default, interim bail, and cancellation.
+- **Level 3 — Junior Advocate:** Parity analysis, custody computation, the 7-step oral and written bail structure, P&H High Court Rules and Orders Vol. III Ch. 10, and Sangrur bail-bond / Robkar workflow.
+- **Level 4 — Practising Advocate:** Directly verified Supreme Court judgments, handling objections and defects, and executing fictional drafting & Robkar specimens.
+- **Level 5 — Advanced Research:** Statutory edge cases (Section 479(2) multiple-case bar vs. Article 21, Section 480(1) third proviso vs. Section 187(2) staggered police custody, cancellation vs. setting aside perverse bail, and the verification roadmap).
+
+### E. Separate Doctrinal and Practical Treatment of Bail Categories
+
+Students and practitioners must never conflate distinct bail remedies in one loosely worded petition:
+
+1. **Regular Bail (Sections 480 and 483 BNSS; old Sections 437 and 439 CrPC):** Applies only when the accused is in custody. Evaluate (a) prima facie involvement and specific role attribution, (b) severity of punishment and statutory bars (such as Section 37 NDPS Act for commercial quantity, where applicable — verify exact special-statute text separately), (c) custody undergone and stage of investigation/trial (challan filed, charges framed, prosecution witnesses examined), (d) flight risk, witness tampering, and criminal antecedents, and (e) compliance with arrest safeguards under Section 35(3) BNSS (old Section 41A CrPC) for offences punishable up to seven years.
+2. **Anticipatory Bail (Section 482 BNSS; old Section 438 CrPC):** Pre-arrest protection sought before the Court of Session or High Court on reasonable apprehension of arrest in a non-bailable offence. Check statutory bars immediately: Section 482(4) BNSS (BNS ss. 65 and 70(2)), and special-statute bars such as Section 18 of the SC/ST (Prevention of Atrocities) Act, 1989 (verify special-statute text separately). As held by the 5-Judge Constitution Bench in *Sushila Aggarwal v. State (NCT of Delhi)* (29 January 2020), anticipatory bail protection need not invariably be limited to a fixed period and can ordinarily continue till the end of trial unless special circumstances warrant restriction.
+3. **Default / Statutory Bail (Section 187(3) BNSS; old Section 167(2) CrPC):** An indefeasible statutory right independent of the merits of the accusation once the 60-day or 90-day investigation limit expires without filing of the police report, provided the accused **avails** the right by applying and offering to furnish bail before the challan is actually filed (*Rakesh Kumar Paul v. State of Assam*, 16 August 2017). Remember the critical 10-year boundary from *Rakesh Kumar Paul*: offences punishable *"up to 10 years"* fall in the **60-day** bracket; the **90-day** bracket requires a statutory minimum punishment of at least 10 years (or death/life imprisonment).
+4. **Interim Bail:** Temporary release granted pending final disposal of a regular or anticipatory bail application (or for urgent humanitarian/medical grounds or to enable joining investigation), subject to strict compliance with interim conditions and subsequent confirmation or surrender.
+5. **Cancellation of Bail vs. Setting Aside a Perverse Bail Order (Section 480(5) and Section 483(3) BNSS; old Sections 437(5) and 439(2) CrPC):** As clarified by the 3-Judge Bench in *Deepak Yadav v. State of U.P.* (20 May 2022), **cancellation of bail** ordinarily hinges on supervening circumstances after release (misuse of liberty, threatening witnesses, absconding, committing a fresh offence), whereas a superior Court may **set aside** an order granting bail even without supervening misconduct if the lower Court ignored relevant material, relied on irrelevant considerations, or passed a perverse/unreasoned order.
+
+---
+
+## Level 3 — Junior Advocate: Parity, Custody, Courtroom Advocacy & Punjab Robkar Workflow
+
+### F. Parity with Co-Accused and Custody Computation
+
+1. **Disciplined Parity Analysis:** Parity is a persuasive principle rooted in consistency, never an automatic entitlement. As reaffirmed in *Tarun Kumar v. Assistant Director, Directorate of Enforcement* (\`2023 INSC 1006\`, 20 November 2023), a Court must examine the **exact role** attributed to the applicant compared with the co-accused already released on bail, the nature of recovery or incriminating material, and whether the co-accused's bail order was passed on comparable merits rather than an irrelevant or erroneous concession. Always annex a certified/authenticated copy of the co-accused's bail order and set out a side-by-side factual comparison (FIR role, recovery, injury attribution, disclosure-statement dependence, custody period, and antecedents).
+2. **Accurate Custody Computation:**
+   - **For Regular Bail:** State exact date of arrest, date of first production, total days/months in judicial custody, and whether a custody certificate from District Jail Sangrur is available on record.
+   - **For Default Bail (Section 187(3) BNSS):** Count from the date of first judicial remand (verify exact day-one counting rule against Supreme Court case law: **VERIFICATION PENDING**), check the exact maximum/minimum sentence of every invoked penal section, and verify with the Ahlmad/eCourts portal whether the challan has been presented before filing the default-bail application at the opening of Court on Day 61 or Day 91.
+   - **For Section 479 BNSS Undertrial Release:** Compute 1/3rd (first-time offender) or 1/2 (other eligible undertrial) of the maximum prescribed sentence, deduct any period of delay demonstrably caused by the accused (Explanation to Section 479(1)), and verify that no second offence or multiple case is pending (Section 479(2) bar).
+
+### G. Structuring Oral and Written Bail Arguments (7-Step Architecture)
+
+Whether drafting a regular bail petition before the Sessions Judge, Sangrur, or a CRM-M petition before the Punjab and Haryana High Court, organise both the petition and your 3-minute oral opening in seven crisp steps:
+
+1. **Jurisdiction, Maintainability & Candid Disclosures:** State the exact section (e.g., Section 483 BNSS), whether it is the 1st/2nd/subsequent bail application, the fate and date of any earlier Sessions/High Court rejection order (annexed), and complete disclosure of pending FIRs or clean antecedents.
+2. **Chronology & Statutory Gateways:** FIR number, date, police station, invoked sections, date of arrest, total custody undergone, challan/charge/PW stage, and whether any statutory bar (e.g., Section 37 NDPS, Section 482(4) BNSS) applies or is inapplicable.
+3. **Specific Role Attribution & Evidentiary Fragility:** Distinguish the applicant from principal assailants; highlight absence of recovery, delay in FIR, or sole reliance on a co-accused's disclosure statement without independent corroboration.
+4. **Arrest-Safeguard & Procedural Non-Compliance:** For offences punishable up to 7 years, demonstrate any breach of Section 35(3) BNSS (old Section 41A CrPC) as reinforced by *Satender Kumar Antil v. CBI* (11 July 2022 and \`2026 INSC 115\`, 15 January 2026).
+5. **Parity with Co-Accused:** Show identical or lesser role than the bailed co-accused, annexing the co-accused's bail order.
+6. **Custody, Trial Delay & Undertrial Rights:** Quantify custody undergone against likely trial duration (number of cited vs. examined prosecution witnesses), Section 480(6) 60-day Magisterial trial rule, or Section 479 BNSS thresholds.
+7. **Roots in Community, No Flight Risk & Undertaking:** Establish permanent residence, family ties, solvency to furnish bonds/sureties, and explicit undertaking to appear on every date and not influence witnesses.
+
+## Level 4 — Practising Advocate: Verified Supreme Court Precedents, Objections & Specimens
+
+### H. Leading Supreme Court Judgments (Verified Directly from Official \`api.sci.gov.in\` PDFs)
+
+Every judgment numbered 1–7 below was downloaded and verified directly from its official \`api.sci.gov.in\` PDF (coram, case number, date, and ratio verified from the primary PDF). Judgments not yet retrieved as standalone official PDFs are explicitly separated at the end and marked **VERIFICATION PENDING**:
+
+1. **Sushila Aggarwal and others v. State (NCT of Delhi) and another**
+   - **Court & Case No.:** Supreme Court of India · SLP (Criminal) Nos. 7281–7282/2017 · **Date:** 29 January 2020
+   - **Coram & Bench Strength:** 5-Judge Constitution Bench — Arun Mishra, Indira Banerjee, Vineet Saran, M.R. Shah, and S. Ravindra Bhat, JJ.
+   - **Official Source:** \`https://api.sci.gov.in/supremecourt/2017/28027/28027_2017_3_1501_20088_Judgement_29-Jan-2020.pdf\`
+   - **Verified Ratio:** Overruled earlier decisions limiting anticipatory bail to a fixed time period; held that protection granted under Section 438 CrPC (now Section 482 BNSS) should not invariably be limited to a fixed period and should normally continue till the end of trial, while Courts retain discretion to impose appropriate conditions or restrict duration in special circumstances.
+2. **Satender Kumar Antil v. Central Bureau of Investigation & Anr. (2022 Judgment)**
+   - **Court & Case No.:** Supreme Court of India · M.A. No. 1849 of 2021 in SLP (Crl.) No. 5191 of 2021 · **Date:** 11 July 2022
+   - **Coram & Bench Strength:** 2-Judge Bench — Sanjay Kishan Kaul, J. and M.M. Sundresh, J. (authored by M.M. Sundresh, J.)
+   - **Official Source:** \`https://api.sci.gov.in/supremecourt/2021/27955/27955_2021_5_1505_36261_Judgement_11-Jul-2022.pdf\`
+   - **Verified Ratio:** Emphasised personal liberty, presumption of innocence, and strict compliance with Section 41 and Section 41A CrPC; directed that non-compliance entitles the accused to bail and urged timely disposal of bail applications and avoidance of unnecessary custody.
+3. **Satender Kumar Antil v. Central Bureau of Investigation & Anr. (2026 BNSS Section 35 Order)**
+   - **Court & Case No.:** Supreme Court of India · M.A. No. 2034 of 2022 in M.A. No. 1849 of 2021 in SLP (Crl.) No. 5191 of 2021 (with M.A. No. 2035 of 2022) · **Neutral Citation:** \`2026 INSC 115\` · **Date:** 15 January 2026
+   - **Coram & Bench Strength:** 2-Judge Bench — M.M. Sundresh, J. and Nongmeikapam Kotiswar Singh, J.
+   - **Official Source:** \`https://api.sci.gov.in/supremecourt/2022/37889/37889_2022_5_2_67463_Judgement_15-Jan-2026.pdf\`
+   - **Verified Ratio:** Clarified that the power of arrest under Section 35(6) read with Section 35(1)(b) BNSS 2023 pursuant to a notice under Section 35(3) BNSS is **not a matter of routine but an exception**, and police officers must be circumspect and slow in exercising arrest power unless absolutely warranted.
+4. **Rakesh Kumar Paul v. State of Assam**
+   - **Court & Case No.:** Supreme Court of India · SLP (Crl.) No. 2009 of 2017 with SLP (Crl.) No. 2176 of 2017 · **Date:** 16 August 2017
+   - **Coram & Bench Strength:** 3-Judge Bench — Madan B. Lokur, J., Deepak Gupta, J. (concurring on 60/90-day construction and indefeasible right), and Prafulla C. Pant, J. (dissenting in part)
+   - **Official Source:** \`https://api.sci.gov.in/supremecourt/2017/7091/7091_2017_Judgement_16-Aug-2017.pdf\`
+   - **Verified Ratio:** Majority held that the 90-day default bail period applies only where the offence carries a minimum punishment of not less than 10 years (or death/life imprisonment); offences punishable *"up to 10 years"* fall in the **60-day** category, and default bail is an indefeasible right that must be exercised by the accused offering to furnish bail before the challan is filed.
+5. **Deepak Yadav v. State of U.P. & Anr.**
+   - **Court & Case No.:** Supreme Court of India · Criminal Appeal No. 861 of 2022 (arising out of SLP (Crl.) No. 9655 of 2021) · **Date:** 20 May 2022
+   - **Coram & Bench Strength:** 3-Judge Bench — N.V. Ramana, CJI, Krishna Murari, J. (author), and Hima Kohli, J.
+   - **Official Source:** \`https://api.sci.gov.in/supremecourt/2021/28186/28186_2021_6_1502_36038_Judgement_20-May-2022.pdf\`
+   - **Verified Ratio:** Distinguished between cancellation of bail for supervening post-release misconduct and setting aside a perverse/unjustified bail order where the Court failed to consider material factors such as gravity of offence, role, and antecedents.
+6. **Tarun Kumar v. Assistant Director, Directorate of Enforcement**
+   - **Court & Case No.:** Supreme Court of India · Criminal Appeal arising out of SLP (Crl.) No. 9431 of 2023 · **Neutral Citation:** \`2023 INSC 1006\` · **Date:** 20 November 2023
+   - **Coram & Bench Strength:** 2-Judge Bench — Aniruddha Bose, J. and Bela M. Trivedi, J. (authored by Bela M. Trivedi, J.)
+   - **Official Source:** \`https://api.sci.gov.in/supremecourt/2023/29998/29998_2023_17_1501_48447_Judgement_20-Nov-2023.pdf\`
+   - **Verified Ratio:** Held that parity is not the sole or mechanical ground for granting bail; Courts must compare the exact role and material against each accused, while also emphasising speedy trial under Article 21 when detention continues.
+7. **In Re: Inhuman Conditions in 1382 Prisons (Section 479 BNSS Retroactive Application Order)**
+   - **Court & Case No.:** Supreme Court of India · Writ Petition (Civil) No. 406/2013 · **Date:** 19 November 2024
+   - **Coram & Bench Strength:** 2-Judge Bench — Hrishikesh Roy, J. and S.V.N. Bhatti, J.
+   - **Official Source:** \`https://api.sci.gov.in/supremecourt/2013/18545/18545_2013_4_10_57306_Order_19-Nov-2024.pdf\`
+   - **Verified Ratio:** Reaffirmed that the beneficial provisions of Section 479 BNSS 2023 (including the 1/3rd first-time offender threshold and Jail Superintendent's duty under Section 479(3)) apply retrospectively to all eligible undertrials in pending cases registered prior to 1 July 2024.
+
+**Standalone Primary PDF Retrieval Pending (Do Not Cite Specific Case Numbers / Paragraphs Without Opening Official PDFs):**
+- *Gurbaksh Singh Sibbia v. State of Punjab* (anticipatory bail foundational principles) — **VERIFICATION PENDING — official primary source retrieval pending**.
+- *Arnesh Kumar v. State of Bihar* (arrest necessity in offences up to 7 years) — **VERIFICATION PENDING — official primary source retrieval pending**.
+- *Dolat Ram v. State of Haryana* (cancellation of bail principles) — **VERIFICATION PENDING — official primary source retrieval pending**.
+- *Sanjay Chandra v. CBI* (bail as rule, jail as exception in economic offences) — **VERIFICATION PENDING — official primary source retrieval pending**.
+- *Bikramjit Singh v. State of Punjab* (indefeasible right to default bail upon filing application before challan) — **VERIFICATION PENDING — official primary source retrieval pending** (the \`pdfdate/index1.php\` link did not return a valid PDF on direct retrieval).
+
+### I. Punjab Practice: Punjab and Haryana High Court Rules and Orders (Vol. III, Ch. 10 — Verified)
+
+All rules below are verified directly from the official text of **Punjab and Haryana High Court Rules and Orders, Volume III, Chapter 10 (*Bail and recognizance*)**:
+
+- **Rule 1 (Principles governing grant of bail):** For every bailable offence, bail is a **right, not a favour**. Magistrates must bear in mind the social status of the accused and fix bail that is **not excessive**. The amount of bail and the offence charged with section must be stated on the face of any order detaining the accused in lock-up in default of furnishing bail.
+- **Rule 2 & Rule 4 (Personal recognizance & cash deposit):** Courts may release on personal bond without sureties in bailable cases (Rule 2) and may accept cash or Government promissory notes in lieu of bail except good-behaviour bonds (Rule 4; now Section 490 BNSS).
+- **Rule 5 (Promptness):** *"It is a hardship to detain parties under trial in prison an hour longer than the law requires."*
+- **Rules 7 & 8 (Holidays & absence of Sessions Judge):** Sessions Judges should allow urgent bail applications to be presented at their residence on holidays at a fixed hour when unavoidable (Rule 7), and arrange for hearing urgent bail applications when unavoidably absent from station (Rule 8).
+- **Rule 9 (Inquiry about sufficiency of bonds):** Expressly deprecates needless police inquiries that keep the accused in custody pending verification; highlights that the Court may accept **affidavits** to determine surety sufficiency (now Section 485(4) BNSS) while satisfying itself that the surety is a person of substance.
+- **Rule 9A (Anti-bogus / anti-stock surety rule — inserted vide Correction Slip No. 32 Rules/II.D4, dated 6 September 2007):** In all cases under the **NDPS Act**, serious offences carrying **more than 10 years imprisonment**, or special enactments, the surety **shall furnish two copies of his latest passport-size photograph** (not older than **six months** — one retained in the Court record, one sent to the concerned police station) along with one of the prescribed identity documents: (1) Passport, (2) Election Commission of India Voter ID, (3) PAN Card, (4) photo ATM/Debit/Credit Card of a nationalised or standing private bank, (5) Government/Public Statutory Corporation ID, or (6) another authority-issued identity/address document accepted by the Judge/Magistrate for recorded reasons — failing which police verification of identity and address is ordered under Clause 7.
+- **Note (2) below Rule 14 (Exhaustion of Sessions remedy):** Except in very special cases, High Court Judges decline to entertain bail applications unless the Sessions Judge or trying Court has already been applied to and rejected the application.
+- **Rule 15 (Bail applications to be treated as urgent — amended vide Correction Slip No. 40 Rules/II.D4, dated 10 December 2021):**
+  - **(i)** All bail applications in criminal cases including appeals must be treated as **urgent**.
+  - **(ii)** Copy of the reply or status report by the police/prosecution **shall be furnished to the accused or his counsel**.
+  - **(iii)** Non-bailable bail applications must **ordinarily be disposed of within 3 to 7 days** from the date of first hearing; if not, the Presiding Officer must record reasons in the order itself; and **a copy of the bail order must be furnished to the accused on the date of pronouncement itself**.
+- **Rule 16 (No forwarding of original bail file to prosecution):** It is irregular for criminal courts to forward original bail applications and connected documents to the Prosecuting Agency for report; instead, fix a definite hearing date on notice.
+
+*(Note: Vol. III Ch. 10 still prints old CrPC 1898 section numbers such as ss. 496–514; their functional mapping to BNSS 2023 ss. 478–496 is set out in Section B and Section C above, while formal High Court notification updating printed rule references remains VERIFICATION PENDING.)*
+
+### J. Post-Order Release Workflow: Bail Bonds, Surety Verification and Robkar to District Jail Sangrur
+
+1. **Verified Official Sangrur Court Establishments & Forms** (retrieved from \`https://sangrur.dcourts.gov.in/\`):
+   - **District Headquarters (Sangrur):** District and Sessions Court, Civil Judge (Senior Division), Chief Judicial Magistrate. **Sub-Divisional / Taluka Courts:** Sunam, Moonak, and Dhuri.
+   - **Official Downloadable Forms on District Court Sangrur Portal:** *Bail Bond*, *Address Form*, *Vakalatnama*, *Memorandum of Appearance*, *Opening Sheets*, *Index Form for Case Filing*, *Objections Check List*, *Form to apply Copy in Copying Agency*, *Fard Talbana*, and *Aadhaar Consent Form*.
+2. **Step-by-Step Post-Order Release Sequence (Statutory Basis + Local Verification Boundaries):**
+   - **Step 1 — Obtain Bail Order Immediately:** Rely on P&H HC Rules Vol. III, Ch. 10, Rule 15(iii) to obtain a copy of the bail order on the date of pronouncement (or downloaded/authenticated High Court order as directed by the High Court order).
+   - **Step 2 — Audit Every Particular on the Bail Order:** Before tendering bonds, verify the accused's exact name, parentage, FIR number, date, Police Station, and **every single penal section** (including added or altered offences). A missing added section will cause the Jail Superintendent to refuse release under Section 487(2) BNSS.
+   - **Step 3 — Prepare Personal Bond, Surety Bond & Section 486 Declaration:** Fill the official Sangrur *Bail Bond* form and *Address Form*, attach the surety's mandatory **Section 486 BNSS declaration** (stating how many accused persons the surety has stood surety for), attach an affidavit of solvency/sufficiency (Section 485(4) BNSS & Vol. III Ch. 10 Rule 9), and for NDPS / >10-year offences attach **two passport photos (<6 months old)** and a listed ID under **Rule 9A**. *(Whether Sangrur/Sunam Magistrates locally insist on latest Jamabandi/Fard with Patwari report, original Vehicle RC, or Bank FDR for specific bond thresholds: **PENDING LOCAL VERIFICATION**.)*
+   - **Step 4 — Tender Before Concerned Magistrate & Acceptance:** Present the bail order, bonds, and surety in person before the Illaqa/Trial/Duty Magistrate. Once satisfied, the Magistrate accepts and attests the bonds.
+   - **Step 5 — Issuance & Transmission of the Robkar (Release Order under Section 487 BNSS):** Upon acceptance of bonds, the Court issues the signed and sealed release order (**Robkar**) addressed to the Superintendent, District Jail Sangrur, directing release of the accused in that FIR/case if not required in any other case. *(Exact Sangrur Ahlmad Robkar-preparation desk, e-Prison / FASTER electronic transmission vs. physical dasti/messenger cut-off timings, and District Jail Sangrur evening release cut-off hours: **PENDING LOCAL VERIFICATION**.)*
+
+---
+
+### K. Common Objections, Defects and Procedural Remedies
+
+- **Suppression of Prior Bail Petitions or Pending FIRs:** Registry or Public Prosecutor raises a fatal credibility objection. *Remedy:* Include a mandatory paragraph stating whether any prior bail application was filed/decided/pending in any Court, and disclose all pending FIRs with bail status.
+- **Direct Filing in High Court Without Approaching Sessions Court:** Barred in ordinary cases under P&H High Court Rules and Orders Vol. III, Ch. 10, Note (2) below Rule 14. *Remedy:* Move the Court of Session first and annex the certified copy of the Sessions rejection order.
+- **Delay Beyond 7 Days or Missing Copy of Status Report:** *Remedy:* Respectfully invoke P&H High Court Rules and Orders Vol. III, Ch. 10, Rule 15(ii) (right to copy of prosecution reply/status report) and Rule 15(iii) (3–7 day ordinary disposal timeline and same-day copy of bail order).
+- **Clerical Mismatch of Added Penal Sections Blocking Robkar Release:** Jail Superintendent declines release under Section 487(2) BNSS because a newly added section (e.g., Section 29 NDPS or an enhanced BNS section) is absent from the bail order. *Remedy:* Move an urgent application for correction/addition of the omitted section in the bail order before the granting Court before issuing a fresh Robkar.
+- **Stock Surety Objection or Prolonged Police Verification:** *Remedy:* Tender a genuine solvent surety with a truthful Section 486 BNSS declaration, affidavit of sufficiency under Section 485(4) BNSS and Vol. III Ch. 10 Rule 9, and Rule 9A photographs + ID where applicable; request acceptance on affidavit rather than indefinite police verification.
+
+### L. Fictional Educational Specimen 1: Regular Bail Application
+
+> **FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE.** All names, FIR details, dates, and facts below are entirely fictional for classroom training only. Do not file in any court.
+
+\`\`\`text
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+
+IN THE COURT OF THE SESSIONS JUDGE, SANGRUR (PUNJAB)
+
+Bail Application No. ______ of 2026
+(Under Section 483 of the Bharatiya Nagarik Suraksha Sanhita, 2023)
+
+IN THE MATTER OF:
+Harpreet Singh (fictional) son of Gurmail Singh (fictional),
+aged about 29 years, resident of Village Lehra Kalan (fictional),
+Tehsil Sunam, District Sangrur, Punjab
+(presently confined in District Jail, Sangrur)                ... Petitioner / Applicant
+
+VERSUS
+
+State of Punjab                                               ... Respondent
+
+FIR No.: 0000 (fictional) dated 14.09.2026
+Under Sections: [Insert applicable BNS 2023 sections — fictional]
+Police Station: City Sunam (fictional), District Sangrur
+
+APPLICATION UNDER SECTION 483 BNSS 2023 FOR GRANT OF REGULAR BAIL
+
+MOST RESPECTFULLY SHOWETH:
+
+1. That this is the FIRST regular bail application filed by the Petitioner before this
+   Hon'ble Court. An earlier bail application under Section 480 BNSS was dismissed by
+   the Learned SDJM, Sunam vide order dated 05.10.2026 (copy annexed as Annexure P-1).
+   No other bail petition is pending before any Court.
+2. That the Petitioner was arrested on 16.09.2026 and has been in continuous judicial
+   custody since 17.09.2026 (over three months). Final report (challan) has already been
+   presented on 10.11.2026; charges are yet to be framed and 14 prosecution witnesses
+   remain to be examined.
+3. That the Petitioner is falsely implicated solely on the alleged disclosure statement
+   of co-accused [X] (fictional); no recovery has been effected from the Petitioner's
+   conscious possession.
+4. That co-accused [Y] (fictional), facing an identical role attribution, has already been
+   admitted to regular bail vide order dated 28.11.2026 (copy annexed as Annexure P-2),
+   entitling the Petitioner to consideration on parity.
+5. That the Petitioner has clean antecedents (no other FIR pending), has permanent roots
+   in Tehsil Sunam, District Sangrur, poses no flight risk, and undertakes to furnish
+   solvent bail bonds under Section 485 BNSS and abide by all conditions imposed by this
+   Hon'ble Court.
+
+PRAYER:
+It is, therefore, respectfully prayed that this Hon'ble Court may be pleased to release
+the Petitioner on regular bail in FIR No. 0000 (fictional) dated 14.09.2026 during the
+pendency of trial, on such terms and conditions as this Hon'ble Court deems fit.
+
+Place: Sangrur                                   Submitted through Counsel
+Date: [Fictional Date]                           Advocate for the Petitioner
+                                                 [Enrolment No. — Fictional]
+
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+\`\`\`
+
+### M. Fictional Educational Specimen 2: Post-Order Surety Bond & Robkar Release Checklist
+
+> **FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE.** Educational workflow template only. Local Sangrur/Sunam counter rules and District Jail Sangrur release timings remain **PENDING LOCAL VERIFICATION**.
+
+1. **Order Verification:** Check spelling of accused's name, father's name, FIR number, date, Police Station, all penal sections, and exact bond/surety amount specified by the granting Court.
+2. **Forms Assembled:** Official Sangrur *Bail Bond* form + *Address Form* + *Vakalatnama/Memo of Appearance* (from \`sangrur.dcourts.gov.in/forms/\`).
+3. **Surety Compliance (Sections 485–486 BNSS & Vol. III Ch. 10 Rules 9 & 9A):**
+   - Surety's signed **Section 486 BNSS declaration** disclosing total number of persons for whom he has stood surety.
+   - Affidavit of sufficiency/solvency under **Section 485(4) BNSS** and **Vol. III Ch. 10 Rule 9**.
+   - For NDPS / >10-year offences / special enactments: **two latest passport photographs (<6 months old)** + one listed photo ID document under **Rule 9A**.
+   - Local solvency document preference (Jamabandi/Fard, RC, or FDR): **PENDING LOCAL VERIFICATION**.
+4. **Magisterial Acceptance & Section 487 BNSS Robkar:** Obtain attestation of bonds before the concerned Magistrate, verify that the signed/sealed **Robkar** (release order to Superintendent, District Jail Sangrur) lists every penal section accurately, and track transmission/delivery to the jail gate (**PENDING LOCAL VERIFICATION** for local dispatch timings).
+
+---
+
+## Level 5 — Advanced Research: Edge Cases, Ethics, Drills & Verification Roadmap
+
+### N. Ethics, Professional Duties and Anti-Hallucination Discipline
+
+- **Candour Toward the Court:** Deliberately suppressing a prior bail rejection or pending FIR violates professional ethics and invites summary dismissal or cancellation of bail.
+- **Zero Stock-Surety Facilitation:** Counsel must never arrange or endorse bogus/professional sureties; doing so violates Section 486 BNSS and P&H High Court Rules Vol. III, Ch. 10, Rule 9A.
+- **Anti-Hallucination Rule:** Never cite a Supreme Court or High Court judgment, neutral citation, paragraph number, or statutory wording from memory or an unverified AI draft. Verify every statutory text against the Gazette of India or India Code and every precedent against \`api.sci.gov.in\`, \`scr.sci.gov.in\`, or \`highcourtchd.gov.in\`.
+
+### O. Practical Advocacy Drills
+
+1. **Drill 1 (Statutory Audit):** An accused is arrested for an offence carrying maximum imprisonment of 10 years (no minimum sentence prescribed). On Day 61, the challan is not yet filed. Draft a 5-point oral submission claiming default bail under Section 187(3)(ii) BNSS citing *Rakesh Kumar Paul v. State of Assam* (16 August 2017).
+2. **Drill 2 (Section 479 BNSS Screening):** A first-time offender in District Jail Sangrur is charged with a single offence punishable with maximum 6 years imprisonment and has completed 25 months in judicial custody without causing delay. Compute his eligibility under the first proviso to Section 479(1) BNSS, check the Section 479(2) bar, and identify the Jail Superintendent's duty under Section 479(3) BNSS.
+3. **Drill 3 (Robkar Crisis):** Regular bail is granted under BNS Section X, but the police had added Section Y in the remand paper three days earlier and the bail order omits Section Y. Map the exact corrective steps so District Jail Sangrur does not refuse release under Section 487(2) BNSS.
+4. **Drill 4 (Excessive Surety / Delay Objection):** The Magistrate insists on a 3-week police verification of a solvent local surety in a non-NDPS case carrying 5 years maximum sentence. Frame a courteous submission invoking Section 485(4) BNSS and P&H High Court Rules Vol. III, Ch. 10, Rules 5 and 9.
+
+### P. Key Terminology Glossary
+
+- **Bail (Section 2(1)(b) BNSS):** Release of an accused/suspected person from custody of law on conditions imposed by an officer or Court upon execution of a bond or bail bond.
+- **Bail Bond (Section 2(1)(d) BNSS):** Undertaking for release **with surety**.
+- **Bond (Section 2(1)(e) BNSS):** Personal bond or undertaking for release **without surety**.
+- **Default / Statutory Bail (Section 187(3) BNSS):** Indefeasible right to bail upon expiry of 60 or 90 days of custody without filing of the police report, if availed before filing.
+- **Parity:** Discretionary principle of treating similarly situated co-accused consistently after comparing role, recovery, and antecedents.
+- **Robkar (Section 487 BNSS / old Section 442 CrPC):** Formal release order issued by the Court accepting bail bonds, addressed to the Officer in Charge of the Jail directing the prisoner's release if not required in another case.
+- **Stock Surety:** A professional or repeated surety standing bail for multiple unrelated accused persons, targeted by Section 486 BNSS and P&H High Court Rules Vol. III, Ch. 10, Rule 9A.
+
+### Q. Self-Check Summary
+
+Before leaving this chapter, confirm you can: (1) distinguish \`bond\` vs. \`bail bond\` under Section 2(1)(d)–(e) BNSS; (2) map BNSS Sections 478–496 accurately to CrPC Sections 436–450 without falling into the s. 484/s. 441 error; (3) apply the 1/3rd first-time offender rule, multiple-case bar, and Jail Superintendent duty in Section 479 BNSS; (4) cite P&H High Court Rules Vol. III, Ch. 10 Rules 1, 5, 9, 9A, Note (2) to Rule 14, and Rule 15 accurately; and (5) execute the complete post-order bond-to-Robkar release workflow without clerical traps.
+
+### R. Owner Verification Roadmap Before Sign-Off
+
+1. **Standalone Official PDFs Pending Retrieval (\`VERIFICATION PENDING\`):** Retrieve official \`scr.sci.gov.in\` / \`api.sci.gov.in\` PDFs for *Gurbaksh Singh Sibbia*, *Arnesh Kumar*, *Dolat Ram*, *Sanjay Chandra*, and *Bikramjit Singh*, plus the exact day-one counting rule for Section 187(3) BNSS.
+2. **High Court Rule Numbering Update (\`VERIFICATION PENDING\`):** Confirm whether the Punjab and Haryana High Court has issued a formal notification updating the printed CrPC 1898 section numbers inside Vol. III, Ch. 10 to BNSS 2023 section numbers.
+3. **Sangrur / Sunam Local Desk Verification (\`PENDING LOCAL VERIFICATION\`):** Verify in person at District Courts Sangrur, Sub-Divisional Court Sunam, and District Jail Sangrur: (a) local solvency document thresholds (Jamabandi/Fard, RC, FDR), (b) Ahlmad Robkar preparation & e-Prison/FASTER electronic transmission protocol, and (c) District Jail Sangrur daily Robkar receipt and evening release cut-off hours.
+4. **Sole-Owner Legal Sign-Off:** Review and approve EN, PA, and HI drafts before changing status from \`Draft — Legal Verification Pending\`.`,
+        contentPa: `> **ਖਰੜਾ — ਕਾਨੂੰਨੀ ਤਸਦੀਕ ਬਾਕੀ ਹੈ (Draft — Legal Verification Pending) · ਸਿੱਖਿਅਕ ਅਨੁਵਾਦ (Educational Translation).** ਇਹ ਅਧਿਆਇ 20 ਦਸੰਬਰ 2026 ਨੂੰ CLPAV4 ਨਿਰਦੇਸ਼ 2 ਅਤੇ 3 ਅਧੀਨ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਸਿੱਖਿਅਕ ਖਰੜਾ ਹੈ. ਇਹ ਮਾਲਕ (Sole-Owner) ਦੀ ਕਾਨੂੰਨੀ ਸਮੀਖਿਆ ਅਤੇ ਪ੍ਰਕਾਸ਼ਨ ਮਨਜ਼ੂਰੀ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹੈ. ਇਹ ਕਾਨੂੰਨੀ ਸਲਾਹ ਨਹੀਂ ਹੈ ਅਤੇ ਕਿਸੇ ਵੀ ਚੱਲਦੇ ਮੁਕੱਦਮੇ ਵਿੱਚ ਇਸ 'ਤੇ ਨਿਰਭਰ ਨਹੀਂ ਕੀਤਾ ਜਾਣਾ ਚਾਹੀਦਾ.
+
+### A. ਅਧਿਆਇ ਦੀ ਪਛਾਣ, ਦਾਇਰਾ ਅਤੇ ਖੋਜ ਨਿਯਮ
+
+ਇਹ ਅਧਿਆਇ ਮਾਡਿਊਲ 02, ਅਧਿਆਇ 01 (\`m02-l01\`) — **ਜ਼ਮਾਨਤ ਬਹਿਸ, ਸਮਾਨਤਾ (Parity), ਹਿਰਾਸਤ ਅਤੇ ਰੋਬਕਾਰ ਰਿਹਾਈ ਪ੍ਰਕਿਰਿਆ** — ਨੂੰ ਪੰਜਾਬ ਦੀਆਂ ਜ਼ਿਲ੍ਹਾ ਅਦਾਲਤਾਂ (ਖ਼ਾਸ ਕਰਕੇ ਸੰਗਰੂਰ ਸੈਸ਼ਨਜ਼ ਡਿਵੀਜ਼ਨ) ਅਤੇ ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ, ਚੰਡੀਗੜ੍ਹ ਵਿੱਚ ਫ਼ੌਜਦਾਰੀ ਵਕਾਲਤ ਦੇ ਅਭਿਆਸ ਲਈ ਵਿਸਥਾਰ ਨਾਲ ਪੇਸ਼ ਕਰਦਾ ਹੈ. ਇਹ ਅਧਿਆਇ ਭਾਰਤੀ ਨਾਗਰਿਕ ਸੁਰੱਖਿਆ ਸੰਹਿਤਾ, 2023 (BNSS 2023; ਐਕਟ ਨੰ. 46, 2023, ਭਾਰਤ ਦਾ ਅਸਾਧਾਰਨ ਗਜ਼ਟ \`CG-DL-E-25122023-250884\`) ਅਤੇ ਧਾਰਾ 531 BNSS ਅਧੀਨ ਬਕਾਇਆ ਕਾਰਵਾਈਆਂ ਲਈ ਬਚਾਏ ਗਏ ਫ਼ੌਜਦਾਰੀ ਪ੍ਰਕਿਰਿਆ ਸੰਹਿਤਾ, 1973 (CrPC 1973) ਉੱਤੇ ਆਧਾਰਿਤ ਹੈ.
+
+ਇਸ ਅਧਿਆਇ ਦਾ ਹਰ ਕਾਨੂੰਨੀ ਨਿਯਮ, ਹਾਈ ਕੋਰਟ ਹਦਾਇਤ ਅਤੇ ਸੁਪਰੀਮ ਕੋਰਟ ਦਾ ਸਿਧਾਂਤ ਅਧਿਕਾਰਤ ਮੁੱਢਲੇ ਸਰੋਤਾਂ ਤੋਂ ਤਸਦੀਕ ਕੀਤਾ ਗਿਆ ਹੈ: BNSS 2023 ਦਾ ਅਧਿਕਾਰਤ ਗਜ਼ਟ ਪਾਠ, India Code CrPC 1973 ਦਾ ਪਾਠ, ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ ਰੂਲਜ਼ ਐਂਡ ਆਰਡਰਜ਼, ਜਿਲਦ III, ਅਧਿਆਇ 10 (*Bail and recognizance*, ਨਿਯਮ 1–16 ਸਮੇਤ ਨਿਯਮ 9A ਜੋ 6 ਸਤੰਬਰ 2007 ਨੂੰ ਜੋੜਿਆ ਗਿਆ ਅਤੇ ਨਿਯਮ 15 ਜੋ 10 ਦਸੰਬਰ 2021 ਨੂੰ ਸੋਧਿਆ ਗਿਆ), ਜ਼ਿਲ੍ਹਾ ਅਦਾਲਤ ਸੰਗਰੂਰ ਦੇ ਅਧਿਕਾਰਤ ਪੋਰਟਲ (\`https://sangrur.dcourts.gov.in/forms/\`) ਅਤੇ \`api.sci.gov.in\` ਤੋਂ ਸਿੱਧੇ ਪ੍ਰਾਪਤ 7 ਅਧਿਕਾਰਤ ਸੁਪਰੀਮ ਕੋਰਟ PDF ਫ਼ੈਸਲੇ. ਜਿਹੜੇ ਫ਼ੈਸਲੇ ਅਧਿਕਾਰਤ PDF ਵਜੋਂ ਸਿੱਧੇ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋਏ, ਉਨ੍ਹਾਂ ਅੱਗੇ ਸਪੱਸ਼ਟ ਤੌਰ 'ਤੇ **VERIFICATION PENDING — ਅਧਿਕਾਰਤ ਮੁੱਢਲੇ ਸਰੋਤ ਦੀ ਤਸਦੀਕ ਬਾਕੀ** ਲਿਖਿਆ ਗਿਆ ਹੈ, ਅਤੇ ਸੰਗਰੂਰ/ਸੁਨਾਮ ਜਾਂ ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ ਦੇ ਅਣ-ਤਸਦੀਕਸ਼ੁਦਾ ਸਥਾਨਕ ਕਾਊਂਟਰ ਅਭਿਆਸਾਂ ਅੱਗੇ **PENDING LOCAL VERIFICATION (ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ)** ਲਿਖਿਆ ਗਿਆ ਹੈ.
+
+---
+
+## ਪੱਧਰ 1 — ਸ਼ੁਰੂਆਤੀ (Level 1 — Beginner): ਜ਼ਮਾਨਤ, ਹਿਰਾਸਤ ਅਤੇ ਜੇਲ੍ਹ ਤੋਂ ਰਿਹਾਈ ਦੀ ਸਮਝ
+
+ਜਦੋਂ ਕਿਸੇ ਵਿਅਕਤੀ ਉੱਤੇ ਕਿਸੇ ਅਪਰਾਧ ਦਾ ਦੋਸ਼ ਲੱਗਦਾ ਹੈ, ਤਾਂ ਜ਼ਮਾਨਤ (Bail) ਉਹ ਕਾਨੂੰਨੀ ਪ੍ਰਕਿਰਿਆ ਹੈ ਜਿਸ ਰਾਹੀਂ ਉਸ ਵਿਅਕਤੀ ਨੂੰ ਪੁਲਿਸ ਅਧਿਕਾਰੀ ਜਾਂ ਅਦਾਲਤ ਵੱਲੋਂ ਲਾਈਆਂ ਸ਼ਰਤਾਂ ਉੱਤੇ ਨਿੱਜੀ ਮੁਚਲਕੇ (**Bond**) ਜਾਂ ਜ਼ਾਮਨਾਂ ਸਮੇਤ ਜ਼ਮਾਨਤਨਾਮੇ (**Bail Bond**) ਦੇ ਆਧਾਰ 'ਤੇ ਕਾਨੂੰਨ ਦੀ ਹਿਰਾਸਤ ਤੋਂ ਰਿਹਾਅ ਕੀਤਾ ਜਾਂਦਾ ਹੈ. ਭਾਰਤੀ ਫ਼ੌਜਦਾਰੀ ਪ੍ਰਕਿਰਿਆ ਵਿੱਚ ਪਹਿਲੀ ਵਾਰ BNSS 2023 ਦੀ ਧਾਰਾ 2(1)(b), (d) ਅਤੇ (e) ਨੇ **"ਜ਼ਮਾਨਤ (bail)"**, **"ਜ਼ਮਾਨਤਨਾਮਾ (bail bond — ਜ਼ਾਮਨ ਸਮੇਤ)"** ਅਤੇ **"ਮੁਚਲਕਾ (bond — ਬਿਨਾਂ ਜ਼ਾਮਨ ਨਿੱਜੀ ਵਚਨਬੱਧਤਾ)"** ਦੀਆਂ ਸਪੱਸ਼ਟ ਕਾਨੂੰਨੀ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦਿੱਤੀਆਂ ਹਨ.
+
+ਸ਼ੁਰੂਆਤੀ ਪੱਧਰ 'ਤੇ ਚਾਰ ਬੁਨਿਆਦੀ ਸਿਧਾਂਤ ਹਰ ਜ਼ਮਾਨਤ ਮਾਮਲੇ ਨੂੰ ਚਲਾਉਂਦੇ ਹਨ:
+
+- **ਜ਼ਮਾਨਤੀ (Bailable) ਬਨਾਮ ਗੈਰ-ਜ਼ਮਾਨਤੀ (Non-Bailable) ਅਪਰਾਧ:** ਜ਼ਮਾਨਤੀ ਅਪਰਾਧ ਵਿੱਚ ਜ਼ਮਾਨਤ ਅਧਿਕਾਰ ਹੈ, ਕਿਰਪਾ ਨਹੀਂ (ਧਾਰਾ 478 BNSS, ਪੁਰਾਣੀ ਧਾਰਾ 436 CrPC; ਅਤੇ P&H ਹਾਈ ਕੋਰਟ ਰੂਲਜ਼ ਜਿਲਦ III, ਅਧਿਆਇ 10, ਨਿਯਮ 1). ਗੈਰ-ਜ਼ਮਾਨਤੀ ਅਪਰਾਧ ਵਿੱਚ ਜ਼ਮਾਨਤ ਧਾਰਾ 480 ਅਤੇ 483 BNSS ਅਧੀਨ ਅਦਾਲਤੀ ਵਿਵੇਕ 'ਤੇ ਨਿਰਭਰ ਕਰਦੀ ਹੈ, ਜਦੋਂ ਤੱਕ ਧਾਰਾ 187(3) BNSS (ਡਿਫਾਲਟ ਜ਼ਮਾਨਤ) ਜਾਂ ਧਾਰਾ 479 BNSS (ਵੱਧ ਤੋਂ ਵੱਧ ਵਿਚਾਰਧੀਨ ਹਿਰਾਸਤ) ਅਧੀਨ ਅਟੁੱਟ ਕਾਨੂੰਨੀ ਅਧਿਕਾਰ ਪੈਦਾ ਨਾ ਹੋ ਜਾਵੇ.
+- **ਹਿਰਾਸਤ ਵਿੱਚ ਜ਼ਮਾਨਤ ਬਨਾਮ ਗ੍ਰਿਫ਼ਤਾਰੀ ਤੋਂ ਪਹਿਲਾਂ ਸੁਰੱਖਿਆ:** ਰੈਗੂਲਰ ਜ਼ਮਾਨਤ (ਧਾਰਾ 480 ਅਤੇ 483 BNSS) ਉਦੋਂ ਮੰਗੀ ਜਾਂਦੀ ਹੈ ਜਦੋਂ ਮੁਲਜ਼ਮ ਹਿਰਾਸਤ ਵਿੱਚ ਹੋਵੇ. ਅਗਾਊਂ ਜ਼ਮਾਨਤ (Anticipatory Bail, ਧਾਰਾ 482 BNSS, ਪੁਰਾਣੀ ਧਾਰਾ 438 CrPC) ਗ੍ਰਿਫ਼ਤਾਰੀ ਤੋਂ ਪਹਿਲਾਂ ਮੰਗੀ ਜਾਂਦੀ ਹੈ ਜਦੋਂ ਕਿਸੇ ਵਿਅਕਤੀ ਨੂੰ ਗੈਰ-ਜ਼ਮਾਨਤੀ ਅਪਰਾਧ ਵਿੱਚ ਗ੍ਰਿਫ਼ਤਾਰੀ ਦਾ ਵਾਜਬ ਡਰ ਹੋਵੇ.
+- **ਪੰਜਾਬ ਵਿੱਚ ਅਦਾਲਤੀ ਲੜੀ:** ਮੈਜਿਸਟ੍ਰੇਟ ਵੱਲੋਂ ਸੁਣਵਾਈਯੋਗ ਗੈਰ-ਜ਼ਮਾਨਤੀ ਮਾਮਲੇ ਵਿੱਚ ਪਹਿਲਾਂ ਇਲਾਕਾ/ਟਰਾਇਲ ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ ਧਾਰਾ 480 BNSS ਅਧੀਨ ਅਰਜ਼ੀ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ; ਖਾਰਜ ਹੋਣ 'ਤੇ ਜਾਂ ਸੈਸ਼ਨ-ਟਰਾਇਲ/ਉਮਰ ਕੈਦ/ਮੌਤ ਦੀ ਸਜ਼ਾ ਵਾਲੇ ਮਾਮਲਿਆਂ ਵਿੱਚ ਸੈਸ਼ਨ ਅਦਾਲਤ (ਧਾਰਾ 483 BNSS) ਅਤੇ ਫਿਰ ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ (ਧਾਰਾ 483 BNSS) ਵਿੱਚ ਅਰਜ਼ੀ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ. P&H ਹਾਈ ਕੋਰਟ ਰੂਲਜ਼ ਜਿਲਦ III, ਅਧਿਆਇ 10, ਨਿਯਮ 14 ਹੇਠ ਨੋਟ (2) ਅਨੁਸਾਰ, ਬਹੁਤ ਖ਼ਾਸ ਹਾਲਾਤਾਂ ਤੋਂ ਬਿਨਾਂ ਹਾਈ ਕੋਰਟ ਉਦੋਂ ਤੱਕ ਜ਼ਮਾਨਤ ਅਰਜ਼ੀ ਨਹੀਂ ਸੁਣਦੀ ਜਦੋਂ ਤੱਕ ਸੈਸ਼ਨ ਜੱਜ ਜਾਂ ਟਰਾਇਲ ਅਦਾਲਤ ਅੱਗੇ ਅਰਜ਼ੀ ਦੇ ਕੇ ਖਾਰਜ ਨਾ ਕਰਵਾਈ ਗਈ ਹੋਵੇ.
+- **ਕੇਵਲ ਜ਼ਮਾਨਤ ਹੁਕਮ ਨਾਲ ਜੇਲ੍ਹ ਦਾ ਦਰਵਾਜ਼ਾ ਨਹੀਂ ਖੁੱਲ੍ਹਦਾ:** ਸੈਸ਼ਨ ਅਦਾਲਤ ਜਾਂ ਹਾਈ ਕੋਰਟ ਤੋਂ ਜ਼ਮਾਨਤ ਮਿਲਣਾ ਅੱਧਾ ਕੰਮ ਹੈ. ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ ਤੋਂ ਅਸਲ ਰਿਹਾਈ ਲਈ ਸਬੰਧਤ ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ ਨਿੱਜੀ ਮੁਚਲਕਾ ਅਤੇ ਸਮਰੱਥ ਜ਼ਾਮਨ ਪੇਸ਼ ਕਰਨੇ (ਧਾਰਾ 485 BNSS), ਜ਼ਾਮਨ ਦੀ ਮਨਜ਼ੂਰੀ ਲੈਣੀ ਅਤੇ ਦਸਤਖ਼ਤਸ਼ੁਦਾ ਰਿਹਾਈ ਹੁਕਮ — ਜਿਸ ਨੂੰ ਸਥਾਨਕ ਤੌਰ 'ਤੇ **ਰੋਬਕਾਰ (Robkar)** ਕਿਹਾ ਜਾਂਦਾ ਹੈ (ਧਾਰਾ 487 BNSS, ਪੁਰਾਣੀ ਧਾਰਾ 442 CrPC) — ਜੇਲ੍ਹ ਸੁਪਰਡੈਂਟ ਤੱਕ ਪਹੁੰਚਾਉਣਾ ਲਾਜ਼ਮੀ ਹੁੰਦਾ ਹੈ.
+
+---
+
+### B. ਮੁੱਖ ਕਾਨੂੰਨੀ ਢਾਂਚਾ (BNSS 2023 — ਅਧਿਕਾਰਤ ਗਜ਼ਟ ਤੋਂ ਤਸਦੀਕਸ਼ੁਦਾ)
+
+ਹੇਠ ਲਿਖੀਆਂ ਸਾਰੀਆਂ ਧਾਰਾਵਾਂ BNSS 2023 ਦੇ ਅਧਿਕਾਰਤ ਭਾਰਤ ਗਜ਼ਟ (\`CG-DL-E-25122023-250884\`) ਤੋਂ ਸਿੱਧੇ ਤਸਦੀਕ ਕੀਤੀਆਂ ਗਈਆਂ ਹਨ:
+
+1. **ਧਾਰਾ 2(1)(b), (c), (d), (e) BNSS 2023 (ਨਵੀਆਂ ਕਾਨੂੰਨੀ ਪਰਿਭਾਸ਼ਾਵਾਂ):**
+   - **ਧਾਰਾ 2(1)(b):** *"bail"* ਦਾ ਅਰਥ ਕਿਸੇ ਅਧਿਕਾਰੀ ਜਾਂ ਅਦਾਲਤ ਦੀਆਂ ਸ਼ਰਤਾਂ ਉੱਤੇ ਮੁਚਲਕਾ ਜਾਂ ਜ਼ਮਾਨਤਨਾਮਾ ਭਰਨ 'ਤੇ ਕਾਨੂੰਨੀ ਹਿਰਾਸਤ ਤੋਂ ਰਿਹਾਈ ਹੈ.
+   - **ਧਾਰਾ 2(1)(d):** *"bail bond"* ਦਾ ਅਰਥ ਜ਼ਾਮਨ (surety) ਸਮੇਤ ਰਿਹਾਈ ਦਾ ਵਚਨਬੱਧ ਪੱਤਰ ਹੈ.
+   - **ਧਾਰਾ 2(1)(e):** *"bond"* ਦਾ ਅਰਥ ਬਿਨਾਂ ਜ਼ਾਮਨ ਨਿੱਜੀ ਮੁਚਲਕਾ ਹੈ.
+2. **ਧਾਰਾ 187(3) BNSS 2023 (ਡਿਫਾਲਟ / ਕਾਨੂੰਨੀ ਜ਼ਮਾਨਤ):** ਕੋਈ ਵੀ ਮੈਜਿਸਟ੍ਰੇਟ ਧਾਰਾ 187(3) ਅਧੀਨ ਕੁੱਲ ਹਿਰਾਸਤ **(i) 90 ਦਿਨਾਂ** ਤੋਂ ਵੱਧ ਨਹੀਂ ਵਧਾ ਸਕਦਾ ਜਿੱਥੇ ਤਫ਼ਤੀਸ਼ ਮੌਤ, ਉਮਰ ਕੈਦ, ਜਾਂ 10 ਸਾਲ ਜਾਂ ਵੱਧ ਕੈਦ ਵਾਲੇ ਅਪਰਾਧ ਨਾਲ ਸਬੰਧਤ ਹੋਵੇ; ਅਤੇ **(ii) 60 ਦਿਨਾਂ** ਤੋਂ ਵੱਧ ਨਹੀਂ ਵਧਾ ਸਕਦਾ ਜਿੱਥੇ ਤਫ਼ਤੀਸ਼ ਕਿਸੇ ਹੋਰ ਅਪਰਾਧ ਨਾਲ ਸਬੰਧਤ ਹੋਵੇ. 90 ਜਾਂ 60 ਦਿਨ ਪੂਰੇ ਹੋਣ 'ਤੇ ਚਲਾਨ (ਪੁਲਿਸ ਰਿਪੋਰਟ) ਪੇਸ਼ ਨਾ ਹੋਣ ਦੀ ਸੂਰਤ ਵਿੱਚ, ਜੇ ਮੁਲਜ਼ਮ ਜ਼ਮਾਨਤ ਦੇਣ ਲਈ ਤਿਆਰ ਹੈ ਅਤੇ ਦਿੰਦਾ ਹੈ, ਤਾਂ ਉਸ ਨੂੰ ਜ਼ਮਾਨਤ 'ਤੇ ਰਿਹਾਅ ਕੀਤਾ ਜਾਵੇਗਾ.
+3. **ਧਾਰਾ 478 BNSS 2023 (ਜ਼ਮਾਨਤੀ ਅਪਰਾਧਾਂ ਵਿੱਚ ਜ਼ਮਾਨਤ):** ਜ਼ਮਾਨਤੀ ਅਪਰਾਧ ਦੇ ਦੋਸ਼ੀ ਨੂੰ ਜ਼ਮਾਨਤ ਦੇਣ ਲਈ ਤਿਆਰ ਹੋਣ 'ਤੇ ਰਿਹਾਅ ਕੀਤਾ ਜਾਵੇਗਾ. ਜੇ ਵਿਅਕਤੀ ਗ਼ਰੀਬ (indigent) ਹੈ ਅਤੇ ਜ਼ਾਮਨ ਨਹੀਂ ਦੇ ਸਕਦਾ, ਤਾਂ ਅਦਾਲਤ ਜਾਂ ਅਧਿਕਾਰੀ ਉਸ ਨੂੰ ਬਿਨਾਂ ਜ਼ਾਮਨ ਨਿੱਜੀ ਮੁਚਲਕੇ 'ਤੇ ਰਿਹਾਅ ਕਰੇਗਾ. ਸਪੱਸ਼ਟੀਕਰਨ ਅਨੁਸਾਰ, ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੇ **ਇੱਕ ਹਫ਼ਤੇ** ਦੇ ਅੰਦਰ ਜ਼ਮਾਨਤ ਨਾ ਦੇ ਸਕਣਾ ਗ਼ਰੀਬੀ ਮੰਨਣ ਲਈ ਕਾਫ਼ੀ ਆਧਾਰ ਹੈ.
+4. **ਧਾਰਾ 479 BNSS 2023 (ਵਿਚਾਰਧੀਨ ਕੈਦੀ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਹਿਰਾਸਤ ਮਿਆਦ):**
+   - **ਉਪ-ਧਾਰਾ (1) ਅਤੇ ਪਹਿਲਾ ਪਰੰਤੂਕ:** ਜਿਸ ਅਪਰਾਧ ਦੀ ਸਜ਼ਾ ਮੌਤ ਜਾਂ ਉਮਰ ਕੈਦ ਨਹੀਂ ਹੈ, ਉਸ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਨਿਰਧਾਰਤ ਸਜ਼ਾ ਦਾ **ਅੱਧਾ (1/2)** ਸਮਾਂ ਹਿਰਾਸਤ ਵਿੱਚ ਕੱਟਣ 'ਤੇ ਵਿਚਾਰਧੀਨ ਕੈਦੀ ਨੂੰ ਜ਼ਮਾਨਤ 'ਤੇ ਰਿਹਾਅ ਕੀਤਾ ਜਾਵੇਗਾ. ਨਵੇਂ ਜੋੜੇ **ਪਹਿਲੇ ਪਰੰਤੂਕ** ਅਨੁਸਾਰ, **ਪਹਿਲੀ ਵਾਰ ਦੇ ਅਪਰਾਧੀ (first-time offender — ਜੋ ਪਹਿਲਾਂ ਕਦੇ ਦੋਸ਼ੀ ਨਹੀਂ ਠਹਿਰਾਇਆ ਗਿਆ)** ਨੂੰ ਵੱਧ ਤੋਂ ਵੱਧ ਸਜ਼ਾ ਦਾ **ਇੱਕ-ਤਿਹਾਈ (1/3)** ਸਮਾਂ ਹਿਰਾਸਤ ਵਿੱਚ ਕੱਟਣ 'ਤੇ ਅਦਾਲਤ ਵੱਲੋਂ **ਮੁਚਲਕੇ (bond)** 'ਤੇ ਰਿਹਾਅ ਕੀਤਾ ਜਾਵੇਗਾ. ਦੂਜੇ ਪਰੰਤੂਕ ਅਧੀਨ ਸਰਕਾਰੀ ਵਕੀਲ ਨੂੰ ਸੁਣ ਕੇ ਲਿਖਤੀ ਕਾਰਨਾਂ ਸਮੇਤ ਹਿਰਾਸਤ ਵਧਾਈ ਜਾ ਸਕਦੀ ਹੈ ਜਾਂ ਜ਼ਮਾਨਤਨਾਮਾ ਲਿਆ ਜਾ ਸਕਦਾ ਹੈ. ਤੀਜੇ ਪਰੰਤੂਕ ਅਧੀਨ ਕਿਸੇ ਵੀ ਹਾਲਤ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਸਜ਼ਾ ਤੋਂ ਵੱਧ ਹਿਰਾਸਤ ਨਹੀਂ ਰੱਖੀ ਜਾ ਸਕਦੀ.
+   - **ਸਪੱਸ਼ਟੀਕਰਨ:** ਮੁਲਜ਼ਮ ਵੱਲੋਂ ਕਾਰਵਾਈ ਵਿੱਚ ਕੀਤੀ ਦੇਰੀ ਵਾਲਾ ਸਮਾਂ ਹਿਰਾਸਤ ਦੀ ਗਣਨਾ ਵਿੱਚੋਂ ਘਟਾਇਆ ਜਾਵੇਗਾ.
+   - **ਉਪ-ਧਾਰਾ (2) (ਇੱਕ ਤੋਂ ਵੱਧ ਮਾਮਲਿਆਂ ਦੀ ਰੋਕ):** ਉਪ-ਧਾਰਾ (1) ਦੇ ਬਾਵਜੂਦ (ਅਤੇ ਤੀਜੇ ਪਰੰਤੂਕ ਦੇ ਅਧੀਨ), ਜਿੱਥੇ ਕਿਸੇ ਵਿਅਕਤੀ ਵਿਰੁੱਧ **ਇੱਕ ਤੋਂ ਵੱਧ ਅਪਰਾਧਾਂ ਜਾਂ ਕਈ ਮੁਕੱਦਮਿਆਂ** ਵਿੱਚ ਤਫ਼ਤੀਸ਼, ਜਾਂਚ ਜਾਂ ਟਰਾਇਲ ਬਕਾਇਆ ਹੈ, ਉਸ ਨੂੰ ਧਾਰਾ 479 ਅਧੀਨ ਅਦਾਲਤ ਵੱਲੋਂ ਜ਼ਮਾਨਤ 'ਤੇ ਰਿਹਾਅ ਨਹੀਂ ਕੀਤਾ ਜਾਵੇਗਾ.
+   - **ਉਪ-ਧਾਰਾ (3) (ਜੇਲ੍ਹ ਸੁਪਰਡੈਂਟ ਦੀ ਕਾਨੂੰਨੀ ਜ਼ਿੰਮੇਵਾਰੀ):** ਸਬੰਧਤ **ਜੇਲ੍ਹ ਸੁਪਰਡੈਂਟ** 1/2 ਜਾਂ 1/3 ਸਮਾਂ ਪੂਰਾ ਹੁੰਦਿਆਂ ਹੀ ਤੁਰੰਤ ਅਦਾਲਤ ਵਿੱਚ ਲਿਖਤੀ ਅਰਜ਼ੀ ਦੇਵੇਗਾ ਤਾਂ ਜੋ ਉਪ-ਧਾਰਾ (1) ਅਧੀਨ ਰਿਹਾਈ ਦੀ ਕਾਰਵਾਈ ਕੀਤੀ ਜਾ ਸਕੇ.
+5. **ਧਾਰਾ 480 BNSS 2023 (ਮੈਜਿਸਟ੍ਰੇਟ ਅਦਾਲਤ ਵਿੱਚ ਗੈਰ-ਜ਼ਮਾਨਤੀ ਜ਼ਮਾਨਤ):**
+   - **ਉਪ-ਧਾਰਾ (1):** ਮੌਤ ਜਾਂ ਉਮਰ ਕੈਦ ਵਾਲੇ ਅਪਰਾਧ ਦੇ ਵਾਜਬ ਆਧਾਰ ਹੋਣ ਜਾਂ ਗੰਭੀਰ ਪੁਰਾਣੀਆਂ ਸਜ਼ਾਵਾਂ ਹੋਣ 'ਤੇ ਮੈਜਿਸਟ੍ਰੇਟ ਜ਼ਮਾਨਤ ਨਹੀਂ ਦੇਵੇਗਾ.
+   - **ਪਹਿਲਾ ਪਰੰਤੂਕ:** **ਬੱਚੇ (child — CrPC ਦੇ 16 ਸਾਲ ਤੋਂ ਵਧਾ ਕੇ 18 ਸਾਲ ਤੱਕ)**, **ਔਰਤ**, ਜਾਂ **ਬੀਮਾਰ/ਕਮਜ਼ੋਰ** ਵਿਅਕਤੀ ਨੂੰ ਉਕਤ ਰੋਕ ਦੇ ਬਾਵਜੂਦ ਜ਼ਮਾਨਤ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ.
+   - **ਤੀਜਾ ਪਰੰਤੂਕ (ਮਹੱਤਵਪੂਰਨ BNSS ਵਾਧਾ):** ਕੇਵਲ ਇਹ ਤੱਥ ਕਿ ਮੁਲਜ਼ਮ ਦੀ ਸ਼ਨਾਖ਼ਤ ਪਰੇਡ ਲਈ ਲੋੜ ਹੈ **ਜਾਂ ਪਹਿਲੇ ਪੰਦਰਾਂ ਦਿਨਾਂ ਤੋਂ ਬਾਅਦ ਪੁਲਿਸ ਰਿਮਾਂਡ ਲਈ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ**, ਜ਼ਮਾਨਤ ਰੱਦ ਕਰਨ ਦਾ ਕਾਫ਼ੀ ਆਧਾਰ ਨਹੀਂ ਹੋਵੇਗਾ ਜੇ ਉਹ ਹੋਰ ਪੱਖਾਂ ਤੋਂ ਜ਼ਮਾਨਤ ਦਾ ਹੱਕਦਾਰ ਹੈ ਅਤੇ ਅਦਾਲਤੀ ਹੁਕਮਾਂ ਦੀ ਪਾਲਣਾ ਦਾ ਵਚਨ ਦਿੰਦਾ ਹੈ.
+   - **ਚੌਥਾ ਪਰੰਤੂਕ:** ਮੌਤ, ਉਮਰ ਕੈਦ ਜਾਂ 7 ਸਾਲ ਜਾਂ ਵੱਧ ਸਜ਼ਾ ਵਾਲੇ ਅਪਰਾਧ ਵਿੱਚ ਸਰਕਾਰੀ ਵਕੀਲ ਨੂੰ ਸੁਣਵਾਈ ਦਾ ਮੌਕਾ ਦੇਣਾ ਲਾਜ਼ਮੀ ਹੈ.
+   - **ਉਪ-ਧਾਰਾ (3), (5), (6), (7):** ਸ਼ਰਤਾਂ (3), ਜ਼ਮਾਨਤ ਰੱਦ ਕਰਨ ਦੀ ਸ਼ਕਤੀ (5), **60-ਦਿਨ ਮੈਜਿਸਟ੍ਰੇਟ ਟਰਾਇਲ ਜ਼ਮਾਨਤ ਨਿਯਮ** (6 — ਗਵਾਹੀ ਦੀ ਪਹਿਲੀ ਤਾਰੀਖ਼ ਤੋਂ 60 ਦਿਨਾਂ ਵਿੱਚ ਟਰਾਇਲ ਪੂਰਾ ਨਾ ਹੋਣ 'ਤੇ ਲਿਖਤੀ ਕਾਰਨਾਂ ਤੋਂ ਬਿਨਾਂ ਜ਼ਮਾਨਤ), ਅਤੇ ਫ਼ੈਸਲੇ ਤੋਂ ਪਹਿਲਾਂ ਰਿਹਾਈ (7).
+6. **ਧਾਰਾ 481 BNSS 2023 (ਅਪੀਲੀ ਅਦਾਲਤ ਵਿੱਚ ਪੇਸ਼ੀ ਲਈ ਜ਼ਮਾਨਤਨਾਮਾ):** ਟਰਾਇਲ ਜਾਂ ਅਪੀਲ ਦੇ ਖ਼ਾਤਮੇ ਤੋਂ ਪਹਿਲਾਂ 6 ਮਹੀਨੇ ਲਈ ਵੈਧ ਮੁਚਲਕਾ/ਜ਼ਮਾਨਤਨਾਮਾ ਭਰਵਾਇਆ ਜਾਂਦਾ ਹੈ.
+7. **ਧਾਰਾ 482 BNSS 2023 (ਅਗਾਊਂ ਜ਼ਮਾਨਤ — Anticipatory Bail):**
+   - **ਉਪ-ਧਾਰਾ (1):** ਗੈਰ-ਜ਼ਮਾਨਤੀ ਅਪਰਾਧ ਵਿੱਚ ਗ੍ਰਿਫ਼ਤਾਰੀ ਦਾ ਵਾਜਬ ਡਰ ਹੋਣ 'ਤੇ ਹਾਈ ਕੋਰਟ ਜਾਂ ਸੈਸ਼ਨ ਅਦਾਲਤ ਵਿੱਚ ਅਰਜ਼ੀ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ. ਸੋਧੀ ਹੋਈ CrPC ਧਾਰਾ 438(1), (1A), (1B) ਦੇ 4 ਸੂਚੀਬੱਧ ਕਾਰਕ ਅਤੇ ਅੰਤਰਿਮ/ਹਾਜ਼ਰੀ ਉਪ-ਧਾਰਾਵਾਂ BNSS ਧਾਰਾ 482(1) ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤੀਆਂ ਗਈਆਂ ਹਨ.
+   - **ਉਪ-ਧਾਰਾ (2) ਅਤੇ (3):** ਪੁਲਿਸ ਪੁੱਛਗਿੱਛ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ, ਗਵਾਹਾਂ ਨੂੰ ਨਾ ਧਮਕਾਉਣ, ਬਿਨਾਂ ਅਦਾਲਤੀ ਮਨਜ਼ੂਰੀ ਦੇਸ਼ ਨਾ ਛੱਡਣ ਦੀਆਂ ਸ਼ਰਤਾਂ; ਗ੍ਰਿਫ਼ਤਾਰੀ 'ਤੇ ਜ਼ਮਾਨਤ 'ਤੇ ਰਿਹਾਈ ਅਤੇ ਸੰਗਿਆਨ ਸਮੇਂ ਜ਼ਮਾਨਤੀ ਵਾਰੰਟ.
+   - **ਉਪ-ਧਾਰਾ (4):** **BNS 2023 ਦੀ ਧਾਰਾ 65 ਅਤੇ ਧਾਰਾ 70(2)** ਅਧੀਨ ਅਪਰਾਧਾਂ ਵਿੱਚ ਅਗਾਊਂ ਜ਼ਮਾਨਤ ਉੱਤੇ ਸਪੱਸ਼ਟ ਕਾਨੂੰਨੀ ਰੋਕ.
+8. **ਧਾਰਾ 483 BNSS 2023 (ਹਾਈ ਕੋਰਟ ਅਤੇ ਸੈਸ਼ਨ ਅਦਾਲਤ ਦੀਆਂ ਵਿਸ਼ੇਸ਼ ਜ਼ਮਾਨਤ ਸ਼ਕਤੀਆਂ):** ਹਿਰਾਸਤ ਵਿੱਚ ਮੁਲਜ਼ਮ ਨੂੰ ਜ਼ਮਾਨਤ, ਮੈਜਿਸਟ੍ਰੇਟ ਦੀਆਂ ਸ਼ਰਤਾਂ ਵਿੱਚ ਸੋਧ, ਸੈਸ਼ਨ-ਟਰਾਇਲ/ਉਮਰ ਕੈਦ ਮਾਮਲਿਆਂ ਵਿੱਚ ਸਰਕਾਰੀ ਵਕੀਲ ਨੂੰ ਨੋਟਿਸ, BNS ਧਾਰਾ 65/70(2) ਵਿੱਚ 15 ਦਿਨਾਂ ਅੰਦਰ ਨੋਟਿਸ ਅਤੇ **ਸ਼ਿਕਾਇਤਕਰਤਾ (informant) ਦੀ ਲਾਜ਼ਮੀ ਹਾਜ਼ਰੀ** (ਉਪ-ਧਾਰਾ 2), ਅਤੇ ਜ਼ਮਾਨਤ ਰੱਦ ਕਰਨ ਦੀ ਸ਼ਕਤੀ (ਉਪ-ਧਾਰਾ 3).
+9. **ਧਾਰਾ 484–496 BNSS 2023 (ਮੁਚਲਕੇ, ਜ਼ਾਮਨ, ਰੋਬਕਾਰ ਅਤੇ ਜ਼ਬਤੀ — ਅਧਿਕਾਰਤ ਗਜ਼ਟ ਮੈਪਿੰਗ):**
+   - **ਧਾਰਾ 484 (ਪੁਰਾਣੀ ਧਾਰਾ 440 CrPC, 441 ਨਹੀਂ):** ਜ਼ਮਾਨਤ ਦੀ ਰਕਮ ਜ਼ਿਆਦਾ (excessive) ਨਹੀਂ ਹੋਵੇਗੀ; ਹਾਈ ਕੋਰਟ ਜਾਂ ਸੈਸ਼ਨ ਅਦਾਲਤ ਰਕਮ ਘਟਾ ਸਕਦੀ ਹੈ.
+   - **ਧਾਰਾ 485 (ਪੁਰਾਣੀ ਧਾਰਾ 441 CrPC):** ਮੁਲਜ਼ਮ ਅਤੇ ਜ਼ਾਮਨਾਂ ਦਾ ਜ਼ਮਾਨਤਨਾਮਾ; **ਧਾਰਾ 485(4)** ਅਧੀਨ ਅਦਾਲਤ ਜ਼ਾਮਨਾਂ ਦੀ ਸਮਰੱਥਾ ਲਈ **ਹਲਫ਼ਨਾਮੇ (affidavits)** ਸਵੀਕਾਰ ਕਰ ਸਕਦੀ ਹੈ.
+   - **ਧਾਰਾ 486 (ਪੁਰਾਣੀ ਧਾਰਾ 441A CrPC):** ਜ਼ਾਮਨ ਵੱਲੋਂ ਲਾਜ਼ਮੀ ਘੋਸ਼ਣਾ ਕਿ ਉਸ ਨੇ ਕੁੱਲ ਕਿੰਨੇ ਵਿਅਕਤੀਆਂ ਦੀ ਜ਼ਮਾਨਤ ਦਿੱਤੀ ਹੈ.
+   - **ਧਾਰਾ 487 (ਪੁਰਾਣੀ ਧਾਰਾ 442 CrPC — ਰੋਬਕਾਰ ਦਾ ਕਾਨੂੰਨੀ ਆਧਾਰ):** ਜ਼ਮਾਨਤਨਾਮਾ ਭਰਨ ਉਪਰੰਤ ਅਦਾਲਤ ਜੇਲ੍ਹ ਅਧਿਕਾਰੀ ਨੂੰ ਰਿਹਾਈ ਹੁਕਮ (**ਰੋਬਕਾਰ**) ਜਾਰੀ ਕਰੇਗੀ, ਜਿਸ ਦੀ ਪ੍ਰਾਪਤੀ 'ਤੇ ਜੇਲ੍ਹ ਅਧਿਕਾਰੀ ਮੁਲਜ਼ਮ ਨੂੰ ਰਿਹਾਅ ਕਰੇਗਾ (ਜੇ ਕਿਸੇ ਹੋਰ ਮਾਮਲੇ ਵਿੱਚ ਲੋੜੀਂਦਾ ਨਾ ਹੋਵੇ, ਧਾਰਾ 487(2)).
+   - **ਧਾਰਾ 488–496:** ਨਾਕਾਫ਼ੀ ਜ਼ਾਮਨ (488), ਜ਼ਾਮਨ ਦੀ ਮੁਕਤੀ (489), ਨਕਦ ਜਾਂ ਸਰਕਾਰੀ ਪ੍ਰੋਮਿਸਰੀ ਨੋਟ ਜਮ੍ਹਾਂ (490), ਜ਼ਬਤੀ ਪ੍ਰਕਿਰਿਆ (491), ਮੁਚਲਕਾ ਰੱਦ (492), ਜ਼ਾਮਨ ਦੀ ਮੌਤ/ਦਿਵਾਲੀਆਪਣ (493), **ਬੱਚੇ** ਲਈ ਜ਼ਾਮਨ ਦਾ ਮੁਚਲਕਾ (494), ਜ਼ਬਤੀ ਹੁਕਮ ਵਿਰੁੱਧ ਅਪੀਲ (495), ਅਤੇ ਵਸੂਲੀ ਦਾ ਨਿਰਦੇਸ਼ (496).
+10. **ਧਾਰਾ 531 BNSS 2023 (ਰੱਦ ਅਤੇ ਬਚਾਅ):** CrPC 1973 ਨੂੰ ਰੱਦ ਕਰਦੀ ਹੈ ਪਰ 1 ਜੁਲਾਈ 2024 ਤੋਂ ਪਹਿਲਾਂ ਬਕਾਇਆ ਅਪੀਲਾਂ, ਅਰਜ਼ੀਆਂ, ਟਰਾਇਲਾਂ, ਜਾਂਚਾਂ ਅਤੇ ਤਫ਼ਤੀਸ਼ਾਂ ਨੂੰ CrPC 1973 ਅਧੀਨ ਬਚਾਉਂਦੀ ਹੈ. ਹਾਲਾਂਕਿ, ਸੁਪਰੀਮ ਕੋਰਟ ਨੇ ਸਪੱਸ਼ਟ ਕੀਤਾ ਹੈ ਕਿ **ਧਾਰਾ 479 BNSS** ਦੇ ਲਾਭਕਾਰੀ ਉਪਬੰਧ 1 ਜੁਲਾਈ 2024 ਤੋਂ ਪਹਿਲਾਂ ਦਰਜ ਸਾਰੇ ਬਕਾਇਆ ਮਾਮਲਿਆਂ ਦੇ ਵਿਚਾਰਧੀਨ ਕੈਦੀਆਂ 'ਤੇ ਵੀ ਲਾਗੂ ਹੋਣਗੇ (*In Re: Inhuman Conditions in 1382 Prisons*, 19 ਨਵੰਬਰ 2024).
+
+---
+
+## ਪੱਧਰ 2 — ਕਾਨੂੰਨ ਵਿਦਿਆਰਥੀ (Level 2 — Law Student): ਚਾਰ-ਪੱਖੀ ਕਾਨੂੰਨੀ ਤੁਲਨਾ ਅਤੇ ਜ਼ਮਾਨਤ ਕਿਸਮਾਂ
+
+### C. ਚਾਰ-ਪੱਖੀ ਕਾਨੂੰਨੀ ਤੁਲਨਾ (CrPC 1973 ਤੋਂ BNSS 2023)
+
+ਚਾਰੋਂ ਸ਼੍ਰੇਣੀਆਂ — \`equivalent\`, \`partial_correspondence\`, \`newly_introduced\`, ਅਤੇ \`repealed\` — ਵੱਖ-ਵੱਖ ਰੱਖੀਆਂ ਗਈਆਂ ਹਨ:
+
+- **ਨਵੀਂ ਸ਼ੁਰੂਆਤ (\`newly_introduced\`):** ਧਾਰਾ 2(1)(b), (d), (e) BNSS 2023 — *"bail"*, *"bail bond"* ਅਤੇ *"bond"* ਦੀਆਂ ਸਪੱਸ਼ਟ ਪਰਿਭਾਸ਼ਾਵਾਂ.
+- **ਅੰਸ਼ਕ ਸਮਾਨਤਾ (\`partial_correspondence\`):**
+  - ਧਾਰਾ 167(2) CrPC -> ਧਾਰਾ 187(3) BNSS (60/90 ਦਿਨ ਡਿਫਾਲਟ ਜ਼ਮਾਨਤ ਸਮਾਨ, ਪਰ ਧਾਰਾ 187(2) ਵਿੱਚ 40/60 ਦਿਨਾਂ ਅੰਦਰ ਕਿਸ਼ਤਾਂ ਵਿੱਚ ਪੁਲਿਸ ਰਿਮਾਂਡ ਨਵਾਂ).
+  - ਧਾਰਾ 436A CrPC -> ਧਾਰਾ 479 BNSS (1/3 ਪਹਿਲੀ ਵਾਰ ਅਪਰਾਧੀ ਨਿਯਮ, ਉਪ-ਧਾਰਾ (2) ਬਹੁ-ਮਾਮਲਾ ਰੋਕ, ਅਤੇ ਉਪ-ਧਾਰਾ (3) ਜੇਲ੍ਹ ਸੁਪਰਡੈਂਟ ਦੀ ਲਿਖਤੀ ਅਰਜ਼ੀ ਜ਼ਿੰਮੇਵਾਰੀ ਨਵੀਂ).
+  - ਧਾਰਾ 437 CrPC -> ਧਾਰਾ 480 BNSS (ਪਹਿਲੇ ਪਰੰਤੂਕ ਵਿੱਚ "ਬੱਚਾ", ਤੀਜੇ ਪਰੰਤੂਕ ਵਿੱਚ "15 ਦਿਨਾਂ ਤੋਂ ਬਾਅਦ ਪੁਲਿਸ ਰਿਮਾਂਡ" ਦਾ ਸੁਰੱਖਿਆ ਵਾਧਾ).
+  - ਧਾਰਾ 438 CrPC -> ਧਾਰਾ 482 BNSS (2005 ਦੇ 4 ਕਾਰਕ ਅਤੇ ਉਪ-ਧਾਰਾਵਾਂ 1A/1B ਹਟਾਈਆਂ; ਉਪ-ਧਾਰਾ 4 ਵਿੱਚ BNS ਧਾਰਾ 65 ਅਤੇ 70(2) ਦੀ ਰੋਕ).
+  - ਧਾਰਾ 439 CrPC -> ਧਾਰਾ 483 BNSS (BNS ਧਾਰਾ 65 ਅਤੇ 70(2) ਵਿੱਚ 15-ਦਿਨ PP ਨੋਟਿਸ ਅਤੇ ਸ਼ਿਕਾਇਤਕਰਤਾ ਦੀ ਲਾਜ਼ਮੀ ਹਾਜ਼ਰੀ).
+  - ਧਾਰਾ 448 CrPC -> ਧਾਰਾ 494 BNSS ("ਨਾਬਾਲਗ" ਦੀ ਥਾਂ "ਬੱਚਾ").
+- **ਸਮਾਨ (\`equivalent\`):** ਧਾਰਾ 436->478, 437A->481, 440->484, 441->485, 441A->486, 442->487, 443–447->488–493, 449–450->495–496.
+- **ਰੱਦ (\`repealed\`):** CrPC 1973 ਨੂੰ ਧਾਰਾ 531(1) BNSS ਰਾਹੀਂ ਰੱਦ ਕੀਤਾ ਗਿਆ ਹੈ (ਧਾਰਾ 531(2)(a) ਦੇ ਬਚਾਅ ਅਧੀਨ).
+
+### D. ਪੰਜ-ਪੱਧਰੀ ਸਿੱਖਣ ਢਾਂਚੇ ਦਾ ਸਾਰ
+
+- **ਪੱਧਰ 1 (ਸ਼ੁਰੂਆਤੀ):** ਜ਼ਮਾਨਤ, ਮੁਚਲਕਾ ਬਨਾਮ ਜ਼ਮਾਨਤਨਾਮਾ, ਅਦਾਲਤੀ ਲੜੀ ਅਤੇ ਰੋਬਕਾਰ ਦੀ ਲੋੜ.
+- **ਪੱਧਰ 2 (ਕਾਨੂੰਨ ਵਿਦਿਆਰਥੀ):** BNSS–CrPC ਚਾਰ-ਪੱਖੀ ਤੁਲਨਾ, ਧਾਰਾ 531 ਨਿਯਮ ਅਤੇ ਪੰਜ ਜ਼ਮਾਨਤ ਕਿਸਮਾਂ ਦਾ ਵੱਖਰਾ ਵਿਸ਼ਲੇਸ਼ਣ.
+- **ਪੱਧਰ 3 (ਜੂਨੀਅਰ ਵਕੀਲ):** ਸਮਾਨਤਾ (Parity), ਹਿਰਾਸਤ ਗਣਨਾ, 7-ਪੜਾਵੀ ਦਲੀਲ ਬਣਤਰ, P&H ਹਾਈ ਕੋਰਟ ਰੂਲਜ਼ ਜਿਲਦ III ਅਧਿਆਇ 10 ਅਤੇ ਸੰਗਰੂਰ ਰੋਬਕਾਰ ਪ੍ਰਕਿਰਿਆ.
+- **ਪੱਧਰ 4 (ਅਭਿਆਸੀ ਵਕੀਲ):** ਅਧਿਕਾਰਤ PDF ਤੋਂ ਤਸਦੀਕਸ਼ੁਦਾ 7 ਸੁਪਰੀਮ ਕੋਰਟ ਫ਼ੈਸਲੇ, ਆਮ ਇਤਰਾਜ਼ ਅਤੇ ਕਾਲਪਨਿਕ ਨਮੂਨੇ.
+- **ਪੱਧਰ 5 (ਉੱਨਤ ਖੋਜ):** ਪੇਸ਼ੇਵਰ ਨੈਤਿਕਤਾ, ਵਕਾਲਤ ਅਭਿਆਸ, ਸ਼ਬਦਾਵਲੀ, ਸਵੈ-ਜਾਂਚ ਅਤੇ ਮਾਲਕ ਤਸਦੀਕ ਯੋਜਨਾ.
+
+### E. ਵੱਖ-ਵੱਖ ਜ਼ਮਾਨਤ ਕਿਸਮਾਂ ਦਾ ਵੱਖਰਾ ਵਿਸ਼ਲੇਸ਼ਣ
+
+1. **ਰੈਗੂਲਰ ਜ਼ਮਾਨਤ (ਧਾਰਾ 480 ਅਤੇ 483 BNSS):** ਕੇਵਲ ਹਿਰਾਸਤ ਸਮੇਂ ਲਾਗੂ. ਮੁਲਜ਼ਮ ਦੀ ਖ਼ਾਸ ਭੂਮਿਕਾ, ਬਰਾਮਦਗੀ, ਵਿਸ਼ੇਸ਼ ਕਾਨੂੰਨੀ ਰੋਕਾਂ (ਜਿਵੇਂ NDPS ਧਾਰਾ 37), ਹਿਰਾਸਤ ਸਮਾਂ, ਟਰਾਇਲ ਦੀ ਸਥਿਤੀ, ਭੱਜਣ ਜਾਂ ਗਵਾਹ ਪ੍ਰਭਾਵਿਤ ਕਰਨ ਦਾ ਖ਼ਤਰਾ, ਅਤੇ 7 ਸਾਲ ਤੱਕ ਦੀ ਸਜ਼ਾ ਵਾਲੇ ਮਾਮਲਿਆਂ ਵਿੱਚ ਧਾਰਾ 35(3) BNSS ਨੋਟਿਸ ਦੀ ਪਾਲਣਾ ਪਰਖੀ ਜਾਂਦੀ ਹੈ.
+2. **ਅਗਾਊਂ ਜ਼ਮਾਨਤ (ਧਾਰਾ 482 BNSS):** ਗ੍ਰਿਫ਼ਤਾਰੀ ਤੋਂ ਪਹਿਲਾਂ ਸੈਸ਼ਨ ਜਾਂ ਹਾਈ ਕੋਰਟ ਤੋਂ ਸੁਰੱਖਿਆ. ਧਾਰਾ 482(4) BNSS (BNS 65, 70(2)) ਅਤੇ SC/ST ਐਕਟ ਧਾਰਾ 18 ਵਰਗੀਆਂ ਰੋਕਾਂ ਪਹਿਲਾਂ ਜਾਂਚੋ. *Sushila Aggarwal* (29 ਜਨਵਰੀ 2020) ਅਨੁਸਾਰ, ਅਗਾਊਂ ਜ਼ਮਾਨਤ ਨੂੰ ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ ਸੀਮਤ ਮਿਆਦ ਤੱਕ ਨਹੀਂ ਬੰਨ੍ਹਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਅਤੇ ਇਹ ਆਮ ਤੌਰ 'ਤੇ ਟਰਾਇਲ ਦੇ ਅੰਤ ਤੱਕ ਜਾਰੀ ਰਹਿ ਸਕਦੀ ਹੈ.
+3. **ਡਿਫਾਲਟ / ਕਾਨੂੰਨੀ ਜ਼ਮਾਨਤ (ਧਾਰਾ 187(3) BNSS):** 60 ਜਾਂ 90 ਦਿਨਾਂ ਵਿੱਚ ਚਲਾਨ ਪੇਸ਼ ਨਾ ਹੋਣ 'ਤੇ ਅਟੁੱਟ ਅਧਿਕਾਰ, ਬਸ਼ਰਤੇ ਮੁਲਜ਼ਮ ਚਲਾਨ ਪੇਸ਼ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਅਰਜ਼ੀ ਦੇ ਕੇ ਜ਼ਮਾਨਤ ਭਰਨ ਦੀ ਪੇਸ਼ਕਸ਼ ਕਰੇ (*Rakesh Kumar Paul*, 16 ਅਗਸਤ 2017 — "10 ਸਾਲ ਤੱਕ" ਸਜ਼ਾ ਵਾਲੇ ਅਪਰਾਧ 60-ਦਿਨ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਆਉਂਦੇ ਹਨ; 90-ਦਿਨ ਲਈ ਘੱਟੋ-ਘੱਟ 10 ਸਾਲ ਸਜ਼ਾ ਜ਼ਰੂਰੀ ਹੈ).
+4. **ਅੰਤਰਿਮ ਜ਼ਮਾਨਤ (Interim Bail):** ਅੰਤਿਮ ਫ਼ੈਸਲੇ ਤੱਕ, ਜਾਂਚ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਜਾਂ ਤੁਰੰਤ ਡਾਕਟਰੀ/ਮਾਨਵੀ ਕਾਰਨਾਂ ਲਈ ਅਸਥਾਈ ਰਿਹਾਈ.
+5. **ਜ਼ਮਾਨਤ ਰੱਦ ਕਰਨਾ ਬਨਾਮ ਗ਼ਲਤ ਹੁਕਮ ਖ਼ਾਰਜ ਕਰਨਾ (ਧਾਰਾ 480(5), 483(3) BNSS):** *Deepak Yadav v. State of U.P.* (20 ਮਈ 2022) ਅਨੁਸਾਰ, ਰਿਹਾਈ ਤੋਂ ਬਾਅਦ ਸ਼ਰਤਾਂ ਦੀ ਉਲੰਘਣਾ (ਗਵਾਹ ਧਮਕਾਉਣਾ, ਭੱਜਣਾ, ਨਵਾਂ ਅਪਰਾਧ) 'ਤੇ ਜ਼ਮਾਨਤ ਰੱਦ ਹੁੰਦੀ ਹੈ, ਜਦਕਿ ਮਹੱਤਵਪੂਰਨ ਤੱਥਾਂ ਨੂੰ ਅਣਡਿੱਠ ਕਰਕੇ ਦਿੱਤਾ ਗਿਆ ਗ਼ੈਰ-ਵਾਜਬ ਜ਼ਮਾਨਤ ਹੁਕਮ ਉੱਚ ਅਦਾਲਤ ਵੱਲੋਂ ਸਿੱਧੇ ਰੱਦ/ਖ਼ਾਰਜ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ.
+
+---
+
+## ਪੱਧਰ 3 — ਜੂਨੀਅਰ ਵਕੀਲ (Level 3 — Junior Advocate): ਸਮਾਨਤਾ, ਹਿਰਾਸਤ, ਬਹਿਸ ਅਤੇ ਪੰਜਾਬ ਰੋਬਕਾਰ ਪ੍ਰਕਿਰਿਆ
+
+### F. ਸਹਿ-ਮੁਲਜ਼ਮ ਨਾਲ ਸਮਾਨਤਾ (Parity) ਅਤੇ ਹਿਰਾਸਤ ਦੀ ਗਣਨਾ
+
+1. **ਅਨੁਸ਼ਾਸਿਤ ਸਮਾਨਤਾ ਵਿਸ਼ਲੇਸ਼ਣ:** ਸਮਾਨਤਾ ਕੋਈ ਮਸ਼ੀਨੀ ਅਧਿਕਾਰ ਨਹੀਂ ਹੈ. *Tarun Kumar v. Assistant Director, ED* (\`2023 INSC 1006\`, 20 ਨਵੰਬਰ 2023) ਅਨੁਸਾਰ ਅਦਾਲਤ ਨੂੰ ਦੋਵਾਂ ਮੁਲਜ਼ਮਾਂ ਦੀ ਸਹੀ ਭੂਮਿਕਾ, ਬਰਾਮਦਗੀ ਅਤੇ ਸਬੂਤਾਂ ਦੀ ਤੁਲਨਾ ਕਰਨੀ ਪੈਂਦੀ ਹੈ. ਸਹਿ-ਮੁਲਜ਼ਮ ਦੇ ਜ਼ਮਾਨਤ ਹੁਕਮ ਦੀ ਤਸਦੀਕਸ਼ੁਦਾ ਕਾਪੀ ਲਾਜ਼ਮੀ ਨੱਥੀ ਕਰੋ.
+2. **ਸਹੀ ਹਿਰਾਸਤ ਗਣਨਾ:**
+   - **ਰੈਗੂਲਰ ਜ਼ਮਾਨਤ:** ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੀ ਤਾਰੀਖ਼, ਪਹਿਲੀ ਪੇਸ਼ੀ, ਕੁੱਲ ਨਿਆਂਇਕ ਹਿਰਾਸਤ ਅਤੇ ਜੇਲ੍ਹ ਹਿਰਾਸਤ ਸਰਟੀਫਿਕੇਟ ਦਰਜ ਕਰੋ.
+   - **ਡਿਫਾਲਟ ਜ਼ਮਾਨਤ (ਧਾਰਾ 187(3)):** ਪਹਿਲੇ ਨਿਆਂਇਕ ਰਿਮਾਂਡ ਤੋਂ ਗਿਣਤੀ (ਪਹਿਲੇ ਦਿਨ ਦੀ ਗਣਨਾ ਬਾਰੇ ਸੁਪਰੀਮ ਕੋਰਟ ਕੇਸ-ਲਾਅ: **VERIFICATION PENDING**), ਹਰ ਧਾਰਾ ਦੀ ਸਜ਼ਾ, ਅਤੇ 61ਵੇਂ/91ਵੇਂ ਦਿਨ ਸਵੇਰੇ ਅਹਿਲਮਦ/eCourts ਤੋਂ ਚਲਾਨ ਪੇਸ਼ ਨਾ ਹੋਣ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ.
+   - **ਧਾਰਾ 479 BNSS:** 1/3 ਜਾਂ 1/2 ਸਮਾਂ ਗਿਣੋ, ਮੁਲਜ਼ਮ ਵੱਲੋਂ ਕੀਤੀ ਦੇਰੀ ਘਟਾਓ, ਅਤੇ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਕੋਈ ਹੋਰ ਕੇਸ ਬਕਾਇਆ ਨਾ ਹੋਵੇ (ਧਾਰਾ 479(2)).
+
+### G. ਜ਼ੁਬਾਨੀ ਅਤੇ ਲਿਖਤੀ ਜ਼ਮਾਨਤ ਦਲੀਲਾਂ ਦੀ 7-ਪੜਾਵੀ ਬਣਤਰ
+
+1. **ਅਧਿਕਾਰ ਖੇਤਰ ਅਤੇ ਸੱਚੇ ਖੁਲਾਸੇ:** ਸਹੀ ਧਾਰਾ (ਜਿਵੇਂ ਧਾਰਾ 483 BNSS), ਪਹਿਲੀ/ਦੂਜੀ ਅਰਜ਼ੀ ਦੀ ਸਥਿਤੀ, ਪਿਛਲੇ ਖਾਰਜ ਹੁਕਮ ਦੀ ਕਾਪੀ ਅਤੇ ਸਾਰੇ ਬਕਾਇਆ FIRਾਂ ਦਾ ਪੂਰਾ ਖੁਲਾਸਾ.
+2. **ਕਾਲਕ੍ਰਮ ਅਤੇ ਕਾਨੂੰਨੀ ਰੋਕਾਂ:** FIR ਵੇਰਵੇ, ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੀ ਤਾਰੀਖ਼, ਕੁੱਲ ਹਿਰਾਸਤ, ਚਲਾਨ/ਚਾਰਜ/ਗਵਾਹ ਸਥਿਤੀ ਅਤੇ ਵਿਸ਼ੇਸ਼ ਰੋਕਾਂ ਦੀ ਅਣਹੋਂਦ.
+3. **ਭੂਮਿਕਾ ਅਤੇ ਸਬੂਤ ਦੀ ਕਮਜ਼ੋਰੀ:** ਮੁੱਖ ਦੋਸ਼ੀ ਤੋਂ ਫ਼ਰਕ, ਬਰਾਮਦਗੀ ਦੀ ਅਣਹੋਂਦ, FIR ਵਿੱਚ ਦੇਰੀ ਜਾਂ ਕੇਵਲ ਸਹਿ-ਮੁਲਜ਼ਮ ਦੇ ਬਿਆਨ 'ਤੇ ਨਿਰਭਰਤਾ.
+4. **ਗ੍ਰਿਫ਼ਤਾਰੀ ਸੁਰੱਖਿਆ ਨਿਯਮਾਂ ਦੀ ਉਲੰਘਣਾ:** 7 ਸਾਲ ਤੱਕ ਸਜ਼ਾ ਵਾਲੇ ਮਾਮਲਿਆਂ ਵਿੱਚ ਧਾਰਾ 35(3) BNSS ਨੋਟਿਸ ਦੀ ਅਣਪਾਲਣਾ (*Satender Kumar Antil*, 2022 ਅਤੇ \`2026 INSC 115\`).
+5. **ਸਹਿ-ਮੁਲਜ਼ਮ ਨਾਲ ਸਮਾਨਤਾ:** ਬਰਾਬਰ ਜਾਂ ਘੱਟ ਭੂਮਿਕਾ ਅਤੇ ਸਹਿ-ਮੁਲਜ਼ਮ ਦਾ ਜ਼ਮਾਨਤ ਹੁਕਮ ਨੱਥੀ ਕਰਨਾ.
+6. **ਹਿਰਾਸਤ ਅਤੇ ਟਰਾਇਲ ਵਿੱਚ ਦੇਰੀ:** ਕੁੱਲ ਗਵਾਹ ਬਨਾਮ ਭੁਗਤੇ ਗਵਾਹ, ਧਾਰਾ 480(6) 60-ਦਿਨ ਨਿਯਮ ਜਾਂ ਧਾਰਾ 479 BNSS.
+7. **ਸਥਾਨਕ ਜੜ੍ਹਾਂ ਅਤੇ ਵਚਨਬੱਧਤਾ:** ਪੱਕਾ ਪਤਾ, ਪਰਿਵਾਰਕ ਜ਼ਿੰਮੇਵਾਰੀਆਂ, ਸਮਰੱਥ ਜ਼ਾਮਨ ਅਤੇ ਹਰ ਤਾਰੀਖ਼ 'ਤੇ ਹਾਜ਼ਰੀ ਦਾ ਵਚਨ.
+
+---
+
+## ਪੱਧਰ 4 — ਅਭਿਆਸੀ ਵਕੀਲ (Level 4 — Practising Advocate): ਤਸਦੀਕਸ਼ੁਦਾ ਫ਼ੈਸਲੇ, ਪੰਜਾਬ ਨਿਯਮ, ਰੋਬਕਾਰ ਅਤੇ ਨਮੂਨੇ
+
+### H. ਸੁਪਰੀਮ ਕੋਰਟ ਦੇ ਪ੍ਰਮੁੱਖ ਫ਼ੈਸਲੇ (ਅਧਿਕਾਰਤ \`api.sci.gov.in\` PDFs ਤੋਂ ਸਿੱਧੇ ਤਸਦੀਕਸ਼ੁਦਾ)
+
+1. **Sushila Aggarwal and others v. State (NCT of Delhi) and another** — SLP (Crl.) Nos. 7281–7282/2017 · ਮਿਤੀ 29 ਜਨਵਰੀ 2020 · 5-ਜੱਜ ਸੰਵਿਧਾਨਕ ਬੈਂਚ: Arun Mishra, Indira Banerjee, Vineet Saran, M.R. Shah, S. Ravindra Bhat, JJ. · ਸਰੋਤ: \`https://api.sci.gov.in/supremecourt/2017/28027/28027_2017_3_1501_20088_Judgement_29-Jan-2020.pdf\` · ਸਿਧਾਂਤ: ਅਗਾਊਂ ਜ਼ਮਾਨਤ ਨੂੰ ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ ਸੀਮਤ ਮਿਆਦ ਤੱਕ ਨਹੀਂ ਰੋਕਿਆ ਜਾਵੇਗਾ ਅਤੇ ਇਹ ਆਮ ਤੌਰ 'ਤੇ ਟਰਾਇਲ ਦੇ ਅੰਤ ਤੱਕ ਜਾਰੀ ਰਹਿ ਸਕਦੀ ਹੈ.
+2. **Satender Kumar Antil v. CBI & Anr. (2022)** — M.A. No. 1849/2021 in SLP (Crl.) No. 5191/2021 · ਮਿਤੀ 11 ਜੁਲਾਈ 2022 · 2-ਜੱਜ ਬੈਂਚ: Sanjay Kishan Kaul, J. ਅਤੇ M.M. Sundresh, J. (ਲੇਖਕ) · ਸਰੋਤ: \`https://api.sci.gov.in/supremecourt/2021/27955/27955_2021_5_1505_36261_Judgement_11-Jul-2022.pdf\` · ਸਿਧਾਂਤ: ਨਿੱਜੀ ਆਜ਼ਾਦੀ, ਨਿਰਦੋਸ਼ਤਾ ਦੀ ਧਾਰਨਾ, ਧਾਰਾ 41/41A CrPC ਦੀ ਸਖ਼ਤ ਪਾਲਣਾ ਅਤੇ ਜ਼ਮਾਨਤ ਅਰਜ਼ੀਆਂ ਦਾ ਸਮੇਂ ਸਿਰ ਨਿਪਟਾਰਾ.
+3. **Satender Kumar Antil v. CBI & Anr. (2026 BNSS ਧਾਰਾ 35 ਹੁਕਮ)** — M.A. No. 2034/2022 (ਨਾਲ M.A. 2035/2022) · \`2026 INSC 115\` · ਮਿਤੀ 15 ਜਨਵਰੀ 2026 · 2-ਜੱਜ ਬੈਂਚ: M.M. Sundresh, J. ਅਤੇ Nongmeikapam Kotiswar Singh, J. · ਸਰੋਤ: \`https://api.sci.gov.in/supremecourt/2022/37889/37889_2022_5_2_67463_Judgement_15-Jan-2026.pdf\` · ਸਿਧਾਂਤ: ਧਾਰਾ 35(3) BNSS ਨੋਟਿਸ ਤੋਂ ਬਾਅਦ ਧਾਰਾ 35(6) ਅਧੀਨ ਗ੍ਰਿਫ਼ਤਾਰੀ ਆਮ ਨਿਯਮ ਨਹੀਂ ਸਗੋਂ ਅਪਵਾਦ ਹੈ.
+4. **Rakesh Kumar Paul v. State of Assam** — SLP (Crl.) Nos. 2009 & 2176 of 2017 · ਮਿਤੀ 16 ਅਗਸਤ 2017 · 3-ਜੱਜ ਬੈਂਚ: Madan B. Lokur, J., Deepak Gupta, J. (ਸਹਿਮਤ) ਅਤੇ Prafulla C. Pant, J. (ਅੰਸ਼ਕ ਅਸਹਿਮਤ) · ਸਰੋਤ: \`https://api.sci.gov.in/supremecourt/2017/7091/7091_2017_Judgement_16-Aug-2017.pdf\` · ਸਿਧਾਂਤ: "10 ਸਾਲ ਤੱਕ" ਸਜ਼ਾ ਵਾਲੇ ਅਪਰਾਧਾਂ ਲਈ 60 ਦਿਨਾਂ ਵਿੱਚ ਡਿਫਾਲਟ ਜ਼ਮਾਨਤ; 90 ਦਿਨਾਂ ਲਈ ਘੱਟੋ-ਘੱਟ 10 ਸਾਲ ਸਜ਼ਾ ਜ਼ਰੂਰੀ.
+5. **Deepak Yadav v. State of U.P. & Anr.** — Criminal Appeal No. 861 of 2022 (@ SLP (Crl.) No. 9655/2021) · ਮਿਤੀ 20 ਮਈ 2022 · 3-ਜੱਜ ਬੈਂਚ: N.V. Ramana, CJI, Krishna Murari, J. (ਲੇਖਕ) ਅਤੇ Hima Kohli, J. · ਸਰੋਤ: \`https://api.sci.gov.in/supremecourt/2021/28186/28186_2021_6_1502_36038_Judgement_20-May-2022.pdf\` · ਸਿਧਾਂਤ: ਬਾਅਦ ਦੀ ਦੁਰਵਰਤੋਂ ਕਾਰਨ ਜ਼ਮਾਨਤ ਰੱਦ ਕਰਨ ਅਤੇ ਗ਼ੈਰ-ਵਾਜਬ/ਬਿਨਾਂ ਵਿਚਾਰ ਦਿੱਤੇ ਜ਼ਮਾਨਤ ਹੁਕਮ ਨੂੰ ਖ਼ਾਰਜ ਕਰਨ ਵਿਚਲਾ ਸਪੱਸ਼ਟ ਫ਼ਰਕ.
+6. **Tarun Kumar v. Assistant Director, Directorate of Enforcement** — @ SLP (Crl.) No. 9431/2023 · \`2023 INSC 1006\` · ਮਿਤੀ 20 ਨਵੰਬਰ 2023 · 2-ਜੱਜ ਬੈਂਚ: Aniruddha Bose, J. ਅਤੇ Bela M. Trivedi, J. (ਲੇਖਕ) · ਸਰੋਤ: \`https://api.sci.gov.in/supremecourt/2023/29998/29998_2023_17_1501_48447_Judgement_20-Nov-2023.pdf\` · ਸਿਧਾਂਤ: ਸਮਾਨਤਾ ਮਸ਼ੀਨੀ ਆਧਾਰ ਨਹੀਂ; ਹਰ ਮੁਲਜ਼ਮ ਦੀ ਭੂਮਿਕਾ ਅਤੇ ਸਬੂਤਾਂ ਦੀ ਵੱਖਰੀ ਜਾਂਚ ਜ਼ਰੂਰੀ, ਨਾਲ ਹੀ ਧਾਰਾ 21 ਅਧੀਨ ਤੇਜ਼ ਟਰਾਇਲ 'ਤੇ ਜ਼ੋਰ.
+7. **In Re: Inhuman Conditions in 1382 Prisons (ਧਾਰਾ 479 BNSS ਹੁਕਮ)** — W.P.(C) No. 406/2013 · ਮਿਤੀ 19 ਨਵੰਬਰ 2024 · 2-ਜੱਜ ਬੈਂਚ: Hrishikesh Roy, J. ਅਤੇ S.V.N. Bhatti, J. · ਸਰੋਤ: \`https://api.sci.gov.in/supremecourt/2013/18545/18545_2013_4_10_57306_Order_19-Nov-2024.pdf\` · ਸਿਧਾਂਤ: ਧਾਰਾ 479 BNSS ਦੇ ਲਾਭਕਾਰੀ ਨਿਯਮ 1 ਜੁਲਾਈ 2024 ਤੋਂ ਪਹਿਲਾਂ ਦਰਜ ਸਾਰੇ ਬਕਾਇਆ ਮਾਮਲਿਆਂ ਦੇ ਵਿਚਾਰਧੀਨ ਕੈਦੀਆਂ 'ਤੇ ਲਾਗੂ ਹੁੰਦੇ ਹਨ.
+
+**ਅਧਿਕਾਰਤ PDF ਪ੍ਰਾਪਤੀ ਬਾਕੀ (VERIFICATION PENDING — official primary source retrieval pending):** *Gurbaksh Singh Sibbia v. State of Punjab*, *Arnesh Kumar v. State of Bihar*, *Dolat Ram v. State of Haryana*, *Sanjay Chandra v. CBI*, ਅਤੇ *Bikramjit Singh v. State of Punjab*.
+
+### I. ਪੰਜਾਬ ਅਭਿਆਸ: ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ ਰੂਲਜ਼ ਐਂਡ ਆਰਡਰਜ਼ (ਜਿਲਦ III, ਅਧਿਆਇ 10 — ਤਸਦੀਕਸ਼ੁਦਾ)
+
+- **ਨਿਯਮ 1:** ਜ਼ਮਾਨਤੀ ਅਪਰਾਧ ਵਿੱਚ ਜ਼ਮਾਨਤ ਅਧਿਕਾਰ ਹੈ, ਕਿਰਪਾ ਨਹੀਂ; ਜ਼ਮਾਨਤ ਦੀ ਰਕਮ ਜ਼ਿਆਦਾ ਨਾ ਹੋਵੇ.
+- **ਨਿਯਮ 2 ਅਤੇ 4:** ਨਿੱਜੀ ਮੁਚਲਕਾ (ਬਿਨਾਂ ਜ਼ਾਮਨ) ਅਤੇ ਨਕਦ/ਸਰਕਾਰੀ ਪ੍ਰੋਮਿਸਰੀ ਨੋਟ ਜਮ੍ਹਾਂ ਕਰਨ ਦੀ ਸੁਵਿਧਾ (ਧਾਰਾ 490 BNSS).
+- **ਨਿਯਮ 5:** ਵਿਚਾਰਧੀਨ ਕੈਦੀ ਨੂੰ ਕਾਨੂੰਨ ਦੀ ਲੋੜ ਤੋਂ ਇੱਕ ਘੰਟਾ ਵੀ ਵੱਧ ਜੇਲ੍ਹ ਵਿੱਚ ਰੱਖਣਾ ਬੇਇਨਸਾਫ਼ੀ ਹੈ.
+- **ਨਿਯਮ 7 ਅਤੇ 8:** ਛੁੱਟੀਆਂ ਵਾਲੇ ਦਿਨ ਸੈਸ਼ਨ ਜੱਜ ਦੀ ਰਿਹਾਇਸ਼ 'ਤੇ ਤੁਰੰਤ ਜ਼ਮਾਨਤ ਅਰਜ਼ੀਆਂ ਦੀ ਪੇਸ਼ੀ ਅਤੇ ਗੈਰ-ਹਾਜ਼ਰੀ ਵਿੱਚ ਪ੍ਰਬੰਧ.
+- **ਨਿਯਮ 9:** ਜ਼ਾਮਨਾਂ ਦੀ ਸਮਰੱਥਾ ਲਈ ਬੇਲੋੜੀ ਪੁਲਿਸ ਪੜਤਾਲ ਤੋਂ ਬਚੋ; ਅਦਾਲਤ **ਹਲਫ਼ਨਾਮੇ (affidavits)** ਸਵੀਕਾਰ ਕਰ ਸਕਦੀ ਹੈ (ਧਾਰਾ 485(4) BNSS).
+- **ਨਿਯਮ 9A (6 ਸਤੰਬਰ 2007 ਨੂੰ ਜੋੜਿਆ):** NDPS ਐਕਟ, 10 ਸਾਲ ਤੋਂ ਵੱਧ ਸਜ਼ਾ ਵਾਲੇ ਗੰਭੀਰ ਅਪਰਾਧਾਂ ਜਾਂ ਵਿਸ਼ੇਸ਼ ਕਾਨੂੰਨਾਂ ਵਿੱਚ ਜ਼ਾਮਨ ਆਪਣੀਆਂ **ਦੋ ਤਾਜ਼ਾ ਪਾਸਪੋਰਟ-ਸਾਈਜ਼ ਫ਼ੋਟੋਆਂ (6 ਮਹੀਨੇ ਤੋਂ ਪੁਰਾਣੀਆਂ ਨਾ ਹੋਣ — ਇੱਕ ਅਦਾਲਤ ਰਿਕਾਰਡ ਲਈ, ਇੱਕ ਸਬੰਧਤ ਥਾਣੇ ਲਈ)** ਅਤੇ ਸੂਚੀਬੱਧ ਪਛਾਣ ਪੱਤਰ (ਪਾਸਪੋਰਟ, ਵੋਟਰ ਕਾਰਡ, ਪੈਨ ਕਾਰਡ, ਫ਼ੋਟੋ ਵਾਲਾ ਬੈਂਕ ATM/ਡੈਬਿਟ/ਕ੍ਰੈਡਿਟ ਕਾਰਡ, ਸਰਕਾਰੀ ID, ਜਾਂ ਲਿਖਤੀ ਕਾਰਨਾਂ ਸਮੇਤ ਹੋਰ ਪ੍ਰਮਾਣਿਤ ਦਸਤਾਵੇਜ਼) ਪੇਸ਼ ਕਰੇਗਾ; ਨਾ ਹੋਣ 'ਤੇ ਕਲਾਜ਼ 7 ਅਧੀਨ ਪੁਲਿਸ ਤਸਦੀਕ ਹੋਵੇਗੀ.
+- **ਨਿਯਮ 14 ਹੇਠ ਨੋਟ (2):** ਬਹੁਤ ਖ਼ਾਸ ਹਾਲਾਤਾਂ ਤੋਂ ਬਿਨਾਂ, ਸੈਸ਼ਨ ਜੱਜ ਜਾਂ ਟਰਾਇਲ ਅਦਾਲਤ ਤੋਂ ਅਰਜ਼ੀ ਖਾਰਜ ਕਰਵਾਏ ਬਿਨਾਂ ਹਾਈ ਕੋਰਟ ਜ਼ਮਾਨਤ ਅਰਜ਼ੀ ਨਹੀਂ ਸੁਣਦੀ.
+- **ਨਿਯਮ 15 (10 ਦਸੰਬਰ 2021 ਨੂੰ ਸੋਧਿਆ):** (i) ਸਾਰੀਆਂ ਜ਼ਮਾਨਤ ਅਰਜ਼ੀਆਂ ਨੂੰ ਤੁਰੰਤ (urgent) ਮੰਨਿਆ ਜਾਵੇ; (ii) ਪੁਲਿਸ/ਸਰਕਾਰੀ ਜਵਾਬ ਜਾਂ ਸਟੇਟਸ ਰਿਪੋਰਟ ਦੀ ਕਾਪੀ ਮੁਲਜ਼ਮ ਜਾਂ ਵਕੀਲ ਨੂੰ ਦਿੱਤੀ ਜਾਵੇ; (iii) ਗੈਰ-ਜ਼ਮਾਨਤੀ ਜ਼ਮਾਨਤ ਅਰਜ਼ੀ ਦਾ ਨਿਪਟਾਰਾ ਆਮ ਤੌਰ 'ਤੇ **ਪਹਿਲੀ ਸੁਣਵਾਈ ਤੋਂ 3 ਤੋਂ 7 ਦਿਨਾਂ** ਵਿੱਚ ਕੀਤਾ ਜਾਵੇ (ਦੇਰੀ 'ਤੇ ਲਿਖਤੀ ਕਾਰਨ ਦਰਜ ਹੋਣ) ਅਤੇ **ਹੁਕਮ ਸੁਣਾਉਣ ਵਾਲੇ ਦਿਨ ਹੀ ਮੁਲਜ਼ਮ ਨੂੰ ਹੁਕਮ ਦੀ ਕਾਪੀ ਦਿੱਤੀ ਜਾਵੇ**.
+- **ਨਿਯਮ 16:** ਅਸਲ ਜ਼ਮਾਨਤ ਅਰਜ਼ੀ ਅਤੇ ਦਸਤਾਵੇਜ਼ ਰਿਪੋਰਟ ਲਈ ਪ੍ਰੋਸੀਕਿਊਸ਼ਨ ਏਜੰਸੀ ਨੂੰ ਭੇਜਣਾ ਗ਼ੈਰ-ਕਾਨੂੰਨੀ ਹੈ; ਨਿਸ਼ਚਿਤ ਤਾਰੀਖ਼ ਤੈਅ ਕੀਤੀ ਜਾਵੇ.
+
+### J. ਹੁਕਮ ਤੋਂ ਬਾਅਦ ਰਿਹਾਈ ਪ੍ਰਕਿਰਿਆ: ਜ਼ਮਾਨਤਨਾਮਾ, ਜ਼ਾਮਨ ਅਤੇ ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ ਲਈ ਰੋਬਕਾਰ
+
+1. **ਤਸਦੀਕਸ਼ੁਦਾ ਸੰਗਰੂਰ ਅਦਾਲਤਾਂ ਅਤੇ ਅਧਿਕਾਰਤ ਫਾਰਮ (\`sangrur.dcourts.gov.in\`):** ਸੰਗਰੂਰ ਮੁੱਖ ਦਫ਼ਤਰ (ਜ਼ਿਲ੍ਹਾ ਤੇ ਸੈਸ਼ਨ ਅਦਾਲਤ, ਸਿਵਲ ਜੱਜ ਸੀਨੀਅਰ ਡਿਵੀਜ਼ਨ, CJM) ਅਤੇ ਤਾਲੁਕਾ ਅਦਾਲਤਾਂ (ਸੁਨਾਮ, ਮੂਨਕ, ਧੂਰੀ). ਅਧਿਕਾਰਤ ਫਾਰਮ: *Bail Bond*, *Address Form*, *Vakalatnama*, *Memorandum of Appearance*, *Opening Sheets*, *Index Form*, *Objections Check List*, *Copying Agency Form*, *Fard Talbana*, *Aadhaar Consent Form*.
+2. **ਕਦਮ-ਦਰ-ਕਦਮ ਰਿਹਾਈ ਪ੍ਰਕਿਰਿਆ:**
+   - **ਕਦਮ 1:** ਨਿਯਮ 15(iii) ਅਨੁਸਾਰ ਹੁਕਮ ਵਾਲੇ ਦਿਨ ਹੀ ਜ਼ਮਾਨਤ ਹੁਕਮ ਦੀ ਕਾਪੀ ਪ੍ਰਾਪਤ ਕਰੋ.
+   - **ਕਦਮ 2:** ਮੁਲਜ਼ਮ ਦਾ ਨਾਂ, ਪਿਤਾ ਦਾ ਨਾਂ, FIR ਨੰ., ਤਾਰੀਖ਼, ਥਾਣਾ ਅਤੇ **ਹਰ ਜੋੜੀ ਗਈ ਅਪਰਾਧਕ ਧਾਰਾ** ਦੀ ਜਾਂਚ ਕਰੋ. ਕੋਈ ਧਾਰਾ ਛੁੱਟਣ 'ਤੇ ਜੇਲ੍ਹ ਸੁਪਰਡੈਂਟ ਧਾਰਾ 487(2) BNSS ਅਧੀਨ ਰਿਹਾਈ ਰੋਕ ਦੇਵੇਗਾ.
+   - **ਕਦਮ 3:** ਸੰਗਰੂਰ *Bail Bond* ਅਤੇ *Address Form* ਭਰੋ, ਜ਼ਾਮਨ ਦੀ **ਧਾਰਾ 486 BNSS ਘੋਸ਼ਣਾ**, ਸਮਰੱਥਾ ਹਲਫ਼ਨਾਮਾ (ਧਾਰਾ 485(4) ਅਤੇ ਨਿਯਮ 9), ਅਤੇ NDPS/>10-ਸਾਲ ਮਾਮਲਿਆਂ ਵਿੱਚ **ਨਿਯਮ 9A** ਅਧੀਨ 2 ਫ਼ੋਟੋਆਂ ਤੇ ID ਨੱਥੀ ਕਰੋ. *(ਸੰਗਰੂਰ/ਸੁਨਾਮ ਵਿੱਚ ਜਮ੍ਹਾਂਬੰਦੀ/ਫ਼ਰਦ, RC ਜਾਂ FDR ਦੀਆਂ ਸਥਾਨਕ ਸ਼ਰਤਾਂ: **PENDING LOCAL VERIFICATION**.)*
+   - **ਕਦਮ 4:** ਸਬੰਧਤ ਇਲਾਕਾ/ਟਰਾਇਲ/ਡਿਊਟੀ ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ ਜ਼ਾਮਨ ਪੇਸ਼ ਕਰਕੇ ਤਸਦੀਕ ਤੇ ਮਨਜ਼ੂਰੀ ਲਵੋ.
+   - **ਕਦਮ 5 (ਧਾਰਾ 487 BNSS ਰੋਬਕਾਰ):** ਬਾਂਡ ਮਨਜ਼ੂਰ ਹੁੰਦਿਆਂ ਹੀ ਅਦਾਲਤ ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ ਦੇ ਸੁਪਰਡੈਂਟ ਦੇ ਨਾਂ ਦਸਤਖ਼ਤਸ਼ੁਦਾ ਤੇ ਮੋਹਰਬੰਦ ਰਿਹਾਈ ਹੁਕਮ (**ਰੋਬਕਾਰ**) ਜਾਰੀ ਕਰਦੀ ਹੈ. *(ਅਹਿਲਮਦ ਰੋਬਕਾਰ ਕਾਊਂਟਰ, e-Prison/FASTER ਭੇਜਣ ਦਾ ਸਮਾਂ ਅਤੇ ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ ਦੇ ਸ਼ਾਮ ਦੇ ਰਿਹਾਈ ਸਮੇਂ: **PENDING LOCAL VERIFICATION**.)*
+
+### K. ਆਮ ਇਤਰਾਜ਼, ਕਮੀਆਂ ਅਤੇ ਕਾਨੂੰਨੀ ਉਪਾਅ
+
+- **ਪਿਛਲੀ ਜ਼ਮਾਨਤ ਅਰਜ਼ੀ ਜਾਂ ਬਕਾਇਆ FIR ਲੁਕਾਉਣਾ:** ਉਪਾਅ — ਹਮੇਸ਼ਾ ਸਪੱਸ਼ਟ ਪੈਰਾ ਦਰਜ ਕਰਕੇ ਸਾਰੇ ਪਿਛਲੇ ਹੁਕਮ ਅਤੇ ਬਕਾਇਆ FIR ਦੱਸੋ.
+- **ਸੈਸ਼ਨ ਅਦਾਲਤ ਤੋਂ ਬਿਨਾਂ ਸਿੱਧੇ ਹਾਈ ਕੋਰਟ ਜਾਣਾ:** ਨਿਯਮ 14 ਨੋਟ (2) ਦੀ ਉਲੰਘਣਾ. ਉਪਾਅ — ਪਹਿਲਾਂ ਸੈਸ਼ਨ ਅਦਾਲਤ ਦਾ ਖਾਰਜ ਹੁਕਮ ਨੱਥੀ ਕਰੋ.
+- **7 ਦਿਨਾਂ ਤੋਂ ਵੱਧ ਦੇਰੀ ਜਾਂ ਸਟੇਟਸ ਰਿਪੋਰਟ ਦੀ ਕਾਪੀ ਨਾ ਮਿਲਣਾ:** ਉਪਾਅ — P&H ਹਾਈ ਕੋਰਟ ਰੂਲਜ਼ ਜਿਲਦ III, ਅਧਿਆਇ 10, ਨਿਯਮ 15(ii) ਅਤੇ 15(iii) ਦਾ ਹਵਾਲਾ ਦਿਓ.
+- **ਰੋਬਕਾਰ ਵਿੱਚ ਜੋੜੀ ਗਈ ਧਾਰਾ ਛੁੱਟ ਜਾਣਾ:** ਉਪਾਅ — ਜ਼ਮਾਨਤ ਦੇਣ ਵਾਲੀ ਅਦਾਲਤ ਤੋਂ ਤੁਰੰਤ ਧਾਰਾ ਜੋੜਨ/ਸੋਧ ਦਾ ਹੁਕਮ ਲੈ ਕੇ ਨਵਾਂ ਰੋਬਕਾਰ ਜਾਰੀ ਕਰਵਾਓ.
+- **ਬੇਲੋੜੀ ਪੁਲਿਸ ਤਸਦੀਕ ਕਾਰਨ ਰਿਹਾਈ ਵਿੱਚ ਦੇਰੀ:** ਉਪਾਅ — ਧਾਰਾ 485(4) BNSS ਅਤੇ ਨਿਯਮ 5 ਤੇ 9 ਅਧੀਨ ਹਲਫ਼ਨਾਮੇ 'ਤੇ ਜ਼ਾਮਨ ਸਵੀਕਾਰ ਕਰਨ ਦੀ ਬੇਨਤੀ ਕਰੋ.
+
+### L. ਕਾਲਪਨਿਕ ਸਿੱਖਿਅਕ ਨਮੂਨਾ 1: ਰੈਗੂਲਰ ਜ਼ਮਾਨਤ ਅਰਜ਼ੀ
+
+> **FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE (ਕਾਲਪਨਿਕ ਸਿੱਖਿਅਕ ਨਮੂਨਾ · ਅਦਾਲਤ ਵਿੱਚ ਦਾਇਰ ਕਰਨ ਯੋਗ ਨਹੀਂ).** ਸਾਰੇ ਨਾਂ, FIR ਨੰਬਰ, ਤਾਰੀਖ਼ਾਂ ਅਤੇ ਤੱਥ ਪੂਰੀ ਤਰ੍ਹਾਂ ਕਾਲਪਨਿਕ ਹਨ.
+
+\`\`\`text
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+
+ਮਾਣਯੋਗ ਸੈਸ਼ਨ ਜੱਜ, ਸੰਗਰੂਰ (ਪੰਜਾਬ) ਦੀ ਅਦਾਲਤ ਵਿੱਚ
+
+ਜ਼ਮਾਨਤ ਅਰਜ਼ੀ ਨੰ. ______ / 2026
+(ਭਾਰਤੀ ਨਾਗਰਿਕ ਸੁਰੱਖਿਆ ਸੰਹਿਤਾ, 2023 ਦੀ ਧਾਰਾ 483 ਅਧੀਨ)
+
+ਹਰਪ੍ਰੀਤ ਸਿੰਘ (ਕਾਲਪਨਿਕ) ਪੁੱਤਰ ਗੁਰਮੇਲ ਸਿੰਘ (ਕਾਲਪਨਿਕ),
+ਉਮਰ ਲਗਭਗ 29 ਸਾਲ, ਵਾਸੀ ਪਿੰਡ ਲਹਿਰਾ ਕਲਾਂ (ਕਾਲਪਨਿਕ),
+ਤਹਿਸੀਲ ਸੁਨਾਮ, ਜ਼ਿਲ੍ਹਾ ਸੰਗਰੂਰ (ਹਾਲ ਬੰਦ ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ)      ... ਅਰਜ਼ੀਕਰਤਾ
+
+ਬਨਾਮ
+
+ਪੰਜਾਬ ਰਾਜ                                                     ... ਪ੍ਰਤੀਵਾਦੀ
+
+FIR ਨੰ.: 0000 (ਕਾਲਪਨਿਕ) ਮਿਤੀ 14.09.2026
+ਧਾਰਾਵਾਂ: [ਲਾਗੂ BNS 2023 ਧਾਰਾਵਾਂ — ਕਾਲਪਨਿਕ]
+ਥਾਣਾ: ਸਿਟੀ ਸੁਨਾਮ (ਕਾਲਪਨਿਕ), ਜ਼ਿਲ੍ਹਾ ਸੰਗਰੂਰ
+
+ਧਾਰਾ 483 BNSS 2023 ਅਧੀਨ ਰੈਗੂਲਰ ਜ਼ਮਾਨਤ ਦੀ ਅਰਜ਼ੀ
+
+ਸਤਿਕਾਰ ਸਹਿਤ ਬੇਨਤੀ ਹੈ:
+1. ਇਹ ਇਸ ਮਾਣਯੋਗ ਅਦਾਲਤ ਵਿੱਚ ਅਰਜ਼ੀਕਰਤਾ ਦੀ ਪਹਿਲੀ ਰੈਗੂਲਰ ਜ਼ਮਾਨਤ ਅਰਜ਼ੀ ਹੈ. ਧਾਰਾ 480 BNSS
+   ਅਧੀਨ ਪਹਿਲੀ ਅਰਜ਼ੀ SDJM ਸੁਨਾਮ ਵੱਲੋਂ 05.10.2026 ਨੂੰ ਖਾਰਜ ਕੀਤੀ ਗਈ ਸੀ (ਨੱਥੀ P-1).
+   ਕੋਈ ਹੋਰ ਅਰਜ਼ੀ ਕਿਸੇ ਅਦਾਲਤ ਵਿੱਚ ਬਕਾਇਆ ਨਹੀਂ ਹੈ.
+2. ਅਰਜ਼ੀਕਰਤਾ 16.09.2026 ਨੂੰ ਗ੍ਰਿਫ਼ਤਾਰ ਹੋਇਆ ਅਤੇ 17.09.2026 ਤੋਂ ਨਿਆਂਇਕ ਹਿਰਾਸਤ ਵਿੱਚ ਹੈ.
+   ਚਲਾਨ 10.11.2026 ਨੂੰ ਪੇਸ਼ ਹੋ ਚੁੱਕਾ ਹੈ ਅਤੇ 14 ਸਰਕਾਰੀ ਗਵਾਹਾਂ ਦੀ ਗਵਾਹੀ ਬਾਕੀ ਹੈ.
+3. ਅਰਜ਼ੀਕਰਤਾ ਨੂੰ ਕੇਵਲ ਸਹਿ-ਮੁਲਜ਼ਮ [X] (ਕਾਲਪਨਿਕ) ਦੇ ਬਿਆਨ 'ਤੇ ਨਾਮਜ਼ਦ ਕੀਤਾ ਗਿਆ; ਕੋਈ ਬਰਾਮਦਗੀ ਨਹੀਂ ਹੋਈ.
+4. ਬਰਾਬਰ ਭੂਮਿਕਾ ਵਾਲੇ ਸਹਿ-ਮੁਲਜ਼ਮ [Y] (ਕਾਲਪਨਿਕ) ਨੂੰ 28.11.2026 ਨੂੰ ਰੈਗੂਲਰ ਜ਼ਮਾਨਤ ਮਿਲ ਚੁੱਕੀ ਹੈ
+   (ਨੱਥੀ P-2), ਇਸ ਲਈ ਸਮਾਨਤਾ (Parity) ਦਾ ਆਧਾਰ ਬਣਦਾ ਹੈ.
+5. ਅਰਜ਼ੀਕਰਤਾ ਦਾ ਕੋਈ ਪੁਰਾਣਾ ਅਪਰਾਧਕ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ ਅਤੇ ਉਹ ਧਾਰਾ 485 BNSS ਅਧੀਨ ਸਮਰੱਥ ਜ਼ਾਮਨ
+   ਦੇਣ ਅਤੇ ਸਾਰੀਆਂ ਸ਼ਰਤਾਂ ਮੰਨਣ ਦਾ ਵਚਨ ਦਿੰਦਾ ਹੈ.
+
+ਬੇਨਤੀ: ਅਰਜ਼ੀਕਰਤਾ ਨੂੰ FIR ਨੰ. 0000 (ਕਾਲਪਨਿਕ) ਵਿੱਚ ਰੈਗੂਲਰ ਜ਼ਮਾਨਤ 'ਤੇ ਰਿਹਾਅ ਕੀਤਾ ਜਾਵੇ.
+
+ਸਥਾਨ: ਸੰਗਰੂਰ · ਮਿਤੀ: [ਕਾਲਪਨਿਕ]                  ਵੱਲੋਂ ਵਕੀਲ (ਕਾਲਪਨਿਕ)
+
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+\`\`\`
+
+### M. ਕਾਲਪਨਿਕ ਸਿੱਖਿਅਕ ਨਮੂਨਾ 2: ਜ਼ਾਮਨ ਅਤੇ ਰੋਬਕਾਰ ਜਾਂਚ ਸੂਚੀ
+
+> **FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE.** ਸਥਾਨਕ ਸੰਗਰੂਰ/ਸੁਨਾਮ ਕਾਊਂਟਰ ਨਿਯਮ ਅਤੇ ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ ਦੇ ਸਮੇਂ **PENDING LOCAL VERIFICATION** ਹਨ.
+
+1. **ਹੁਕਮ ਜਾਂਚ:** ਨਾਂ, ਪਿਤਾ ਦਾ ਨਾਂ, FIR ਨੰ., ਤਾਰੀਖ਼, ਥਾਣਾ, ਸਾਰੀਆਂ ਧਾਰਾਵਾਂ ਅਤੇ ਜ਼ਮਾਨਤ ਰਕਮ ਮਿਲਾਓ.
+2. **ਫਾਰਮ:** ਅਧਿਕਾਰਤ ਸੰਗਰੂਰ *Bail Bond*, *Address Form*, *Vakalatnama/Memo of Appearance*.
+3. **ਜ਼ਾਮਨ ਪਾਲਣਾ:** ਧਾਰਾ 486 BNSS ਘੋਸ਼ਣਾ, ਧਾਰਾ 485(4) ਤੇ ਨਿਯਮ 9 ਅਧੀਨ ਹਲਫ਼ਨਾਮਾ, NDPS/>10-ਸਾਲ ਮਾਮਲਿਆਂ ਵਿੱਚ ਨਿਯਮ 9A ਅਧੀਨ 2 ਫ਼ੋਟੋਆਂ (<6 ਮਹੀਨੇ) + ਸੂਚੀਬੱਧ ID; ਸਥਾਨਕ ਜਮ੍ਹਾਂਬੰਦੀ/RC/FDR ਸ਼ਰਤ (**PENDING LOCAL VERIFICATION**).
+4. **ਮੈਜਿਸਟ੍ਰੇਟ ਮਨਜ਼ੂਰੀ ਅਤੇ ਧਾਰਾ 487 ਰੋਬਕਾਰ:** ਬਾਂਡ ਤਸਦੀਕ ਉਪਰੰਤ ਸਾਰੀਆਂ ਧਾਰਾਵਾਂ ਸਮੇਤ ਰੋਬਕਾਰ ਜਾਰੀ ਕਰਵਾ ਕੇ ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ ਤੱਕ ਪਹੁੰਚ ਯਕੀਨੀ ਬਣਾਓ (**PENDING LOCAL VERIFICATION**).
+
+---
+
+## ਪੱਧਰ 5 — ਉੱਨਤ ਖੋਜ (Level 5 — Advanced Research): ਨੈਤਿਕਤਾ, ਅਭਿਆਸ, ਸ਼ਬਦਾਵਲੀ ਅਤੇ ਤਸਦੀਕ ਯੋਜਨਾ
+
+### N. ਪੇਸ਼ੇਵਰ ਨੈਤਿਕਤਾ ਅਤੇ ਤੱਥ-ਤਸਦੀਕ ਅਨੁਸ਼ਾਸਨ
+
+- ਅਦਾਲਤ ਪ੍ਰਤੀ ਪੂਰੀ ਇਮਾਨਦਾਰੀ ਰੱਖੋ; ਪਿਛਲੇ ਜ਼ਮਾਨਤ ਹੁਕਮ ਜਾਂ ਬਕਾਇਆ FIR ਕਦੇ ਨਾ ਲੁਕਾਓ.
+- ਨਕਲੀ ਜਾਂ ਪੇਸ਼ੇਵਰ (stock) ਜ਼ਾਮਨਾਂ ਤੋਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਦੂਰ ਰਹੋ (ਧਾਰਾ 486 BNSS ਅਤੇ ਨਿਯਮ 9A).
+- ਕਿਸੇ ਵੀ ਕਾਨੂੰਨੀ ਧਾਰਾ, ਫ਼ੈਸਲੇ, ਪੈਰਾ ਨੰਬਰ ਜਾਂ ਹਵਾਲੇ ਨੂੰ ਬਿਨਾਂ ਅਧਿਕਾਰਤ ਗਜ਼ਟ ਜਾਂ \`api.sci.gov.in\` / \`highcourtchd.gov.in\` ਤੋਂ ਤਸਦੀਕ ਕੀਤੇ ਕਦੇ ਨਾ ਵਰਤੋ.
+
+### O. ਵਿਹਾਰਕ ਵਕਾਲਤ ਅਭਿਆਸ (Drills)
+
+1. **ਅਭਿਆਸ 1 (ਡਿਫਾਲਟ ਜ਼ਮਾਨਤ):** ਵੱਧ ਤੋਂ ਵੱਧ 10 ਸਾਲ ਸਜ਼ਾ (ਘੱਟੋ-ਘੱਟ ਸਜ਼ਾ ਨਹੀਂ) ਵਾਲੇ ਅਪਰਾਧ ਵਿੱਚ 61ਵੇਂ ਦਿਨ ਚਲਾਨ ਪੇਸ਼ ਨਹੀਂ ਹੋਇਆ. *Rakesh Kumar Paul* (16 ਅਗਸਤ 2017) ਅਤੇ ਧਾਰਾ 187(3)(ii) BNSS ਅਧੀਨ 5-ਨੁਕਾਤੀ ਜ਼ੁਬਾਨੀ ਦਲੀਲ ਤਿਆਰ ਕਰੋ.
+2. **ਅਭਿਆਸ 2 (ਧਾਰਾ 479 BNSS):** ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ ਵਿੱਚ ਪਹਿਲੀ ਵਾਰ ਦਾ ਅਪਰਾਧੀ 6 ਸਾਲ ਵੱਧ ਤੋਂ ਵੱਧ ਸਜ਼ਾ ਵਾਲੇ ਇਕੱਲੇ ਕੇਸ ਵਿੱਚ 25 ਮਹੀਨੇ ਹਿਰਾਸਤ ਕੱਟ ਚੁੱਕਾ ਹੈ. ਪਹਿਲੇ ਪਰੰਤੂਕ, ਧਾਰਾ 479(2) ਅਤੇ ਧਾਰਾ 479(3) ਅਧੀਨ ਯੋਗਤਾ ਗਿਣੋ.
+3. **ਅਭਿਆਸ 3 (ਰੋਬਕਾਰ ਸੰਕਟ):** ਜ਼ਮਾਨਤ ਹੁਕਮ ਵਿੱਚ ਜੋੜੀ ਗਈ ਧਾਰਾ Y ਛੁੱਟ ਗਈ ਹੈ. ਧਾਰਾ 487(2) BNSS ਅਧੀਨ ਜੇਲ੍ਹ ਰੁਕਾਵਟ ਦੂਰ ਕਰਨ ਦੇ ਕਦਮ ਲਿਖੋ.
+4. **ਅਭਿਆਸ 4 (ਪੁਲਿਸ ਤਸਦੀਕ ਦੇਰੀ):** 5 ਸਾਲ ਸਜ਼ਾ ਵਾਲੇ ਗੈਰ-NDPS ਕੇਸ ਵਿੱਚ 3 ਹਫ਼ਤੇ ਦੀ ਪੁਲਿਸ ਤਸਦੀਕ ਵਿਰੁੱਧ ਧਾਰਾ 485(4) BNSS ਅਤੇ ਨਿਯਮ 5 ਤੇ 9 ਅਧੀਨ ਬੇਨਤੀ ਤਿਆਰ ਕਰੋ.
+
+### P. ਮੁੱਖ ਸ਼ਬਦਾਵਲੀ
+
+- **ਜ਼ਮਾਨਤ (Bail — ਧਾਰਾ 2(1)(b) BNSS):** ਸ਼ਰਤਾਂ ਸਮੇਤ ਮੁਚਲਕੇ ਜਾਂ ਜ਼ਮਾਨਤਨਾਮੇ 'ਤੇ ਕਾਨੂੰਨੀ ਹਿਰਾਸਤ ਤੋਂ ਰਿਹਾਈ.
+- **ਜ਼ਮਾਨਤਨਾਮਾ (Bail Bond — ਧਾਰਾ 2(1)(d) BNSS):** ਜ਼ਾਮਨ ਸਮੇਤ ਰਿਹਾਈ ਦਾ ਵਚਨਬੱਧ ਪੱਤਰ.
+- **ਮੁਚਲਕਾ (Bond — ਧਾਰਾ 2(1)(e) BNSS):** ਬਿਨਾਂ ਜ਼ਾਮਨ ਨਿੱਜੀ ਵਚਨਬੱਧ ਪੱਤਰ.
+- **ਡਿਫਾਲਟ ਜ਼ਮਾਨਤ (ਧਾਰਾ 187(3) BNSS):** 60/90 ਦਿਨਾਂ ਵਿੱਚ ਚਲਾਨ ਨਾ ਪੇਸ਼ ਹੋਣ 'ਤੇ ਅਟੁੱਟ ਕਾਨੂੰਨੀ ਅਧਿਕਾਰ.
+- **ਸਮਾਨਤਾ (Parity):** ਬਰਾਬਰ ਭੂਮਿਕਾ ਵਾਲੇ ਸਹਿ-ਮੁਲਜ਼ਮ ਨਾਲ ਇਕਸਾਰ ਵਿਹਾਰ ਦਾ ਵਿਵੇਕੀ ਸਿਧਾਂਤ.
+- **ਰੋਬਕਾਰ (Robkar — ਧਾਰਾ 487 BNSS):** ਜ਼ਮਾਨਤਨਾਮਾ ਮਨਜ਼ੂਰ ਹੋਣ 'ਤੇ ਅਦਾਲਤ ਵੱਲੋਂ ਜੇਲ੍ਹ ਅਧਿਕਾਰੀ ਨੂੰ ਜਾਰੀ ਰਿਹਾਈ ਹੁਕਮ.
+- **ਸਟਾਕ ਜ਼ਾਮਨ (Stock Surety):** ਕਈ ਅਣਜਾਣ ਮੁਲਜ਼ਮਾਂ ਲਈ ਵਾਰ-ਵਾਰ ਜ਼ਮਾਨਤ ਦੇਣ ਵਾਲਾ ਪੇਸ਼ੇਵਰ ਜ਼ਾਮਨ.
+
+### Q. ਸਵੈ-ਜਾਂਚ ਸਾਰ
+
+ਇਸ ਅਧਿਆਇ ਤੋਂ ਬਾਅਦ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਸੀਂ: (1) ਧਾਰਾ 2(1)(d)–(e) ਅਧੀਨ \`bond\` ਅਤੇ \`bail bond\` ਦਾ ਫ਼ਰਕ ਸਮਝਦੇ ਹੋ; (2) ਧਾਰਾ 478–496 BNSS ਨੂੰ CrPC 436–450 ਨਾਲ ਸਹੀ ਮਿਲਾ ਸਕਦੇ ਹੋ (ਧਾਰਾ 484=440, 485=441); (3) ਧਾਰਾ 479 BNSS ਦੇ 1/3 ਨਿਯਮ, ਬਹੁ-ਮਾਮਲਾ ਰੋਕ ਅਤੇ ਜੇਲ੍ਹ ਸੁਪਰਡੈਂਟ ਜ਼ਿੰਮੇਵਾਰੀ ਨੂੰ ਲਾਗੂ ਕਰ ਸਕਦੇ ਹੋ; (4) P&H ਹਾਈ ਕੋਰਟ ਰੂਲਜ਼ ਜਿਲਦ III ਅਧਿਆਇ 10 ਦੇ ਨਿਯਮ 1, 5, 9, 9A, 14 ਨੋਟ (2) ਅਤੇ 15 ਵਰਤ ਸਕਦੇ ਹੋ; ਅਤੇ (5) ਬਿਨਾਂ ਗ਼ਲਤੀ ਰੋਬਕਾਰ ਪ੍ਰਕਿਰਿਆ ਪੂਰੀ ਕਰ ਸਕਦੇ ਹੋ.
+
+### R. ਮਾਲਕ ਤਸਦੀਕ ਯੋਜਨਾ (Owner Verification Roadmap)
+
+1. **ਬਕਾਇਆ ਅਧਿਕਾਰਤ PDF (\`VERIFICATION PENDING\`):** *Gurbaksh Singh Sibbia*, *Arnesh Kumar*, *Dolat Ram*, *Sanjay Chandra*, *Bikramjit Singh* ਅਤੇ ਧਾਰਾ 187(3) ਪਹਿਲੇ ਦਿਨ ਦੀ ਗਣਨਾ ਦੀ ਅਧਿਕਾਰਤ PDF ਤਸਦੀਕ.
+2. **ਹਾਈ ਕੋਰਟ ਨਿਯਮ ਧਾਰਾ-ਅੱਪਡੇਟ (\`VERIFICATION PENDING\`):** ਜਿਲਦ III ਅਧਿਆਇ 10 ਵਿੱਚ ਛਪੀਆਂ ਪੁਰਾਣੀਆਂ CrPC 1898 ਧਾਰਾਵਾਂ ਨੂੰ BNSS 2023 ਵਿੱਚ ਬਦਲਣ ਬਾਰੇ ਅਧਿਕਾਰਤ ਨੋਟੀਫਿਕੇਸ਼ਨ ਦੀ ਜਾਂਚ.
+3. **ਸੰਗਰੂਰ/ਸੁਨਾਮ ਸਥਾਨਕ ਤਸਦੀਕ (\`PENDING LOCAL VERIFICATION\`):** ਜਮ੍ਹਾਂਬੰਦੀ/ਫ਼ਰਦ/RC/FDR ਸ਼ਰਤਾਂ, ਅਹਿਲਮਦ ਰੋਬਕਾਰ/e-Prison/FASTER ਪ੍ਰਕਿਰਿਆ ਅਤੇ ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ ਦੇ ਸ਼ਾਮ ਦੇ ਰਿਹਾਈ ਸਮੇਂ.
+4. **ਮਾਲਕ (Sole-Owner) ਪ੍ਰਵਾਨਗੀ:** EN, PA ਅਤੇ HI ਖਰੜਿਆਂ ਦੀ ਅੰਤਿਮ ਕਾਨੂੰਨੀ ਮਨਜ਼ੂਰੀ.`,
+        contentHi: `> **मसौदा — कानूनी सत्यापन लंबित (Draft — Legal Verification Pending) · शैक्षणिक अनुवाद (Educational Translation).** यह अध्याय 20 दिसंबर 2026 को CLPAV4 निर्देश 2 और 3 के अंतर्गत तैयार किया गया शैक्षणिक मसौदा है। यह स्वामी (Sole-Owner) की कानूनी समीक्षा और प्रकाशन स्वीकृति की प्रतीक्षा में है। यह कानूनी सलाह नहीं है और किसी भी लंबित मामले में इस पर निर्भर नहीं किया जाना चाहिए।
+
+### A. अध्याय की पहचान, कार्यक्षेत्र और शोध नियम
+
+यह अध्याय मॉड्यूल 02, अध्याय 01 (\`m02-l01\`) — **जमानत तर्क, समानता (Parity), हिरासत एवं रोबकार रिहाई प्रक्रिया** — को पंजाब के जिला न्यायालयों (विशेष रूप से संगरूर सत्र संभाग) और पंजाब एवं हरियाणा उच्च न्यायालय, चंडीगढ़ में फौजदारी वकालत के अभ्यास हेतु प्रस्तुत करता है। यह अध्याय भारतीय नागरिक सुरक्षा संहिता, 2023 (BNSS 2023; अधिनियम सं. 46, 2023, भारत का असाधारण राजपत्र \`CG-DL-E-25122023-250884\`) तथा धारा 531 BNSS के अंतर्गत लंबित कार्यवाहियों हेतु सुरक्षित दंड प्रक्रिया संहिता, 1973 (CrPC 1973) पर आधारित है।
+
+इस अध्याय का प्रत्येक वैधानिक नियम, उच्च न्यायालय निर्देश और सर्वोच्च न्यायालय का सिद्धांत आधिकारिक प्राथमिक स्रोतों से सत्यापित किया गया है: BNSS 2023 का आधिकारिक राजपत्र पाठ, India Code CrPC 1973 का पाठ, पंजाब एवं हरियाणा उच्च न्यायालय नियम एवं आदेश, खंड III, अध्याय 10 (*Bail and recognizance*, नियम 1–16 सहित नियम 9A जो 6 सितंबर 2007 को जोड़ा गया और नियम 15 जो 10 दिसंबर 2021 को संशोधित किया गया), जिला न्यायालय संगरूर के आधिकारिक पोर्टल (\`https://sangrur.dcourts.gov.in/forms/\`) तथा \`api.sci.gov.in\` से सीधे प्राप्त 7 आधिकारिक सर्वोच्च न्यायालय PDF निर्णय। जो निर्णय सीधे आधिकारिक PDF के रूप में प्राप्त नहीं हुए हैं, उनके सामने स्पष्ट रूप से **VERIFICATION PENDING — आधिकारिक प्राथमिक स्रोत प्राप्ति लंबित** अंकित है, और संगरूर/सुनाम या जिला जेल संगरूर के असत्यापित स्थानीय काउंटर अभ्यासों के सामने **PENDING LOCAL VERIFICATION (स्थानीय सत्यापन लंबित)** अंकित है।
+
+---
+
+## स्तर 1 — प्रारंभिक (Level 1 — Beginner): जमानत, हिरासत और जेल से रिहाई की समझ
+
+जब किसी व्यक्ति पर किसी अपराध का आरोप लगाया जाता है, तो जमानत (Bail) वह कानूनी प्रक्रिया है जिसके द्वारा उस व्यक्ति को पुलिस अधिकारी या न्यायालय द्वारा लगाई गई शर्तों पर व्यक्तिगत मुचलके (**Bond**) या जमानतियों सहित जमानतनामे (**Bail Bond**) के निष्पादन पर कानून की हिरासत से रिहा किया जाता है। भारतीय दंड प्रक्रिया में पहली बार BNSS 2023 की धारा 2(1)(b), (d) और (e) ने **"जमानत (bail)"**, **"जमानतनामा (bail bond — जमानती सहित)"** और **"मुचलका (bond — बिना जमानती व्यक्तिगत वचनबद्धता)"** की स्पष्ट वैधानिक परिभाषाएँ दी हैं।
+
+प्रारंभिक स्तर पर चार मूलभूत सिद्धांत हर जमानत मामले को संचालित करते हैं:
+
+- **जमानतीय (Bailable) बनाम गैर-जमानतीय (Non-Bailable) अपराध:** जमानतीय अपराध में जमानत अधिकार है, कृपा नहीं (धारा 478 BNSS, पुरानी धारा 436 CrPC; तथा P&H उच्च न्यायालय नियम खंड III, अध्याय 10, नियम 1)। गैर-जमानतीय अपराध में जमानत धारा 480 और 483 BNSS के अंतर्गत न्यायिक विवेक पर निर्भर करती है, जब तक धारा 187(3) BNSS (डिफ़ॉल्ट जमानत) या धारा 479 BNSS (अधिकतम विचाराधीन हिरासत) के तहत अखंडनीय वैधानिक अधिकार उत्पन्न न हो जाए।
+- **हिरासत में जमानत बनाम गिरफ्तारी-पूर्व संरक्षण:** नियमित जमानत (धारा 480 और 483 BNSS) तब माँगी जाती है जब अभियुक्त हिरासत में हो। अग्रिम जमानत (Anticipatory Bail, धारा 482 BNSS, पुरानी धारा 438 CrPC) गिरफ्तारी से पूर्व माँगी जाती है जब किसी व्यक्ति को गैर-जमानतीय अपराध में गिरफ्तारी की युक्तियुक्त आशंका हो।
+- **पंजाब में न्यायालयी पदानुक्रम:** मजिस्ट्रेट द्वारा विचारणीय गैर-जमानतीय मामले में पहले इलाका/विचारण मजिस्ट्रेट के समक्ष धारा 480 BNSS के अंतर्गत आवेदन किया जाता है; अस्वीकृति होने पर या सत्र-विचारणीय/आजीवन कारावास/मृत्युदंड वाले मामलों में सत्र न्यायालय (धारा 483 BNSS) तथा तत्पश्चात पंजाब एवं हरियाणा उच्च न्यायालय (धारा 483 BNSS) में याचिका दायर की जाती है। P&H उच्च न्यायालय नियम खंड III, अध्याय 10, नियम 14 के नीचे नोट (2) के अनुसार, अत्यंत विशेष परिस्थितियों को छोड़कर उच्च न्यायालय तब तक जमानत आवेदन नहीं सुनता जब तक सत्र न्यायाधीश या विचारण न्यायालय के समक्ष आवेदन देकर उसे अस्वीकृत न कराया गया हो।
+- **केवल जमानत आदेश से जेल का दरवाजा नहीं खुलता:** सत्र न्यायालय या उच्च न्यायालय से जमानत मिलना केवल आधा कार्य है। जिला जेल संगरूर से वास्तविक रिहाई के लिए संबंधित मजिस्ट्रेट के समक्ष व्यक्तिगत मुचलका और सक्षम जमानती प्रस्तुत करना (धारा 485 BNSS), जमानती की स्वीकृति प्राप्त करना तथा हस्ताक्षरित रिहाई आदेश — जिसे स्थानीय रूप से **रोबकार (Robkar)** कहा जाता है (धारा 487 BNSS, पुरानी धारा 442 CrPC) — जेल अधीक्षक तक पहुँचाना अनिवार्य होता है।
+
+---
+
+### B. प्रमुख वैधानिक ढांचा (BNSS 2023 — आधिकारिक राजपत्र से सत्यापित)
+
+निम्नलिखित सभी धाराएँ BNSS 2023 के आधिकारिक भारत राजपत्र (\`CG-DL-E-25122023-250884\`) से सीधे सत्यापित की गई हैं:
+
+1. **धारा 2(1)(b), (c), (d), (e) BNSS 2023 (नव-प्रवर्तित वैधानिक परिभाषाएँ):**
+   - **धारा 2(1)(b):** *"bail"* का अर्थ किसी अधिकारी या न्यायालय द्वारा लगाई गई शर्तों पर मुचलका या जमानतनामा निष्पादित करने पर कानून की हिरासत से रिहाई है।
+   - **धारा 2(1)(d):** *"bail bond"* का अर्थ जमानती (surety) सहित रिहाई का वचनपत्र है।
+   - **धारा 2(1)(e):** *"bond"* का अर्थ बिना जमानती व्यक्तिगत मुचलका है।
+2. **धारा 187(3) BNSS 2023 (डिफ़ॉल्ट / वैधानिक जमानत):** कोई भी मजिस्ट्रेट धारा 187(3) के अंतर्गत कुल हिरासत **(i) 90 दिनों** से अधिक अधिकृत नहीं करेगा जहाँ अन्वेषण मृत्युदंड, आजीवन कारावास या 10 वर्ष या अधिक के कारावास से दंडनीय अपराध से संबंधित हो; और **(ii) 60 दिनों** से अधिक अधिकृत नहीं करेगा जहाँ अन्वेषण किसी अन्य अपराध से संबंधित हो। 90 या 60 दिन पूर्ण होने पर चालान (पुलिस रिपोर्ट) प्रस्तुत न होने की दशा में, यदि अभियुक्त जमानत देने को तैयार है और देता है, तो उसे जमानत पर रिहा किया जाएगा।
+3. **धारा 478 BNSS 2023 (जमानतीय अपराधों में जमानत):** जमानतीय अपराध के अभियुक्त को जमानत देने के लिए तैयार होने पर रिहा किया जाएगा। यदि व्यक्ति निर्धन (indigent) है और जमानती देने में असमर्थ है, तो अधिकारी या न्यायालय उसे बिना जमानती व्यक्तिगत मुचलके पर रिहा करेगा। स्पष्टीकरण के अनुसार, गिरफ्तारी के **एक सप्ताह** के भीतर जमानत न दे पाना निर्धनता मानने के लिए पर्याप्त आधार है।
+4. **धारा 479 BNSS 2023 (विचाराधीन बंदी की अधिकतम हिरासत अवधि):**
+   - **उप-धारा (1) और प्रथम परंतुक:** जिस अपराध के लिए मृत्युदंड या आजीवन कारावास निर्धारित नहीं है, उसमें अधिकतम निर्धारित कारावास की **आधी (1/2)** अवधि हिरासत में बिताने पर विचाराधीन बंदी को जमानत पर रिहा किया जाएगा। नव-प्रवर्तित **प्रथम परंतुक** के अनुसार, **प्रथम बार के अपराधी (first-time offender — जो पूर्व में कभी दोषसिद्ध न हुआ हो)** को अधिकतम कारावास की **एक-तिहाई (1/3)** अवधि हिरासत में बिताने पर न्यायालय द्वारा **मुचलके (bond)** पर रिहा किया जाएगा। द्वितीय परंतुक के अधीन लोक अभियोजक को सुनकर लिखित कारणों सहित हिरासत बढ़ाई जा सकती है या जमानतनामा लिया जा सकता है। तृतीय परंतुक के अधीन किसी भी स्थिति में अधिकतम दंड से अधिक हिरासत नहीं रखी जा सकती।
+   - **स्पष्टीकरण:** अभियुक्त द्वारा कार्यवाही में किए गए विलंब की अवधि हिरासत की गणना से घटाई जाएगी।
+   - **उप-धारा (2) (बहु-मामला वर्जन):** उप-धारा (1) में किसी बात के होते हुए भी (और तृतीय परंतुक के अधीन), जहाँ किसी व्यक्ति के विरुद्ध **एक से अधिक अपराधों या एकाधिक मामलों** में अन्वेषण, जांच या विचारण लंबित है, उसे धारा 479 के अंतर्गत न्यायालय द्वारा जमानत पर रिहा नहीं किया जाएगा।
+   - **उप-धारा (3) (जेल अधीक्षक का वैधानिक कर्तव्य):** संबंधित **जेल अधीक्षक** 1/2 या 1/3 अवधि पूर्ण होते ही तत्काल न्यायालय में लिखित आवेदन करेगा ताकि उप-धारा (1) के अंतर्गत रिहाई की कार्यवाही की जा सके।
+5. **धारा 480 BNSS 2023 (मजिस्ट्रेट न्यायालय में गैर-जमानतीय जमानत):**
+   - **उप-धारा (1):** मृत्युदंड या आजीवन कारावास से दंडनीय अपराध के युक्तियुक्त आधार होने या गंभीर पूर्व दोषसिद्धियों के होने पर मजिस्ट्रेट जमानत नहीं देगा।
+   - **प्रथम परंतुक:** **बालक (child — CrPC के 16 वर्ष से बढ़ाकर 18 वर्ष तक)**, **महिला**, या **बीमार/अशक्त** व्यक्ति को उक्त रोक के बावजूद जमानत दी जा सकती है।
+   - **तृतीय परंतुक (महत्वपूर्ण BNSS प्रावधान):** केवल यह तथ्य कि अभियुक्त की शिनाख्त परेड के लिए आवश्यकता है **या प्रथम पंद्रह दिनों के बाद पुलिस अभिरक्षा के लिए आवश्यकता हो सकती है**, जमानत अस्वीकार करने का पर्याप्त आधार नहीं होगा यदि वह अन्यथा जमानत का अधिकारी है और न्यायालय के निर्देशों के पालन का वचन देता है।
+   - **चतुर्थ परंतुक:** मृत्युदंड, आजीवन कारावास या 7 वर्ष या अधिक के कारावास से दंडनीय अपराध में लोक अभियोजक को सुनवाई का अवसर देना अनिवार्य है।
+   - **उप-धारा (3), (5), (6), (7):** शर्तें (3), जमानत निरस्त करने की शक्ति (5), **60-दिवसीय मजिस्ट्रेट विचारण जमानत नियम** (6 — साक्ष्य की प्रथम तिथि से 60 दिनों में विचारण पूर्ण न होने पर लिखित कारणों के बिना जमानत), और निर्णय से पूर्व रिहाई (7)।
+6. **धारा 481 BNSS 2023 (अपीलीय न्यायालय में उपस्थिति हेतु जमानतनामा):** विचारण या अपील के निस्तारण से पूर्व 6 माह तक प्रवृत्त मुचलका/जमानतनामा निष्पादित कराया जाता है।
+7. **धारा 482 BNSS 2023 (अग्रिम जमानत — Anticipatory Bail):**
+   - **उप-धारा (1):** गैर-जमानतीय अपराध में गिरफ्तारी की युक्तियुक्त आशंका होने पर उच्च न्यायालय या सत्र न्यायालय में आवेदन किया जा सकता है। संशोधित CrPC धारा 438(1), (1A), (1B) के 4 सूचीबद्ध कारक और अंतरिम/उपस्थिति उप-धाराएँ BNSS धारा 482(1) से हटा दी गई हैं।
+   - **उप-धारा (2) और (3):** पुलिस पूछताछ हेतु उपलब्ध रहना, गवाहों को न धमकाना, न्यायालय की पूर्व अनुमति बिना भारत न छोड़ना; गिरफ्तारी पर जमानत पर रिहाई और संज्ञान के समय जमानतीय वारंट।
+   - **उप-धारा (4):** **BNS 2023 की धारा 65 और धारा 70(2)** के अंतर्गत अपराधों में अग्रिम जमानत पर स्पष्ट वैधानिक रोक।
+8. **धारा 483 BNSS 2023 (उच्च न्यायालय और सत्र न्यायालय की विशेष जमानत शक्तियाँ):** हिरासत में अभियुक्त को जमानत, मजिस्ट्रेट की शर्तों में संशोधन, सत्र-विचारणीय/आजीवन कारावास मामलों में लोक अभियोजक को सूचना, BNS धारा 65/70(2) में 15 दिनों के भीतर सूचना और **सूचनादाता (informant) की अनिवार्य उपस्थिति** (उप-धारा 2), तथा जमानत निरस्तीकरण शक्ति (उप-धारा 3)।
+9. **धारा 484–496 BNSS 2023 (मुचलके, जमानती, रोबकार एवं जब्ती — आधिकारिक राजपत्र मिलान):**
+   - **धारा 484 (पुरानी धारा 440 CrPC, 441 नहीं):** जमानत की राशि अत्यधिक (excessive) नहीं होगी; उच्च न्यायालय या सत्र न्यायालय राशि घटा सकता है।
+   - **धारा 485 (पुरानी धारा 441 CrPC):** अभियुक्त और जमानतियों का जमानतनामा; **धारा 485(4)** के अधीन न्यायालय जमानतियों की पर्याप्तता हेतु **शपथपत्र (affidavits)** स्वीकार कर सकता है।
+   - **धारा 486 (पुरानी धारा 441A CrPC):** जमानती द्वारा अनिवार्य घोषणा कि उसने कुल कितने व्यक्तियों की जमानत दी है।
+   - **धारा 487 (पुरानी धारा 442 CrPC — रोबकार का वैधानिक आधार):** जमानतनामा निष्पादित होते ही न्यायालय जेल प्रभारी को रिहाई आदेश (**रोबकार**) जारी करेगा, जिसकी प्राप्ति पर जेल अधिकारी अभियुक्त को रिहा करेगा (यदि किसी अन्य मामले में निरुद्ध न हो, धारा 487(2))।
+   - **धारा 488–496:** अपर्याप्त जमानती (488), जमानती का उन्मोचन (489), नकद या सरकारी वचनपत्र जमा (490), जब्ती प्रक्रिया (491), मुचलका निरस्तीकरण (492), जमानती की मृत्यु/दिवालियापन (493), **बालक** हेतु जमानती का मुचलका (494), जब्ती आदेश के विरुद्ध अपील (495), तथा वसूली का निर्देश (496)।
+10. **धारा 531 BNSS 2023 (निरसन एवं व्यावृत्ति):** CrPC 1973 को निरस्त करती है किंतु 1 जुलाई 2024 से पूर्व लंबित अपीलों, आवेदनों, विचारणों, जांचों और अन्वेषणों को CrPC 1973 के अधीन सुरक्षित रखती है। तथापि, सर्वोच्च न्यायालय ने स्पष्ट किया है कि **धारा 479 BNSS** के लाभकारी प्रावधान 1 जुलाई 2024 से पूर्व दर्ज सभी लंबित मामलों के विचाराधीन बंदियों पर भी पूर्वव्यापी रूप से लागू होंगे (*In Re: Inhuman Conditions in 1382 Prisons*, 19 नवंबर 2024)।
+
+---
+
+## स्तर 2 — विधि विद्यार्थी (Level 2 — Law Student): चार-श्रेणी वैधानिक तुलना और जमानत श्रेणियाँ
+
+### C. चार-श्रेणी वैधानिक तुलना (CrPC 1973 बनाम BNSS 2023)
+
+चारों श्रेणियाँ — \`equivalent\`, \`partial_correspondence\`, \`newly_introduced\`, और \`repealed\` — पृथक रखी गई हैं:
+
+- **नव-प्रवर्तित (\`newly_introduced\`):** धारा 2(1)(b), (d), (e) BNSS 2023 — *"bail"*, *"bail bond"* एवं *"bond"* की स्पष्ट परिभाषाएँ।
+- **आंशिक अनुरूपता (\`partial_correspondence\`):**
+  - धारा 167(2) CrPC -> धारा 187(3) BNSS (60/90 दिन डिफ़ॉल्ट जमानत समान, किंतु धारा 187(2) में 40/60 दिनों के भीतर खंडों में पुलिस रिमांड नया)।
+  - धारा 436A CrPC -> धारा 479 BNSS (1/3 प्रथम अपराधी नियम, उप-धारा (2) बहु-मामला वर्जन, और उप-धारा (3) जेल अधीक्षक का लिखित आवेदन कर्तव्य नया)।
+  - धारा 437 CrPC -> धारा 480 BNSS (प्रथम परंतुक में "बालक", तृतीय परंतुक में "15 दिनों के बाद पुलिस अभिरक्षा" का सुरक्षात्मक प्रावधान)।
+  - धारा 438 CrPC -> धारा 482 BNSS (2005 के 4 कारक एवं उप-धाराएँ 1A/1B हटाई गईं; उप-धारा 4 में BNS धारा 65 और 70(2) की रोक)।
+  - धारा 439 CrPC -> धारा 483 BNSS (BNS धारा 65 और 70(2) में 15-दिवसीय लोक अभियोजक सूचना एवं सूचनादाता की अनिवार्य उपस्थिति)।
+  - धारा 448 CrPC -> धारा 494 BNSS ("अवयस्क" के स्थान पर "बालक")।
+- **समकक्ष (\`equivalent\`):** धारा 436->478, 437A->481, 440->484, 441->485, 441A->486, 442->487, 443–447->488–493, 449–450->495–496।
+- **निरस्त (\`repealed\`):** CrPC 1973 को धारा 531(1) BNSS द्वारा निरस्त किया गया है (धारा 531(2)(a) की व्यावृत्ति के अधीन)।
+
+### D. पंच-स्तरीय अधिगम प्रगति का सारांश
+
+- **स्तर 1 (प्रारंभिक):** जमानत, मुचलका बनाम जमानतनामा, न्यायालयी पदानुक्रम और रोबकार की आवश्यकता।
+- **स्तर 2 (विधि विद्यार्थी):** BNSS–CrPC चार-श्रेणी तुलना, धारा 531 संक्रमण नियम और पाँच जमानत श्रेणियों का पृथक विश्लेषण।
+- **स्तर 3 (कनिष्ठ अधिवक्ता):** समानता (Parity), हिरासत गणना, 7-चरणीय तर्क संरचना, P&H उच्च न्यायालय नियम खंड III अध्याय 10 और संगरूर रोबकार प्रक्रिया।
+- **स्तर 4 (अभ्यासरत अधिवक्ता):** आधिकारिक PDF से सत्यापित 7 सर्वोच्च न्यायालय निर्णय, सामान्य आपत्तियाँ और काल्पनिक नमूने।
+- **स्तर 5 (उन्नत शोध):** व्यावसायिक नैतिकता, वकालत अभ्यास, शब्दावली, स्व-जाँच और स्वामी सत्यापन योजना।
+
+### E. जमानत श्रेणियों का पृथक सैद्धांतिक एवं व्यावहारिक विवेचन
+
+1. **नियमित जमानत (धारा 480 और 483 BNSS):** केवल हिरासत की स्थिति में लागू। अभियुक्त की विशिष्ट भूमिका, बरामदगी, विशेष वैधानिक रोक (जैसे NDPS धारा 37), हिरासत अवधि, विचारण की स्थिति, फरार होने या साक्ष्य छेड़छाड़ की आशंका, तथा 7 वर्ष तक दंडनीय अपराधों में धारा 35(3) BNSS नोटिस के अनुपालन का परीक्षण किया जाता है।
+2. **अग्रिम जमानत (धारा 482 BNSS):** गिरफ्तारी से पूर्व सत्र या उच्च न्यायालय से संरक्षण। धारा 482(4) BNSS (BNS 65, 70(2)) और SC/ST अधिनियम धारा 18 जैसी रोक पहले जाँचें। *Sushila Aggarwal* (29 जनवरी 2020) के अनुसार, अग्रिम जमानत को अनिवार्यतः सीमित अवधि तक नहीं बाँधा जाना चाहिए और यह सामान्यतः विचारण के अंत तक जारी रह सकती है।
+3. **डिफ़ॉल्ट / वैधानिक जमानत (धारा 187(3) BNSS):** 60 या 90 दिनों में चालान प्रस्तुत न होने पर अखंडनीय अधिकार, बशर्ते अभियुक्त चालान दायर होने से पहले आवेदन देकर जमानत भरने की तत्परता दिखाए (*Rakesh Kumar Paul*, 16 अगस्त 2017 — "10 वर्ष तक" दंडनीय अपराध 60-दिवसीय श्रेणी में आते हैं; 90-दिवसीय श्रेणी हेतु न्यूनतम 10 वर्ष का दंड आवश्यक है)।
+4. **अंतरिम जमानत (Interim Bail):** अंतिम निस्तारण तक, अन्वेषण में शामिल होने या अत्यावश्यक चिकित्सीय/मानवीय कारणों हेतु अस्थायी रिहाई।
+5. **जमानत निरस्तीकरण बनाम त्रुटिपूर्ण आदेश अपास्त करना (धारा 480(5), 483(3) BNSS):** *Deepak Yadav v. State of U.P.* (20 मई 2022) के अनुसार, रिहाई के बाद शर्तों के उल्लंघन (गवाह धमकाना, फरार होना, नया अपराध) पर जमानत निरस्त होती है, जबकि महत्वपूर्ण तथ्यों की अनदेखी कर पारित विकृत/असंगत जमानत आदेश को उच्चतर न्यायालय सीधे अपास्त कर सकता है।
+
+---
+
+## स्तर 3 — कनिष्ठ अधिवक्ता (Level 3 — Junior Advocate): समानता, हिरासत, बहस और पंजाब रोबकार प्रक्रिया
+
+### F. सह-अभियुक्त से समानता (Parity) एवं हिरासत गणना
+
+1. **अनुशासित समानता विश्लेषण:** समानता कोई यांत्रिक अधिकार नहीं है। *Tarun Kumar v. Assistant Director, ED* (\`2023 INSC 1006\`, 20 नवंबर 2023) के अनुसार न्यायालय को दोनों अभियुक्तों की सटीक भूमिका, बरामदगी और साक्ष्य की तुलना करनी होती है। सह-अभियुक्त के जमानत आदेश की प्रमाणित प्रति अनिवार्यतः संलग्न करें।
+2. **सटीक हिरासत गणना:**
+   - **नियमित जमानत:** गिरफ्तारी की तिथि, प्रथम पेशी, कुल न्यायिक हिरासत और जेल हिरासत प्रमाणपत्र का उल्लेख करें।
+   - **डिफ़ॉल्ट जमानत (धारा 187(3)):** प्रथम न्यायिक रिमांड से गणना (प्रथम दिवस की गणना हेतु सर्वोच्च न्यायालय निर्णय: **VERIFICATION PENDING**), प्रत्येक धारा का दंड, तथा 61वें/91वें दिन प्रातः अहलमद/eCourts से चालान दायर न होने की पुष्टि करें।
+   - **धारा 479 BNSS:** 1/3 या 1/2 अवधि गिनें, अभियुक्त द्वारा किए गए विलंब को घटाएँ, और सुनिश्चित करें कि कोई अन्य मामला लंबित न हो (धारा 479(2))।
+
+### G. मौखिक एवं लिखित जमानत तर्कों की 7-चरणीय संरचना
+
+1. **क्षेत्राधिकार एवं सत्य प्रकटीकरण:** सटीक धारा (जैसे धारा 483 BNSS), प्रथम/द्वितीय आवेदन की स्थिति, पूर्व अस्वीकृति आदेश की प्रति तथा सभी लंबित FIR का पूर्ण विवरण।
+2. **कालक्रम एवं वैधानिक द्वार:** FIR विवरण, गिरफ्तारी तिथि, कुल हिरासत, चालान/आरोप/गवाह स्थिति और विशेष रोक की अनुपस्थिति।
+3. **भूमिका एवं साक्ष्य की दुर्बलता:** मुख्य आरोपी से अंतर, बरामदगी का अभाव, FIR में विलंब या केवल सह-अभियुक्त के प्रकटीकरण बयान पर निर्भरता।
+4. **गिरफ्तारी सुरक्षा नियमों का उल्लंघन:** 7 वर्ष तक के अपराधों में धारा 35(3) BNSS नोटिस का अननुपालन (*Satender Kumar Antil*, 2022 एवं \`2026 INSC 115\`)।
+5. **सह-अभियुक्त से समानता:** समान या कम भूमिका एवं सह-अभियुक्त का जमानत आदेश संलग्न करना।
+6. **हिरासत एवं विचारण विलंब:** कुल गवाह बनाम परीक्षित गवाह, धारा 480(6) 60-दिवसीय नियम या धारा 479 BNSS।
+7. **स्थानीय जड़ें एवं वचनबद्धता:** स्थायी निवास, पारिवारिक उत्तरदायित्व, सक्षम जमानती और प्रत्येक तिथि पर उपस्थिति का वचन।
+
+---
+
+## स्तर 4 — अभ्यासरत अधिवक्ता (Level 4 — Practising Advocate): सत्यापित निर्णय, पंजाब नियम, रोबकार एवं नमूने
+
+### H. सर्वोच्च न्यायालय के प्रमुख निर्णय (आधिकारिक \`api.sci.gov.in\` PDFs से सीधे सत्यापित)
+
+1. **Sushila Aggarwal and others v. State (NCT of Delhi) and another** — SLP (Crl.) Nos. 7281–7282/2017 · दिनांक 29 जनवरी 2020 · 5-न्यायाधीश संविधान पीठ: Arun Mishra, Indira Banerjee, Vineet Saran, M.R. Shah, S. Ravindra Bhat, JJ. · स्रोत: \`https://api.sci.gov.in/supremecourt/2017/28027/28027_2017_3_1501_20088_Judgement_29-Jan-2020.pdf\` · सिद्धांत: अग्रिम जमानत को अनिवार्यतः सीमित अवधि तक नहीं बाँधा जाएगा और यह सामान्यतः विचारण के अंत तक जारी रह सकती है।
+2. **Satender Kumar Antil v. CBI & Anr. (2022)** — M.A. No. 1849/2021 in SLP (Crl.) No. 5191/2021 · दिनांक 11 जुलाई 2022 · 2-न्यायाधीश पीठ: Sanjay Kishan Kaul, J. एवं M.M. Sundresh, J. (लेखक) · स्रोत: \`https://api.sci.gov.in/supremecourt/2021/27955/27955_2021_5_1505_36261_Judgement_11-Jul-2022.pdf\` · सिद्धांत: व्यक्तिगत स्वतंत्रता, निर्दोषता की उपधारणा, धारा 41/41A CrPC का कठोर पालन एवं जमानत आवेदनों का समयबद्ध निस्तारण।
+3. **Satender Kumar Antil v. CBI & Anr. (2026 BNSS धारा 35 आदेश)** — M.A. No. 2034/2022 (साथ M.A. 2035/2022) · \`2026 INSC 115\` · दिनांक 15 जनवरी 2026 · 2-न्यायाधीश पीठ: M.M. Sundresh, J. एवं Nongmeikapam Kotiswar Singh, J. · स्रोत: \`https://api.sci.gov.in/supremecourt/2022/37889/37889_2022_5_2_67463_Judgement_15-Jan-2026.pdf\` · सिद्धांत: धारा 35(3) BNSS नोटिस के पश्चात धारा 35(6) के अंतर्गत गिरफ्तारी सामान्य नियम नहीं बल्कि अपवाद है।
+4. **Rakesh Kumar Paul v. State of Assam** — SLP (Crl.) Nos. 2009 & 2176 of 2017 · दिनांक 16 अगस्त 2017 · 3-न्यायाधीश पीठ: Madan B. Lokur, J., Deepak Gupta, J. (सहमत) एवं Prafulla C. Pant, J. (आंशिक असहमत) · स्रोत: \`https://api.sci.gov.in/supremecourt/2017/7091/7091_2017_Judgement_16-Aug-2017.pdf\` · सिद्धांत: "10 वर्ष तक" दंडनीय अपराधों में 60 दिनों में डिफ़ॉल्ट जमानत; 90 दिनों हेतु न्यूनतम 10 वर्ष का दंड अनिवार्य।
+5. **Deepak Yadav v. State of U.P. & Anr.** — Criminal Appeal No. 861 of 2022 (@ SLP (Crl.) No. 9655/2021) · दिनांक 20 मई 2022 · 3-न्यायाधीश पीठ: N.V. Ramana, CJI, Krishna Murari, J. (लेखक) एवं Hima Kohli, J. · स्रोत: \`https://api.sci.gov.in/supremecourt/2021/28186/28186_2021_6_1502_36038_Judgement_20-May-2022.pdf\` · सिद्धांत: पश्चातवर्ती दुरुपयोग के आधार पर जमानत निरस्तीकरण और विकृत/अविवेकी जमानत आदेश अपास्त करने के मध्य स्पष्ट अंतर।
+6. **Tarun Kumar v. Assistant Director, Directorate of Enforcement** — @ SLP (Crl.) No. 9431/2023 · \`2023 INSC 1006\` · दिनांक 20 नवंबर 2023 · 2-न्यायाधीश पीठ: Aniruddha Bose, J. एवं Bela M. Trivedi, J. (लेखक) · स्रोत: \`https://api.sci.gov.in/supremecourt/2023/29998/29998_2023_17_1501_48447_Judgement_20-Nov-2023.pdf\` · सिद्धांत: समानता यांत्रिक आधार नहीं; प्रत्येक अभियुक्त की भूमिका एवं साक्ष्य की पृथक जाँच आवश्यक, साथ ही अनुच्छेद 21 के अधीन त्वरित विचारण पर बल।
+7. **In Re: Inhuman Conditions in 1382 Prisons (धारा 479 BNSS आदेश)** — W.P.(C) No. 406/2013 · दिनांक 19 नवंबर 2024 · 2-न्यायाधीश पीठ: Hrishikesh Roy, J. एवं S.V.N. Bhatti, J. · स्रोत: \`https://api.sci.gov.in/supremecourt/2013/18545/18545_2013_4_10_57306_Order_19-Nov-2024.pdf\` · सिद्धांत: धारा 479 BNSS के लाभकारी प्रावधान 1 जुलाई 2024 से पूर्व दर्ज सभी लंबित मामलों के विचाराधीन बंदियों पर लागू होते हैं।
+
+**आधिकारिक PDF प्राप्ति लंबित (VERIFICATION PENDING — official primary source retrieval pending):** *Gurbaksh Singh Sibbia v. State of Punjab*, *Arnesh Kumar v. State of Bihar*, *Dolat Ram v. State of Haryana*, *Sanjay Chandra v. CBI*, एवं *Bikramjit Singh v. State of Punjab*।
+
+### I. पंजाब अभ्यास: पंजाब एवं हरियाणा उच्च न्यायालय नियम एवं आदेश (खंड III, अध्याय 10 — सत्यापित)
+
+- **नियम 1:** जमानतीय अपराध में जमानत अधिकार है, कृपा नहीं; जमानत की राशि अत्यधिक न हो।
+- **नियम 2 एवं 4:** व्यक्तिगत मुचलका (बिना जमानती) और नकद/सरकारी वचनपत्र जमा की सुविधा (धारा 490 BNSS)।
+- **नियम 5:** विचाराधीन बंदी को विधि की आवश्यकता से एक घंटा भी अधिक कारागार में रखना घोर कठिनाई है।
+- **नियम 7 एवं 8:** अवकाश के दिनों में सत्र न्यायाधीश के आवास पर अत्यावश्यक जमानत आवेदनों की प्रस्तुति एवं अनुपस्थिति में व्यवस्था।
+- **नियम 9:** जमानतियों की पर्याप्तता हेतु अनावश्यक पुलिस जांच से बचें; न्यायालय **शपथपत्र (affidavits)** स्वीकार कर सकता है (धारा 485(4) BNSS)।
+- **नियम 9A (6 सितंबर 2007 को जोड़ा गया):** NDPS अधिनियम, 10 वर्ष से अधिक कारावास वाले गंभीर अपराधों या विशेष अधिनियमों में जमानती अपनी **दो नवीनतम पासपोर्ट-आकार की फोटो (6 माह से पुरानी न हों — एक न्यायालय अभिलेख हेतु, एक संबंधित थाने हेतु)** और सूचीबद्ध पहचान पत्र (पासपोर्ट, मतदाता पहचान पत्र, पैन कार्ड, फोटोयुक्त बैंक ATM/डेबिट/क्रेडिट कार्ड, सरकारी ID, या लिखित कारणों सहित अन्य प्रमाणित दस्तावेज) प्रस्तुत करेगा; न होने पर खंड 7 के अधीन पुलिस सत्यापन होगा।
+- **नियम 14 के नीचे नोट (2):** अत्यंत विशेष परिस्थितियों को छोड़कर, सत्र न्यायाधीश या विचारण न्यायालय से अस्वीकृति के बिना उच्च न्यायालय जमानत आवेदन नहीं सुनता।
+- **नियम 15 (10 दिसंबर 2021 को संशोधित):** (i) सभी जमानत आवेदनों को अत्यावश्यक (urgent) माना जाए; (ii) पुलिस/अभियोजन के उत्तर या स्टेटस रिपोर्ट की प्रति अभियुक्त या अधिवक्ता को दी जाए; (iii) गैर-जमानतीय जमानत आवेदन का निस्तारण सामान्यतः **प्रथम सुनवाई से 3 से 7 दिनों** में किया जाए (विलंब पर लिखित कारण आदेश में दर्ज हों) तथा **आदेश सुनाए जाने के दिन ही अभियुक्त को आदेश की प्रति दी जाए**।
+- **नियम 16:** मूल जमानत आवेदन एवं दस्तावेज रिपोर्ट हेतु अभियोजन एजेंसी को भेजना अनियमित है; निश्चित सुनवाई तिथि तय की जाए।
+
+### J. आदेशोपरांत रिहाई प्रक्रिया: जमानतनामा, जमानती एवं जिला जेल संगरूर हेतु रोबकार
+
+1. **सत्यापित संगरूर न्यायालय एवं आधिकारिक प्रपत्र (\`sangrur.dcourts.gov.in\`):** संगरूर मुख्यालय (जिला एवं सत्र न्यायालय, सिविल जज सीनियर डिवीजन, CJM) तथा तालुका न्यायालय (सुनाम, मूनक, धूरी)। आधिकारिक प्रपत्र: *Bail Bond*, *Address Form*, *Vakalatnama*, *Memorandum of Appearance*, *Opening Sheets*, *Index Form*, *Objections Check List*, *Copying Agency Form*, *Fard Talbana*, *Aadhaar Consent Form*।
+2. **चरणबद्ध रिहाई प्रक्रिया:**
+   - **चरण 1:** नियम 15(iii) के अनुसार आदेश वाले दिन ही जमानत आदेश की प्रति प्राप्त करें।
+   - **चरण 2:** अभियुक्त का नाम, पिता का नाम, FIR सं., तिथि, थाना और **प्रत्येक जोड़ी गई दंड धारा** का मिलान करें। कोई धारा छूटने पर जेल अधीक्षक धारा 487(2) BNSS के अंतर्गत रिहाई रोक देगा।
+   - **चरण 3:** संगरूर *Bail Bond* और *Address Form* भरें, जमानती की **धारा 486 BNSS घोषणा**, पर्याप्तता शपथपत्र (धारा 485(4) एवं नियम 9), तथा NDPS/>10-वर्ष मामलों में **नियम 9A** के अधीन 2 फोटो व ID संलग्न करें। *(संगरूर/सुनाम में जमाबंदी/फर्द, RC या FDR की स्थानीय शर्तें: **PENDING LOCAL VERIFICATION**।)*
+   - **चरण 4:** संबंधित इलाका/विचारण/ड्यूटी मजिस्ट्रेट के समक्ष जमानती प्रस्तुत कर सत्यापन एवं स्वीकृति प्राप्त करें।
+   - **चरण 5 (धारा 487 BNSS रोबकार):** बंधपत्र स्वीकृत होते ही न्यायालय अधीक्षक, जिला जेल संगरूर के नाम हस्ताक्षरित एवं मुहरबंद रिहाई आदेश (**रोबकार**) जारी करता है। *(अहलमद रोबकार काउंटर, e-Prison/FASTER प्रेषण समय और जिला जेल संगरूर के सांयकालीन रिहाई समय: **PENDING LOCAL VERIFICATION**।)*
+
+### K. सामान्य आपत्तियाँ, त्रुटियाँ एवं प्रक्रियात्मक उपचार
+
+- **पूर्व जमानत आवेदन या लंबित FIR छिपाना:** उपचार — सदैव स्पष्ट पैराग्राफ में सभी पूर्व आदेश और लंबित FIR प्रकट करें।
+- **सत्र न्यायालय के बिना सीधे उच्च न्यायालय जाना:** नियम 14 नोट (2) का उल्लंघन। उपचार — पहले सत्र न्यायालय का अस्वीकृति आदेश संलग्न करें।
+- **7 दिनों से अधिक विलंब या स्टेटस रिपोर्ट की प्रति न मिलना:** उपचार — P&H उच्च न्यायालय नियम खंड III, अध्याय 10, नियम 15(ii) एवं 15(iii) का संदर्भ दें।
+- **रोबकार में जोड़ी गई धारा छूट जाना:** उपचार — जमानत देने वाले न्यायालय से तत्काल धारा संशोधन/जोड़ आदेश लेकर नया रोबकार जारी करवाएँ।
+- **अनावश्यक पुलिस सत्यापन से रिहाई में विलंब:** उपचार — धारा 485(4) BNSS तथा नियम 5 एवं 9 के अधीन शपथपत्र पर जमानती स्वीकार करने का निवेदन करें।
+
+### L. काल्पनिक शैक्षणिक नमूना 1: नियमित जमानत आवेदन
+
+> **FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE (काल्पनिक शैक्षणिक नमूना · न्यायालय में दायर करने योग्य नहीं).** सभी नाम, FIR संख्या, तिथियाँ और तथ्य पूर्णतः काल्पनिक हैं।
+
+\`\`\`text
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+
+माननीय सत्र न्यायाधीश, संगरूर (पंजाब) के न्यायालय में
+
+जमानत आवेदन सं. ______ / 2026
+(भारतीय नागरिक सुरक्षा संहिता, 2023 की धारा 483 के अंतर्गत)
+
+हरप्रीत सिंह (काल्पनिक) पुत्र गुरमेल सिंह (काल्पनिक),
+आयु लगभग 29 वर्ष, निवासी ग्राम लहरा कलां (काल्पनिक),
+तहसील सुनाम, जिला संगरूर (वर्तमान निरुद्ध जिला जेल संगरूर)      ... आवेदक
+
+बनाम
+
+पंजाब राज्य                                                     ... प्रत्यर्थी
+
+FIR सं.: 0000 (काल्पनिक) दिनांक 14.09.2026
+धाराएँ: [लागू BNS 2023 धाराएँ — काल्पनिक]
+थाना: सिटी सुनाम (काल्पनिक), जिला संगरूर
+
+धारा 483 BNSS 2023 के अंतर्गत नियमित जमानत हेतु आवेदन
+
+सादर निवेदन है:
+1. यह इस माननीय न्यायालय में आवेदक का प्रथम नियमित जमानत आवेदन है। धारा 480 BNSS के अंतर्गत
+   पूर्व आवेदन SDJM सुनाम द्वारा दिनांक 05.10.2026 को निरस्त किया गया था (संलग्नक P-1)।
+   कोई अन्य आवेदन किसी न्यायालय में लंबित नहीं है।
+2. आवेदक दिनांक 16.09.2026 को गिरफ्तार हुआ और 17.09.2026 से न्यायिक हिरासत में है।
+   चालान 10.11.2026 को प्रस्तुत हो चुका है तथा 14 अभियोजन साक्षियों का परीक्षण शेष है।
+3. आवेदक को केवल सह-अभियुक्त [X] (काल्पनिक) के प्रकटीकरण कथन पर नामित किया गया; कोई बरामदगी नहीं हुई।
+4. समान भूमिका वाले सह-अभियुक्त [Y] (काल्पनिक) को दिनांक 28.11.2026 को नियमित जमानत मिल चुकी है
+   (संलग्नक P-2), अतः समानता (Parity) का आधार बनता है।
+5. आवेदक का कोई पूर्व आपराधिक इतिहास नहीं है और वह धारा 485 BNSS के अधीन सक्षम जमानती प्रस्तुत
+   करने तथा समस्त शर्तों का पालन करने का वचन देता है।
+
+प्रार्थना: आवेदक को FIR सं. 0000 (काल्पनिक) में नियमित जमानत पर रिहा किया जाए।
+
+स्थान: संगरूर · दिनांक: [काल्पनिक]                 द्वारा अधिवक्ता (काल्पनिक)
+
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+\`\`\`
+
+### M. काल्पनिक शैक्षणिक नमूना 2: जमानती एवं रोबकार जाँच सूची
+
+> **FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE.** स्थानीय संगरूर/सुनाम काउंटर नियम और जिला जेल संगरूर के समय **PENDING LOCAL VERIFICATION** हैं।
+
+1. **आदेश मिलान:** नाम, पिता का नाम, FIR सं., तिथि, थाना, समस्त धाराएँ और जमानत राशि जाँचें।
+2. **प्रपत्र:** आधिकारिक संगरूर *Bail Bond*, *Address Form*, *Vakalatnama/Memo of Appearance*।
+3. **जमानती अनुपालन:** धारा 486 BNSS घोषणा, धारा 485(4) व नियम 9 के अधीन शपथपत्र, NDPS/>10-वर्ष मामलों में नियम 9A के अधीन 2 फोटो (<6 माह) + सूचीबद्ध ID; स्थानीय जमाबंदी/RC/FDR शर्त (**PENDING LOCAL VERIFICATION**)।
+4. **मजिस्ट्रेट स्वीकृति एवं धारा 487 रोबकार:** बंधपत्र सत्यापन उपरांत समस्त धाराओं सहित रोबकार जारी कराकर जिला जेल संगरूर तक प्रेषण सुनिश्चित करें (**PENDING LOCAL VERIFICATION**)।
+
+---
+
+## स्तर 5 — उन्नत शोध (Level 5 — Advanced Research): नैतिकता, अभ्यास, शब्दावली एवं सत्यापन योजना
+
+### N. व्यावसायिक नैतिकता एवं तथ्य-सत्यापन अनुशासन
+
+- न्यायालय के प्रति पूर्ण सत्यनिष्ठा रखें; पूर्व जमानत आदेश या लंबित FIR कभी न छिपाएँ।
+- फर्जी या पेशेवर (stock) जमानतियों से पूर्णतः दूर रहें (धारा 486 BNSS और नियम 9A)।
+- किसी भी वैधानिक धारा, निर्णय, पैरा संख्या या उद्धरण का उपयोग आधिकारिक राजपत्र या \`api.sci.gov.in\` / \`highcourtchd.gov.in\` से सत्यापित किए बिना कदापि न करें।
+
+### O. व्यावहारिक वकालत अभ्यास (Drills)
+
+1. **अभ्यास 1 (डिफ़ॉल्ट जमानत):** अधिकतम 10 वर्ष कारावास (न्यूनतम दंड निर्धारित नहीं) वाले अपराध में 61वें दिन चालान दायर नहीं हुआ है। *Rakesh Kumar Paul* (16 अगस्त 2017) एवं धारा 187(3)(ii) BNSS के अंतर्गत 5-सूत्रीय मौखिक तर्क तैयार करें।
+2. **अभ्यास 2 (धारा 479 BNSS):** जिला जेल संगरूर में प्रथम बार का अपराधी 6 वर्ष अधिकतम दंड वाले एकल मामले में 25 माह हिरासत काट चुका है। प्रथम परंतुक, धारा 479(2) और धारा 479(3) के अधीन पात्रता की गणना करें।
+3. **अभ्यास 3 (रोबकार संकट):** जमानत आदेश में जोड़ी गई धारा Y छूट गई है। धारा 487(2) BNSS के अधीन जेल अवरोध दूर करने के चरण लिखें।
+4. **अभ्यास 4 (पुलिस सत्यापन विलंब):** 5 वर्ष दंड वाले गैर-NDPS मामले में 3 सप्ताह के पुलिस सत्यापन के विरुद्ध धारा 485(4) BNSS तथा नियम 5 एवं 9 के अधीन निवेदन तैयार करें।
+
+### P. प्रमुख शब्दावली
+
+- **जमानत (Bail — धारा 2(1)(b) BNSS):** शर्तों सहित मुचलके या जमानतनामे पर कानून की हिरासत से रिहाई।
+- **जमानतनामा (Bail Bond — धारा 2(1)(d) BNSS):** जमानती सहित रिहाई का वचनपत्र।
+- **मुचलका (Bond — धारा 2(1)(e) BNSS):** बिना जमानती व्यक्तिगत वचनपत्र।
+- **डिफ़ॉल्ट जमानत (धारा 187(3) BNSS):** 60/90 दिनों में चालान प्रस्तुत न होने पर अखंडनीय वैधानिक अधिकार।
+- **समानता (Parity):** समान भूमिका वाले सह-अभियुक्त के साथ सुसंगत व्यवहार का विवेकाधीन सिद्धांत।
+- **रोबकार (Robkar — धारा 487 BNSS):** जमानतनामा स्वीकृत होने पर न्यायालय द्वारा जेल अधिकारी को जारी रिहाई आदेश।
+- **स्टॉक जमानती (Stock Surety):** अनेक असंबद्ध अभियुक्तों के लिए बार-बार जमानत देने वाला पेशेवर जमानती।
+
+### Q. स्व-जाँच सारांश
+
+इस अध्याय के उपरांत सुनिश्चित करें कि आप: (1) धारा 2(1)(d)–(e) के अधीन \`bond\` और \`bail bond\` का अंतर स्पष्ट कर सकते हैं; (2) धारा 478–496 BNSS को CrPC 436–450 से सटीक मिला सकते हैं (धारा 484=440, 485=441); (3) धारा 479 BNSS के 1/3 नियम, बहु-मामला वर्जन और जेल अधीक्षक कर्तव्य को लागू कर सकते हैं; (4) P&H उच्च न्यायालय नियम खंड III अध्याय 10 के नियम 1, 5, 9, 9A, 14 नोट (2) एवं 15 का उपयोग कर सकते हैं; और (5) त्रुटिरहित रोबकार प्रक्रिया पूर्ण कर सकते हैं।
+
+### R. स्वामी सत्यापन योजना (Owner Verification Roadmap)
+
+1. **लंबित आधिकारिक PDF (\`VERIFICATION PENDING\`):** *Gurbaksh Singh Sibbia*, *Arnesh Kumar*, *Dolat Ram*, *Sanjay Chandra*, *Bikramjit Singh* तथा धारा 187(3) प्रथम दिवस गणना नियम का आधिकारिक PDF सत्यापन।
+2. **उच्च न्यायालय नियम धारा-अद्यतन (\`VERIFICATION PENDING\`):** खंड III अध्याय 10 में मुद्रित पुरानी CrPC 1898 धाराओं को BNSS 2023 में अद्यतन करने संबंधी आधिकारिक अधिसूचना की जाँच।
+3. **संगरूर/सुनाम स्थानीय सत्यापन (\`PENDING LOCAL VERIFICATION\`):** जमाबंदी/फर्द/RC/FDR शर्तें, अहलमद रोबकार/e-Prison/FASTER प्रक्रिया तथा जिला जेल संगरूर के सांयकालीन रिहाई समय।
+4. **स्वामी (Sole-Owner) स्वीकृति:** EN, PA और HI मसौदों की अंतिम कानूनी स्वीकृति।`,
         mcqs: [
           {
-            id: 'mcq-m02-1',
-            question: 'Which document is issued by the Magistrate to the Jail Superintendent directing release of an accused after bail bonds are accepted?',
-            options: ['Ruqa', 'Fard Baramadgi', 'Robkar (Release Warrant)', 'Challan'],
-            correctIndex: 2,
-            explanation: 'A Robkar (Release Warrant) is prepared by the court Ahlmad and signed by the Magistrate after acceptance of bail and surety bonds.',
-            statuteRef: 'Sec. 487 BNSS 2023 / Sec. 442 CrPC 1973',
+            id: 'm02-l01-q1',
+            question: 'Which BNSS 2023 section is the statutory basis for the Court issuing a release order (Robkar) to the Officer in Charge of the Jail after bail bonds are executed, and which section corresponds to old Section 441 CrPC (Bond of accused and sureties)?',
+            options: ['Sec. 484 BNSS for Robkar; Sec. 483 BNSS corresponds to old Sec. 441 CrPC', 'Sec. 487 BNSS for Robkar (old Sec. 442 CrPC); Sec. 485 BNSS corresponds to old Sec. 441 CrPC', 'Sec. 486 BNSS for Robkar; Sec. 484 BNSS corresponds to old Sec. 441 CrPC', 'Sec. 490 BNSS for Robkar; Sec. 488 BNSS corresponds to old Sec. 441 CrPC'],
+            correctIndex: 1,
+            explanation: 'Per the official BNSS 2023 Gazette (CG-DL-E-25122023-250884), Sec. 487 BNSS (old Sec. 442 CrPC) governs discharge from custody and issuance of the release order (Robkar) to the jail officer, while Sec. 485 BNSS corresponds to old Sec. 441 CrPC (Sec. 484 BNSS corresponds to old Sec. 440 CrPC on non-excessive bond amount).',
+            statuteRef: 'Sec. 484, 485 & 487 BNSS 2023 (Gazette verified)',
+          },
+          {
+            id: 'm02-l01-q2',
+            question: 'Under Section 479 BNSS 2023 (as verified in the Gazette and applied retrospectively by the Supreme Court on 19.11.2024), what is the detention threshold for an eligible first-time offender, and who bears the express statutory duty under Section 479(3) to apply in writing to the Court?',
+            options: ['One-half of maximum imprisonment; duty rests solely on the Public Prosecutor', 'One-third of maximum imprisonment for a first-time offender; duty rests on the Superintendent of Jail to forthwith apply in writing to the Court', 'One-fourth of maximum imprisonment; duty rests on the Investigating Officer', 'Sixty days flat regardless of offence; duty rests solely on the accused'],
+            correctIndex: 1,
+            explanation: 'Under the first proviso to Sec. 479(1) BNSS, a first-time offender (never previously convicted) in an eligible non-death, non-life-imprisonment offence shall be released on bond upon undergoing detention up to one-third of the maximum prescribed imprisonment, and Sec. 479(3) mandates the Superintendent of Jail to forthwith make an application in writing to the Court.',
+            statuteRef: 'Sec. 479(1) 1st proviso & Sec. 479(3) BNSS 2023; W.P.(C) No. 406/2013 (19.11.2024)',
+          },
+          {
+            id: 'm02-l01-q3',
+            question: 'Under Rakesh Kumar Paul v. State of Assam (16 August 2017) read with Section 187(3) BNSS 2023, which default-bail period applies where an offence is punishable with imprisonment "up to 10 years" (with no statutory minimum of 10 years)?',
+            options: ['90 days, because the maximum sentence reaches 10 years', '60 days, because the 90-day period requires a minimum punishment of not less than 10 years (or death/life imprisonment)', '180 days automatically for all non-bailable offences', '45 days from the date of FIR registration'],
+            correctIndex: 1,
+            explanation: 'The 3-Judge Bench majority in Rakesh Kumar Paul v. State of Assam (SLP (Crl.) Nos. 2009 & 2176 of 2017, 16.08.2017) held that "not less than ten years" requires a minimum sentence of at least 10 years; offences punishable up to 10 years fall in the 60-day default-bail category.',
+            statuteRef: 'Sec. 187(3) BNSS 2023; Rakesh Kumar Paul (16.08.2017)',
+          },
+          {
+            id: 'm02-l01-q4',
+            question: 'Under Punjab and Haryana High Court Rules and Orders, Volume III, Chapter 10, Rule 15 (amended 10.12.2021), what is the ordinary disposal period for a non-bailable bail application and when must a copy of the bail order be furnished to the accused?',
+            options: ['Within 30 days of filing; order copy within 7 days of pronouncement', 'Ordinarily within 3 to 7 days from the date of first hearing (reasons recorded if exceeded); copy of the bail order furnished on the date of pronouncement itself', 'Within 14 working days; order copy only through formal Copying Agency application', 'No timeline is specified in Volume III, Chapter 10'],
+            correctIndex: 1,
+            explanation: 'Rule 15(iii) of P&H High Court Rules and Orders Vol. III, Ch. 10 (amended vide C.S. No. 40 Rules/II.D4 dated 10.12.2021) requires non-bailable bail applications to be ordinarily disposed of within 3 to 7 days from the date of first hearing, with written reasons for delay, and mandates furnishing a copy of the bail order to the accused on the date of pronouncement itself.',
+            statuteRef: 'P&H HC Rules & Orders Vol. III, Ch. 10, Rule 15(iii)',
+          },
+          {
+            id: 'm02-l01-q5',
+            question: 'Under Punjab and Haryana High Court Rules and Orders, Volume III, Chapter 10, Rule 9A (inserted 06.09.2007), what must a surety furnish in NDPS Act cases or serious offences carrying more than 10 years imprisonment to prevent bogus or stock sureties?',
+            options: ['Only an oral statement of identity before the Ahlmad', 'Two copies of his latest passport-size photograph (not older than 6 months — one for Court record, one for the concerned police station) along with one of the prescribed identity documents (or police verification under Clause 7)', 'A minimum cash deposit of Rs. 5,00,000 in every case', 'A character certificate countersigned by the District Magistrate'],
+            correctIndex: 1,
+            explanation: 'Rule 9A (C.S. No. 32 Rules/II.D4 dated 06.09.2007) requires the surety in NDPS, >10-year serious offences, or special-enactment cases to furnish two latest passport-size photographs (<6 months old: one for Court record, one for concerned police station) plus one listed ID document (Passport, ECI Voter ID, PAN, photo bank card, Govt/Statutory Corp ID, or other verified doc for recorded reasons), failing which police verification is ordered.',
+            statuteRef: 'P&H HC Rules & Orders Vol. III, Ch. 10, Rule 9A; Sec. 486 BNSS 2023',
           },
         ],
       },
