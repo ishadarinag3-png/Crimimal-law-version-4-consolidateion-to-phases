@@ -9,6 +9,7 @@ import { ACADEMY_COURSES, type AcademyCourse } from '@/lib/legal-data';
 import { useAcademy } from '@/components/AcademyProvider';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { EmptyState } from '@/components/ui/States';
+import { Phase11ComplaintJourneyPanel } from '@/components/courses/Phase11ComplaintJourneyPanel';
 
 type TrackFilter = 'all' | 'pre-trial' | 'special-property' | 'trial-evidence' | 'appellate-remedies';
 
@@ -322,6 +323,9 @@ export function CoursesDirectoryClient() {
           </div>
         )}
       </section>
+
+      {/* Phase 11 — Complaint to Police Report Bilingual Subject Module */}
+      <Phase11ComplaintJourneyPanel />
 
       {/* Owner-Published Custom Firestore Modules (if any) */}
       {ownerCourses.length > 0 && (

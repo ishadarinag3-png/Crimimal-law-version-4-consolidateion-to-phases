@@ -158,7 +158,7 @@
 | **08** | Official Court Connectors, Public Status Desk & Daily Judgments | `IMPLEMENTED BUT UNVERIFIED` | `/daily-judgments`, `/judgments`, `/judgments/[slug]`, `/api/daily-judgments/intake`, `DailyIntakePanel`, 6 connectors disabled (`link_manual`), `phase08-daily-judgments.test.ts` & `owner-plan-repairs.test.ts` pass | Synthetic fixtures + 3 sample judgments; automation off by default | Live Owner Auth dry-run/approve/withdraw round-trip, per-source `A08.01`–`A08.03` checks, paginated archive/intake counts beyond cap, inactive alert delivery verification |
 | **09** | Hardening, Offline Support, AI Tutor & Study Plans | `PARTIALLY IMPLEMENTED` | 5 `/api/ai/*` routes with HTTP 401 anonymous rejection & `Cache-Control: no-store`; HMAC poll tokens; bounded request size; synthetic offline eligibility helper | No verified tutor corpus or live study plans | Real offline cache/invalidation/logout testing, tutor source grounding verification, hardening acceptance |
 | **10** | Independent Handover & Recovery Rehearsal | `NOT IMPLEMENTED` | `docs/operations/BACKUP-RESTORE.md` & release-rehearsal simulator only | N/A | Independent acceptance audit and executed database/storage/auth recovery rehearsal |
-| **11** | Complaint to Police Report (Subject Phase) | `NOT IMPLEMENTED` | High-level mapping in `CLPA-CURRICULUM-AND-WEBSITE-REGISTER.md` & `/development-roadmap` | No dedicated Phase 11 bilingual file journey, source locators, or verified assessment | Full reviewed bilingual file journey, source locators, practical records & assessment |
+| **11** | Complaint to Police Report (Subject Phase) | `PARTIALLY IMPLEMENTED` | `lib/phase11-complaint-to-police-report.ts`, `/api/phase11-complaint-journey`, `Phase11ComplaintJourneyPanel.tsx` mounted on `/courses#phase11-complaint-to-police-report` (6 EN/PA/HI stages, 4-way statutory crosswalk, 5-question assessment, `filingReady: false` brief compiler & HTTP 422 locks) | Synthetic Sunam/Sangrur training file (`SYNTH-P11-2026-014`); 6 unit + 4 live HTTP + Desktop/Mobile Playwright verified; 0 Semgrep findings | Pending Sole-Owner 4-part legal verification & native-language editorial review |
 | **12** | Custody, Bail & Court Offices (Subject Phase) | `NOT IMPLEMENTED` | Overlapping foundation routes in Phases 03/06/28 | No dedicated Phase 12 bilingual file journey or verified locality records | Full reviewed bilingual file journey, verified office workflows & assessment |
 | **13** | Medical & Forensic Records (Subject Phase) | `NOT IMPLEMENTED` | Roadmap entry only | No dedicated Phase 13 forensic/MLR bilingual file journey | Full reviewed bilingual medical/forensic record journey & assessment |
 | **14** | Exhibits & Electronic Evidence (Subject Phase) | `NOT IMPLEMENTED` | Overlapping `/evidence-workbench` in Phase 06 | No dedicated Phase 14 complete bilingual case journey | Full reviewed bilingual exhibits & BSA electronic-evidence file journey |
@@ -370,3 +370,29 @@
   - Semgrep (`p/typescript`, `p/react`, `p/security-audit`, `--exclude='.github/workflows/*'`): **0 findings** across 279 scanned files (including all changed/new files).
   - Secret check: `SECRET_CHECK_CLEAN`.
 - **Remaining:** Sole-Owner legal verification sign-off on synthetic drills & glossary entries; native-language review of Gurmukhi/Devanagari phrasing.
+
+
+## Bounded Development Cycle — Phase 11 (Complaint to Police Report · Subject Phase)
+- **Date:** Sunday, 20 December 2026 (IST) · **Branch:** `glow-development`
+- **Feature Built:** Interactive 6-stage bilingual (EN / Punjabi Gurmukhi / Hindi Devanagari) Complaint-to-Police-Report file journey (`PS Sunam City → SDJM Sunam`, synthetic file `SYNTH-P11-2026-014`), 4-way statutory correspondence crosswalk (`equivalent`, `partial_correspondence`, `newly_introduced`, `repealed`), official bare-act locators (`indiacode.nic.in`) with 4-part verification pending status (never `good_law`), local `ReadAloudButton`, memory-only advocate inspection checklist, deterministic 5-question file-inspection assessment, non-filing-ready study brief compiler (`filingReady: false`), and live 5-check HTTP 422 security/privacy self-test.
+- **Files Added / Changed:**
+  - `lib/phase11-complaint-to-police-report.ts`
+  - `app/api/phase11-complaint-journey/route.ts`
+  - `components/courses/Phase11ComplaintJourneyPanel.tsx`
+  - `components/CoursesDirectoryClient.tsx` (mounted `#phase11-complaint-to-police-report` on `/courses`, reachable via `DesktopSidebar` & `MobileNavigation`)
+  - `tests/unit/phase11-complaint-to-police-report.test.ts`
+  - `tests/integration/phase11-complaint-journey-http.test.ts`
+  - `PHASE-AUDIT.md`
+- **Verification Results:**
+  - `ralph-tdd-loop`: Passed (`exit_code: 0`, `status: passed`, `iterations_run: 1`)
+  - `bun run typecheck`: exit 0
+  - `bun run lint`: exit 0
+  - `npx eslint firestore.rules`: exit 0
+  - `bun test tests/unit`: **284 pass, 0 fail** (52 files; 6 new Phase 11 unit tests)
+  - `npm run build`: exit 0
+  - Live `bun test tests/integration` (`next start` on port 3165): **96 pass, 0 fail** (23 files; 4 new Phase 11 HTTP integration tests)
+  - Playwright Desktop (`1280×720`) & Mobile (`390×844`): **PASS** — Home Lady Justice artwork present, DesktopSidebar & Mobile nav to `/courses#phase11-complaint-to-police-report`, Stage 04 `newly_introduced` tab switch, 5/5 assessment grading (`100% · proficient`), Study Brief `NOT FILING-READY` (`filingReady: false`), 5/5 live `HTTP 422 BLOCKED` self-tests, 0 page errors, 0 unexpected console errors, 0 horizontal overflow, `main`/`nav` landmarks present. Screenshots: `/workspace/test-results/phase11-complaint-journey-desktop.png`, `/workspace/test-results/phase11-complaint-journey-mobile.png`.
+  - Semgrep (`p/typescript`, `p/react`, `p/security-audit`): **0 findings, 0 errors** across all 4 new/changed source files (89 rules, ~100.0% parsed lines).
+  - Secret check: `SECRET_CHECK_CLEAN`.
+- **Remaining:** Sole-Owner 4-part legal verification sign-off on Phase 11 statutory locators & native Gurmukhi/Devanagari editorial review.
+- **Next Queued Feature:** Phase 12 — Custody, Bail & Court Offices (Subject Phase).
