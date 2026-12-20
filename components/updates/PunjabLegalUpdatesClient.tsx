@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { useAcademy } from '@/components/AcademyProvider';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { PunjabPracticeBulletinPanel } from '@/components/updates/PunjabPracticeBulletinPanel';
 import { TREATMENT_BADGE_LABELS } from '@/lib/judgment-search';
 import {
   COURT_LABELS,
@@ -811,6 +812,9 @@ export function PunjabLegalUpdatesClient() {
           </div>
         )}
       </section>
+
+      {/* Phase 49: Punjab Practice Bulletin & Sole-Owner Editorial Workflow */}
+      <PunjabPracticeBulletinPanel language={language} />
     </div>
   );
 }

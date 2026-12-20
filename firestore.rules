@@ -1250,6 +1250,24 @@ service cloud.firestore {
       allow delete: if isBootstrappedOwner() && isValidId(updateId);
     }
 
+    function isValidPracticeBulletin(data, bulletinId) {
+      return data.id == bulletinId &&
+        data.jurisdiction in ['sangrur-sunam-district', 'phhc', 'supreme-court', 'punjab-all'] &&
+        data.editorialStage in ['draft', 'legal_review', 'verified'] &&
+        data.filingReady == false &&
+        data.paidAiEnabled == false &&
+        data.precedentTreatment != 'good_law' &&
+        isValidPrecedentTreatment(data.precedentTreatment) &&
+        (data.editorialStage != 'verified' || hasValidFourPartVerification(data));
+    }
+
+    match /practiceBulletins/{bulletinId} {
+      allow get: if isValidId(bulletinId) && (existing().editorialStage == 'verified' || isBootstrappedOwner());
+      allow list: if isBootstrappedOwner() || existing().editorialStage == 'verified';
+      allow create, update: if isBootstrappedOwner() && isValidId(bulletinId) && isValidPracticeBulletin(incoming(), bulletinId);
+      allow delete: if isBootstrappedOwner() && isValidId(bulletinId);
+    }
+
     function isValidChamberConfig(data, configId) {
       return data.id == configId &&
         data.tierId in ['free', 'student', 'advocate', 'chamber', 'institutional'] &&
