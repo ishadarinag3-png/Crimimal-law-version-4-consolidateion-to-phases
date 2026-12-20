@@ -744,21 +744,945 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
         governingStatute: 'Punjab and Haryana High Court Rules and Orders (Volume III & IV — Criminal).',
         nextStep: 'Verify next date of hearing (Peshi) on eCourts & Cause List and confirm whether summons were actually dispatched by the Ahlmad.',
         commonObjections: 'Missing Bar Welfare Stamp on Vakalatnama, wrong FIR/CNR number on inspection form, or approaching the wrong branch for surety verification.',
-        remedyProcedure: 'Affix statutory Advocate Welfare Stamp, verify CNR on CIS kiosk/eCourts, and submit written inspection slip before 11:30 AM.',
+        remedyProcedure: 'Affix the Bar Welfare Wakalatnama stamp noted in the Sangrur District Court Objections Check List, verify the case particulars and CNR on eCourts, and make a written inspection application that distinctly specifies the record (P&H High Court Rules and Orders, Vol. IV, Ch. 16, Part C, Rule 4). Counter timings: PENDING LOCAL VERIFICATION.',
         checklist: [
-          'Verify Court Room number & Presiding Officer designation (JMIC / SDJM / CJM / ASJ / Sessions Judge).',
+          'Verify Court Room number & Presiding Officer designation (JMIC / SDJM / CJM / ASJ / Sessions Judge) on the official District Court list of judges.',
           'Check Daily Cause List outside courtroom and on eCourts Services portal.',
           'Affix proper court fee & Punjab Advocates Welfare Fund stamp on Vakalatnama.',
           'Inspect Zimni orders with Ahlmad before entering appearances on a transferred brief.',
           'Note exact stage of case (Appearance / Copies / Charge / PE / 351 BNSS / DE / Arguments).',
+          'Required by Rules: written inspection application distinctly specifying the record (Vol. IV, Ch. 16, Part C, Rule 4).',
+          'Required by Rules: copy application with full particulars to trace the record, as far as possible in Form C.D. I (Vol. IV, Ch. 17, Rule 9(1)); keep the C.D. 10 receipt.',
+          'Commonly used practice documents (Sangrur District Court forms page): Vakalatnama, Memorandum of Appearance, Fard Talbana. Additional local requirements: PENDING LOCAL VERIFICATION.',
+          'Status: Draft — Legal Verification Pending (Sole-Owner review required).',
         ],
         bareActRefs: [
           { oldLaw: 'P&H HC Rules & Orders Vol. III', newLaw: 'P&H HC Rules & Orders Vol. III & IV (Active)', note: 'Governs criminal court registers, inspection, bail bonds, and copying.' },
-          { oldLaw: 'Sec. 303 CrPC 1973', newLaw: 'Sec. 340 BNSS 2023', note: 'Right of person against whom proceedings are instituted to be defended by a pleader.' },
+          { oldLaw: 'Sec. 303 CrPC 1973', newLaw: 'Sec. 340 BNSS 2023', note: 'Right of person against whom proceedings are instituted to be defended by a pleader. VERIFICATION PENDING — official India Code text not retrieved in this run.' },
+          { oldLaw: 'P&H HC Rules & Orders Vol. IV, Ch. 16, Part C', newLaw: 'P&H HC Rules & Orders Vol. IV, Ch. 16, Part C (Inspection of Judicial Records)', note: 'Written application specifying the record; pending records open to parties, pleaders or agents; pencil notes only.' },
+          { oldLaw: 'P&H HC Rules & Orders Vol. IV, Ch. 17 (Copies Rules, 1965)', newLaw: 'P&H HC Rules & Orders Vol. IV, Ch. 17 (Copies Rules, 1965, as amended up to correction slip no. 197 dated 09.05.2025)', note: 'Copying Agency procedure: Form C.D. I, receipt C.D. 10, Ahlmad (pending) or Record Keeper (decided), ordinarily ready by the third working day (Rule 24).' },
+          { oldLaw: 'Indian Evidence Act 1872, Sec. 76 (cited in Vol. IV, Ch. 17, Rule 29)', newLaw: 'BSA 2023 corresponding provision — VERIFICATION PENDING', note: 'Examiner endorses certified copies as authorised by section 76 of the Indian Evidence Act, 1872.' },
         ],
-        contentEn: `Every junior advocate stepping into the Sunam Sub-Divisional Court Complex or the Sangrur District & Sessions Court quickly discovers that statutes alone do not move a file. Understanding the ministerial machinery is the foundation of independent criminal practice.\n\n**1. The Reader (Peshkar):** Sits directly beside the Presiding Officer, calls out cases from the Daily Cause List, records short interim dates (Zimni orders) as dictated by the Magistrate/Judge, and manages the courtroom diary.\n\n**2. The Criminal Ahlmad:** The custodian of every pending criminal file. All applications for inspection (Muaina), process fees, surety bond paperwork, and summoning records are maintained by the Ahlmad. After disposal, the Ahlmad consigns the file to the District Record Room.\n\n**3. The Naib Court:** A police official deputed to the courtroom who coordinates between the Police Stations (e.g., PS City Sunam, PS Sadar Sunam, PS Dirba, PS City Sangrur) and the Bench for remand files, police Zimnis, and production of case property from the Malkhana.\n\n**4. The Nazir / Fine Clerk:** Collects judicial fines, witness diet money, and manages deposit receipts.\n\n**5. Copying Agency (Nakal Branch):** Issues certified copies of FIRs, Zimni orders, depositions, and judgments required for bail petitions and appeals before the Sessions Court or the Punjab and Haryana High Court.`,
-        contentPa: `ਸੁਨਾਮ ਜਾਂ ਸੰਗਰੂਰ ਦੀਆਂ ਫੌਜਦਾਰੀ ਅਦਾਲਤਾਂ ਵਿੱਚ ਸੁਤੰਤਰ ਵਕਾਲਤ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਅਦਾਲਤੀ ਦਫ਼ਤਰਾਂ ਦੀ ਕਾਰਜ-ਪ੍ਰਣਾਲੀ ਸਮਝਣਾ ਬਹੁਤ ਜ਼ਰੂਰੀ ਹੈ।\n\n**1. ਰੀਡਰ (Reader):** ਜੱਜ ਸਾਹਿਬ ਦੇ ਨਾਲ ਬੈਠ ਕੇ ਰੋਜ਼ਾਨਾ ਪੇਸ਼ੀਆਂ (Cause List) ਬੁਲਾਉਂਦਾ ਹੈ ਅਤੇ ਅਦਾਲਤੀ ਹੁਕਮਾਂ (ਜ਼ਿਮਨੀ) ਦੀ ਡਾਇਰੀ ਸੰਭਾਲਦਾ ਹੈ।\n\n**2. ਅਹਿਲਮਦ (Ahlmad):** ਸਾਰੀਆਂ ਚੱਲ ਰਹੀਆਂ ਫੌਜਦਾਰੀ ਫਾਈਲਾਂ, ਸੰਮਨਾਂ, ਜ਼ਮਾਨਤਨਾਮਿਆਂ ਅਤੇ ਮੁਆਇਨਾ ਅਰਜ਼ੀਆਂ ਦਾ ਰਿਕਾਰਡ ਰੱਖਦਾ ਹੈ।\n\n**3. ਨਾਇਬ ਕੋਰਟ (Naib Court):** ਥਾਣੇ ਅਤੇ ਅਦਾਲਤ ਵਿਚਕਾਰ ਕੜੀ ਵਜੋਂ ਕੰਮ ਕਰਦਾ ਹੈ — ਰਿਮਾਂਡ ਫਾਈਲਾਂ, ਪੁਲਿਸ ਜ਼ਿਮਨੀਆਂ ਅਤੇ ਮਾਲਖਾਨੇ ਤੋਂ ਕੇਸ ਪ੍ਰਾਪਰਟੀ ਪੇਸ਼ ਕਰਨ ਵਿੱਚ ਸਹਾਇਤਾ ਕਰਦਾ ਹੈ।\n\n**4. ਨਕਲ ਬ੍ਰਾਂਚ (Copying Agency):** ਜ਼ਮਾਨਤ, ਅਪੀਲ ਜਾਂ ਰਿਵੀਜ਼ਨ ਲਈ ਹੁਕਮਾਂ ਅਤੇ ਫੈਸਲਿਆਂ ਦੀਆਂ ਤਸਦੀਕਸ਼ੁਦਾ ਨਕਲਾਂ ਜਾਰੀ ਕਰਦੀ ਹੈ।`,
-        contentHi: `सुनाम या संगरूर के फौजदारी न्यायालयों में स्वतंत्र वकालत शुरू करने के लिए न्यायालय के प्रशासनिक कार्यालयों की कार्यप्रणाली समझना अनिवार्य है।\n\n**1. रीडर:** पीठासीन अधिकारी के पास बैठकर दैनिक वाद-सूची (Cause List) पुकारते हैं और आदेश-पत्रक संभालते हैं।\n\n**2. अहलमद (फौजदारी):** सभी लंबित फौजदारी पत्रावलियों, समन और ज़मानत-पत्रों के अभिलेख रक्षक होते हैं।\n\n**3. नायब कोर्ट:** पुलिस थाने और न्यायालय के मध्य समन्वय अधिकारी होते हैं।`,
+        contentEn: `> **Draft — Legal Verification Pending.** This chapter is an educational draft prepared on 20 December 2026. It awaits Sole-Owner legal review and publication approval. It is not legal advice and must not be relied on for any live matter.
+
+## Level 1 — Beginner: a plain-English picture of a criminal court office
+
+Think of a criminal court as two parts working together. The **Presiding Officer** (the Magistrate or Judge) hears the case and passes orders. Around the Presiding Officer is a small **ministerial establishment** — court staff who keep the files, call the cases, prepare processes, keep money and property safe, and supply copies. A junior advocate who knows which official holds which record saves time and avoids mistakes.
+
+In plain words:
+
+- **The Reader** sits beside the Presiding Officer in the courtroom. The Reader deals with the files fixed for hearing that day and helps keep the courtroom record in order.
+- **The Ahlmad** is the custodian of the pending files of that court. The official High Court Rules describe the Ahlmad as responsible for the safe custody of records.
+- **The Naib Court** is commonly understood in Punjab trial-court practice as the police official attached to a criminal court who liaises between the court and the police. **PENDING LOCAL VERIFICATION:** no official rule retrieved in this run defines the Naib Court's duties.
+- **The Nazir** handles property and money entrusted to the court establishment, including property made over to the Nazir and the custody arrangements for it.
+- **The Copying Agency** prepares and supplies certified copies of court records.
+
+Other offices you will meet: the **Filing Branch** (receives new cases and papers), the **Record Room** (keeps decided files), the **Process Serving Agency / Nazarat** (serves summons and warrants), the **Malkhana** (store for case property), the **Court Manager** (administrative support), and the **Prosecuting Officers** (Public Prosecutors / Assistant Public Prosecutors who conduct the prosecution for the State). Responsibilities vary across establishments, and the exact desk, counter or room for each office in Sangrur or Sunam is **PENDING LOCAL VERIFICATION**.
+
+## A. Overview and learning objectives
+
+This chapter introduces the ministerial offices of the criminal courts of the Sangrur Sessions Division, including the Sub-Division at Sunam, and explains how a file, an application or a request for a copy moves between them.
+
+By the end of this chapter you should be able to:
+
+1. Name the main court-office designations and describe, in plain language, what each one does.
+2. Identify which duties are supported by the Punjab and Haryana High Court Rules and Orders, and which are matters of local practice that still need verification.
+3. Follow the movement of a pending criminal file between the Ahlmad, the Reader, the Copying Agency, the Inspection Clerk and the Record Room.
+4. Prepare a written application for inspection of a record and an application for a certified copy, using the requirements stated in the Rules.
+5. Recognise common mistakes made by law students and junior advocates, and know the correct procedural approach.
+6. Know when to raise a difficulty before the Presiding Officer or the District and Sessions Judge.
+
+## B. Why this matters in daily practice
+
+Most delays that a junior advocate experiences in the first months of practice are not about legal argument. They are about not knowing where a file is, who can show it, who can issue a certified copy, and what a written application must contain. Understanding the court office is therefore the first practical skill of criminal practice.
+
+## C. Meaning of each designation
+
+- **Reader (Peshkar):** the courtroom official attached to the Presiding Officer. The Rules refer to the Reader of the court in connection with the peshi register (the register of dates fixed for hearing), the fine register, documents produced during hearing, and attestation of certain free copies.
+- **Ahlmad:** the official in custody of the pending judicial records of a court. The Rules list Ahlmads among the officials who hold charge of pending judicial records, and state that the Ahlmad is responsible for the safe custody of records.
+- **Inspection Clerk:** an official mentioned in the Rules alongside the Ahlmad in the context of inspection of records.
+- **Naib Court:** in common Punjab trial-court usage, a police official deputed to a criminal court. **PENDING LOCAL VERIFICATION** — the official Rules retrieved in this run do not define this post.
+- **Nazir / Nazarat:** the official and office responsible for money and property entrusted to the establishment, and, on the civil side, the ministerial head of the process-serving establishment.
+- **Copying Agency:** the agency under the control of the District and Sessions Judge that prepares and supplies copies of records of civil and criminal courts.
+- **Record Keeper / Record Room:** the official and place that receive decided records consigned by the courts.
+- **Process Server:** a registered official who serves court processes.
+- **Malkhana:** the store-room for property; the Rules refer to the Nazir's store-room and to civil courts' Malkhanas.
+- **Filing Branch, Court Manager, Prosecuting Officers:** offices that a junior advocate deals with regularly. **PENDING LOCAL VERIFICATION** for their exact organisation and duties in Sangrur and Sunam; no official document retrieved in this run describes them for these establishments.
+
+## D. Statutory and regulatory framework
+
+### D.1 Punjab and Haryana High Court Rules and Orders (official compilation on highcourtchd.gov.in, retrieved 20 December 2026)
+
+The Rules and Orders are published on the official High Court website in volumes. The parts most relevant to this chapter are:
+
+- **Volume IV, Chapter 16, Part C — Inspection of Judicial Records.** Rules made under Article 227 of the Constitution regulating inspection in courts subordinate to the High Court.
+- **Volume IV, Chapter 16, Part D — Custody of Judicial Records.** Names the officials who hold charge of pending judicial records, including Ahlmads, and prescribes handover of charge.
+- **Volume IV, Chapter 17 — Punjab Civil and Criminal Courts Preparation and Supply of Copies of Records Rules, 1965.** Governs copying agencies under the control of the District and Sessions Judges.
+- **Volume IV, Chapter 19, Part A — directions on preservation and maintenance of record**, including the duties of the Reader and the Ahlmad and responsibility for lost records.
+- **Volume IV, Chapter 6, Part A — Process-Serving Establishment.**
+- **Volume IV, Chapter 10, Part A — Forfeited and Unclaimed Property and Malkhanas.**
+- **Volume III, Chapter 11, Part E — Custody of Property Sent in by the Police.**
+- **Volume III, Chapter 9, Part B — Nazarat and diet and road money of witnesses.**
+- **Volume III, Chapter 1, Part A —** refers to the peshi register being made over to the Reader of the court.
+
+### D.2 Statutory provisions
+
+- The Rules themselves refer to older Codes. For example, Volume IV, Chapter 17, Rule 29 requires the endorsement "Authorised by section 76 of Indian Evidence Act, 1872" on a certified copy, and Rule 4(2) refers to copies supplied to the accused under section 371 of the Code of Criminal Procedure, 1898.
+- **VERIFICATION PENDING — official primary statute text retrieval pending:** the bare-act text of the Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS), the Bharatiya Sakshya Adhiniyam, 2023 (BSA) and the Code of Criminal Procedure, 1973 (CrPC) could not be retrieved from India Code in this run (the pages require JavaScript rendering). The BNSS/CrPC correspondence for the right of the accused to be defended by a pleader, supply of copies to the accused, and custody of case property is therefore **not quoted** here and must be checked against the official text by the Sole Owner.
+
+### D.3 Four-way distinction (old law, new law, transitional position, local rule)
+
+1. **Old law:** the Rules compilation still cites the CrPC of 1898 or 1973 and the Indian Evidence Act, 1872 in several places.
+2. **New law:** the BNSS 2023 and BSA 2023 are the current criminal procedure and evidence codes — official text **VERIFICATION PENDING**.
+3. **Transitional position:** which Code governs a particular proceeding depends on the date and nature of the proceeding — **VERIFICATION PENDING** against the official commencement and savings provisions.
+4. **Local rule:** the High Court Rules and Orders and any District Court instructions govern office procedure — local Sangrur/Sunam instructions **PENDING LOCAL VERIFICATION**.
+
+## Level 2 — Law student: the rules foundation
+
+### E. Inspection of judicial records (Volume IV, Chapter 16, Part C)
+
+- **Rule 1:** records of decided cases are open to inspection by the public, subject to the general control of the head of the office.
+- **Rule 2:** records of pending cases are open to inspection by the parties or their pleaders or agents alone, subject to the general control of the Judge of the court. Inspection by petition-writers is absolutely forbidden, and legal practitioners' clerks may inspect only when the legal practitioner is present. A proviso allows a stranger, for sufficient reasons, to inspect a pending record. Inspection is not allowed on the day fixed for hearing without the special permission of the presiding Judge and payment of the urgent fee, except in challan cases, which may be inspected at ordinary fees even on the date of hearing.
+- **Rule 3:** inspection is made at such time, place and in the presence of such official as the proper authority directs.
+- **Rule 4:** an application for inspection must be in writing and must distinctly specify the record to be inspected.
+- **Rule 5:** the inspection fee is stated as Rs. 2 for ordinary and Rs. 3 for urgent inspections (as substituted in 1978). **PENDING LOCAL VERIFICATION:** confirm the fee currently charged at the Sangrur and Sunam counters.
+- **Rule 6:** a separate application and fee for each record, unless the records are closely connected.
+- **Rule 7:** no mark may be made on the record; copying in pen and ink is prohibited, but pencil copies may be made by counsel or, under counsel's supervision and presence, by the clerk.
+- **Rule 9:** counsel may, with prior written permission of the Presiding Officer and in the presence of a court official, inspect the civil or criminal registers of the court free of charge.
+
+Volume IV, Chapter 19, Part A adds: the Ahlmad should permit inspection only in his presence or that of the Inspection Clerk (para 14); inspection is to be by counsel, or a clerk accompanied by counsel, or the party or its attorney (para 15); sealed documents are inspected only with specific written permission of the Presiding Officer (para 16).
+
+### F. Certified copies (Volume IV, Chapter 17, Rules of 1965)
+
+- **Rule 3(1):** any party to a civil or criminal case is entitled, at any stage, to obtain copies of the record, including documents exhibited and accepted as evidence. "Complaints" include challans.
+- **Rule 3(2):** a stranger may, after judgment, obtain copies of specified papers, and of any judgment or order after it is passed, subject to limits on exhibits.
+- **Rule 3(2A):** a stranger has no right to copies in matrimonial matters, POCSO cases, sexual offences against women, rape cases and contempt matters.
+- **Rule 5:** an application may be made personally, through an agent, or by post.
+- **Rule 9(1):** every application shall, as far as possible, be in Form C.D. I. The applicant must give full particulars so the record can be traced; no application shall be returned unless it fails to give the minimum information required to trace the record.
+- **Rule 11:** charges are paid as prescribed; the rule was substituted by correction slip no. 196 dated 05.05.2025, providing for an advance of Rs. 100 along with the application with contact details of the authorised person.
+- **Rule 15:** the receiving officer endorses the date (and time for urgent applications), issues a receipt in Form C.D. 10, registers the application in Form C.D. 2, and sends it to the Record Keeper (decided case) or the Ahlmad (pending case).
+- **Rule 16:** the Record Keeper or Ahlmad must make the record over to the senior copyist on the same day or by the morning of the next working day.
+- **Rule 23(f):** the copy must state the cause of delay if completed after the third day from the date of application.
+- **Rule 24(1):** a copy shall ordinarily be ready by the third working day; an urgent copy shall be ready before the close of the same day if possible, provided the urgent application is presented within the first two hours of that day.
+- **Rule 29:** the Examiner endorses "Certified to be a true Copy", signs, dates and adds the official designation and the Evidence Act authorisation, and causes the seal to be affixed.
+- **Rule 30:** a defective copy is cancelled and a fresh copy made without further charge.
+- **Rule 41–43:** the District and Sessions Judge is responsible for supply of copies; there is an officer-in-charge, a Copying Supervisor and Examiner, and the senior copyist acts as Copying Agent.
+- **Rule 51:** the District and Sessions Judge examines the registers of the copying department once a month, including whether copies are supplied within the time in Rule 24.
+- **Schedule:** the Schedule of fees is to be displayed on notice boards outside Copying Agencies, Court Rooms and Bar Rooms; the urgent fee is stated as Rs. 5 extra for each copy.
+
+Sangrur District Court's official website lists a "Form to apply Copy in Copying Agency" among its downloadable forms (https://sangrur.dcourts.gov.in/forms/).
+
+### G. Custody of records and accountability
+
+- **Volume IV, Chapter 16, Part D, Rule 1:** Ahlmads are listed among the officials holding custody of pending judicial records in the courts of District and Sessions Judges and Additional District and Sessions Judges.
+- **Rules 2–3:** on permanent transfer or long leave, the official makes over charge; the relieving official checks records leaf by leaf with the indices.
+- **Rule 4:** if a document is later found missing, the Presiding Officer takes action for recovery or reconstruction and fixes responsibility.
+- **Volume IV, Chapter 19, Part A, para 11:** the Ahlmad is responsible for the safe custody of records and must report any loss in writing to the Presiding Officer.
+- **Para 6:** a document produced during hearing is entered by the Reader, or by the Ahlmad in the Reader's presence, in the index.
+- **Para 7:** subordinate staff should not take judicial records outside court premises without prior written permission of the Presiding Officer.
+- **Para 26:** the Ahlmad is prima facie responsible for safe custody; if the Ahlmad shows the record was sent to the Reader, copying agency or Inspection Clerk, the role of those officials may be inquired into.
+- **Paras 21–25:** lost records are entered in a register, parties and advocates are asked to furnish copies, and reconstruction may use the peshi register, disposal register, cause lists, copyists' records and other sources.
+
+## Level 3 — Junior advocate: daily workflows
+
+### H. Punjab-specific practical procedure
+
+1. **Start of day — cause list.** Check the daily cause list. The Sangrur District Court website links to case status, court orders and cause list services (https://sangrur.dcourts.gov.in/). The physical display arrangements at each court are **PENDING LOCAL VERIFICATION**.
+2. **Courtroom — Reader.** When your matter is called, the Reader is the official beside the Presiding Officer. Ask politely about the stage of the case and the next date, and note the order passed.
+3. **File — Ahlmad.** For inspection of a pending file, make a written application specifying the record (Rule 4 of Volume IV, Chapter 16, Part C). Inspection takes place in the presence of the Ahlmad or Inspection Clerk.
+4. **Copies — Copying Agency.** Apply on the prescribed form (Form C.D. I as far as possible), keep the receipt (C.D. 10), and note the application number in register C.D. 2.
+5. **Process — Nazarat / Process Serving Agency.** Process fee papers (such as the Fard Talbana form listed on the Sangrur website) relate to issue of process.
+6. **Case property — Nazir / Malkhana.** Property sent by the police is dealt with under Volume III, Chapter 11, Part E and Volume IV, Chapter 10.
+7. **Decided files — Record Room.** After disposal, files are consigned to the record room; copy applications for decided cases go to the Record Keeper (Rule 15(f)).
+
+**PENDING LOCAL VERIFICATION:** counter timings, room numbers of offices, local register names, and any Sangrur or Sunam desk practice not stated in the Rules above.
+
+### I. Court-office workflow (responsibilities vary across establishments)
+
+- **Filing Branch** — receives newly filed cases, complaints and applications. *(Local organisation PENDING LOCAL VERIFICATION.)*
+- **Ahlmad** — custody of pending files; receives copy applications for pending cases; supervises inspection.
+- **Reader** — courtroom; peshi register; entries of documents produced at hearing; checks compliance when record comes for hearing.
+- **Naib Court** — police liaison attached to the criminal court. *(PENDING LOCAL VERIFICATION.)*
+- **Nazir / Nazarat** — money and property entrusted to the establishment; process-serving establishment on the civil side.
+- **Process Serving Agency** — service of summons and warrants by registered process servers.
+- **Copying Agency** — certified copies; Copying Agent, Copying Supervisor, Examiner.
+- **Record Room / Record Keeper** — decided records; copy applications for decided cases.
+- **Malkhana** — storage of case property.
+- **Court Manager** — administrative support. *(PENDING LOCAL VERIFICATION.)*
+- **Prosecuting Officers** — conduct prosecution for the State; Volume III, Chapter 29 deals with Public Prosecutors.
+
+### P. Document-movement diagram
+
+~~~
+Filing Branch (new case / application)
+        |
+        v
+     AHLMAD  <---- pending file in custody
+     /    |    \
+    /     |     \
+   v      v      v
+READER  INSPECTION  COPYING AGENCY
+(hearing) (Ahlmad /   (senior copyist ->
+          Inspection   Examiner certifies)
+          Clerk)
+    \     |     /
+     \    |    /
+      v   v   v
+     AHLMAD  ---- after disposal ---->  RECORD ROOM (Record Keeper)
+                                            |
+                                            v
+                                      COPYING AGENCY (decided cases)
+
+Police <----> Naib Court <----> Court        Case property ----> Nazir / Malkhana
+~~~
+
+## J. Practical document checklist
+
+**Requirements stated in the official Rules (mandatory in the sense of the Rules):**
+
+- Inspection application in writing, distinctly specifying the record (Volume IV, Chapter 16, Part C, Rule 4).
+- Copy application giving full particulars so that the record can be traced, as far as possible in Form C.D. I (Volume IV, Chapter 17, Rule 9(1)).
+- Court fee as prescribed by the applicable rule (confirm current amount locally).
+- Authority: a clerk may inspect only when the legal practitioner is present (inspection rules).
+
+**Commonly used practice documents (listed on the Sangrur District Court forms page):**
+
+- Vakalatnama; Memorandum of Appearance; Fard Talbana; Index Form for Case Filing; Objections Check List. The Objections Check List includes the item "Bar Welfare Wakalatnama should be filed in each case."
+
+**PENDING LOCAL VERIFICATION:** any additional local requirement such as stamp values, identity documents or number of copies.
+
+## K. Fictional educational drafting specimens
+
+> **FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE.** All names, numbers and dates below are invented for training.
+
+### K.1 Fictional inspection application
+
+~~~
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+
+IN THE COURT OF THE FICTIONAL JUDICIAL MAGISTRATE, SUNAM (TRAINING)
+State v. Fictional Accused "A" — FIR No. 000/2026 (fictional), PS Fictional
+
+APPLICATION FOR INSPECTION OF RECORD
+
+1. The applicant is the counsel for the fictional accused and has filed a Vakalatnama.
+2. The applicant seeks inspection of the judicial record of the above pending case.
+3. The inspection is sought on a date other than the date fixed for hearing.
+4. The applicant undertakes to inspect the record in the presence of the Ahlmad or Inspection Clerk and not to make any mark on it.
+
+Prayer: The applicant prays that inspection of the record may be allowed.
+
+Place: Sunam (fictional)          Fictional Advocate
+Date: 00.00.2026
+~~~
+
+Paragraph-by-paragraph explanation:
+
+- Heading: identifies the court and case so the record can be traced (Rule 4 requires the record to be distinctly specified).
+- Para 1: shows the applicant's standing as counsel for a party (Rule 2 limits inspection of pending records to parties, pleaders or agents).
+- Para 2: specifies the record.
+- Para 3: indicates whether the inspection is on the hearing date, which affects whether special permission is needed (Rule 2).
+- Para 4: reflects Rule 7 (no marks) and Chapter 19, Part A, para 14 (inspection in presence of Ahlmad or Inspection Clerk).
+
+### K.2 Fictional certified copy application
+
+~~~
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+
+TO THE COPYING AGENCY, FICTIONAL DISTRICT AND SESSIONS DIVISION (TRAINING)
+URGENT / ORDINARY: ORDINARY
+
+1. Name of parties: State v. Fictional Accused "A"
+2. Class of case: Criminal — original
+3. Court: Fictional Judicial Magistrate, Sunam
+4. Date of order: 00.00.2026
+5. Detail of copies required: Certified copy of the order dated 00.00.2026
+6. Purpose: For filing a fictional bail application (training only)
+7. Contact details of authorised person: fictional
+
+Fictional Applicant
+~~~
+
+Paragraph-by-paragraph explanation:
+
+- "Urgent/Ordinary" reflects the distinction in Rules 17 and 24 and the urgent fee in the Schedule.
+- Items 1–4 give the particulars needed to trace the record (Rule 9(1), Note (i)).
+- Item 5 identifies the exact paper required; Rule 10 allows one application for several papers in the same record.
+- Item 6 states the purpose, a column in Form C.D. I.
+- Item 7 reflects the contact-detail requirement in Rule 11 as substituted in 2025.
+
+## L. Verified judicial authorities
+
+**VERIFICATION PENDING — official primary judgment retrieval pending.** No Supreme Court or Punjab and Haryana High Court judgment on court-record maintenance, certified copies or Malkhana accountability was retrieved and verified from an official source in this run. No judgment is therefore cited. Judgments will be added only after official retrieval and Sole-Owner verification.
+
+## Level 4 — Practising advocate: objections, missing records and remedies
+
+### M. Complicated practical situations (SYNTHETIC training scenarios)
+
+**Scenario 1 (straightforward, SYNTHETIC):** A junior advocate in fictional Sunam needs the order sheet of a pending case for a bail application. Correct approach: apply to the Copying Agency with full particulars; keep the receipt; if urgent, present the urgent application within the first two hours of the day (Rule 24(1)).
+
+**Scenario 2 (complicated, SYNTHETIC):** The certified copy has not been delivered by the third working day and the client must file an appeal soon. Correct approach: check Rule 23(f), which requires the cause of delay to be stated if the copy is completed after the third day; Rule 24(2) allows a complaint in writing to the Officer-in-charge; Rule 51 requires the District and Sessions Judge to examine copying registers monthly.
+
+**Scenario 3 (complicated, SYNTHETIC):** During inspection, a document listed in the index cannot be found. Correct approach: the Ahlmad must report loss in writing to the Presiding Officer (Chapter 19, Part A, para 11); reconstruction procedure follows paras 21–25. The advocate should make a written note and, if needed, request the court's directions.
+
+**Scenario 4 (complicated, SYNTHETIC):** A clerk goes alone to inspect a pending file and is refused. Correct approach: Rule 2 of Chapter 16, Part C says legal practitioners' clerks may inspect only when the legal practitioner concerned is present.
+
+### N. Common mistakes and the correct approach
+
+- **Mistake:** asking orally to see a pending file. **Correct:** make a written application specifying the record (Rule 4).
+- **Mistake:** writing on the record in ink. **Correct:** pencil notes only (Rule 7).
+- **Mistake:** copy application without enough particulars. **Correct:** give full particulars; the Rules say an application is not returned unless it fails to give the minimum information to trace the record (Rule 9(1)).
+- **Mistake:** losing the copy receipt. **Correct:** keep the receipt in Form C.D. 10 and note the C.D. 2 number.
+- **Mistake:** assuming local counter timings or fees. **Correct:** check the notice board (the Schedule must be displayed) and confirm locally.
+- **Mistake:** treating informal assurances from staff as court orders. **Correct:** rely on written orders of the Presiding Officer.
+
+### O. Practical advocacy guidance
+
+Educational guidance only; it is not case-specific legal advice. Be courteous and precise with court staff. Put requests in writing. Keep receipts and copies of applications. When a record is missing or a copy is delayed, raise the matter respectfully before the Presiding Officer, who supervises the staff of the court; matters concerning the copying agency fall under the responsibility of the District and Sessions Judge (Rules 41 and 51).
+
+## Level 5 — Advanced research
+
+### Q. Research exercises and revision
+
+1. Compare Volume IV, Chapter 16, Part C (subordinate courts) with Volume V, Chapter 5, Part A (High Court inspection) and list three differences.
+2. Trace the path of a copy application for a pending case and for a decided case under Rule 15(f) of Chapter 17.
+3. Read Chapter 19, Part A, paras 21–26 and prepare a note on reconstruction and fixation of responsibility.
+4. Identify every place in the Rules where an older Code is cited, and check the corresponding BNSS/BSA provision against the official text (**VERIFICATION PENDING**).
+
+**Revision notes:**
+
+- Ahlmad = custodian of pending records.
+- Reader = courtroom official beside the Presiding Officer.
+- Copying Agency = certified copies; ordinarily ready by the third working day.
+- Inspection of pending records = parties, pleaders or agents; written application.
+- Local Sangrur/Sunam desk practice = **PENDING LOCAL VERIFICATION**.
+
+Short/problem question: A copy applied for on Monday (ordinary) is delivered the following Monday. What should the copy show, and to whom may a written complaint be made? (See Rules 23(f) and 24.)
+
+## R. References and verification record
+
+- Punjab and Haryana High Court Rules and Orders, Volume IV, Chapter 16, Parts C and D: https://highcourtchd.gov.in/?mod=high_court_rules (chapter PDFs under /sub_pages/left_menu/Rules_orders/high_court_rules/)
+- Volume IV, Chapter 17 (Copies Rules, 1965) and Chapter 17-A; Chapter 19, Part A; Chapter 6, Part A; Chapter 10, Part A — same official index.
+- Volume III, Chapter 11, Part E; Chapter 9, Part B; Chapter 1, Part A — same official index.
+- District Court Sangrur: https://sangrur.dcourts.gov.in/ ; forms: https://sangrur.dcourts.gov.in/forms/ ; list of judges: https://sangrur.dcourts.gov.in/list-of-judges/ ; history (records Sunam as a Sub-Division): https://sangrur.dcourts.gov.in/about-department/history/
+- India Code (https://www.indiacode.nic.in/) — **VERIFICATION PENDING**, pages not retrievable in this run.
+- Judgments — **VERIFICATION PENDING — official primary judgment retrieval pending.**
+- **Date of verification:** 20 December 2026.
+- **Jurisdiction:** India / Punjab / Sangrur Sessions Division / Sunam Sub-Division.
+- **Status:** Draft — Legal Verification Pending.
+- **Outstanding verification issues:** official BNSS/BSA/CrPC text; judgments; Naib Court, Filing Branch and Court Manager duties; current fees and counter timings; room numbers and desk practices in Sangrur and Sunam; native Punjabi and Hindi editorial review. Punjabi and Hindi versions below are educational translations.`,
+        contentPa: `> **ਡਰਾਫਟ — ਕਾਨੂੰਨੀ ਤਸਦੀਕ ਬਾਕੀ (Draft — Legal Verification Pending).** ਇਹ ਅਧਿਆਇ 20 ਦਸੰਬਰ 2026 ਨੂੰ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਵਿਦਿਅਕ ਡਰਾਫਟ ਹੈ. ਇਹ ਇਕੱਲੇ ਮਾਲਕ (Sole-Owner) ਦੀ ਕਾਨੂੰਨੀ ਸਮੀਖਿਆ ਅਤੇ ਪ੍ਰਕਾਸ਼ਨ ਮਨਜ਼ੂਰੀ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹੈ. ਇਹ ਕਾਨੂੰਨੀ ਸਲਾਹ ਨਹੀਂ ਹੈ. ਇਹ ਅੰਗਰੇਜ਼ੀ ਪਾਠ ਦਾ ਵਿਦਿਅਕ ਅਨੁਵਾਦ ਹੈ; ਅਸਲ ਕਾਨੂੰਨੀ ਅਤੇ ਦਫ਼ਤਰੀ ਸ਼ਬਦ ਨਾਲ ਰੱਖੇ ਗਏ ਹਨ.
+
+## ਪੱਧਰ 1 — ਸ਼ੁਰੂਆਤੀ: ਫੌਜਦਾਰੀ ਅਦਾਲਤ ਦੇ ਦਫ਼ਤਰ ਦੀ ਸੌਖੀ ਤਸਵੀਰ
+
+ਫੌਜਦਾਰੀ ਅਦਾਲਤ ਨੂੰ ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੋਚੋ ਜੋ ਮਿਲ ਕੇ ਕੰਮ ਕਰਦੇ ਹਨ. **ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ (Presiding Officer)** — ਮੈਜਿਸਟ੍ਰੇਟ ਜਾਂ ਜੱਜ — ਕੇਸ ਸੁਣਦਾ ਹੈ ਅਤੇ ਹੁਕਮ ਦਿੰਦਾ ਹੈ. ਉਸ ਦੇ ਆਲੇ-ਦੁਆਲੇ **ਅਦਾਲਤੀ ਅਮਲਾ (ministerial establishment)** ਹੁੰਦਾ ਹੈ — ਉਹ ਕਰਮਚਾਰੀ ਜੋ ਫਾਈਲਾਂ ਸੰਭਾਲਦੇ ਹਨ, ਕੇਸ ਪੁਕਾਰਦੇ ਹਨ, ਸੰਮਨ ਤਿਆਰ ਕਰਦੇ ਹਨ, ਪੈਸੇ ਅਤੇ ਜਾਇਦਾਦ ਸੁਰੱਖਿਅਤ ਰੱਖਦੇ ਹਨ ਅਤੇ ਨਕਲਾਂ ਦਿੰਦੇ ਹਨ.
+
+ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ:
+
+- **ਰੀਡਰ (Reader):** ਅਦਾਲਤੀ ਕਮਰੇ ਵਿੱਚ ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਦੇ ਨਾਲ ਬੈਠਦਾ ਹੈ. ਉਹ ਉਸ ਦਿਨ ਪੇਸ਼ੀ ਲਈ ਲੱਗੀਆਂ ਫਾਈਲਾਂ ਨਾਲ ਸੰਬੰਧਿਤ ਕੰਮ ਕਰਦਾ ਹੈ.
+- **ਅਹਿਲਮਦ (Ahlmad):** ਉਸ ਅਦਾਲਤ ਦੀਆਂ ਚੱਲ ਰਹੀਆਂ ਫਾਈਲਾਂ ਦਾ ਰਖਵਾਲਾ. ਹਾਈ ਕੋਰਟ ਦੇ ਨਿਯਮ ਅਹਿਲਮਦ ਨੂੰ ਰਿਕਾਰਡ ਦੀ ਸੁਰੱਖਿਅਤ ਸੰਭਾਲ ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਦੱਸਦੇ ਹਨ.
+- **ਨਾਇਬ ਕੋਰਟ (Naib Court):** ਪੰਜਾਬ ਦੀ ਟ੍ਰਾਇਲ ਅਦਾਲਤੀ ਪ੍ਰਥਾ ਵਿੱਚ ਆਮ ਤੌਰ ਤੇ ਫੌਜਦਾਰੀ ਅਦਾਲਤ ਨਾਲ ਲੱਗਾ ਪੁਲਿਸ ਕਰਮਚਾਰੀ ਸਮਝਿਆ ਜਾਂਦਾ ਹੈ. **ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ (PENDING LOCAL VERIFICATION):** ਇਸ ਵਾਰ ਪ੍ਰਾਪਤ ਕਿਸੇ ਸਰਕਾਰੀ ਨਿਯਮ ਵਿੱਚ ਨਾਇਬ ਕੋਰਟ ਦੇ ਫ਼ਰਜ਼ ਪਰਿਭਾਸ਼ਿਤ ਨਹੀਂ ਮਿਲੇ.
+- **ਨਾਜ਼ਿਰ (Nazir):** ਅਦਾਲਤੀ ਅਮਲੇ ਨੂੰ ਸੌਂਪੀ ਜਾਇਦਾਦ ਅਤੇ ਪੈਸੇ ਸੰਭਾਲਦਾ ਹੈ.
+- **ਨਕਲ ਬ੍ਰਾਂਚ (Copying Agency):** ਅਦਾਲਤੀ ਰਿਕਾਰਡ ਦੀਆਂ ਤਸਦੀਕਸ਼ੁਦਾ ਨਕਲਾਂ (certified copies) ਤਿਆਰ ਕਰਕੇ ਦਿੰਦੀ ਹੈ.
+
+ਹੋਰ ਦਫ਼ਤਰ: **ਫਾਈਲਿੰਗ ਸ਼ਾਖਾ (Filing Branch)**, **ਰਿਕਾਰਡ ਰੂਮ (Record Room)**, **ਸੰਮਨ-ਤਾਮੀਲ ਅਮਲਾ (Process Serving Agency / Nazarat)**, **ਮਾਲਖਾਨਾ (Malkhana)**, **ਕੋਰਟ ਮੈਨੇਜਰ (Court Manager)** ਅਤੇ **ਪ੍ਰਾਸੀਕਿਊਸ਼ਨ ਅਧਿਕਾਰੀ (Prosecuting Officers)**. ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਵੱਖ-ਵੱਖ ਅਦਾਲਤਾਂ ਵਿੱਚ ਵੱਖਰੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ, ਅਤੇ ਸੰਗਰੂਰ ਜਾਂ ਸੁਨਾਮ ਵਿੱਚ ਹਰ ਦਫ਼ਤਰ ਦਾ ਸਹੀ ਕਮਰਾ ਜਾਂ ਕਾਊਂਟਰ **ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ** ਹੈ.
+
+## A. ਸੰਖੇਪ ਅਤੇ ਸਿੱਖਣ ਦੇ ਉਦੇਸ਼
+
+ਇਹ ਅਧਿਆਇ ਸੰਗਰੂਰ ਸੈਸ਼ਨ ਡਵੀਜ਼ਨ, ਜਿਸ ਵਿੱਚ ਸੁਨਾਮ ਸਬ-ਡਵੀਜ਼ਨ ਸ਼ਾਮਲ ਹੈ, ਦੀਆਂ ਫੌਜਦਾਰੀ ਅਦਾਲਤਾਂ ਦੇ ਅਮਲੇ ਬਾਰੇ ਜਾਣਕਾਰੀ ਦਿੰਦਾ ਹੈ.
+
+ਇਸ ਅਧਿਆਇ ਦੇ ਅੰਤ ਤੱਕ ਤੁਸੀਂ:
+
+1. ਮੁੱਖ ਅਦਾਲਤੀ ਅਹੁਦਿਆਂ ਦੇ ਨਾਂ ਦੱਸ ਸਕੋਗੇ ਅਤੇ ਹਰ ਇੱਕ ਦਾ ਕੰਮ ਸਮਝਾ ਸਕੋਗੇ.
+2. ਪਛਾਣ ਸਕੋਗੇ ਕਿ ਕਿਹੜੇ ਫ਼ਰਜ਼ ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ ਦੇ ਨਿਯਮਾਂ ਅਤੇ ਆਦੇਸ਼ਾਂ (Rules and Orders) ਨਾਲ ਸਮਰਥਿਤ ਹਨ ਅਤੇ ਕਿਹੜੇ ਸਥਾਨਕ ਪ੍ਰਥਾ ਦੇ ਮਾਮਲੇ ਹਨ.
+3. ਅਹਿਲਮਦ, ਰੀਡਰ, ਨਕਲ ਬ੍ਰਾਂਚ, ਮੁਆਇਨਾ ਕਲਰਕ ਅਤੇ ਰਿਕਾਰਡ ਰੂਮ ਵਿਚਕਾਰ ਫਾਈਲ ਦੀ ਚਾਲ ਸਮਝ ਸਕੋਗੇ.
+4. ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਮੁਆਇਨਾ (inspection) ਅਤੇ ਤਸਦੀਕਸ਼ੁਦਾ ਨਕਲ ਲਈ ਲਿਖਤੀ ਅਰਜ਼ੀ ਤਿਆਰ ਕਰ ਸਕੋਗੇ.
+5. ਆਮ ਗਲਤੀਆਂ ਪਛਾਣ ਸਕੋਗੇ ਅਤੇ ਸਹੀ ਤਰੀਕਾ ਜਾਣ ਸਕੋਗੇ.
+6. ਜਾਣ ਸਕੋਗੇ ਕਿ ਮੁਸ਼ਕਲ ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਜਾਂ ਜ਼ਿਲ੍ਹਾ ਅਤੇ ਸੈਸ਼ਨ ਜੱਜ ਅੱਗੇ ਕਦੋਂ ਰੱਖਣੀ ਹੈ.
+
+## B. ਰੋਜ਼ਾਨਾ ਪ੍ਰੈਕਟਿਸ ਵਿੱਚ ਇਹ ਕਿਉਂ ਜ਼ਰੂਰੀ ਹੈ
+
+ਨਵੇਂ ਵਕੀਲ ਨੂੰ ਸ਼ੁਰੂਆਤੀ ਮਹੀਨਿਆਂ ਵਿੱਚ ਜ਼ਿਆਦਾਤਰ ਦੇਰੀ ਕਾਨੂੰਨੀ ਬਹਿਸ ਕਰਕੇ ਨਹੀਂ, ਸਗੋਂ ਇਹ ਨਾ ਪਤਾ ਹੋਣ ਕਰਕੇ ਹੁੰਦੀ ਹੈ ਕਿ ਫਾਈਲ ਕਿੱਥੇ ਹੈ, ਕੌਣ ਵਿਖਾ ਸਕਦਾ ਹੈ ਅਤੇ ਨਕਲ ਕੌਣ ਦੇ ਸਕਦਾ ਹੈ.
+
+## C. ਹਰ ਅਹੁਦੇ ਦਾ ਅਰਥ
+
+- **ਰੀਡਰ (Reader / Peshkar):** ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਨਾਲ ਜੁੜਿਆ ਅਦਾਲਤੀ ਕਰਮਚਾਰੀ. ਨਿਯਮ ਰੀਡਰ ਦਾ ਜ਼ਿਕਰ ਪੇਸ਼ੀ ਰਜਿਸਟਰ, ਜੁਰਮਾਨਾ ਰਜਿਸਟਰ, ਸੁਣਵਾਈ ਦੌਰਾਨ ਪੇਸ਼ ਦਸਤਾਵੇਜ਼ਾਂ ਅਤੇ ਕੁਝ ਮੁਫ਼ਤ ਨਕਲਾਂ ਦੀ ਤਸਦੀਕ ਦੇ ਸੰਬੰਧ ਵਿੱਚ ਕਰਦੇ ਹਨ.
+- **ਅਹਿਲਮਦ (Ahlmad):** ਚੱਲ ਰਹੇ ਅਦਾਲਤੀ ਰਿਕਾਰਡ ਦੀ ਸੰਭਾਲ ਕਰਨ ਵਾਲਾ ਕਰਮਚਾਰੀ.
+- **ਮੁਆਇਨਾ ਕਲਰਕ (Inspection Clerk):** ਨਿਯਮਾਂ ਵਿੱਚ ਮੁਆਇਨੇ ਦੇ ਸੰਬੰਧ ਵਿੱਚ ਅਹਿਲਮਦ ਨਾਲ ਜ਼ਿਕਰ ਕੀਤਾ ਗਿਆ ਕਰਮਚਾਰੀ.
+- **ਨਾਇਬ ਕੋਰਟ (Naib Court):** **ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ** — ਪ੍ਰਾਪਤ ਸਰਕਾਰੀ ਨਿਯਮਾਂ ਵਿੱਚ ਇਹ ਅਹੁਦਾ ਪਰਿਭਾਸ਼ਿਤ ਨਹੀਂ ਮਿਲਿਆ.
+- **ਨਾਜ਼ਿਰ / ਨਜ਼ਾਰਤ (Nazir / Nazarat):** ਅਮਲੇ ਨੂੰ ਸੌਂਪੇ ਪੈਸੇ ਅਤੇ ਜਾਇਦਾਦ ਲਈ ਜ਼ਿੰਮੇਵਾਰ.
+- **ਨਕਲ ਬ੍ਰਾਂਚ (Copying Agency):** ਜ਼ਿਲ੍ਹਾ ਅਤੇ ਸੈਸ਼ਨ ਜੱਜ ਦੇ ਨਿਯੰਤਰਣ ਹੇਠ ਨਕਲਾਂ ਤਿਆਰ ਕਰਨ ਵਾਲੀ ਏਜੰਸੀ.
+- **ਰਿਕਾਰਡ ਕੀਪਰ / ਰਿਕਾਰਡ ਰੂਮ (Record Keeper / Record Room):** ਫੈਸਲਾ ਹੋ ਚੁੱਕੇ ਰਿਕਾਰਡ ਸੰਭਾਲਦਾ ਹੈ.
+- **ਪ੍ਰੋਸੈਸ ਸਰਵਰ (Process Server):** ਰਜਿਸਟਰਡ ਕਰਮਚਾਰੀ ਜੋ ਅਦਾਲਤੀ ਸੰਮਨ ਅਤੇ ਵਾਰੰਟ ਤਾਮੀਲ ਕਰਦਾ ਹੈ.
+- **ਮਾਲਖਾਨਾ (Malkhana):** ਕੇਸ ਜਾਇਦਾਦ ਰੱਖਣ ਦਾ ਸਟੋਰ.
+- **ਫਾਈਲਿੰਗ ਸ਼ਾਖਾ, ਕੋਰਟ ਮੈਨੇਜਰ, ਪ੍ਰਾਸੀਕਿਊਸ਼ਨ ਅਧਿਕਾਰੀ:** ਸੰਗਰੂਰ ਅਤੇ ਸੁਨਾਮ ਵਿੱਚ ਇਹਨਾਂ ਦਾ ਸਹੀ ਢਾਂਚਾ **ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ** ਹੈ.
+
+## D. ਕਾਨੂੰਨੀ ਅਤੇ ਨਿਯਮਕ ਢਾਂਚਾ
+
+### D.1 ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ ਨਿਯਮ ਅਤੇ ਆਦੇਸ਼ (highcourtchd.gov.in, 20 ਦਸੰਬਰ 2026 ਨੂੰ ਪ੍ਰਾਪਤ)
+
+- **ਜਿਲਦ IV, ਅਧਿਆਇ 16, ਭਾਗ C — ਅਦਾਲਤੀ ਰਿਕਾਰਡ ਦਾ ਮੁਆਇਨਾ (Inspection of Judicial Records).**
+- **ਜਿਲਦ IV, ਅਧਿਆਇ 16, ਭਾਗ D — ਅਦਾਲਤੀ ਰਿਕਾਰਡ ਦੀ ਸੰਭਾਲ (Custody of Judicial Records).**
+- **ਜਿਲਦ IV, ਅਧਿਆਇ 17 — ਪੰਜਾਬ ਸਿਵਲ ਅਤੇ ਫੌਜਦਾਰੀ ਅਦਾਲਤਾਂ ਰਿਕਾਰਡ ਦੀਆਂ ਨਕਲਾਂ ਦੀ ਤਿਆਰੀ ਅਤੇ ਸਪਲਾਈ ਨਿਯਮ, 1965.**
+- **ਜਿਲਦ IV, ਅਧਿਆਇ 19, ਭਾਗ A — ਰਿਕਾਰਡ ਦੀ ਸੰਭਾਲ ਬਾਰੇ ਹਦਾਇਤਾਂ.**
+- **ਜਿਲਦ IV, ਅਧਿਆਇ 6, ਭਾਗ A — ਸੰਮਨ-ਤਾਮੀਲ ਅਮਲਾ.**
+- **ਜਿਲਦ IV, ਅਧਿਆਇ 10, ਭਾਗ A — ਜ਼ਬਤ ਅਤੇ ਲਾਵਾਰਿਸ ਜਾਇਦਾਦ ਅਤੇ ਮਾਲਖਾਨੇ.**
+- **ਜਿਲਦ III, ਅਧਿਆਇ 11, ਭਾਗ E — ਪੁਲਿਸ ਵੱਲੋਂ ਭੇਜੀ ਜਾਇਦਾਦ ਦੀ ਸੰਭਾਲ.**
+- **ਜਿਲਦ III, ਅਧਿਆਇ 9, ਭਾਗ B — ਨਜ਼ਾਰਤ ਅਤੇ ਗਵਾਹਾਂ ਦਾ ਖ਼ੁਰਾਕੀ ਭੱਤਾ.**
+- **ਜਿਲਦ III, ਅਧਿਆਇ 1, ਭਾਗ A —** ਪੇਸ਼ੀ ਰਜਿਸਟਰ ਰੀਡਰ ਨੂੰ ਦਿੱਤੇ ਜਾਣ ਦਾ ਜ਼ਿਕਰ.
+
+### D.2 ਕਾਨੂੰਨੀ ਉਪਬੰਧ
+
+- ਨਿਯਮ ਖ਼ੁਦ ਪੁਰਾਣੇ ਕੋਡਾਂ ਦਾ ਹਵਾਲਾ ਦਿੰਦੇ ਹਨ. ਉਦਾਹਰਨ ਲਈ, ਜਿਲਦ IV, ਅਧਿਆਇ 17, ਨਿਯਮ 29 ਤਸਦੀਕਸ਼ੁਦਾ ਨਕਲ ਉੱਤੇ "Authorised by section 76 of Indian Evidence Act, 1872" ਲਿਖਣ ਦੀ ਲੋੜ ਦੱਸਦਾ ਹੈ.
+- **ਤਸਦੀਕ ਬਾਕੀ (VERIFICATION PENDING):** BNSS 2023, BSA 2023 ਅਤੇ CrPC 1973 ਦਾ ਅਧਿਕਾਰਤ ਪਾਠ ਇਸ ਵਾਰ India Code ਤੋਂ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋ ਸਕਿਆ. ਇਸ ਲਈ ਇੱਥੇ ਉਹਨਾਂ ਦੀਆਂ ਧਾਰਾਵਾਂ ਨਹੀਂ ਦਿੱਤੀਆਂ ਗਈਆਂ.
+
+### D.3 ਚਾਰ-ਪੱਖੀ ਫ਼ਰਕ
+
+1. **ਪੁਰਾਣਾ ਕਾਨੂੰਨ:** ਨਿਯਮਾਂ ਦਾ ਸੰਗ੍ਰਹਿ ਕਈ ਥਾਵਾਂ ਤੇ 1898 ਜਾਂ 1973 ਦੀ CrPC ਅਤੇ 1872 ਦੇ ਭਾਰਤੀ ਸਬੂਤ ਕਾਨੂੰਨ ਦਾ ਹਵਾਲਾ ਦਿੰਦਾ ਹੈ.
+2. **ਨਵਾਂ ਕਾਨੂੰਨ:** BNSS 2023 ਅਤੇ BSA 2023 — ਅਧਿਕਾਰਤ ਪਾਠ **ਤਸਦੀਕ ਬਾਕੀ**.
+3. **ਪਰਿਵਰਤਨਕਾਲੀ ਸਥਿਤੀ:** **ਤਸਦੀਕ ਬਾਕੀ**.
+4. **ਸਥਾਨਕ ਨਿਯਮ:** ਹਾਈ ਕੋਰਟ ਨਿਯਮ ਅਤੇ ਜ਼ਿਲ੍ਹਾ ਅਦਾਲਤ ਦੀਆਂ ਹਦਾਇਤਾਂ — ਸੰਗਰੂਰ/ਸੁਨਾਮ ਦੀਆਂ ਸਥਾਨਕ ਹਦਾਇਤਾਂ **ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ**.
+
+## ਪੱਧਰ 2 — ਕਾਨੂੰਨ ਦਾ ਵਿਦਿਆਰਥੀ: ਨਿਯਮਾਂ ਦੀ ਬੁਨਿਆਦ
+
+### E. ਅਦਾਲਤੀ ਰਿਕਾਰਡ ਦਾ ਮੁਆਇਨਾ (ਜਿਲਦ IV, ਅਧਿਆਇ 16, ਭਾਗ C)
+
+- **ਨਿਯਮ 1:** ਫੈਸਲਾ ਹੋ ਚੁੱਕੇ ਕੇਸਾਂ ਦਾ ਰਿਕਾਰਡ ਜਨਤਾ ਦੇ ਮੁਆਇਨੇ ਲਈ ਖੁੱਲ੍ਹਾ ਹੈ, ਦਫ਼ਤਰ ਦੇ ਮੁਖੀ ਦੇ ਆਮ ਨਿਯੰਤਰਣ ਅਧੀਨ.
+- **ਨਿਯਮ 2:** ਚੱਲ ਰਹੇ ਕੇਸਾਂ ਦਾ ਰਿਕਾਰਡ ਸਿਰਫ਼ ਧਿਰਾਂ ਜਾਂ ਉਹਨਾਂ ਦੇ ਵਕੀਲਾਂ ਜਾਂ ਏਜੰਟਾਂ ਦੇ ਮੁਆਇਨੇ ਲਈ ਖੁੱਲ੍ਹਾ ਹੈ. ਅਰਜ਼ੀ-ਨਵੀਸਾਂ ਵੱਲੋਂ ਮੁਆਇਨਾ ਬਿਲਕੁਲ ਮਨ੍ਹਾ ਹੈ, ਅਤੇ ਵਕੀਲ ਦੇ ਕਲਰਕ ਸਿਰਫ਼ ਵਕੀਲ ਦੀ ਮੌਜੂਦਗੀ ਵਿੱਚ ਮੁਆਇਨਾ ਕਰ ਸਕਦੇ ਹਨ. ਪੇਸ਼ੀ ਵਾਲੇ ਦਿਨ ਪੀਠਾਸੀਨ ਜੱਜ ਦੀ ਵਿਸ਼ੇਸ਼ ਇਜਾਜ਼ਤ ਅਤੇ ਅਰਜੈਂਟ ਫੀਸ ਤੋਂ ਬਿਨਾਂ ਮੁਆਇਨਾ ਨਹੀਂ ਹੁੰਦਾ, ਸਿਵਾਏ ਚਲਾਨ ਕੇਸਾਂ ਦੇ.
+- **ਨਿਯਮ 3:** ਮੁਆਇਨਾ ਉਸ ਸਮੇਂ, ਥਾਂ ਅਤੇ ਕਰਮਚਾਰੀ ਦੀ ਮੌਜੂਦਗੀ ਵਿੱਚ ਹੁੰਦਾ ਹੈ ਜੋ ਸੰਬੰਧਿਤ ਅਧਿਕਾਰੀ ਨਿਰਧਾਰਤ ਕਰੇ.
+- **ਨਿਯਮ 4:** ਮੁਆਇਨੇ ਦੀ ਅਰਜ਼ੀ ਲਿਖਤੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ ਅਤੇ ਰਿਕਾਰਡ ਸਪਸ਼ਟ ਦੱਸਣਾ ਚਾਹੀਦਾ ਹੈ.
+- **ਨਿਯਮ 5:** ਆਮ ਮੁਆਇਨਾ 2 ਰੁਪਏ ਅਤੇ ਅਰਜੈਂਟ ਮੁਆਇਨਾ 3 ਰੁਪਏ (1978 ਦੀ ਸੋਧ ਅਨੁਸਾਰ). **ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ:** ਮੌਜੂਦਾ ਫੀਸ ਸਥਾਨਕ ਤੌਰ ਤੇ ਪੁਸ਼ਟੀ ਕਰੋ.
+- **ਨਿਯਮ 6:** ਹਰ ਰਿਕਾਰਡ ਲਈ ਵੱਖਰੀ ਅਰਜ਼ੀ ਅਤੇ ਫੀਸ, ਜੇ ਰਿਕਾਰਡ ਆਪਸ ਵਿੱਚ ਨੇੜਿਓਂ ਜੁੜੇ ਨਾ ਹੋਣ.
+- **ਨਿਯਮ 7:** ਰਿਕਾਰਡ ਉੱਤੇ ਕੋਈ ਨਿਸ਼ਾਨ ਨਹੀਂ ਲਾਇਆ ਜਾ ਸਕਦਾ; ਸਿਆਹੀ ਨਾਲ ਨਕਲ ਮਨ੍ਹਾ ਹੈ, ਪਰ ਪੈਨਸਿਲ ਨਾਲ ਨਕਲ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ.
+- **ਨਿਯਮ 9:** ਵਕੀਲ ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਦੀ ਪਹਿਲਾਂ ਲਿਖਤੀ ਇਜਾਜ਼ਤ ਨਾਲ ਅਤੇ ਕਰਮਚਾਰੀ ਦੀ ਮੌਜੂਦਗੀ ਵਿੱਚ ਰਜਿਸਟਰ ਮੁਫ਼ਤ ਵੇਖ ਸਕਦਾ ਹੈ.
+
+ਜਿਲਦ IV, ਅਧਿਆਇ 19, ਭਾਗ A: ਅਹਿਲਮਦ ਸਿਰਫ਼ ਆਪਣੀ ਜਾਂ ਮੁਆਇਨਾ ਕਲਰਕ ਦੀ ਮੌਜੂਦਗੀ ਵਿੱਚ ਮੁਆਇਨਾ ਕਰਨ ਦੇਵੇ (ਪੈਰਾ 14); ਸੀਲਬੰਦ ਦਸਤਾਵੇਜ਼ ਸਿਰਫ਼ ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਦੀ ਲਿਖਤੀ ਇਜਾਜ਼ਤ ਨਾਲ ਵੇਖੇ ਜਾਣ (ਪੈਰਾ 16).
+
+### F. ਤਸਦੀਕਸ਼ੁਦਾ ਨਕਲਾਂ (ਜਿਲਦ IV, ਅਧਿਆਇ 17, 1965 ਦੇ ਨਿਯਮ)
+
+- **ਨਿਯਮ 3(1):** ਸਿਵਲ ਜਾਂ ਫੌਜਦਾਰੀ ਕੇਸ ਦੀ ਕੋਈ ਵੀ ਧਿਰ ਕਿਸੇ ਵੀ ਪੜਾਅ ਤੇ ਰਿਕਾਰਡ ਦੀਆਂ ਨਕਲਾਂ ਲੈ ਸਕਦੀ ਹੈ. "ਸ਼ਿਕਾਇਤਾਂ" ਵਿੱਚ ਚਲਾਨ ਸ਼ਾਮਲ ਹਨ.
+- **ਨਿਯਮ 3(2):** ਤੀਜੀ ਧਿਰ ਫੈਸਲੇ ਤੋਂ ਬਾਅਦ ਕੁਝ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀਆਂ ਨਕਲਾਂ ਲੈ ਸਕਦੀ ਹੈ.
+- **ਨਿਯਮ 3(2A):** ਵਿਆਹੁਤਾ ਮਾਮਲਿਆਂ, POCSO, ਔਰਤਾਂ ਵਿਰੁੱਧ ਜਿਨਸੀ ਅਪਰਾਧ, ਬਲਾਤਕਾਰ ਅਤੇ ਅਦਾਲਤੀ ਨਿਰਾਦਰ ਦੇ ਮਾਮਲਿਆਂ ਵਿੱਚ ਤੀਜੀ ਧਿਰ ਨੂੰ ਨਕਲ ਦਾ ਅਧਿਕਾਰ ਨਹੀਂ.
+- **ਨਿਯਮ 5:** ਅਰਜ਼ੀ ਖ਼ੁਦ, ਏਜੰਟ ਰਾਹੀਂ ਜਾਂ ਡਾਕ ਰਾਹੀਂ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ.
+- **ਨਿਯਮ 9(1):** ਅਰਜ਼ੀ ਜਿੱਥੋਂ ਤੱਕ ਹੋ ਸਕੇ ਫਾਰਮ C.D. I ਵਿੱਚ ਹੋਵੇ; ਰਿਕਾਰਡ ਲੱਭਣ ਲਈ ਪੂਰੇ ਵੇਰਵੇ ਦਿੱਤੇ ਜਾਣ.
+- **ਨਿਯਮ 11:** 05.05.2025 ਦੀ ਸੋਧ ਅਨੁਸਾਰ ਅਰਜ਼ੀ ਨਾਲ 100 ਰੁਪਏ ਪੇਸ਼ਗੀ ਅਤੇ ਅਧਿਕਾਰਤ ਵਿਅਕਤੀ ਦੇ ਸੰਪਰਕ ਵੇਰਵੇ.
+- **ਨਿਯਮ 15:** ਅਰਜ਼ੀ ਲੈਣ ਵਾਲਾ ਅਧਿਕਾਰੀ ਮਿਤੀ ਦਰਜ ਕਰਦਾ ਹੈ, C.D. 10 ਰਸੀਦ ਦਿੰਦਾ ਹੈ, C.D. 2 ਰਜਿਸਟਰ ਵਿੱਚ ਦਰਜ ਕਰਦਾ ਹੈ, ਅਤੇ ਅਰਜ਼ੀ ਫੈਸਲਾ ਹੋ ਚੁੱਕੇ ਕੇਸ ਵਿੱਚ ਰਿਕਾਰਡ ਕੀਪਰ ਨੂੰ ਅਤੇ ਚੱਲ ਰਹੇ ਕੇਸ ਵਿੱਚ ਅਹਿਲਮਦ ਨੂੰ ਭੇਜਦਾ ਹੈ.
+- **ਨਿਯਮ 16:** ਰਿਕਾਰਡ ਕੀਪਰ ਜਾਂ ਅਹਿਲਮਦ ਉਸੇ ਦਿਨ ਜਾਂ ਅਗਲੇ ਕੰਮਕਾਜੀ ਦਿਨ ਦੀ ਸਵੇਰ ਤੱਕ ਰਿਕਾਰਡ ਸੀਨੀਅਰ ਨਕਲਨਵੀਸ ਨੂੰ ਦੇਵੇ.
+- **ਨਿਯਮ 23(f):** ਜੇ ਨਕਲ ਅਰਜ਼ੀ ਦੇ ਤੀਜੇ ਦਿਨ ਤੋਂ ਬਾਅਦ ਪੂਰੀ ਹੋਵੇ ਤਾਂ ਦੇਰੀ ਦਾ ਕਾਰਨ ਲਿਖਿਆ ਜਾਵੇ.
+- **ਨਿਯਮ 24(1):** ਆਮ ਨਕਲ ਆਮ ਤੌਰ ਤੇ ਤੀਜੇ ਕੰਮਕਾਜੀ ਦਿਨ ਤੱਕ ਤਿਆਰ ਹੋਵੇ; ਅਰਜੈਂਟ ਨਕਲ ਜੇ ਸੰਭਵ ਹੋਵੇ ਉਸੇ ਦਿਨ, ਜੇ ਅਰਜ਼ੀ ਪਹਿਲੇ ਦੋ ਘੰਟਿਆਂ ਵਿੱਚ ਦਿੱਤੀ ਜਾਵੇ.
+- **ਨਿਯਮ 29:** ਪ੍ਰੀਖਿਅਕ (Examiner) "Certified to be a true Copy" ਲਿਖਦਾ ਹੈ, ਦਸਤਖ਼ਤ ਅਤੇ ਮੋਹਰ ਲਾਉਂਦਾ ਹੈ.
+- **ਨਿਯਮ 30:** ਨੁਕਸਦਾਰ ਨਕਲ ਰੱਦ ਕਰਕੇ ਬਿਨਾਂ ਹੋਰ ਖ਼ਰਚੇ ਨਵੀਂ ਨਕਲ ਬਣਾਈ ਜਾਂਦੀ ਹੈ.
+- **ਨਿਯਮ 41–43:** ਨਕਲਾਂ ਦੀ ਸਪਲਾਈ ਲਈ ਜ਼ਿਲ੍ਹਾ ਅਤੇ ਸੈਸ਼ਨ ਜੱਜ ਜ਼ਿੰਮੇਵਾਰ ਹੈ.
+- **ਨਿਯਮ 51:** ਜ਼ਿਲ੍ਹਾ ਅਤੇ ਸੈਸ਼ਨ ਜੱਜ ਮਹੀਨੇ ਵਿੱਚ ਇੱਕ ਵਾਰ ਨਕਲ ਵਿਭਾਗ ਦੇ ਰਜਿਸਟਰ ਵੇਖਦਾ ਹੈ.
+- **ਅਨੁਸੂਚੀ:** ਫੀਸਾਂ ਦੀ ਅਨੁਸੂਚੀ ਨਕਲ ਬ੍ਰਾਂਚਾਂ, ਅਦਾਲਤੀ ਕਮਰਿਆਂ ਅਤੇ ਬਾਰ ਕਮਰਿਆਂ ਬਾਹਰ ਨੋਟਿਸ ਬੋਰਡਾਂ ਤੇ ਲਾਈ ਜਾਵੇ.
+
+ਸੰਗਰੂਰ ਜ਼ਿਲ੍ਹਾ ਅਦਾਲਤ ਦੀ ਅਧਿਕਾਰਤ ਵੈੱਬਸਾਈਟ ਤੇ "Form to apply Copy in Copying Agency" ਫਾਰਮ ਉਪਲਬਧ ਹੈ (https://sangrur.dcourts.gov.in/forms/).
+
+### G. ਰਿਕਾਰਡ ਦੀ ਸੰਭਾਲ ਅਤੇ ਜਵਾਬਦੇਹੀ
+
+- **ਜਿਲਦ IV, ਅਧਿਆਇ 16, ਭਾਗ D, ਨਿਯਮ 1:** ਅਹਿਲਮਦ ਚੱਲ ਰਹੇ ਰਿਕਾਰਡ ਦੀ ਸੰਭਾਲ ਵਾਲੇ ਕਰਮਚਾਰੀਆਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ.
+- **ਨਿਯਮ 2–3:** ਤਬਾਦਲੇ ਜਾਂ ਲੰਮੀ ਛੁੱਟੀ ਤੇ ਚਾਰਜ ਸੌਂਪਿਆ ਜਾਂਦਾ ਹੈ; ਨਵਾਂ ਕਰਮਚਾਰੀ ਰਿਕਾਰਡ ਪੰਨਾ-ਦਰ-ਪੰਨਾ ਜਾਂਚਦਾ ਹੈ.
+- **ਨਿਯਮ 4:** ਦਸਤਾਵੇਜ਼ ਗੁੰਮ ਮਿਲੇ ਤਾਂ ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਮੁੜ-ਪ੍ਰਾਪਤੀ ਜਾਂ ਪੁਨਰ-ਨਿਰਮਾਣ ਲਈ ਕਾਰਵਾਈ ਕਰੇ ਅਤੇ ਜ਼ਿੰਮੇਵਾਰੀ ਤੈਅ ਕਰੇ.
+- **ਅਧਿਆਇ 19, ਭਾਗ A, ਪੈਰਾ 11:** ਅਹਿਲਮਦ ਰਿਕਾਰਡ ਦੀ ਸੁਰੱਖਿਅਤ ਸੰਭਾਲ ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਹੈ ਅਤੇ ਗੁੰਮ ਹੋਣ ਦੀ ਲਿਖਤੀ ਰਿਪੋਰਟ ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਨੂੰ ਦੇਵੇ.
+- **ਪੈਰਾ 6:** ਸੁਣਵਾਈ ਦੌਰਾਨ ਪੇਸ਼ ਦਸਤਾਵੇਜ਼ ਰੀਡਰ ਖ਼ੁਦ ਜਾਂ ਉਸ ਦੀ ਮੌਜੂਦਗੀ ਵਿੱਚ ਅਹਿਲਮਦ ਸੂਚੀ ਵਿੱਚ ਦਰਜ ਕਰੇ.
+- **ਪੈਰਾ 7:** ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਦੀ ਲਿਖਤੀ ਇਜਾਜ਼ਤ ਤੋਂ ਬਿਨਾਂ ਰਿਕਾਰਡ ਅਦਾਲਤੀ ਅਹਾਤੇ ਤੋਂ ਬਾਹਰ ਨਾ ਲਿਜਾਇਆ ਜਾਵੇ.
+- **ਪੈਰਾ 26:** ਗੁੰਮ ਰਿਕਾਰਡ ਲਈ ਪਹਿਲੀ ਨਜ਼ਰੇ ਅਹਿਲਮਦ ਜ਼ਿੰਮੇਵਾਰ ਹੈ.
+- **ਪੈਰਾ 21–25:** ਗੁੰਮ ਰਿਕਾਰਡ ਰਜਿਸਟਰ ਵਿੱਚ ਦਰਜ ਹੁੰਦਾ ਹੈ ਅਤੇ ਪੁਨਰ-ਨਿਰਮਾਣ ਕੀਤਾ ਜਾਂਦਾ ਹੈ.
+
+## ਪੱਧਰ 3 — ਜੂਨੀਅਰ ਵਕੀਲ: ਰੋਜ਼ਾਨਾ ਕਾਰਜ-ਪ੍ਰਵਾਹ
+
+### H. ਪੰਜਾਬ-ਵਿਸ਼ੇਸ਼ ਅਮਲੀ ਤਰੀਕਾ
+
+1. **ਦਿਨ ਦੀ ਸ਼ੁਰੂਆਤ — ਕਾਰਨ ਸੂਚੀ (cause list):** ਸੰਗਰੂਰ ਜ਼ਿਲ੍ਹਾ ਅਦਾਲਤ ਦੀ ਵੈੱਬਸਾਈਟ ਕੇਸ ਸਥਿਤੀ, ਅਦਾਲਤੀ ਹੁਕਮ ਅਤੇ ਕਾਰਨ ਸੂਚੀ ਸੇਵਾਵਾਂ ਨਾਲ ਜੋੜਦੀ ਹੈ. ਹਰ ਅਦਾਲਤ ਵਿੱਚ ਭੌਤਿਕ ਪ੍ਰਦਰਸ਼ਨ ਦਾ ਤਰੀਕਾ **ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ** ਹੈ.
+2. **ਅਦਾਲਤੀ ਕਮਰਾ — ਰੀਡਰ:** ਕੇਸ ਦਾ ਪੜਾਅ ਅਤੇ ਅਗਲੀ ਤਾਰੀਖ਼ ਨੋਟ ਕਰੋ.
+3. **ਫਾਈਲ — ਅਹਿਲਮਦ:** ਚੱਲ ਰਹੀ ਫਾਈਲ ਦੇ ਮੁਆਇਨੇ ਲਈ ਰਿਕਾਰਡ ਦੱਸਦੀ ਲਿਖਤੀ ਅਰਜ਼ੀ ਦਿਓ.
+4. **ਨਕਲਾਂ — ਨਕਲ ਬ੍ਰਾਂਚ:** ਨਿਰਧਾਰਤ ਫਾਰਮ ਤੇ ਅਰਜ਼ੀ ਦਿਓ ਅਤੇ ਰਸੀਦ ਸੰਭਾਲੋ.
+5. **ਸੰਮਨ — ਨਜ਼ਾਰਤ:** ਫ਼ਰਦ ਤਲਬਾਨਾ ਫਾਰਮ ਸੰਗਰੂਰ ਵੈੱਬਸਾਈਟ ਤੇ ਸੂਚੀਬੱਧ ਹੈ.
+6. **ਕੇਸ ਜਾਇਦਾਦ — ਨਾਜ਼ਿਰ / ਮਾਲਖਾਨਾ.**
+7. **ਫੈਸਲਾ ਹੋ ਚੁੱਕੀਆਂ ਫਾਈਲਾਂ — ਰਿਕਾਰਡ ਰੂਮ.**
+
+**ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ:** ਕਾਊਂਟਰ ਦੇ ਸਮੇਂ, ਦਫ਼ਤਰਾਂ ਦੇ ਕਮਰਾ ਨੰਬਰ, ਸਥਾਨਕ ਰਜਿਸਟਰਾਂ ਦੇ ਨਾਂ ਅਤੇ ਸੰਗਰੂਰ ਜਾਂ ਸੁਨਾਮ ਦੀ ਕੋਈ ਵੀ ਡੈਸਕ ਪ੍ਰਥਾ ਜੋ ਉਪਰੋਕਤ ਨਿਯਮਾਂ ਵਿੱਚ ਨਹੀਂ ਹੈ.
+
+### I. ਅਦਾਲਤੀ ਦਫ਼ਤਰ ਕਾਰਜ-ਪ੍ਰਵਾਹ (ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਵੱਖ-ਵੱਖ ਹੋ ਸਕਦੀਆਂ ਹਨ)
+
+- **ਫਾਈਲਿੰਗ ਸ਼ਾਖਾ** — ਨਵੇਂ ਕੇਸ ਅਤੇ ਅਰਜ਼ੀਆਂ ਲੈਂਦੀ ਹੈ. *(ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ)*
+- **ਅਹਿਲਮਦ** — ਚੱਲ ਰਹੀਆਂ ਫਾਈਲਾਂ ਦੀ ਸੰਭਾਲ; ਚੱਲ ਰਹੇ ਕੇਸਾਂ ਦੀਆਂ ਨਕਲ ਅਰਜ਼ੀਆਂ; ਮੁਆਇਨਾ.
+- **ਰੀਡਰ** — ਅਦਾਲਤੀ ਕਮਰਾ; ਪੇਸ਼ੀ ਰਜਿਸਟਰ; ਸੁਣਵਾਈ ਤੇ ਪੇਸ਼ ਦਸਤਾਵੇਜ਼.
+- **ਨਾਇਬ ਕੋਰਟ** — ਪੁਲਿਸ ਨਾਲ ਤਾਲਮੇਲ. *(ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ)*
+- **ਨਾਜ਼ਿਰ / ਨਜ਼ਾਰਤ** — ਪੈਸਾ ਅਤੇ ਜਾਇਦਾਦ.
+- **ਸੰਮਨ-ਤਾਮੀਲ ਅਮਲਾ** — ਸੰਮਨ ਅਤੇ ਵਾਰੰਟ ਦੀ ਤਾਮੀਲ.
+- **ਨਕਲ ਬ੍ਰਾਂਚ** — ਤਸਦੀਕਸ਼ੁਦਾ ਨਕਲਾਂ.
+- **ਰਿਕਾਰਡ ਰੂਮ / ਰਿਕਾਰਡ ਕੀਪਰ** — ਫੈਸਲਾ ਹੋ ਚੁੱਕੇ ਰਿਕਾਰਡ.
+- **ਮਾਲਖਾਨਾ** — ਕੇਸ ਜਾਇਦਾਦ ਦਾ ਭੰਡਾਰ.
+- **ਕੋਰਟ ਮੈਨੇਜਰ** — ਪ੍ਰਸ਼ਾਸਕੀ ਸਹਾਇਤਾ. *(ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ)*
+- **ਪ੍ਰਾਸੀਕਿਊਸ਼ਨ ਅਧਿਕਾਰੀ** — ਰਾਜ ਵੱਲੋਂ ਮੁਕੱਦਮਾ ਚਲਾਉਂਦੇ ਹਨ.
+
+### P. ਦਸਤਾਵੇਜ਼-ਚਾਲ ਚਿੱਤਰ
+
+~~~
+Filing Branch (new case / application)
+        |
+        v
+     AHLMAD  <---- pending file in custody
+     /    |    \
+    /     |     \
+   v      v      v
+READER  INSPECTION  COPYING AGENCY
+(hearing) (Ahlmad /   (senior copyist ->
+          Inspection   Examiner certifies)
+          Clerk)
+    \     |     /
+     \    |    /
+      v   v   v
+     AHLMAD  ---- after disposal ---->  RECORD ROOM (Record Keeper)
+                                            |
+                                            v
+                                      COPYING AGENCY (decided cases)
+
+Police <----> Naib Court <----> Court        Case property ----> Nazir / Malkhana
+~~~
+
+## J. ਅਮਲੀ ਦਸਤਾਵੇਜ਼ ਜਾਂਚ-ਸੂਚੀ
+
+**ਅਧਿਕਾਰਤ ਨਿਯਮਾਂ ਵਿੱਚ ਦੱਸੀਆਂ ਲੋੜਾਂ:**
+
+- ਲਿਖਤੀ ਮੁਆਇਨਾ ਅਰਜ਼ੀ, ਜੋ ਰਿਕਾਰਡ ਸਪਸ਼ਟ ਦੱਸੇ (ਜਿਲਦ IV, ਅਧਿਆਇ 16, ਭਾਗ C, ਨਿਯਮ 4).
+- ਨਕਲ ਅਰਜ਼ੀ ਜਿਸ ਵਿੱਚ ਰਿਕਾਰਡ ਲੱਭਣ ਲਈ ਪੂਰੇ ਵੇਰਵੇ ਹੋਣ, ਜਿੱਥੋਂ ਤੱਕ ਹੋ ਸਕੇ ਫਾਰਮ C.D. I ਵਿੱਚ (ਅਧਿਆਇ 17, ਨਿਯਮ 9(1)).
+- ਲਾਗੂ ਨਿਯਮ ਅਨੁਸਾਰ ਕੋਰਟ ਫੀਸ (ਮੌਜੂਦਾ ਰਕਮ ਸਥਾਨਕ ਤੌਰ ਤੇ ਪੁਸ਼ਟੀ ਕਰੋ).
+- ਕਲਰਕ ਸਿਰਫ਼ ਵਕੀਲ ਦੀ ਮੌਜੂਦਗੀ ਵਿੱਚ ਮੁਆਇਨਾ ਕਰ ਸਕਦਾ ਹੈ.
+
+**ਆਮ ਵਰਤੇ ਜਾਂਦੇ ਪ੍ਰੈਕਟਿਸ ਦਸਤਾਵੇਜ਼ (ਸੰਗਰੂਰ ਜ਼ਿਲ੍ਹਾ ਅਦਾਲਤ ਦੇ ਫਾਰਮ ਪੰਨੇ ਤੇ):**
+
+- ਵਕਾਲਤਨਾਮਾ (Vakalatnama); ਮੈਮੋਰੰਡਮ ਆਫ਼ ਅਪੀਅਰੈਂਸ (Memorandum of Appearance); ਫ਼ਰਦ ਤਲਬਾਨਾ (Fard Talbana); ਫਾਈਲਿੰਗ ਲਈ ਸੂਚੀ ਫਾਰਮ; ਇਤਰਾਜ਼ ਜਾਂਚ-ਸੂਚੀ. ਇਤਰਾਜ਼ ਜਾਂਚ-ਸੂਚੀ ਵਿੱਚ "Bar Welfare Wakalatnama should be filed in each case" ਸ਼ਾਮਲ ਹੈ.
+
+**ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ:** ਕੋਈ ਹੋਰ ਸਥਾਨਕ ਲੋੜ.
+
+## K. ਕਾਲਪਨਿਕ ਵਿਦਿਅਕ ਡਰਾਫਟਿੰਗ ਨਮੂਨੇ
+
+> **ਕਾਲਪਨਿਕ ਵਿਦਿਅਕ ਨਮੂਨਾ · ਦਾਇਰ ਕਰਨ ਯੋਗ ਨਹੀਂ (FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE).** ਸਾਰੇ ਨਾਂ, ਨੰਬਰ ਅਤੇ ਮਿਤੀਆਂ ਸਿਖਲਾਈ ਲਈ ਘੜੀਆਂ ਗਈਆਂ ਹਨ.
+
+### K.1 ਕਾਲਪਨਿਕ ਮੁਆਇਨਾ ਅਰਜ਼ੀ
+
+~~~
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+
+IN THE COURT OF THE FICTIONAL JUDICIAL MAGISTRATE, SUNAM (TRAINING)
+State v. Fictional Accused "A" — FIR No. 000/2026 (fictional), PS Fictional
+
+APPLICATION FOR INSPECTION OF RECORD
+
+1. The applicant is the counsel for the fictional accused and has filed a Vakalatnama.
+2. The applicant seeks inspection of the judicial record of the above pending case.
+3. The inspection is sought on a date other than the date fixed for hearing.
+4. The applicant undertakes to inspect the record in the presence of the Ahlmad or Inspection Clerk and not to make any mark on it.
+
+Prayer: The applicant prays that inspection of the record may be allowed.
+
+Place: Sunam (fictional)          Fictional Advocate
+Date: 00.00.2026
+~~~
+
+ਪੈਰਾ-ਦਰ-ਪੈਰਾ ਵਿਆਖਿਆ:
+
+- ਸਿਰਲੇਖ: ਅਦਾਲਤ ਅਤੇ ਕੇਸ ਦੱਸਦਾ ਹੈ ਤਾਂ ਜੋ ਰਿਕਾਰਡ ਲੱਭਿਆ ਜਾ ਸਕੇ (ਨਿਯਮ 4).
+- ਪੈਰਾ 1: ਬਿਨੈਕਾਰ ਦੀ ਧਿਰ ਦੇ ਵਕੀਲ ਵਜੋਂ ਹੈਸੀਅਤ (ਨਿਯਮ 2).
+- ਪੈਰਾ 2: ਰਿਕਾਰਡ ਦੱਸਦਾ ਹੈ.
+- ਪੈਰਾ 3: ਦੱਸਦਾ ਹੈ ਕਿ ਮੁਆਇਨਾ ਪੇਸ਼ੀ ਵਾਲੇ ਦਿਨ ਹੈ ਜਾਂ ਨਹੀਂ.
+- ਪੈਰਾ 4: ਨਿਯਮ 7 ਅਤੇ ਅਧਿਆਇ 19, ਭਾਗ A, ਪੈਰਾ 14 ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ.
+
+### K.2 ਕਾਲਪਨਿਕ ਤਸਦੀਕਸ਼ੁਦਾ ਨਕਲ ਅਰਜ਼ੀ
+
+~~~
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+
+TO THE COPYING AGENCY, FICTIONAL DISTRICT AND SESSIONS DIVISION (TRAINING)
+URGENT / ORDINARY: ORDINARY
+
+1. Name of parties: State v. Fictional Accused "A"
+2. Class of case: Criminal — original
+3. Court: Fictional Judicial Magistrate, Sunam
+4. Date of order: 00.00.2026
+5. Detail of copies required: Certified copy of the order dated 00.00.2026
+6. Purpose: For filing a fictional bail application (training only)
+7. Contact details of authorised person: fictional
+
+Fictional Applicant
+~~~
+
+ਪੈਰਾ-ਦਰ-ਪੈਰਾ ਵਿਆਖਿਆ:
+
+- "Urgent/Ordinary" ਨਿਯਮ 17 ਅਤੇ 24 ਦੇ ਫ਼ਰਕ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ.
+- ਮੱਦ 1–4 ਰਿਕਾਰਡ ਲੱਭਣ ਲਈ ਵੇਰਵੇ ਦਿੰਦੀਆਂ ਹਨ (ਨਿਯਮ 9(1)).
+- ਮੱਦ 5 ਲੋੜੀਂਦਾ ਦਸਤਾਵੇਜ਼ ਦੱਸਦੀ ਹੈ; ਨਿਯਮ 10 ਇੱਕੋ ਰਿਕਾਰਡ ਦੇ ਕਈ ਕਾਗਜ਼ਾਂ ਲਈ ਇੱਕ ਅਰਜ਼ੀ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ.
+- ਮੱਦ 6 ਮਕਸਦ ਦੱਸਦੀ ਹੈ.
+- ਮੱਦ 7 2025 ਦੀ ਸੋਧ ਵਾਲੇ ਨਿਯਮ 11 ਦੀ ਸੰਪਰਕ ਲੋੜ ਦਰਸਾਉਂਦੀ ਹੈ.
+
+## L. ਤਸਦੀਕਸ਼ੁਦਾ ਨਿਆਂਇਕ ਫ਼ੈਸਲੇ
+
+**ਤਸਦੀਕ ਬਾਕੀ — ਅਧਿਕਾਰਤ ਮੁੱਢਲਾ ਫ਼ੈਸਲਾ ਪ੍ਰਾਪਤ ਹੋਣਾ ਬਾਕੀ (VERIFICATION PENDING — official primary judgment retrieval pending).** ਇਸ ਵਾਰ ਕੋਈ ਫ਼ੈਸਲਾ ਅਧਿਕਾਰਤ ਸਰੋਤ ਤੋਂ ਪ੍ਰਾਪਤ ਅਤੇ ਤਸਦੀਕ ਨਹੀਂ ਹੋਇਆ, ਇਸ ਲਈ ਕੋਈ ਫ਼ੈਸਲਾ ਨਹੀਂ ਦਿੱਤਾ ਗਿਆ.
+
+## ਪੱਧਰ 4 — ਪ੍ਰੈਕਟਿਸ ਕਰਨ ਵਾਲਾ ਵਕੀਲ: ਇਤਰਾਜ਼, ਗੁੰਮ ਰਿਕਾਰਡ ਅਤੇ ਉਪਾਅ
+
+### M. ਅਮਲੀ ਸਥਿਤੀਆਂ (SYNTHETIC ਸਿਖਲਾਈ ਦ੍ਰਿਸ਼)
+
+**ਦ੍ਰਿਸ਼ 1 (ਸੌਖਾ, SYNTHETIC):** ਕਾਲਪਨਿਕ ਸੁਨਾਮ ਵਿੱਚ ਜੂਨੀਅਰ ਵਕੀਲ ਨੂੰ ਜ਼ਮਾਨਤ ਅਰਜ਼ੀ ਲਈ ਚੱਲ ਰਹੇ ਕੇਸ ਦੀ ਆਡਰ ਸ਼ੀਟ ਚਾਹੀਦੀ ਹੈ. ਸਹੀ ਤਰੀਕਾ: ਪੂਰੇ ਵੇਰਵਿਆਂ ਨਾਲ ਨਕਲ ਬ੍ਰਾਂਚ ਵਿੱਚ ਅਰਜ਼ੀ ਦਿਓ; ਰਸੀਦ ਰੱਖੋ; ਅਰਜੈਂਟ ਹੋਵੇ ਤਾਂ ਪਹਿਲੇ ਦੋ ਘੰਟਿਆਂ ਵਿੱਚ ਦਿਓ (ਨਿਯਮ 24(1)).
+
+**ਦ੍ਰਿਸ਼ 2 (ਗੁੰਝਲਦਾਰ, SYNTHETIC):** ਤੀਜੇ ਕੰਮਕਾਜੀ ਦਿਨ ਤੱਕ ਨਕਲ ਨਹੀਂ ਮਿਲੀ. ਸਹੀ ਤਰੀਕਾ: ਨਿਯਮ 23(f) ਵੇਖੋ; ਨਿਯਮ 24(2) ਅਨੁਸਾਰ ਇੰਚਾਰਜ ਅਧਿਕਾਰੀ ਨੂੰ ਲਿਖਤੀ ਸ਼ਿਕਾਇਤ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ; ਨਿਯਮ 51 ਅਨੁਸਾਰ ਜ਼ਿਲ੍ਹਾ ਅਤੇ ਸੈਸ਼ਨ ਜੱਜ ਮਹੀਨਾਵਾਰ ਰਜਿਸਟਰ ਵੇਖਦਾ ਹੈ.
+
+**ਦ੍ਰਿਸ਼ 3 (ਗੁੰਝਲਦਾਰ, SYNTHETIC):** ਮੁਆਇਨੇ ਦੌਰਾਨ ਸੂਚੀ ਵਿੱਚ ਦਰਜ ਦਸਤਾਵੇਜ਼ ਨਹੀਂ ਮਿਲਦਾ. ਸਹੀ ਤਰੀਕਾ: ਅਹਿਲਮਦ ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਨੂੰ ਲਿਖਤੀ ਰਿਪੋਰਟ ਦੇਵੇ (ਪੈਰਾ 11); ਪੁਨਰ-ਨਿਰਮਾਣ ਪੈਰਾ 21–25 ਅਨੁਸਾਰ ਹੋਵੇ.
+
+**ਦ੍ਰਿਸ਼ 4 (ਗੁੰਝਲਦਾਰ, SYNTHETIC):** ਕਲਰਕ ਇਕੱਲਾ ਚੱਲ ਰਹੀ ਫਾਈਲ ਵੇਖਣ ਜਾਂਦਾ ਹੈ ਅਤੇ ਮਨ੍ਹਾ ਕਰ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ. ਸਹੀ ਤਰੀਕਾ: ਕਲਰਕ ਸਿਰਫ਼ ਵਕੀਲ ਦੀ ਮੌਜੂਦਗੀ ਵਿੱਚ ਮੁਆਇਨਾ ਕਰ ਸਕਦਾ ਹੈ (ਨਿਯਮ 2).
+
+### N. ਆਮ ਗਲਤੀਆਂ ਅਤੇ ਸਹੀ ਤਰੀਕਾ
+
+- **ਗਲਤੀ:** ਜ਼ੁਬਾਨੀ ਫਾਈਲ ਵੇਖਣ ਲਈ ਕਹਿਣਾ. **ਸਹੀ:** ਲਿਖਤੀ ਅਰਜ਼ੀ (ਨਿਯਮ 4).
+- **ਗਲਤੀ:** ਰਿਕਾਰਡ ਤੇ ਸਿਆਹੀ ਨਾਲ ਲਿਖਣਾ. **ਸਹੀ:** ਸਿਰਫ਼ ਪੈਨਸਿਲ ਨਾਲ ਨੋਟ (ਨਿਯਮ 7).
+- **ਗਲਤੀ:** ਅਧੂਰੇ ਵੇਰਵਿਆਂ ਵਾਲੀ ਨਕਲ ਅਰਜ਼ੀ. **ਸਹੀ:** ਪੂਰੇ ਵੇਰਵੇ ਦਿਓ (ਨਿਯਮ 9(1)).
+- **ਗਲਤੀ:** ਨਕਲ ਦੀ ਰਸੀਦ ਗੁਆ ਦੇਣਾ. **ਸਹੀ:** C.D. 10 ਰਸੀਦ ਅਤੇ C.D. 2 ਨੰਬਰ ਸੰਭਾਲੋ.
+- **ਗਲਤੀ:** ਸਥਾਨਕ ਸਮੇਂ ਜਾਂ ਫੀਸ ਮੰਨ ਲੈਣਾ. **ਸਹੀ:** ਨੋਟਿਸ ਬੋਰਡ ਵੇਖੋ ਅਤੇ ਸਥਾਨਕ ਪੁਸ਼ਟੀ ਕਰੋ.
+- **ਗਲਤੀ:** ਅਮਲੇ ਦੇ ਗੈਰ-ਰਸਮੀ ਭਰੋਸੇ ਨੂੰ ਅਦਾਲਤੀ ਹੁਕਮ ਮੰਨਣਾ. **ਸਹੀ:** ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਦੇ ਲਿਖਤੀ ਹੁਕਮਾਂ ਤੇ ਭਰੋਸਾ ਕਰੋ.
+
+### O. ਅਮਲੀ ਵਕਾਲਤ ਮਾਰਗਦਰਸ਼ਨ
+
+ਸਿਰਫ਼ ਵਿਦਿਅਕ ਮਾਰਗਦਰਸ਼ਨ; ਇਹ ਕੇਸ-ਵਿਸ਼ੇਸ਼ ਕਾਨੂੰਨੀ ਸਲਾਹ ਨਹੀਂ. ਅਦਾਲਤੀ ਅਮਲੇ ਨਾਲ ਨਿਮਰਤਾ ਅਤੇ ਸਪਸ਼ਟਤਾ ਨਾਲ ਪੇਸ਼ ਆਓ. ਬੇਨਤੀਆਂ ਲਿਖਤੀ ਕਰੋ. ਰਸੀਦਾਂ ਸੰਭਾਲੋ. ਰਿਕਾਰਡ ਗੁੰਮ ਹੋਵੇ ਜਾਂ ਨਕਲ ਵਿੱਚ ਦੇਰੀ ਹੋਵੇ ਤਾਂ ਮਾਮਲਾ ਸਤਿਕਾਰ ਨਾਲ ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਅੱਗੇ ਰੱਖੋ; ਨਕਲ ਬ੍ਰਾਂਚ ਦੇ ਮਾਮਲੇ ਜ਼ਿਲ੍ਹਾ ਅਤੇ ਸੈਸ਼ਨ ਜੱਜ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਹੇਠ ਆਉਂਦੇ ਹਨ (ਨਿਯਮ 41 ਅਤੇ 51).
+
+## ਪੱਧਰ 5 — ਉੱਨਤ ਖੋਜ
+
+### Q. ਖੋਜ ਅਭਿਆਸ ਅਤੇ ਦੁਹਰਾਈ
+
+1. ਜਿਲਦ IV, ਅਧਿਆਇ 16, ਭਾਗ C ਅਤੇ ਜਿਲਦ V, ਅਧਿਆਇ 5, ਭਾਗ A ਦੀ ਤੁਲਨਾ ਕਰੋ ਅਤੇ ਤਿੰਨ ਫ਼ਰਕ ਲਿਖੋ.
+2. ਚੱਲ ਰਹੇ ਅਤੇ ਫੈਸਲਾ ਹੋ ਚੁੱਕੇ ਕੇਸ ਲਈ ਨਕਲ ਅਰਜ਼ੀ ਦਾ ਰਸਤਾ ਨਿਯਮ 15(f) ਅਨੁਸਾਰ ਲਿਖੋ.
+3. ਅਧਿਆਇ 19, ਭਾਗ A, ਪੈਰਾ 21–26 ਪੜ੍ਹੋ ਅਤੇ ਪੁਨਰ-ਨਿਰਮਾਣ ਬਾਰੇ ਨੋਟ ਤਿਆਰ ਕਰੋ.
+4. ਨਿਯਮਾਂ ਵਿੱਚ ਪੁਰਾਣੇ ਕੋਡ ਦੇ ਹਵਾਲੇ ਲੱਭੋ ਅਤੇ BNSS/BSA ਦੇ ਸੰਬੰਧਿਤ ਉਪਬੰਧ ਅਧਿਕਾਰਤ ਪਾਠ ਨਾਲ ਮਿਲਾਓ (**ਤਸਦੀਕ ਬਾਕੀ**).
+
+**ਦੁਹਰਾਈ ਨੋਟ:**
+
+- ਅਹਿਲਮਦ = ਚੱਲ ਰਹੇ ਰਿਕਾਰਡ ਦਾ ਰਖਵਾਲਾ.
+- ਰੀਡਰ = ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਨਾਲ ਬੈਠਣ ਵਾਲਾ ਅਦਾਲਤੀ ਕਰਮਚਾਰੀ.
+- ਨਕਲ ਬ੍ਰਾਂਚ = ਤਸਦੀਕਸ਼ੁਦਾ ਨਕਲਾਂ; ਆਮ ਤੌਰ ਤੇ ਤੀਜੇ ਕੰਮਕਾਜੀ ਦਿਨ ਤੱਕ.
+- ਚੱਲ ਰਹੇ ਰਿਕਾਰਡ ਦਾ ਮੁਆਇਨਾ = ਧਿਰਾਂ, ਵਕੀਲ ਜਾਂ ਏਜੰਟ; ਲਿਖਤੀ ਅਰਜ਼ੀ.
+- ਸੰਗਰੂਰ/ਸੁਨਾਮ ਦੀ ਸਥਾਨਕ ਡੈਸਕ ਪ੍ਰਥਾ = **ਸਥਾਨਕ ਤਸਦੀਕ ਬਾਕੀ**.
+
+ਸਮੱਸਿਆ ਸਵਾਲ: ਸੋਮਵਾਰ ਨੂੰ ਮੰਗੀ ਆਮ ਨਕਲ ਅਗਲੇ ਸੋਮਵਾਰ ਮਿਲਦੀ ਹੈ. ਨਕਲ ਤੇ ਕੀ ਲਿਖਿਆ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਲਿਖਤੀ ਸ਼ਿਕਾਇਤ ਕਿਸ ਨੂੰ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ? (ਨਿਯਮ 23(f) ਅਤੇ 24 ਵੇਖੋ.)
+
+## R. ਹਵਾਲੇ ਅਤੇ ਤਸਦੀਕ ਰਿਕਾਰਡ
+
+- ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ ਨਿਯਮ ਅਤੇ ਆਦੇਸ਼, ਜਿਲਦ IV, ਅਧਿਆਇ 16, ਭਾਗ C ਅਤੇ D: https://highcourtchd.gov.in/?mod=high_court_rules
+- ਜਿਲਦ IV, ਅਧਿਆਇ 17, 17-A, 19 ਭਾਗ A, 6 ਭਾਗ A, 10 ਭਾਗ A — ਉਹੀ ਅਧਿਕਾਰਤ ਸੂਚੀ.
+- ਜਿਲਦ III, ਅਧਿਆਇ 11 ਭਾਗ E, 9 ਭਾਗ B, 1 ਭਾਗ A — ਉਹੀ ਅਧਿਕਾਰਤ ਸੂਚੀ.
+- ਜ਼ਿਲ੍ਹਾ ਅਦਾਲਤ ਸੰਗਰੂਰ: https://sangrur.dcourts.gov.in/ ; ਫਾਰਮ: https://sangrur.dcourts.gov.in/forms/ ; ਜੱਜਾਂ ਦੀ ਸੂਚੀ: https://sangrur.dcourts.gov.in/list-of-judges/ ; ਇਤਿਹਾਸ: https://sangrur.dcourts.gov.in/about-department/history/
+- India Code (https://www.indiacode.nic.in/) — **ਤਸਦੀਕ ਬਾਕੀ**.
+- ਨਿਆਂਇਕ ਫ਼ੈਸਲੇ — **ਤਸਦੀਕ ਬਾਕੀ**.
+- **ਤਸਦੀਕ ਦੀ ਮਿਤੀ:** 20 ਦਸੰਬਰ 2026.
+- **ਅਧਿਕਾਰ ਖੇਤਰ:** ਭਾਰਤ / ਪੰਜਾਬ / ਸੰਗਰੂਰ ਸੈਸ਼ਨ ਡਵੀਜ਼ਨ / ਸੁਨਾਮ ਸਬ-ਡਵੀਜ਼ਨ.
+- **ਸਥਿਤੀ:** ਡਰਾਫਟ — ਕਾਨੂੰਨੀ ਤਸਦੀਕ ਬਾਕੀ.
+- **ਬਾਕੀ ਤਸਦੀਕ ਮੁੱਦੇ:** BNSS/BSA/CrPC ਦਾ ਅਧਿਕਾਰਤ ਪਾਠ; ਫ਼ੈਸਲੇ; ਨਾਇਬ ਕੋਰਟ, ਫਾਈਲਿੰਗ ਸ਼ਾਖਾ ਅਤੇ ਕੋਰਟ ਮੈਨੇਜਰ ਦੇ ਫ਼ਰਜ਼; ਮੌਜੂਦਾ ਫੀਸਾਂ ਅਤੇ ਕਾਊਂਟਰ ਸਮੇਂ; ਕਮਰਾ ਨੰਬਰ ਅਤੇ ਡੈਸਕ ਪ੍ਰਥਾਵਾਂ; ਪੰਜਾਬੀ ਅਤੇ ਹਿੰਦੀ ਦੀ ਮੂਲ ਸੰਪਾਦਕੀ ਸਮੀਖਿਆ.`,
+        contentHi: `> **ड्राफ्ट — विधिक सत्यापन लंबित (Draft — Legal Verification Pending).** यह अध्याय 20 दिसंबर 2026 को तैयार किया गया शैक्षिक ड्राफ्ट है। यह एकल-स्वामी (Sole-Owner) की विधिक समीक्षा और प्रकाशन स्वीकृति की प्रतीक्षा में है। यह विधिक सलाह नहीं है। यह अंग्रेज़ी पाठ का शैक्षिक अनुवाद है; मूल विधिक और कार्यालयी शब्द साथ रखे गए हैं।
+
+## स्तर 1 — शुरुआती: फौजदारी न्यायालय कार्यालय की सरल तस्वीर
+
+फौजदारी न्यायालय को दो भागों में सोचिए जो मिलकर काम करते हैं। **पीठासीन अधिकारी (Presiding Officer)** — मजिस्ट्रेट या न्यायाधीश — मामला सुनता है और आदेश देता है। उसके आसपास **न्यायालय कर्मचारी वर्ग (ministerial establishment)** होता है — वे कर्मचारी जो पत्रावलियाँ संभालते हैं, मामले पुकारते हैं, समन तैयार करते हैं, धन और संपत्ति सुरक्षित रखते हैं और प्रतियाँ देते हैं।
+
+सरल शब्दों में:
+
+- **रीडर (Reader):** न्यायालय कक्ष में पीठासीन अधिकारी के पास बैठता है और उस दिन सुनवाई के लिए नियत पत्रावलियों से संबंधित कार्य देखता है।
+- **अहलमद (Ahlmad):** उस न्यायालय की लंबित पत्रावलियों का अभिरक्षक। उच्च न्यायालय के नियम अहलमद को अभिलेख की सुरक्षित अभिरक्षा के लिए उत्तरदायी बताते हैं।
+- **नायब कोर्ट (Naib Court):** पंजाब की विचारण न्यायालय प्रथा में सामान्यतः फौजदारी न्यायालय से संबद्ध पुलिस कर्मचारी समझा जाता है। **स्थानीय सत्यापन लंबित (PENDING LOCAL VERIFICATION):** इस बार प्राप्त किसी सरकारी नियम में नायब कोर्ट के कर्तव्य परिभाषित नहीं मिले।
+- **नाज़िर (Nazir):** न्यायालय कर्मचारी वर्ग को सौंपी गई संपत्ति और धन संभालता है।
+- **नकल शाखा (Copying Agency):** न्यायालय अभिलेखों की प्रमाणित प्रतियाँ (certified copies) तैयार करके देती है।
+
+अन्य कार्यालय: **फाइलिंग शाखा (Filing Branch)**, **अभिलेख कक्ष (Record Room)**, **समन-तामील कर्मचारी वर्ग (Process Serving Agency / Nazarat)**, **मालखाना (Malkhana)**, **कोर्ट मैनेजर (Court Manager)** और **अभियोजन अधिकारी (Prosecuting Officers)**। उत्तरदायित्व अलग-अलग स्थापनाओं में भिन्न हो सकते हैं, और संगरूर या सुनाम में प्रत्येक कार्यालय का सही कमरा या काउंटर **स्थानीय सत्यापन लंबित** है।
+
+## A. अवलोकन और सीखने के उद्देश्य
+
+यह अध्याय संगरूर सेशन डिवीज़न, जिसमें सुनाम उप-मंडल शामिल है, के फौजदारी न्यायालयों के कर्मचारी वर्ग का परिचय देता है।
+
+इस अध्याय के अंत तक आप:
+
+1. मुख्य न्यायालय पदों के नाम बता सकेंगे और प्रत्येक का कार्य समझा सकेंगे।
+2. पहचान सकेंगे कि कौन से कर्तव्य पंजाब एवं हरियाणा उच्च न्यायालय के नियमों और आदेशों (Rules and Orders) से समर्थित हैं और कौन से स्थानीय प्रथा के विषय हैं।
+3. अहलमद, रीडर, नकल शाखा, निरीक्षण क्लर्क और अभिलेख कक्ष के बीच पत्रावली की गति समझ सकेंगे।
+4. नियमों के अनुसार निरीक्षण (inspection) और प्रमाणित प्रति के लिए लिखित आवेदन तैयार कर सकेंगे।
+5. सामान्य गलतियाँ पहचान सकेंगे और सही तरीका जान सकेंगे।
+6. जान सकेंगे कि कठिनाई पीठासीन अधिकारी या जिला एवं सेशन न्यायाधीश के समक्ष कब रखनी है।
+
+## B. दैनिक प्रैक्टिस में यह क्यों महत्वपूर्ण है
+
+नए अधिवक्ता को शुरुआती महीनों में अधिकांश देरी विधिक बहस के कारण नहीं, बल्कि यह न जानने के कारण होती है कि पत्रावली कहाँ है, कौन दिखा सकता है और प्रति कौन दे सकता है।
+
+## C. प्रत्येक पद का अर्थ
+
+- **रीडर (Reader / Peshkar):** पीठासीन अधिकारी से जुड़ा न्यायालय कर्मचारी। नियम रीडर का उल्लेख पेशी रजिस्टर, जुर्माना रजिस्टर, सुनवाई के दौरान प्रस्तुत दस्तावेज़ों और कुछ निःशुल्क प्रतियों के सत्यापन के संबंध में करते हैं।
+- **अहलमद (Ahlmad):** न्यायालय के लंबित न्यायिक अभिलेखों की अभिरक्षा करने वाला कर्मचारी।
+- **निरीक्षण क्लर्क (Inspection Clerk):** नियमों में निरीक्षण के संबंध में अहलमद के साथ उल्लिखित कर्मचारी।
+- **नायब कोर्ट (Naib Court):** **स्थानीय सत्यापन लंबित** — प्राप्त सरकारी नियमों में यह पद परिभाषित नहीं मिला।
+- **नाज़िर / नज़ारत (Nazir / Nazarat):** कर्मचारी वर्ग को सौंपे गए धन और संपत्ति के लिए उत्तरदायी।
+- **नकल शाखा (Copying Agency):** जिला एवं सेशन न्यायाधीश के नियंत्रण में प्रतियाँ तैयार करने वाली एजेंसी।
+- **रिकॉर्ड कीपर / अभिलेख कक्ष (Record Keeper / Record Room):** निर्णीत अभिलेख संभालता है।
+- **प्रोसेस सर्वर (Process Server):** पंजीकृत कर्मचारी जो न्यायालय के समन और वारंट तामील करता है।
+- **मालखाना (Malkhana):** केस संपत्ति रखने का भंडार।
+- **फाइलिंग शाखा, कोर्ट मैनेजर, अभियोजन अधिकारी:** संगरूर और सुनाम में इनका सटीक ढाँचा **स्थानीय सत्यापन लंबित** है।
+
+## D. कानूनी और नियामक ढाँचा
+
+### D.1 पंजाब एवं हरियाणा उच्च न्यायालय नियम एवं आदेश (highcourtchd.gov.in, 20 दिसंबर 2026 को प्राप्त)
+
+- **खंड IV, अध्याय 16, भाग C — न्यायिक अभिलेखों का निरीक्षण (Inspection of Judicial Records)।**
+- **खंड IV, अध्याय 16, भाग D — न्यायिक अभिलेखों की अभिरक्षा (Custody of Judicial Records)।**
+- **खंड IV, अध्याय 17 — पंजाब सिविल एवं फौजदारी न्यायालय अभिलेख प्रतियों की तैयारी और आपूर्ति नियम, 1965।**
+- **खंड IV, अध्याय 19, भाग A — अभिलेख के संरक्षण और रखरखाव संबंधी निर्देश।**
+- **खंड IV, अध्याय 6, भाग A — समन-तामील कर्मचारी वर्ग।**
+- **खंड IV, अध्याय 10, भाग A — जब्त और लावारिस संपत्ति तथा मालखाने।**
+- **खंड III, अध्याय 11, भाग E — पुलिस द्वारा भेजी गई संपत्ति की अभिरक्षा।**
+- **खंड III, अध्याय 9, भाग B — नज़ारत और गवाहों का खुराकी भत्ता।**
+- **खंड III, अध्याय 1, भाग A —** पेशी रजिस्टर रीडर को सौंपे जाने का उल्लेख।
+
+### D.2 कानूनी प्रावधान
+
+- नियम स्वयं पुरानी संहिताओं का उल्लेख करते हैं। उदाहरण के लिए, खंड IV, अध्याय 17, नियम 29 प्रमाणित प्रति पर "Authorised by section 76 of Indian Evidence Act, 1872" लिखने की अपेक्षा करता है।
+- **सत्यापन लंबित (VERIFICATION PENDING):** BNSS 2023, BSA 2023 और CrPC 1973 का आधिकारिक पाठ इस बार India Code से प्राप्त नहीं हो सका। इसलिए यहाँ उनकी धाराएँ उद्धृत नहीं की गई हैं।
+
+### D.3 चार-तरफ़ा भेद
+
+1. **पुराना कानून:** नियमों का संकलन कई स्थानों पर 1898 या 1973 की CrPC और 1872 के भारतीय साक्ष्य अधिनियम का उल्लेख करता है।
+2. **नया कानून:** BNSS 2023 और BSA 2023 — आधिकारिक पाठ **सत्यापन लंबित**।
+3. **संक्रमणकालीन स्थिति:** **सत्यापन लंबित**।
+4. **स्थानीय नियम:** उच्च न्यायालय नियम और जिला न्यायालय के निर्देश — संगरूर/सुनाम के स्थानीय निर्देश **स्थानीय सत्यापन लंबित**।
+
+## स्तर 2 — विधि छात्र: नियमों की नींव
+
+### E. न्यायिक अभिलेखों का निरीक्षण (खंड IV, अध्याय 16, भाग C)
+
+- **नियम 1:** निर्णीत मामलों के अभिलेख जनता के निरीक्षण के लिए खुले हैं, कार्यालय प्रमुख के सामान्य नियंत्रण के अधीन।
+- **नियम 2:** लंबित मामलों के अभिलेख केवल पक्षकारों या उनके अधिवक्ताओं या एजेंटों के निरीक्षण के लिए खुले हैं। अर्ज़ी-नवीसों द्वारा निरीक्षण पूर्णतः वर्जित है, और अधिवक्ता के क्लर्क केवल अधिवक्ता की उपस्थिति में निरीक्षण कर सकते हैं। सुनवाई की नियत तिथि पर पीठासीन न्यायाधीश की विशेष अनुमति और अर्जेंट शुल्क के बिना निरीक्षण नहीं होता, सिवाय चालान मामलों के।
+- **नियम 3:** निरीक्षण उस समय, स्थान और कर्मचारी की उपस्थिति में होता है जो संबंधित प्राधिकारी निर्धारित करे।
+- **नियम 4:** निरीक्षण का आवेदन लिखित होना चाहिए और अभिलेख स्पष्ट रूप से बताना चाहिए।
+- **नियम 5:** सामान्य निरीक्षण 2 रुपये और अर्जेंट निरीक्षण 3 रुपये (1978 के संशोधन के अनुसार)। **स्थानीय सत्यापन लंबित:** वर्तमान शुल्क स्थानीय रूप से पुष्ट करें।
+- **नियम 6:** प्रत्येक अभिलेख के लिए अलग आवेदन और शुल्क, जब तक अभिलेख आपस में निकटता से जुड़े न हों।
+- **नियम 7:** अभिलेख पर कोई निशान नहीं लगाया जा सकता; स्याही से नकल वर्जित है, पर पेंसिल से नकल की जा सकती है।
+- **नियम 9:** अधिवक्ता पीठासीन अधिकारी की पूर्व लिखित अनुमति से और कर्मचारी की उपस्थिति में रजिस्टर निःशुल्क देख सकता है।
+
+खंड IV, अध्याय 19, भाग A: अहलमद केवल अपनी या निरीक्षण क्लर्क की उपस्थिति में निरीक्षण की अनुमति दे (पैरा 14); सीलबंद दस्तावेज़ केवल पीठासीन अधिकारी की लिखित अनुमति से देखे जाएँ (पैरा 16)।
+
+### F. प्रमाणित प्रतियाँ (खंड IV, अध्याय 17, 1965 के नियम)
+
+- **नियम 3(1):** सिविल या फौजदारी मामले का कोई भी पक्षकार किसी भी चरण पर अभिलेख की प्रतियाँ प्राप्त कर सकता है। "शिकायतों" में चालान शामिल हैं।
+- **नियम 3(2):** तीसरा व्यक्ति निर्णय के बाद कुछ दस्तावेज़ों की प्रतियाँ प्राप्त कर सकता है।
+- **नियम 3(2A):** वैवाहिक मामलों, POCSO, महिलाओं के विरुद्ध यौन अपराध, बलात्कार और न्यायालय अवमानना के मामलों में तीसरे व्यक्ति को प्रति का अधिकार नहीं है।
+- **नियम 5:** आवेदन स्वयं, एजेंट के माध्यम से या डाक से दिया जा सकता है।
+- **नियम 9(1):** आवेदन यथासंभव फॉर्म C.D. I में हो; अभिलेख खोजने के लिए पूरे विवरण दिए जाएँ।
+- **नियम 11:** 05.05.2025 के संशोधन के अनुसार आवेदन के साथ 100 रुपये अग्रिम और अधिकृत व्यक्ति के संपर्क विवरण।
+- **नियम 15:** आवेदन लेने वाला अधिकारी तिथि अंकित करता है, C.D. 10 रसीद देता है, C.D. 2 रजिस्टर में दर्ज करता है, और आवेदन निर्णीत मामले में रिकॉर्ड कीपर को तथा लंबित मामले में अहलमद को भेजता है।
+- **नियम 16:** रिकॉर्ड कीपर या अहलमद उसी दिन या अगले कार्य दिवस की सुबह तक अभिलेख वरिष्ठ नकल नवीस को दे।
+- **नियम 23(f):** यदि प्रति आवेदन के तीसरे दिन के बाद पूरी हो तो विलंब का कारण लिखा जाए।
+- **नियम 24(1):** सामान्य प्रति सामान्यतः तीसरे कार्य दिवस तक तैयार हो; अर्जेंट प्रति यदि संभव हो उसी दिन, यदि आवेदन पहले दो घंटों में दिया जाए।
+- **नियम 29:** परीक्षक (Examiner) "Certified to be a true Copy" लिखता है, हस्ताक्षर और मुहर लगाता है।
+- **नियम 30:** दोषपूर्ण प्रति रद्द करके बिना अतिरिक्त शुल्क नई प्रति बनाई जाती है।
+- **नियम 41–43:** प्रतियों की आपूर्ति के लिए जिला एवं सेशन न्यायाधीश उत्तरदायी है।
+- **नियम 51:** जिला एवं सेशन न्यायाधीश महीने में एक बार नकल विभाग के रजिस्टर देखता है।
+- **अनुसूची:** शुल्क अनुसूची नकल शाखाओं, न्यायालय कक्षों और बार कक्षों के बाहर नोटिस बोर्डों पर लगाई जाए।
+
+संगरूर जिला न्यायालय की आधिकारिक वेबसाइट पर "Form to apply Copy in Copying Agency" फॉर्म उपलब्ध है (https://sangrur.dcourts.gov.in/forms/)।
+
+### G. अभिलेख की अभिरक्षा और जवाबदेही
+
+- **खंड IV, अध्याय 16, भाग D, नियम 1:** अहलमद लंबित अभिलेखों की अभिरक्षा वाले कर्मचारियों में शामिल हैं।
+- **नियम 2–3:** स्थानांतरण या लंबी छुट्टी पर प्रभार सौंपा जाता है; नया कर्मचारी अभिलेख पन्ना-दर-पन्ना जाँचता है।
+- **नियम 4:** दस्तावेज़ बाद में गुम मिले तो पीठासीन अधिकारी पुनर्प्राप्ति या पुनर्निर्माण के लिए कार्रवाई करे और उत्तरदायित्व तय करे।
+- **अध्याय 19, भाग A, पैरा 11:** अहलमद अभिलेख की सुरक्षित अभिरक्षा के लिए उत्तरदायी है और गुम होने की लिखित रिपोर्ट पीठासीन अधिकारी को दे।
+- **पैरा 6:** सुनवाई के दौरान प्रस्तुत दस्तावेज़ रीडर स्वयं या उसकी उपस्थिति में अहलमद सूची में दर्ज करे।
+- **पैरा 7:** पीठासीन अधिकारी की लिखित अनुमति के बिना अभिलेख न्यायालय परिसर से बाहर न ले जाया जाए।
+- **पैरा 26:** गुम अभिलेख के लिए प्रथम दृष्टया अहलमद उत्तरदायी है।
+- **पैरा 21–25:** गुम अभिलेख रजिस्टर में दर्ज होता है और पुनर्निर्माण किया जाता है।
+
+## स्तर 3 — कनिष्ठ अधिवक्ता: दैनिक कार्यप्रवाह
+
+### H. पंजाब-विशिष्ट व्यावहारिक प्रक्रिया
+
+1. **दिन की शुरुआत — वाद-सूची (cause list):** संगरूर जिला न्यायालय की वेबसाइट केस स्थिति, न्यायालय आदेश और वाद-सूची सेवाओं से जुड़ती है। प्रत्येक न्यायालय में भौतिक प्रदर्शन की व्यवस्था **स्थानीय सत्यापन लंबित** है।
+2. **न्यायालय कक्ष — रीडर:** मामले का चरण और अगली तिथि नोट करें।
+3. **पत्रावली — अहलमद:** लंबित पत्रावली के निरीक्षण के लिए अभिलेख बताने वाला लिखित आवेदन दें।
+4. **प्रतियाँ — नकल शाखा:** निर्धारित फॉर्म पर आवेदन दें और रसीद संभालें।
+5. **समन — नज़ारत:** फर्द तलबाना फॉर्म संगरूर वेबसाइट पर सूचीबद्ध है।
+6. **केस संपत्ति — नाज़िर / मालखाना।**
+7. **निर्णीत पत्रावलियाँ — अभिलेख कक्ष।**
+
+**स्थानीय सत्यापन लंबित:** काउंटर के समय, कार्यालयों के कमरा नंबर, स्थानीय रजिस्टरों के नाम और संगरूर या सुनाम की कोई भी डेस्क प्रथा जो उपरोक्त नियमों में नहीं है।
+
+### I. न्यायालय कार्यालय कार्यप्रवाह (उत्तरदायित्व भिन्न हो सकते हैं)
+
+- **फाइलिंग शाखा** — नए मामले और आवेदन लेती है। *(स्थानीय सत्यापन लंबित)*
+- **अहलमद** — लंबित पत्रावलियों की अभिरक्षा; लंबित मामलों के प्रति आवेदन; निरीक्षण।
+- **रीडर** — न्यायालय कक्ष; पेशी रजिस्टर; सुनवाई पर प्रस्तुत दस्तावेज़।
+- **नायब कोर्ट** — पुलिस से समन्वय। *(स्थानीय सत्यापन लंबित)*
+- **नाज़िर / नज़ारत** — धन और संपत्ति।
+- **समन-तामील कर्मचारी वर्ग** — समन और वारंट की तामील।
+- **नकल शाखा** — प्रमाणित प्रतियाँ।
+- **अभिलेख कक्ष / रिकॉर्ड कीपर** — निर्णीत अभिलेख।
+- **मालखाना** — केस संपत्ति का भंडार।
+- **कोर्ट मैनेजर** — प्रशासनिक सहायता। *(स्थानीय सत्यापन लंबित)*
+- **अभियोजन अधिकारी** — राज्य की ओर से अभियोजन चलाते हैं।
+
+### P. दस्तावेज़-गति चित्र
+
+~~~
+Filing Branch (new case / application)
+        |
+        v
+     AHLMAD  <---- pending file in custody
+     /    |    \
+    /     |     \
+   v      v      v
+READER  INSPECTION  COPYING AGENCY
+(hearing) (Ahlmad /   (senior copyist ->
+          Inspection   Examiner certifies)
+          Clerk)
+    \     |     /
+     \    |    /
+      v   v   v
+     AHLMAD  ---- after disposal ---->  RECORD ROOM (Record Keeper)
+                                            |
+                                            v
+                                      COPYING AGENCY (decided cases)
+
+Police <----> Naib Court <----> Court        Case property ----> Nazir / Malkhana
+~~~
+
+## J. व्यावहारिक दस्तावेज़ जाँच-सूची
+
+**आधिकारिक नियमों में बताई गई आवश्यकताएँ:**
+
+- लिखित निरीक्षण आवेदन, जो अभिलेख स्पष्ट रूप से बताए (खंड IV, अध्याय 16, भाग C, नियम 4)।
+- प्रति आवेदन जिसमें अभिलेख खोजने के लिए पूरे विवरण हों, यथासंभव फॉर्म C.D. I में (अध्याय 17, नियम 9(1))।
+- लागू नियम के अनुसार न्यायालय शुल्क (वर्तमान राशि स्थानीय रूप से पुष्ट करें)।
+- क्लर्क केवल अधिवक्ता की उपस्थिति में निरीक्षण कर सकता है।
+
+**सामान्यतः उपयोग किए जाने वाले प्रैक्टिस दस्तावेज़ (संगरूर जिला न्यायालय के फॉर्म पृष्ठ पर):**
+
+- वकालतनामा (Vakalatnama); मेमोरेन्डम ऑफ अपीयरेंस (Memorandum of Appearance); फर्द तलबाना (Fard Talbana); फाइलिंग के लिए सूची फॉर्म; आपत्ति जाँच-सूची। आपत्ति जाँच-सूची में "Bar Welfare Wakalatnama should be filed in each case" शामिल है।
+
+**स्थानीय सत्यापन लंबित:** कोई अन्य स्थानीय आवश्यकता।
+
+## K. काल्पनिक शैक्षिक प्रारूपण नमूने
+
+> **काल्पनिक शैक्षिक नमूना · दाखिल करने योग्य नहीं (FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE).** सभी नाम, संख्याएँ और तिथियाँ प्रशिक्षण के लिए गढ़ी गई हैं।
+
+### K.1 काल्पनिक निरीक्षण आवेदन
+
+~~~
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+
+IN THE COURT OF THE FICTIONAL JUDICIAL MAGISTRATE, SUNAM (TRAINING)
+State v. Fictional Accused "A" — FIR No. 000/2026 (fictional), PS Fictional
+
+APPLICATION FOR INSPECTION OF RECORD
+
+1. The applicant is the counsel for the fictional accused and has filed a Vakalatnama.
+2. The applicant seeks inspection of the judicial record of the above pending case.
+3. The inspection is sought on a date other than the date fixed for hearing.
+4. The applicant undertakes to inspect the record in the presence of the Ahlmad or Inspection Clerk and not to make any mark on it.
+
+Prayer: The applicant prays that inspection of the record may be allowed.
+
+Place: Sunam (fictional)          Fictional Advocate
+Date: 00.00.2026
+~~~
+
+अनुच्छेद-वार व्याख्या:
+
+- शीर्षक: न्यायालय और मामला बताता है ताकि अभिलेख खोजा जा सके (नियम 4)।
+- पैरा 1: आवेदक की पक्षकार के अधिवक्ता के रूप में हैसियत (नियम 2)।
+- पैरा 2: अभिलेख बताता है।
+- पैरा 3: बताता है कि निरीक्षण सुनवाई की तिथि पर है या नहीं।
+- पैरा 4: नियम 7 और अध्याय 19, भाग A, पैरा 14 को दर्शाता है।
+
+### K.2 काल्पनिक प्रमाणित प्रति आवेदन
+
+~~~
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+
+TO THE COPYING AGENCY, FICTIONAL DISTRICT AND SESSIONS DIVISION (TRAINING)
+URGENT / ORDINARY: ORDINARY
+
+1. Name of parties: State v. Fictional Accused "A"
+2. Class of case: Criminal — original
+3. Court: Fictional Judicial Magistrate, Sunam
+4. Date of order: 00.00.2026
+5. Detail of copies required: Certified copy of the order dated 00.00.2026
+6. Purpose: For filing a fictional bail application (training only)
+7. Contact details of authorised person: fictional
+
+Fictional Applicant
+~~~
+
+अनुच्छेद-वार व्याख्या:
+
+- "Urgent/Ordinary" नियम 17 और 24 के भेद को दर्शाता है।
+- मद 1–4 अभिलेख खोजने के लिए विवरण देती हैं (नियम 9(1))।
+- मद 5 अपेक्षित दस्तावेज़ बताती है; नियम 10 एक ही अभिलेख के कई कागज़ों के लिए एक आवेदन की अनुमति देता है।
+- मद 6 उद्देश्य बताती है।
+- मद 7 2025 के संशोधित नियम 11 की संपर्क आवश्यकता दर्शाती है।
+
+## L. सत्यापित न्यायिक निर्णय
+
+**सत्यापन लंबित — आधिकारिक प्राथमिक निर्णय प्राप्ति लंबित (VERIFICATION PENDING — official primary judgment retrieval pending).** इस बार कोई निर्णय आधिकारिक स्रोत से प्राप्त और सत्यापित नहीं हुआ, इसलिए कोई निर्णय उद्धृत नहीं किया गया।
+
+## स्तर 4 — प्रैक्टिस करने वाला अधिवक्ता: आपत्तियाँ, गुम अभिलेख और उपचार
+
+### M. व्यावहारिक स्थितियाँ (SYNTHETIC प्रशिक्षण परिदृश्य)
+
+**परिदृश्य 1 (सरल, SYNTHETIC):** काल्पनिक सुनाम में कनिष्ठ अधिवक्ता को ज़मानत आवेदन के लिए लंबित मामले की आदेश-पत्रक चाहिए। सही तरीका: पूरे विवरण के साथ नकल शाखा में आवेदन दें; रसीद रखें; अर्जेंट हो तो पहले दो घंटों में दें (नियम 24(1))।
+
+**परिदृश्य 2 (जटिल, SYNTHETIC):** तीसरे कार्य दिवस तक प्रति नहीं मिली। सही तरीका: नियम 23(f) देखें; नियम 24(2) के अनुसार प्रभारी अधिकारी को लिखित शिकायत की जा सकती है; नियम 51 के अनुसार जिला एवं सेशन न्यायाधीश मासिक रजिस्टर देखता है।
+
+**परिदृश्य 3 (जटिल, SYNTHETIC):** निरीक्षण के दौरान सूची में दर्ज दस्तावेज़ नहीं मिलता। सही तरीका: अहलमद पीठासीन अधिकारी को लिखित रिपोर्ट दे (पैरा 11); पुनर्निर्माण पैरा 21–25 के अनुसार हो।
+
+**परिदृश्य 4 (जटिल, SYNTHETIC):** क्लर्क अकेले लंबित पत्रावली देखने जाता है और मना कर दिया जाता है। सही तरीका: क्लर्क केवल अधिवक्ता की उपस्थिति में निरीक्षण कर सकता है (नियम 2)।
+
+### N. सामान्य गलतियाँ और सही तरीका
+
+- **गलती:** मौखिक रूप से पत्रावली देखने को कहना। **सही:** लिखित आवेदन (नियम 4)।
+- **गलती:** अभिलेख पर स्याही से लिखना। **सही:** केवल पेंसिल से नोट (नियम 7)।
+- **गलती:** अधूरे विवरण वाला प्रति आवेदन। **सही:** पूरे विवरण दें (नियम 9(1))।
+- **गलती:** प्रति की रसीद खो देना। **सही:** C.D. 10 रसीद और C.D. 2 संख्या संभालें।
+- **गलती:** स्थानीय समय या शुल्क मान लेना। **सही:** नोटिस बोर्ड देखें और स्थानीय पुष्टि करें।
+- **गलती:** कर्मचारियों के अनौपचारिक आश्वासन को न्यायालय आदेश मानना। **सही:** पीठासीन अधिकारी के लिखित आदेशों पर भरोसा करें।
+
+### O. व्यावहारिक वकालत मार्गदर्शन
+
+केवल शैक्षिक मार्गदर्शन; यह मामला-विशिष्ट विधिक सलाह नहीं है। न्यायालय कर्मचारियों के साथ विनम्रता और स्पष्टता से पेश आएँ। अनुरोध लिखित करें। रसीदें संभालें। अभिलेख गुम हो या प्रति में देरी हो तो मामला सम्मानपूर्वक पीठासीन अधिकारी के समक्ष रखें; नकल शाखा के मामले जिला एवं सेशन न्यायाधीश के उत्तरदायित्व में आते हैं (नियम 41 और 51)।
+
+## स्तर 5 — उन्नत शोध
+
+### Q. शोध अभ्यास और पुनरावृत्ति
+
+1. खंड IV, अध्याय 16, भाग C और खंड V, अध्याय 5, भाग A की तुलना करें और तीन अंतर लिखें।
+2. लंबित और निर्णीत मामले के लिए प्रति आवेदन का मार्ग नियम 15(f) के अनुसार लिखें।
+3. अध्याय 19, भाग A, पैरा 21–26 पढ़ें और पुनर्निर्माण पर नोट तैयार करें।
+4. नियमों में पुरानी संहिता के उल्लेख खोजें और BNSS/BSA के संबंधित प्रावधान आधिकारिक पाठ से मिलाएँ (**सत्यापन लंबित**)।
+
+**पुनरावृत्ति नोट:**
+
+- अहलमद = लंबित अभिलेख का अभिरक्षक।
+- रीडर = पीठासीन अधिकारी के पास बैठने वाला न्यायालय कर्मचारी।
+- नकल शाखा = प्रमाणित प्रतियाँ; सामान्यतः तीसरे कार्य दिवस तक।
+- लंबित अभिलेख का निरीक्षण = पक्षकार, अधिवक्ता या एजेंट; लिखित आवेदन।
+- संगरूर/सुनाम की स्थानीय डेस्क प्रथा = **स्थानीय सत्यापन लंबित**।
+
+समस्या प्रश्न: सोमवार को माँगी गई सामान्य प्रति अगले सोमवार को मिलती है। प्रति पर क्या लिखा होना चाहिए और लिखित शिकायत किसे की जा सकती है? (नियम 23(f) और 24 देखें।)
+
+## R. संदर्भ और सत्यापन अभिलेख
+
+- पंजाब एवं हरियाणा उच्च न्यायालय नियम एवं आदेश, खंड IV, अध्याय 16, भाग C और D: https://highcourtchd.gov.in/?mod=high_court_rules
+- खंड IV, अध्याय 17, 17-A, 19 भाग A, 6 भाग A, 10 भाग A — वही आधिकारिक सूची।
+- खंड III, अध्याय 11 भाग E, 9 भाग B, 1 भाग A — वही आधिकारिक सूची।
+- जिला न्यायालय संगरूर: https://sangrur.dcourts.gov.in/ ; फॉर्म: https://sangrur.dcourts.gov.in/forms/ ; न्यायाधीशों की सूची: https://sangrur.dcourts.gov.in/list-of-judges/ ; इतिहास: https://sangrur.dcourts.gov.in/about-department/history/
+- India Code (https://www.indiacode.nic.in/) — **सत्यापन लंबित**।
+- न्यायिक निर्णय — **सत्यापन लंबित**।
+- **सत्यापन की तिथि:** 20 दिसंबर 2026।
+- **क्षेत्राधिकार:** भारत / पंजाब / संगरूर सेशन डिवीज़न / सुनाम उप-मंडल।
+- **स्थिति:** ड्राफ्ट — विधिक सत्यापन लंबित।
+- **शेष सत्यापन मुद्दे:** BNSS/BSA/CrPC का आधिकारिक पाठ; निर्णय; नायब कोर्ट, फाइलिंग शाखा और कोर्ट मैनेजर के कर्तव्य; वर्तमान शुल्क और काउंटर समय; कमरा नंबर और डेस्क प्रथाएँ; पंजाबी और हिन्दी की मूल संपादकीय समीक्षा।`,
         mcqs: [
           {
             id: 'mcq-m00-1',
@@ -775,6 +1699,30 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
             correctIndex: 2,
             explanation: 'The Naib Court acts as the police liaison officer attached to the criminal court and tracks police files/Zimnis and bail notices.',
             statuteRef: 'Punjab Police Rules & Trial Court Practice',
+          },
+          {
+            id: 'mcq-m00-3',
+            question: 'Under the P&H High Court Rules and Orders, Volume IV, Chapter 17, Rule 15, a copy application relating to a pending case is made over to which official?',
+            options: ['Record Keeper', 'Ahlmad', 'Nazir', 'Process Server'],
+            correctIndex: 1,
+            explanation: 'Rule 15(f) requires the application to be made over to the Record Keeper if it relates to a decided case, or to the Ahlmad if it relates to a pending cause.',
+            statuteRef: 'P&H High Court Rules & Orders, Vol. IV, Ch. 17, Rule 15(f)',
+          },
+          {
+            id: 'mcq-m00-4',
+            question: 'Under Volume IV, Chapter 17, Rule 24(1), by when shall a certified copy ordinarily be ready?',
+            options: ['The same day in every case', 'By the third working day of receipt of the application', 'Within 30 days', 'Only after disposal of the case'],
+            correctIndex: 1,
+            explanation: 'Rule 24(1) states that a copy shall ordinarily be ready by the third working day of the receipt of the application; an urgent copy has a shorter timeline subject to its conditions.',
+            statuteRef: 'P&H High Court Rules & Orders, Vol. IV, Ch. 17, Rule 24(1)',
+          },
+          {
+            id: 'mcq-m00-5',
+            question: 'During inspection of a judicial record, which is permitted by Volume IV, Chapter 16, Part C, Rule 7?',
+            options: ['Marking the record in ink', 'Copying the record in pen and ink', 'Making pencil copies of a document or portion of the record', 'Removing the file from the court premises'],
+            correctIndex: 2,
+            explanation: 'Rule 7 prohibits marks on the record and copying in pen and ink, but permits pencil copies by counsel or, under counsel’s supervision and in counsel’s presence, by the clerk.',
+            statuteRef: 'P&H High Court Rules & Orders, Vol. IV, Ch. 16, Part C, Rule 7',
           },
         ],
       },
