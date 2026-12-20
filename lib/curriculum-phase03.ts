@@ -1249,38 +1249,1048 @@ Through Counsel: [Fictional Advocate Name], Advocate
         remedyProcedure:
           'Demonstrate from the prosecution’s OWN Challan papers (uncontested FIR, MLR, FSL report, Sec. 180 statements) that essential statutory ingredients of the alleged offence are completely absent or legally barred (e.g., lack of mandatory sanction u/s 218 BNSS / 197 CrPC).',
         checklist: [
-          'Verify every page of the supplied Challan u/s 230 BNSS before addressing Charge arguments.',
-          'In Sessions trials governed by BNSS, note the 60-day discharge application timeline from committal u/s 250(1) BNSS.',
-          'In Warrant cases on Police Report, note the 60-day discharge application timeline from supply of copies u/s 262(1) BNSS.',
-          'Map each charged BNS/IPC section against its mandatory statutory ingredients and verify sanction/jurisdiction bars.',
-          'Check the formal Charge Sheet for exact date, time, place, and section particulars u/s 234–235 BNSS before signing.',
+                  "Audit Challan Completeness u/s 230 BNSS: Compare the supplied copy page-by-page against the Ahlmad's judicial file (FIR, site plan, seizure memos, all s. 180 BNSS statements, MLR/FSL, sanction order, and s. 63 BSA certificates) before signing receipt (PENDING LOCAL VERIFICATION).",
+                  "Confirm Transitional Statute (CrPC vs. BNSS u/s 531): Check whether the FIR, investigation, inquiry, or committal predates 01.07.2024 to determine whether CrPC or BNSS timelines govern (Parvinder Singh v. Directorate of Enforcement, 2026 INSC 519).",
+                  "Diarize the Exact 60-Day Discharge Deadline: Calendar 60 days from the committal order date u/s 232 BNSS (Sessions trial u/s 250(1)) or from the date of complete s. 230 document supply (Magistrate warrant trial u/s 262(1)).",
+                  "Build an Ingredient-to-Evidence Audit Matrix: Map every statutory ingredient of each alleged BNS/IPC/special-act offence against exact challan page numbers to pinpoint missing ingredients or statutory bars.",
+                  "Screen for Threshold Legal Knockouts: Audit the prosecution file for inadmissible co-accused custodial statements (s. 23 BSA 2023), missing prior sanction (s. 218 BNSS), or limitation bar (s. 514 BNSS).",
+                  "Strip All Extraneous Defence Documents: Ensure zero defence annexures or alibi affidavits are attached to the trial-court discharge application in strict compliance with Debendra Nath Padhi and Dilipsinh Kishorsinh Rao.",
+                  "Inspect the Typed Formal Charge Sheet Before Client Signs: Verify date, time, place, correct statute (IPC vs. BNS), and vicarious-liability heads (s. 3(5) / s. 61 BNS) under ss. 234–236 BNSS before the plea of 'Not guilty and claim trial' is recorded.",
+                  "Choose the Correct Post-Order Remedy Within Limitation: Evaluate whether an erroneous charge order calls for Criminal Revision u/s 438 BNSS (Sessions Judge Sangrur or P&H High Court within 90 days) or High Court inherent quashing u/s 528 BNSS (where unimpeachable defence material or abuse of process is involved)."
         ],
         bareActRefs: [
-          {
-            oldLaw: 'Sec. 227–228 CrPC 1973',
-            newLaw: 'Sec. 250–251 BNSS 2023',
-            note: 'Sessions discharge & charge; BNSS introduces a 60-day window from committal to prefer discharge and 60-day outer timeline for framing charge.',
-          },
-          {
-            oldLaw: 'Sec. 239–240 CrPC 1973',
-            newLaw: 'Sec. 262–263 BNSS 2023',
-            note: 'Magistrate warrant-case discharge & framing of charge with 60-day discharge window from supply of documents.',
-          },
+                  {
+                            "oldLaw": "Section 207 CrPC 1973",
+                            "newLaw": "Section 230 BNSS 2023",
+                            "note": "partial_correspondence — free supply of police report and relied-upon documents; BNSS adds 14-day outer timeline, electronic supply, and copy to victim represented by an advocate (verified against BNSS 2023 Gazette CG-DL-E-25122023-250884 & CrPC 1973 PDF)."
+                  },
+                  {
+                            "oldLaw": "Section 209 CrPC 1973",
+                            "newLaw": "Section 232 BNSS 2023",
+                            "note": "partial_correspondence — committal to Court of Session; BNSS introduces 90-day timeline from taking cognizance (extendable up to 180 days for reasons recorded in writing) and forwards pending applications with committal (verified against BNSS 2023 Gazette CG-DL-E-25122023-250884)."
+                  },
+                  {
+                            "oldLaw": "No exact CrPC 1973 counterpart",
+                            "newLaw": "Section 250(1) BNSS 2023",
+                            "note": "newly_introduced — newly prescribes a 60-day period from the date of commitment under Section 232 BNSS for preferring a Sessions discharge application (verified against BNSS 2023 Gazette CG-DL-E-25122023-250884)."
+                  },
+                  {
+                            "oldLaw": "Section 227 CrPC 1973",
+                            "newLaw": "Section 250(2) BNSS 2023",
+                            "note": "equivalent — preserves Sessions discharge test ('not sufficient ground for proceeding against the accused') with mandatory recording of reasons (verified against BNSS 2023 Gazette CG-DL-E-25122023-250884 & CrPC 1973 PDF)."
+                  },
+                  {
+                            "oldLaw": "Section 228 CrPC 1973",
+                            "newLaw": "Section 251 BNSS 2023",
+                            "note": "partial_correspondence — framing of charge in Sessions trial; adds 60-day timeline from date of first hearing on charge under s. 251(1)(b) and reading/explaining via audio-video electronic means under s. 251(2) (verified against BNSS 2023 Gazette CG-DL-E-25122023-250884)."
+                  },
+                  {
+                            "oldLaw": "No exact CrPC 1973 counterpart",
+                            "newLaw": "Section 262(1) BNSS 2023",
+                            "note": "newly_introduced — newly prescribes a 60-day period from the date of supply of copies of documents under Section 230 BNSS for preferring a Magistrate warrant-case discharge application (verified against BNSS 2023 Gazette CG-DL-E-25122023-250884)."
+                  },
+                  {
+                            "oldLaw": "Sections 239–240 CrPC 1973",
+                            "newLaw": "Sections 262(2) & 263 BNSS 2023",
+                            "note": "partial_correspondence — preserves 'groundless' discharge test (with audio-video examination of accused u/s 262(2)) and adds 60-day charge-framing timeline from first hearing on charge u/s 263(1) (verified against BNSS 2023 Gazette CG-DL-E-25122023-250884)."
+                  },
+                  {
+                            "oldLaw": "Sections 211–213, 216–217 & 464 CrPC 1973",
+                            "newLaw": "Sections 234–236, 239–240 & 510 BNSS 2023",
+                            "note": "equivalent — contents and particulars of charge, alteration/addition before judgment, witness recall upon alteration, and 'failure of justice' test for omission or error in charge (verified against BNSS 2023 Gazette CG-DL-E-25122023-250884 & CrPC 1973 PDF)."
+                  },
+                  {
+                            "oldLaw": "Section 197 CrPC 1973",
+                            "newLaw": "Section 218 BNSS 2023",
+                            "note": "partial_correspondence — prior prosecution sanction for Judges and public servants; BNSS adds 120-day deemed-sanction proviso under s. 218(1) (verified against BNSS 2023 Gazette CG-DL-E-25122023-250884)."
+                  },
+                  {
+                            "oldLaw": "Code of Criminal Procedure, 1973 (Repealed)",
+                            "newLaw": "Section 531 BNSS 2023 (read with Section 23 BSA 2023)",
+                            "note": "repealed — repeals CrPC 1973 under s. 531(1) while saving pending appeals, applications, trials, inquiries, and investigations initiated prior to 01.07.2024 under s. 531(2)(a) (verified against BNSS 2023 Gazette CG-DL-E-25122023-250884 & Parvinder Singh v. Directorate of Enforcement, 2026 INSC 519)."
+                  }
         ],
-        contentEn: `Arguments on Charge are the decisive filter between a baseless prosecution and years of trial. Under **BNSS 2023**, Parliament introduced explicit procedural timelines that every Punjab criminal practitioner must diarise immediately upon receiving Challan copies.\n\n**1. New BNSS Timelines at Charge Stage**\n- **Sessions Trials (Sec. 250–251 BNSS):** The accused may prefer an application for discharge within **60 days from the date of committal** (Sec. 250(1)), and the Judge is required to frame charge within **60 days from the date of first hearing on charge** (Sec. 251(1)(b)).\n- **Magistrate Warrant Trials (Sec. 262–263 BNSS):** The accused may prefer a discharge application within **60 days from the date of supply of copies** under Section 230 BNSS.\n- Always check **Section 531 BNSS** for trials pending before 01 July 2024.\n\n**2. Building an Effective Discharge Argument**\nAt Charge stage, the court does not conduct a mini-trial or weigh witness credibility—but it *must* apply judicial mind to test whether the prosecution's own relied-upon record discloses **grave suspicion** of every statutory ingredient. Focus on:\n1. **Missing Statutory Ingredients** (e.g., absence of prior dishonest intention at inception in cheating u/s 318 BNS / 420 IPC).\n2. **Legal Bars & Missing Sanction** (Sec. 218 BNSS / Sec. 197 CrPC or limitation bar u/s 514 BNSS).\n3. **Zero Admissible Evidence Against Specific Co-Accused** (implicated solely on inadmissible co-accused custodial statement without independent recovery u/s 23 BSA).`,
-        contentPa: `ਦੋਸ਼ ਆਇਦ (Charge) ਅਤੇ ਡਿਸਚਾਰਜ ਬਹਿਸ ਮੁਕੱਦਮੇ ਦਾ ਸਭ ਤੋਂ ਅਹਿਮ ਪੜਾਅ ਹੈ। BNSS 2023 ਅਧੀਨ ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਲਈ ਨਵੀਆਂ ਸਮਾਂ-ਸੀਮਾਵਾਂ ਦਾ ਧਿਆਨ ਰੱਖਣਾ ਲਾਜ਼ਮੀ ਹੈ।\n\n**1. 60 ਦਿਨਾਂ ਦੀ ਮਿਆਦ:** ਸੈਸ਼ਨ ਟ੍ਰਾਇਲ ਵਿੱਚ ਕਮਿਟਲ (Committal) ਤੋਂ 60 ਦਿਨਾਂ ਅੰਦਰ (**ਧਾਰਾ 250(1) BNSS**) ਅਤੇ ਵਾਰੰਟ ਕੇਸ ਵਿੱਚ ਚਲਾਨ ਦੀਆਂ ਨਕਲਾਂ ਮਿਲਣ ਤੋਂ 60 ਦਿਨਾਂ ਅੰਦਰ (**ਧਾਰਾ 262(1) BNSS**) ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ।\n\n**2. ਬਹਿਸ ਦੇ ਮੁੱਖ ਨੁਕਤੇ:** ਇਸਤਗਾਸਾ ਦੇ ਆਪਣੇ ਚਲਾਨ ਵਿੱਚੋਂ ਸਾਬਤ ਕਰੋ ਕਿ ਕਾਨੂੰਨੀ ਤੱਤ (Ingredients) ਪੂਰੇ ਨਹੀਂ ਹੁੰਦੇ, ਲਾਜ਼ਮੀ ਮਨਜ਼ੂਰੀ (Sanction) ਨਹੀਂ ਲਈ ਗਈ, ਜਾਂ ਸਿਰਫ਼ ਸਹਿ-ਮੁਲਜ਼ਮ ਦੇ ਅਯੋਗ ਬਿਆਨ ਤੋਂ ਇਲਾਵਾ ਕੋਈ ਸਬੂਤ ਨਹੀਂ ਹੈ।`,
+        contentEn: `Content Status: \`Draft — Legal Verification Pending\`
+
+## Level 1 — Beginner (Foundations & Plain-Language Overview)
+
+### Section A: What Are Discharge, Framing of Charge & Acquittal?
+
+A criminal trial in India does not automatically move from a police charge-sheet (challan) straight to witness examination. Between the filing of the police report and the recording of prosecution evidence stands a decisive judicial filter: the charge stage.
+
+- Discharge: A pre-trial judicial order terminating criminal proceedings against an accused person before any formal charge is framed, because the prosecution's own record discloses no sufficient ground (Sessions trial) or renders the charge groundless (Magistrate warrant trial). Discharge is not an acquittal; it occurs before trial commences on merits, meaning the court does not adjudicate guilt or innocence after recording evidence.
+- Framing of Charge: A formal judicial order declaring that the prosecution material raises a prima facie case or "strong/grave suspicion" of the commission of specific offences, followed by drawing up a written formal charge-sheet that puts the accused on exact notice of the accusations to be met at trial. Once the charge is read over and explained and the accused pleads "not guilty and claims trial," the trial enters the prosecution evidence stage.
+- Acquittal: A final adjudication on merits after framing of charge (usually following prosecution evidence, Section 351 BNSS examination of accused, defence evidence, and final arguments), declaring the accused not guilty and attracting the statutory and constitutional bar against double jeopardy.
+- Practical Distinction in Sangrur & Sunam Courts: In warrant-triable police cases before a JMIC/CJM (Sangrur or Sunam) and in Sessions-triable cases before the Sessions Judge or Additional Sessions Judge (Sangrur), discharge is the defence lawyer's strongest early exit mechanism—saving an innocent client years of court appearances, bail conditions, and social stigma.
+
+### Section B: Constitutional Rationale — Article 21 & the Judicial Filter
+
+The charge stage operationalizes Article 21 of the Constitution of India (right to fair procedure and personal liberty). As the Supreme Court emphasized in Vishnu Kumar Shukla & Anr. v. State of Uttar Pradesh & Anr. (\`2023 INSC 1026\`), the statutory power of discharge provides "protection against vexatious and unwanted prosecution".
+
+- Not a Rubber Stamp: A trial judge is not a "mere post office" or mouthpiece of the prosecution tasked with mechanically adopting the police challan.
+- Not a Mini-Trial: Conversely, at the charge stage, the judge cannot weigh witness credibility, resolve factual disputes, or decide whether the case will ultimately end in conviction beyond reasonable doubt.
+- The Balance: The judge performs a focused legal audit—accepting the prosecution material at face value for the moment, sifting it for the limited purpose of checking whether the legal ingredients of the alleged offence exist and whether admissible material links the specific accused to the crime.
+
+### Section C: BNSS 2023 Overview — Timelines & Electronic Procedure
+
+The Bharatiya Nagarik Suraksha Sanhita, 2023 (Act No. 46 of 2023), notified on December 25, 2023 and brought into force on July 1, 2024, replaced the Code of Criminal Procedure, 1973 (CrPC). While preserving the foundational judicial test for discharge and framing of charge, BNSS 2023 introduced statutory timelines and electronic procedure across the pre-charge pipeline:
+
+- 14-Day Document Supply (s. 230 BNSS): Mandates supply of the police report and relied-upon documents free of cost to the accused (and to the victim, if represented by an advocate), introducing a 14-day timeline and allowing supply in electronic form (verified directly against official BNSS 2023 Gazette \`CG-DL-E-25122023-250884\`, s. 230: "without delay, and in no case beyond fourteen days from the date of production or appearance of the accused, furnish to the accused and the victim (if represented by an advocate) free of cost").
+- 90-Day / 180-Day Committal Timeline (s. 232 BNSS): Requires committal proceedings in Sessions-triable cases to be completed within 90 days from the date of taking cognizance, extendable for reasons recorded in writing up to 180 days (verified directly against BNSS 2023 Gazette \`CG-DL-E-25122023-250884\`, s. 232 first & second provisos: 90 days from taking cognizance, extendable up to 180 days for reasons recorded in writing; pending applications forwarded to Court of Session with committal).
+- 60-Day Discharge Application Window (s. 250(1) & s. 262(1) BNSS): Newly introduced statutory window requiring the accused to prefer a discharge application within 60 days from committal in Sessions cases (s. 250(1)) and within 60 days from supply of copies under s. 230 in Magistrate warrant cases on a police report (s. 262(1)).
+- 60-Day Charge-Framing Timeline (s. 251(1)(b) & s. 263(1) BNSS): Directs the court to frame charge in writing within 60 days from the date of first hearing on charge.
+- Audio-Video Electronic Means (s. 251(2) & s. 262(2) BNSS): Expressly permits examination of the accused at the discharge stage and reading/explaining of the framed charge through audio-video electronic means (such as video conferencing from District Jail Sangrur).
+
+## Level 2 — Law Student (Statutory Architecture & Crosswalk)
+
+### Section D: Typed Statutory Crosswalk (BNSS 2023 vs. CrPC 1973)
+
+Every correspondence below uses one of four strict categories: \`equivalent\`, \` partial_correspondence\`, \` newly_introduced\`, or \` repealed\`.
+
+- Supply of Police Report & Documents:
+  - BNSS 2023: Section 230 | CrPC 1973: Section 207
+  - Category: \`partial_correspondence\`
+  - Key Shift: Retains free supply of challan copies; adds 14-day timeline, electronic supply for voluminous documents, and supply to victim represented by an advocate (verified directly against BNSS 2023 Gazette \`CG-DL-E-25122023-250884\`, s. 230).
+- Commitment of Case to Court of Session:
+  - BNSS 2023: Section 232 | CrPC 1973: Section 209
+  - Category: \`partial_correspondence\`
+  - Key Shift: Adds a 90-day outer timeline from taking cognizance (extendable up to 180 days with recorded reasons) and requires forwarding pending applications to the Sessions Court.
+- Opening Case for Prosecution (Sessions Trial):
+  - BNSS 2023: Section 249 | CrPC 1973: Section 226
+  - Category: \`equivalent\`
+  - Key Shift: Public Prosecutor opens the case by describing the charge and stating by what evidence prosecution proposes to prove guilt (verified directly against BNSS 2023 Gazette \`CG-DL-E-25122023-250884\`, s. 249).
+- 60-Day Discharge Application Window (Sessions Trial):
+  - BNSS 2023: Section 250(1) | CrPC 1973: No exact counterpart
+  - Category: \`newly_introduced\`
+  - Key Shift: Expressly provides: "The accused may prefer an application for discharge within a period of sixty days from the date of commitment of the case under section 232".
+- Discharge Order on Insufficient Ground (Sessions Trial):
+  - BNSS 2023: Section 250(2) | CrPC 1973: Section 227
+  - Category: \`equivalent\`
+  - Key Shift: Preserves the substantive test—if upon consideration of the record and hearing both sides, the Judge considers there is not sufficient ground for proceeding, the Judge shall discharge the accused and record reasons.
+- Framing of Charge (Sessions Trial):
+  - BNSS 2023: Section 251 | CrPC 1973: Section 228
+  - Category: \`partial_correspondence\`
+  - Key Shift: Introduces a 60-day timeline from the date of first hearing on charge under s. 251(1)(b) and allows reading/explaining the charge via audio-video electronic means.
+- Compliance with Supply of Copies (Warrant Case on Police Report):
+  - BNSS 2023: Section 261 | CrPC 1973: Section 238
+  - Category: \`equivalent\`
+  - Key Shift: Magistrate must satisfy themselves that Section 230 BNSS compliance is complete before proceeding to discharge/charge (verified directly against BNSS 2023 Gazette \`CG-DL-E-25122023-250884\`, s. 261).
+- 60-Day Discharge Application Window (Warrant Case on Police Report):
+  - BNSS 2023: Section 262(1) | CrPC 1973: No exact counterpart
+  - Category: \`newly_introduced\`
+  - Key Shift: Expressly provides: "The accused may prefer an application for discharge within a period of sixty days from the date of supply of copies of documents under section 230".
+- Discharge Order when Charge Groundless (Warrant Case on Police Report):
+  - BNSS 2023: Section 262(2) | CrPC 1973: Section 239
+  - Category: \`partial_correspondence\`
+  - Key Shift: Retains the "groundless" discharge standard while expanding examination of the accused to include audio-video electronic means.
+- Framing of Charge (Warrant Case on Police Report):
+  - BNSS 2023: Section 263 | CrPC 1973: Section 240
+  - Category: \`partial_correspondence\`
+  - Key Shift: Retains "ground for presuming" standard while adding a 60-day timeline from first hearing on charge (verified directly against BNSS 2023 Gazette \`CG-DL-E-25122023-250884\`, s. 263(1): "he shall frame in writing a charge against the accused within a period of sixty days from the date of first hearing on charge").
+- Contents, Particulars, Alteration, Recall & Joinder of Charges:
+  - BNSS 2023: Sections 234–247 | CrPC 1973: Sections 211–224
+  - Category: \`equivalent\`
+  - Key Shift: Direct renumbering of charge drafting rules, alteration of charge (s. 239 BNSS = s. 216 CrPC), recall of witnesses (s. 240 BNSS = s. 217 CrPC), and joinder rules (ss. 241–247 BNSS).
+- Effect of Omission / Error in Charge:
+  - BNSS 2023: Section 510 | CrPC 1973: Section 464
+  - Category: \`equivalent\`
+  - Key Shift: Finding or sentence is not invalid merely due to error/omission in charge unless a "failure of justice" has in fact been occasioned.
+- Prosecution Sanction for Judges & Public Servants:
+  - BNSS 2023: Section 218 | CrPC 1973: Section 197
+  - Category: \`partial_correspondence\`
+  - Key Shift: Adds a proviso under s. 218(1) mandating decision on sanction within 120 days of request, failing which sanction is deemed accorded.
+- Revisional Jurisdiction & Inherent Powers:
+  - BNSS 2023: Sections 438 & 528 | CrPC 1973: Sections 397 & 482
+  - Category: \`equivalent\`
+  - Key Shift: Preserves revision before Sessions Judge / High Court (s. 438) and High Court inherent jurisdiction (s. 528).
+- Limitation Bar & Repeal / Savings:
+  - BNSS 2023: Section 514 (\`partial_correspondence \` with s. 468 CrPC) and Section 531 (\`newly_introduced\` repeal & savings clause preserving pre-01.07.2024 CrPC proceedings under s. 531(2)(a)).
+- Custodial Confession Bar (Evidentiary Intersection):
+  - BSA 2023: Section 23 | IEA 1872: Sections 25, 26 & 27
+  - Category: \`partial_correspondence\`
+  - Key Shift: Consolidates inadmissibility of confession to a police officer (s. 23(1)) and in police custody (s. 23(2)) with the discovery proviso into one unified section.
+- Repealed Procedural Code:
+  - CrPC 1973: Entire Act (Act No. 2 of 1974) | BNSS 2023: Repealed by Section 531(1)
+  - Category: \`repealed\`
+  - Key Shift: Repealed prospectively from 01.07.2024, subject to s. 531(2) savings for pending appeals, applications, trials, inquiries, or investigations.
+
+### Section E: Sessions Trial Pathway (Sections 249–251 BNSS)
+
+Sessions trials cover serious offences exclusively triable by the Court of Session (for example, murder, culpable homicide, dacoity, rape, or designated Special Court offences).
+
+- Supply of Copies before Committal (s. 230 BNSS): The committing Magistrate (JMIC/CJM at Sangrur or Sunam) ensures complete copies of the FIR, police report (challan), s. 180 BNSS statements (old s. 161 CrPC), s. 183 BNSS statements (old s. 164 CrPC), and relied-upon documents are supplied to the accused.
+- Committal Order (s. 232 BNSS): Once s. 230 compliance is recorded, the Magistrate commits the case to the Court of Session, Sangrur (within 90 days of cognizance, extendable to 180 days with written reasons). The date of committal is the statutory trigger for the 60-day discharge clock under s. 250(1) BNSS.
+- Prosecution Opening (s. 249 BNSS): Before the Sessions Judge or Additional Sessions Judge, the Public Prosecutor opens the case, outlining the alleged offence and the exact evidence proposed to prove guilt.
+- Discharge Application & Consideration (s. 250(1)–(2) BNSS): The accused may move a written discharge application within 60 days from committal. The Sessions Judge considers the record of the case and documents submitted therewith, hears the prosecution and accused, and if there is not sufficient ground for proceeding, discharges the accused and records reasons.
+- Framing of Charge or Transfer (s. 251 BNSS): If the Judge finds ground for presuming the accused committed an offence:
+  - Under s. 251(1)(a), if the offence is not exclusively triable by the Court of Session, the Judge may frame a charge and transfer the case for trial to the Chief Judicial Magistrate (Sangrur) or any other Judicial Magistrate of the First Class.
+  - Under s. 251(1)(b), if exclusively triable by the Court of Session, the Judge frames a charge in writing within 60 days from the date of first hearing on charge.
+  - Under s. 251(2), the charge is read and explained to the accused (physically or via audio-video electronic means) and the accused is asked whether they plead guilty or claim to be tried.
+
+### Section F: Magistrate Warrant-Case Pathway (Sections 261–264 & 268 BNSS)
+
+Warrant cases are offences punishable with death, imprisonment for life, or imprisonment for a term exceeding two years. When instituted on a police report before a JMIC or CJM (Sangrur or Sunam):
+
+- Verification of Supply (s. 261 BNSS): At appearance, the Magistrate verifies full compliance with Section 230 BNSS.
+- 60-Day Discharge Window (s. 262(1) BNSS): Unlike Sessions trials (where time runs from committal), here the accused may prefer an application for discharge within 60 days from the date of supply of copies of documents under Section 230.
+- Discharge if Charge Groundless (s. 262(2) BNSS): Upon considering the police report and documents sent under Section 193 BNSS (old s. 173 CrPC), making such examination of the accused (physically or via audio-video electronic means) as necessary, and hearing both sides, if the Magistrate considers the charge against the accused to be groundless, the Magistrate discharges the accused and records reasons.
+- Framing of Charge (s. 263 BNSS): If there is ground for presuming the accused committed a Magistrate-triable offence which the Magistrate is competent to try and adequately punish, the Magistrate frames the charge in writing within 60 days from the date of first hearing on charge, reads and explains it to the accused, and records the plea (verified directly against BNSS 2023 Gazette \`CG-DL-E-25122023-250884\`, s. 263(1)–(2)).
+- Critical Distinction — No Discharge in Summons Cases: In summons-triable cases (offences punishable with imprisonment up to 2 years), there is no formal discharge provision equivalent to ss. 250 or 262 BNSS; instead, the Magistrate states the substance of the accusation (Notice of Accusation, corresponding to old s. 251 CrPC), and stoppage of proceedings is governed by separate provisions (Section 274 BNSS for stating substance of accusation, corresponding to s. 251 CrPC; Section 281 BNSS for power to stop proceedings in certain cases, corresponding to s. 258 CrPC — verified directly against BNSS 2023 Gazette \`CG-DL-E-25122023-250884\`). Likewise, complaint-based warrant cases follow a distinct pre-charge evidence pathway (s. 268 BNSS, corresponding to s. 245 CrPC).
+
+### Section G: Contents, Particulars & Alteration of Charge (Sections 234–240 & 510 BNSS)
+
+A charge is not a vague label; it is a precision legal instrument governed by Chapter XVIII BNSS (Sections 234–247, corresponding to Chapter XVII CrPC, Sections 211–224):
+
+- Mandatory Particulars (ss. 234–236 BNSS / old ss. 211–213 CrPC): Must state the offence, specific name/definition, law and section, exact time and place of the alleged offence, person against whom or thing in respect of which it was committed, and (where particulars are insufficient to give notice) the manner of commission (verified directly against BNSS 2023 Gazette \`CG-DL-E-25122023-250884\`, ss. 234–236).
+- Alteration or Addition of Charge (s. 239 BNSS / old s. 216 CrPC): "Any court may alter or add to any charge at any time before judgment is pronounced". Every alteration/addition must be read and explained to the accused; if it is likely to prejudice the defence or prosecutor, the court may direct a new trial or adjourn the trial. Crucially, under settled Supreme Court doctrine cited in official judicial training compilations, s. 239 BNSS / s. 216 CrPC cannot be used to delete an already framed charge or discharge an accused after framing of charge.
+- Recall of Witnesses (s. 240 BNSS / old s. 217 CrPC): Whenever a charge is altered or added after trial commencement, both prosecutor and accused have the statutory right to recall or re-summon and examine witnesses with reference to the alteration, unless the court records in writing that the request is for vexation, delay, or defeating justice.
+- Separate Charges & Joinder Exceptions (ss. 241–247 BNSS / old ss. 218–224 CrPC): General rule is a separate charge and separate trial for every distinct offence (s. 241 BNSS), subject to exceptions for offences of the same kind within a year, offences in the same transaction, doubtful offences, and joint trial of co-accused.
+- Curable vs. Fatal Defects (s. 510 BNSS / old s. 464 CrPC): An omission or error in framing charge does not invalidate a trial or conviction unless the accused proves that a failure of justice has in fact been occasioned.
+
+## Level 3 — Junior Advocate (Punjab District Court Workflow — Sangrur & Sunam)
+
+### Section H: Sangrur & Sunam Courtroom Workflow & Stage Map
+
+In Sessions Division Sangrur, Magistrate warrant trials and committal proceedings occur before the CJM / JMIC courts at the Judicial Courts Complex, Sangrur, and at Sub-Divisional Judicial Courts such as Sunam (as well as Dhuri and Moonak), whereas Sessions trials are heard by the Sessions Judge and Additional District & Sessions Judges (including Fast Track Special Courts) at Sangrur.
+
+(Note on Local Court-Desk Routine: Specific Reader/Ahlmad pagination customs, signature register routines, and copying agency turnaround times at Sangrur/Sunam courts are marked \`PENDING LOCAL VERIFICATION\` as they are not published in an official court manual.)
+
+\`\`\`text
++-------------------------------------------------------------------------+
+|   SANGRUR / SUNAM PRE-CHARGE & DISCHARGE WORKFLOW (BNSS 2023)           |
++-------------------------------------------------------------------------+
+                                   |
+                                   v
++-------------------------------------------------------------------------+
+| STEP 1: Police Report (Challan) Filed u/s 193 BNSS & Cognizance Taken   |
+| (CJM / JMIC, Sangrur or Sunam — or Special Court where directly vested) |
++-------------------------------------------------------------------------+
+                                   |
+                                   v
++-------------------------------------------------------------------------+
+| STEP 2: Supply of Complete Challan Copies u/s 230 BNSS (14-Day Rule)    |
+| -> Defence inspects Ahlmad's judicial file page-by-page [PENDING LOCAL  |
+|    VERIFICATION] to catch missing s.180 statements, FSL, s.63 BSA cert. |
++-------------------------------------------------------------------------+
+                     |                              |
+       [Sessions-Triable Offence]        [Magistrate Warrant Case]
+                     |                              |
+                     v                              v
++--------------------------------------+  +-------------------------------+
+| STEP 3A: Committal u/s 232 BNSS      |  | STEP 3B: Compliance Recorded  |
+| (90 days; max 180 days with reasons) |  | u/s 261 BNSS before JMIC/CJM  |
+| -> File sent to Sessions Court,      |  | (Sangrur / Sunam)             |
+|    Sangrur (SJ / ASJ)                |  +-------------------------------+
++--------------------------------------+                 |
+                     |                                   |
+                     v                                   v
++--------------------------------------+  +-------------------------------+
+| STEP 4A: DIARIZE 60-DAY WINDOW       |  | STEP 4B: DIARIZE 60-DAY WINDOW|
+| s. 250(1) BNSS: 60 days from         |  | s. 262(1) BNSS: 60 days from  |
+| DATE OF COMMITTAL u/s 232 BNSS       |  | DATE OF SUPPLY u/s 230 BNSS   |
++--------------------------------------+  +-------------------------------+
+                     |                                   |
+                     +-----------------+-----------------+
+                                       |
+                                       v
++-------------------------------------------------------------------------+
+| STEP 5: File Written Discharge Application + Ingredient-to-Evidence     |
+| Chart (Zero Defence Annexures — Strictly Prosecution Record Only)       |
+| -> Prosecution Opens Case (s. 249 BNSS in Sessions) & Arguments Heard   |
++-------------------------------------------------------------------------+
+                     |                                   |
+          [No Sufficient Ground /              [Prima Facie / Grave
+             Charge Groundless]                     Suspicion]
+                     |                                   |
+                     v                                   v
++--------------------------------------+  +-------------------------------+
+| STEP 6A: REASONED DISCHARGE ORDER    |  | STEP 6B: ORDER FRAMING CHARGE |
+| u/s 250(2) or s. 262(2) BNSS         |  | (Within 60 days of 1st Charge |
+| -> Bail bonds discharged (subject to |  | Hearing: s.251(1)(b) / s.263) |
+|    any State revision)               |  | -> Formal Charge Sheet Drafted|
++--------------------------------------+  +-------------------------------+
+                                                         |
+                                                         v
+                                          +-------------------------------+
+                                          | STEP 7: Audit Charge Sheet    |
+                                          | (Date/Time/Place/Sections)    |
+                                          | -> Read/Explained (Physical   |
+                                          |    or VC) -> Accused Pleads   |
+                                          |    "Not Guilty & Claim Trial" |
+                                          +-------------------------------+
+                                                         |
+                                                         v
+                                          +-------------------------------+
+                                          | STEP 8: Remedies Against      |
+                                          | Erroneous Charge Order:       |
+                                          | -> Revision u/s 438 BNSS      |
+                                          |    (SJ Sangrur / P&H HC) OR   |
+                                          | -> Quashing u/s 528 BNSS      |
+                                          |    (P&H High Court, Chandigarh|
+                                          +-------------------------------+
+\`\`\`
+
+### Section I: Challan Completeness Audit u/s 230 BNSS
+
+Never sign a casual receipt acknowledging "complete copies received" before physically comparing the supplied challan against the Ahlmad's original judicial file (\`PENDING LOCAL VERIFICATION\` for local Sangrur/Sunam inspection slip practice).
+
+- Mandatory Physical & Electronic Audit Checklist:
+  - Check FIR copy, Zimni index/list of relied-upon documents, site plan (scaled and unscaled), recovery/seizure memos, and witness list.
+  - Check every Section 180 BNSS (old s. 161 CrPC) statement—especially ensuring no statement of an exculpatory or formal witness is silently omitted.
+  - Check MLR / Post-Mortem Report / FSL / Chemical Examiner Report (in Sangrur/Sunam NDPS, Arms Act, or hurt trials, verify whether an incomplete challan was filed without FSL).
+  - Check Prosecution Sanction Order (u/s 218 BNSS, Arms Act, Prevention of Corruption Act, or UAPA) and Section 63 BSA 2023 certificates for electronic evidence (CCTV, CDRs, WhatsApp chats, audio-video search recordings u/s 105 BNSS).
+  - If any document is missing, file a short written application under Section 230 BNSS requesting complete supply before the case proceeds to committal or charge arguments, so the 60-day discharge clock does not run unfairly on an incomplete record.
+- Building the Ingredient-to-Evidence Matrix (CommonMark Format):
+  - Column 1 — Statutory Offence & Essential Ingredient: List each legal ingredient verbatim from BNS 2023 / special statute (e.g., for cheating, dishonest intention at inception).
+  - Column 2 — Prosecution Document / Statement Cited: Cite exact challan page number, witness name, and verbatim quote from s. 180 BNSS statement or memo.
+  - Column 3 — Legal Defect / Gap: Identify whether the ingredient is (a) completely absent on the face of the record, (b) rests solely on inadmissible material (such as a custodial co-accused confession barred by s. 23 BSA), or (c) barred by limitation (s. 514 BNSS) or absence of valid sanction (s. 218 BNSS).
+
+### Section J: Diarizing the 60-Day Discharge Window (s. 250(1) & s. 262(1) BNSS)
+
+Because BNSS 2023 explicitly codifies a 60-day discharge window, sloppy diarization creates avoidable procedural litigation:
+
+- Sessions Cases (s. 250(1) BNSS): Count 60 calendar days from the date of the committal order passed under Section 232 BNSS by the JMIC/CJM (Sangrur or Sunam)—not from the date the file physically reaches the Sessions Court Reader (\`PENDING LOCAL VERIFICATION\` on file transit time from Sunam to Sangrur).
+- Magistrate Warrant Cases (s. 262(1) BNSS): Count 60 calendar days from the date copies under Section 230 BNSS are actually supplied as recorded in the zimni order sheet. If copies are supplied piecemeal, insist on a zimni order recording the exact date of complete supply.
+- Special Courts Without Committal (POCSO / NDPS / SC-ST Act at Sangrur): Because Special Courts take direct cognizance without Section 232 committal, BNSS leaves a statutory drafting ambiguity regarding the starting point of the 60 days. Best defensive practice is to file within 60 days of complete supply of documents under Section 230 BNSS (or first appearance post-cognizance, whichever is earlier) to foreclose any technical objection.
+- If Retained After Day 60: File the written discharge application immediately accompanied by a reasoned application explaining the bona fide cause of delay, invoking the directory word "may" in s. 250(1)/262(1) BNSS and the Court's independent statutory duty under s. 250(2)/262(2) BNSS to evaluate sufficient ground before framing charge.
+
+### Section K: Formal Charge-Sheet Inspection & Plea Recording
+
+When the Trial Judge rejects discharge and proceeds to frame formal charges, junior advocates frequently stand silent while the Reader drafts the charge-sheet (\`PENDING LOCAL VERIFICATION\` on local clerical drafting routine). Inspect the typed Charge Sheet line by line before your client signs:
+
+- Exact Date, Time, and Place (s. 235 BNSS): Verify that the date, time, and village/police station match the prosecution record; vague or impossible dates cause confusion at cross-examination.
+- Correct Penal Code Transition (IPC vs. BNS 2023): Verify whether the alleged occurrence predates or postdates 01.07.2024; an offence committed before 01.07.2024 must be charged under IPC, not BNS 2023.
+- Specific Role & Vicarious Liability Sections: Check whether common intention (s. 3(5) BNS / old s. 34 IPC), unlawful assembly (s. 190 BNS / old s. 149 IPC), or criminal conspiracy (s. 61 BNS / old s. 120B IPC) has been mechanically added against an accused who was not even alleged to be present.
+- Alternative / Aggravated Heads: Verify whether graver offences (e.g., attempt to murder vs. grievous hurt) are supported by the MLR/opinion on record.
+- Video Conferencing Compliance: If the accused is in judicial custody (e.g., District Jail Sangrur) and appears via VC u/s 251(2) BNSS, ensure the charge is audibly read and explained in Punjabi/Hindi so the accused genuinely understands the accusation before pleading "Not guilty and claim trial".
+
+## Level 4 — Trial Practitioner (Case Law, Strategy & Fictional Specimens)
+
+### Section L: Landmark Supreme Court Authorities (Verified Primary Sources)
+
+Every trial and revisional argument in Sangrur, Sunam, and Chandigarh rests on six foundational Supreme Court pillars (verified strictly against official \`api.sci.gov.in\` records, with unretrieved metadata honestly flagged):
+
+- State of Bihar v. Ramesh Singh, (1977) 4 SCC 39 / [1978] 1 SCR 257
+  - Official Primary Source: \`https://api.sci.gov.in/jonew/judis/5255.pdf\` | Date: 02/08/1977 | Bench: N.L. Untwalia & P.N. Shingal, JJ. (verified directly from \`api.sci.gov.in/jonew/judis/5255.pdf\`).
+  - Ratio: Reading Sections 227 and 228 CrPC (now ss. 250 and 251 BNSS) together, at the initial stage the court is not to see whether there is sufficient ground for conviction. If there is strong suspicion leading the court to think there is ground for presuming the accused committed an offence, the court cannot discharge the accused. Only if the evidence proposed by the prosecutor, even if fully accepted before cross-examination or defence rebuttal, cannot show that the accused committed the offence is discharge warranted.
+- Union of India v. Prafulla Kumar Samal & Anr., (1979) 3 SCC 4 / [1979] 2 SCR 229
+  - Official Primary Source: \`https://api.sci.gov.in/jonew/judis/4949.pdf\` | Date: 06/11/1978 | Bench: Syed Murtaza Fazal Ali, J. & D.A. Desai, J..
+  - Ratio: Established the classic test that a judge exercising jurisdiction under s. 227 CrPC (now s. 250 BNSS) has the "undoubted power to sift and weigh the evidence for the limited purpose of finding out whether or not a prima facie case against the accused has been made out". Where materials disclose grave suspicion (not merely some suspicion), charge is framed; if two views are equally possible and the judge is satisfied that the evidence gives rise to some suspicion but not grave suspicion, the judge is fully within their right to discharge the accused (exact internal paragraph numbering of the 4 principles: \`VERIFICATION PENDING — official primary source retrieval pending\`).
+- State of Orissa v. Debendra Nath Padhi, (2005) 1 SCC 568
+  - Official Primary Source: \`https://api.sci.gov.in/jonew/judis/26613.pdf\` (Appeal (Crl.) 497 of 2001) | Date: 29/11/2004 | Bench: 3-Judge Bench — Y.K. Sabharwal, J., D.M. Dharmadhikari, J. & Tarun Chatterjee, J..
+  - Ratio: Overruled Satish Mehra. Held definitively that at the stage of framing of charge under s. 227 CrPC (now s. 250 BNSS), the trial court cannot consider defence material filed by the accused. The statutory phrase "record of the case" refers exclusively to documents and articles produced by the prosecution. (Note: High Court jurisdiction under s. 528 BNSS / old s. 482 CrPC regarding unimpeachable material of sterling quality remains a distinct constitutional/inherent remedy; exact para numbers 16 and 23 noted in subsequent SC PDF \`judis/32614.pdf\`.)
+- Sajjan Kumar v. Central Bureau of Investigation, (2010) 9 SCC 368
+  - Verification Status: Original PDF URL, decision date, and coram \`VERIFICATION PENDING — official primary source retrieval pending\`. However, its para 21 consolidation of Prafulla Kumar Samal principles is confirmed via subsequent official Supreme Court PDF dated 30-Oct-2026 (\` https://api.sci.gov.in/supremecourt/2025/33755/33755_2025_3_1501_75699_Judgement_30-Oct-2026.pdf\`, para 27).
+  - Ratio: Synthesized the governing principles of discharge—reaffirming that while the court cannot conduct a roving enquiry into pros and cons of evidence, it must not act as a mouthpiece of the prosecution and must discharge where the prosecution case even on its face discloses no offence or only mere suspicion.
+- Dipakbhai Jagdishchandra Patel v. State of Gujarat & Anr., (2019) 16 SCC 547
+  - Official Primary Source: \`https://api.sci.gov.in/supremecourt/2017/21243/21243_2017_Judgement_24-Apr-2019.pdf\` (Crl. Appeal No. 714 of 2019) | Date: 24/04/2019 | Author: K.M. Joseph, J. (second Judge coram & exact paragraph numbers: \`VERIFICATION PENDING — official primary source retrieval pending\`).
+  - Ratio: Examined the inadmissibility of a co-accused's confession to a police officer under Section 25 IEA (now Section 23 BSA 2023). Strong suspicion at the charge stage must be founded on legally admissible material; where the sole material implicating an accused is an inadmissible custodial confession of a co-accused without independent corroborating or discovery evidence, discharge is mandated.
+- State of Gujarat v. Dilipsinh Kishorsinh Rao, 2023 INSC 894 (Crl. Appeal No. 2504 of 2023)
+  - Official Primary Source: \`https://api.sci.gov.in/supremecourt/2018/22535/22535_2018_8_1503_47486_Judgement_09-Oct-2023.pdf\` | Date: 09/10/2023 | Bench: S. Ravindra Bhat, J. & Aravind Kumar, J..
+  - Ratio: Reaffirmed Debendra Nath Padhi (paras 8, 11): accused cannot produce defence documents at discharge, and submissions must stay strictly within prosecution material. Crucial on Revisional Jurisdiction (paras 13, 15): revisional jurisdiction against an order framing charge or refusing discharge is very limited; the revisional court cannot sit as an appellate court to appreciate evidence or spot witness inconsistencies. Further held (para 17) that a defence requiring proof at trial is itself sufficient to frame charge.
+- Vishnu Kumar Shukla & Anr. v. State of Uttar Pradesh & Anr., 2023 INSC 1026
+  - Official Primary Source: \`https://api.sci.gov.in/supremecourt/2017/28501/28501_2017_12_1501_48582_Judgement_28-Nov-2023.pdf\` | Date: 28/11/2023 | Bench: Vikram Nath & Ahsanuddin Amanullah, JJ. (authored by Ahsanuddin Amanullah, J.; verified directly from \`api.sci.gov.in\`, paras 18–25).
+  - Ratio: Counter-balanced over-rigid framing of charges by emphasizing that courts must actively use discharge jurisdiction to ensure "protection against vexatious and unwanted prosecution" where the record fails to sustain a genuine prima facie case.
+- Kanchan Kumar v. State of Bihar, (2022) 9 SCC 577
+  - Verification Status: \`VERIFICATION PENDING — official primary source retrieval pending\` (official \`api.sci.gov.in\` PDF was not directly retrieved; coram, date, and paragraph numbers are therefore intentionally withheld rather than guessed).
+
+### Section M: Winning Discharge Strategy & Threshold Legal Knockouts
+
+Because Debendra Nath Padhi bars defence documents at the trial court's discharge stage, winning discharge requires surgical legal knockouts visible on the prosecution's own file:
+
+- Inadmissible Co-Accused Disclosure Statements (s. 23 BSA 2023 / old ss. 25–27 IEA): In Punjab NDPS, Arms Act, and theft challans, police frequently nominate a second accused solely on the custodial disclosure statement of Accused No. 1 without any recovery from Accused No. 2, CDR link, or independent witness. Under Section 23 BSA 2023 and Dipakbhai Jagdishchandra Patel, such a statement is legally inadmissible and cannot create grave suspicion.
+- Absence of Valid Prosecution Sanction (s. 218 BNSS / old s. 197 CrPC & Special Acts): Where prior sanction is mandatory for a public servant acting in discharge of official duty (or under Arms Act / PC Act) and no sanction order exists on the challan—and the 120-day deemed sanction proviso under s. 218(1) BNSS has not lawfully triggered—taking cognizance and framing charge is barred.
+- Statutory Bar of Limitation (s. 514 BNSS / old s. 468 CrPC): For offences punishable with fine only, imprisonment up to 1 year, or imprisonment up to 3 years, if cognizance was taken beyond the prescribed limitation period without a valid judicial condonation order, the prosecution is barred at threshold.
+- Missing Statutory Ingredient / Civil Dispute Cloaked as Crime: Demonstrating from the FIR and challan documents themselves that an essential legal ingredient is absent (e.g., pure breach of contract without dishonest inducement at inception).
+- Transitional Applicability Check (s. 531(2)(a) BNSS): As affirmed by the Supreme Court in \`2026 INSC 519\` (\`https://api.sci.gov.in/supremecourt/2025/44465/44465_2025_5_1501_71414_Judgement_19-May-2026.pdf\`), Section 531(2)(a) saves proceedings initiated under CrPC prior to 01.07.2024. Always audit whether your trial is governed by CrPC or BNSS timelines!
+
+### Section N: Fictional Specimen 1 — Sessions Discharge Application (u/s 250 BNSS)
+
+> STAMP: \`FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE\`
+>
+
+\`\`\`text
+==========================================================================
+          FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+==========================================================================
+
+IN THE COURT OF THE LEARNED SESSIONS JUDGE / ADDITIONAL SESSIONS JUDGE,
+SANGRUR (PUNJAB)
+[Note: For a Magistrate Warrant Case, substitute: "IN THE COURT OF THE
+LEARNED JUDICIAL MAGISTRATE FIRST CLASS, SANGRUR / SUB-DIVISION SUNAM"
+and invoke Section 262(1) & (2) BNSS 2023.]
+
+                                       Sessions Case No.: [SC/XXX/2026 Fictional]
+                                       FIR No.: [FIR No. / Year Fictional]
+                                       Police Station: [PS Fictional, Distt. Sangrur]
+                                       Under Sections: [BNS / Special Act Sections]
+                                       Next Date of Hearing: [DD.MM.2026]
+
+IN THE MATTER OF:
+
+State of Punjab
+                                                         ... Prosecution
+                                VERSUS
+
+[Accused Name Redacted], son of [Father's Name Redacted],
+resident of [Village/Tehsil Redacted, District Sangrur, Punjab].
+                                                 ... Applicant / Accused No. 2
+
+APPLICATION UNDER SECTION 250(1) READ WITH SECTION 250(2) OF THE
+BHARATIYA NAGARIK SURAKSHA SANHITA, 2023 FOR DISCHARGE OF THE
+APPLICANT-ACCUSED NO. 2.
+
+MOST RESPECTFULLY SHOWETH:
+
+1. That the Applicant-Accused No. 2 has been arrayed as an accused in
+   the above-captioned case arising out of [FIR No. / Year Fictional],
+   registered at Police Station [PS Fictional, District Sangrur].
+
+2. TIMELINESS UNDER SECTION 250(1) BNSS 2023: That the learned
+   Committing Magistrate (JMIC, [Sangrur / Sunam]) committed the
+   present case to this Hon'ble Court under Section 232 BNSS 2023 vide
+   order dated [DD.MM.2026]. The present application is being preferred
+   on [DD.MM.2026], which is strictly within the statutory period of
+   sixty (60) days from the date of commitment prescribed under Section
+   250(1) BNSS 2023.
+   [For s. 262(1) Warrant Trial: state exact date of complete supply of
+   copies under Section 230 BNSS 2023 and confirm filing within 60 days.]
+
+3. STRICT ADHERENCE TO PROSECUTION RECORD: That in strict compliance
+   with the law laid down by the Hon'ble Supreme Court in State of
+   Orissa v. Debendra Nath Padhi, (2005) 1 SCC 568, and State of Gujarat
+   v. Dilipsinh Kishorsinh Rao, 2023 INSC 894, the Applicant relies
+   exclusively upon the police report and documents submitted by the
+   prosecution, and annexes no extraneous defence material.
+
+4. PROSECUTION CASE IN BRIEF (AT FACE VALUE): That as per the FIR
+   (Challan pp. [X-Y]) and Final Report under Section 193 BNSS (Challan
+   pp. [A-B]), the Applicant was neither named in the FIR nor present at
+   the alleged place of occurrence. His name surfaced solely in an
+   alleged custodial disclosure statement of Co-Accused No. 1 recorded
+   while in police custody (Challan p. [Z]).
+
+5. INGREDIENT-TO-EVIDENCE AUDIT (GROUNDS FOR DISCHARGE):
+   (a) Sole Material Is Inadmissible Under Section 23 BSA 2023: Apart
+       from the alleged custodial statement of Co-Accused No. 1, no
+       recovery of any incriminating article, weapon, contraband, or
+       fact was effected from or at the instance of the Applicant. Under
+       Section 23 of the Bharatiya Sakshya Adhiniyam, 2023 and the ratio
+       of Dipakbhai Jagdishchandra Patel v. State of Gujarat, (2019) 16
+       SCC 547, an inadmissible custodial confession of a co-accused
+       cannot furnish legally admissible ground to raise "grave
+       suspicion."
+   (b) Absence of Independent Corroboration or Statutory Ingredients:
+       None of the prosecution witnesses examined under Section 180 BNSS
+       (PW-1 to PW-6, Challan pp. [M-N]) attribute any overt act,
+       presence, motive, or prior meeting of minds to the Applicant. No
+       CDR, CCTV, or electronic evidence supported by a Section 63 BSA
+       certificate connects the Applicant to the alleged occurrence.
+   (c) Mere Suspicion vs. Grave Suspicion: Taking the entire challan at
+       face value, there is not sufficient ground for proceeding against
+       the Applicant under Section 250(2) BNSS 2023 (Union of India v.
+       Prafulla Kumar Samal, (1979) 3 SCC 4; Vishnu Kumar Shukla v.
+       State of U.P., 2023 INSC 1026).
+
+6. PRAYER:
+   It is, therefore, most respectfully prayed that this Hon'ble Court may
+   graciously be pleased to:
+   (i)  Allow the present application and DISCHARGE the Applicant-
+        Accused No. 2 under Section 250(2) BNSS 2023 from all offences
+        alleged in [FIR No. / Year Fictional] by a reasoned order;
+   (ii) Discharge the personal and surety bail bonds of the Applicant;
+   (iii)Pass any other order deemed fit in the interest of justice.
+
+Place: Sangrur (Punjab)                    Submitted By:
+Date: [DD.MM.2026]                         [Accused Name Redacted]
+                                           Through Counsel:
+                                           [Advocate Name Redacted], Adv.
+                                           Bar Association, Sangrur/Sunam
+
+==========================================================================
+          FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+==========================================================================
+\`\`\`
+
+### Section O: Fictional Specimen 2 — Criminal Revision Against Charge Order (u/s 438 BNSS)
+
+> STAMP: \`FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE\`
+>
+
+\`\`\`text
+==========================================================================
+          FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+==========================================================================
+
+IN THE COURT OF THE LEARNED SESSIONS JUDGE, SANGRUR (PUNJAB)
+[Note: Where the impugned Charge Order was passed by a Sessions Judge /
+Additional Sessions Judge, this Revision lies before the Hon'ble High
+Court of Punjab and Haryana at Chandigarh under Section 438 read with
+Section 442 BNSS 2023, formatted per P&H High Court Rules.]
+
+                               Criminal Revision Petition No.: [CRR/XX/2026]
+                               Arising out of Case No.: [CHI/XXX/2026]
+                               FIR No.: [FIR No. / Year Fictional]
+                               Police Station: [PS Fictional, Sub-Div. Sunam]
+
+IN THE MATTER OF:
+
+[Accused Name Redacted], son of [Father's Name Redacted],
+resident of [Address Redacted, Sub-Division Sunam, Distt. Sangrur].
+                                                 ... Petitioner / Accused
+                                VERSUS
+
+State of Punjab
+                                                             ... Respondent
+
+CRIMINAL REVISION PETITION UNDER SECTION 438 READ WITH SECTION 440 OF
+THE BHARATIYA NAGARIK SURAKSHA SANHITA, 2023 CHALLENGING THE IMPUGNED
+ORDER DATED [DD.MM.2026] PASSED BY THE LEARNED JMIC, SUNAM, WHEREBY THE
+DISCHARGE APPLICATION UNDER SECTION 262 BNSS WAS DISMISSED AND FORMAL
+CHARGE WAS FRAMED UNDER SECTION 263 BNSS 2023.
+
+MOST RESPECTFULLY SHOWETH:
+
+1. IMPUGNED ORDER: That by way of the present Criminal Revision Petition,
+   the Petitioner assails the legality, propriety, and correctness of
+   the impugned order dated [DD.MM.2026] (Annexure P-1) and the
+   consequent Charge Sheet of even date (Annexure P-2) passed by the
+   learned JMIC, Sunam, framing charges against the Petitioner under
+   Sections [Fictional Sections] BNS 2023.
+
+2. MAINTAINABILITY (NON-INTERLOCUTORY CHARACTER): That an order framing
+   charge substantially affects the rights of the accused and is NOT an
+   interlocutory order barred by Section 438(2) BNSS 2023; hence the
+   present Revision Petition is squarely maintainable.
+
+3. JURISDICTIONAL & PATENT LEGAL ERRORS ON THE FACE OF RECORD:
+   (a) Non-Application of Judicial Mind & Unreasoned Rejection: Despite
+       the Petitioner having filed a timely written discharge application
+       within 60 days of s. 230 BNSS supply under Section 262(1) BNSS,
+       the learned Trial Court dismissed it via a cryptic, non-speaking
+       order without addressing the statutory bar pointed out.
+   (b) Statutory Bar of Sanction / Limitation Ignored: The impugned order
+       frames charge despite the complete absence of mandatory prior
+       sanction under Section 218 BNSS 2023 [or: despite cognizance being
+       barred by limitation under Section 514 BNSS 2023], which goes to
+       the root of jurisdiction.
+   (c) Framing Charge on Legally Inadmissible Material: Without asking
+       this Hon'ble Revisional Court to re-appreciate witness credibility
+       (mindful of State of Gujarat v. Dilipsinh Kishorsinh Rao, 2023
+       INSC 894), the Petitioner demonstrates a patent error of law: the
+       sole link cited in the impugned order is an inadmissible custodial
+       confession barred by Section 23 BSA 2023 (Dipakbhai Jagdishchandra
+       Patel v. State of Gujarat, (2019) 16 SCC 547).
+
+4. LIMITATION & NO PRIOR REVISION: That the present Revision Petition is
+   filed within the prescribed limitation period of 90 days from the
+   impugned order (Article 131, Limitation Act, 1963), and no other
+   revision petition has been filed before any other court against the
+   same impugned order.
+
+5. PRAYER:
+   It is, therefore, respectfully prayed that this Hon'ble Court may be
+   pleased to:
+   (i)  Call for the Trial Court Record of Case No. [CHI/XXX/2026] from
+        the Court of learned JMIC, Sunam under Section 438 BNSS 2023;
+   (ii) Set aside the impugned order dated [DD.MM.2026] and quash the
+        consequent Charge Sheet framed against the Petitioner;
+   (iii)Discharge the Petitioner under Section 262(2) BNSS 2023;
+   (iv) Stay further trial proceedings before the learned Trial Court
+        during pendency of the present Revision Petition.
+
+Place: Sangrur (Punjab)                    Submitted By:
+Date: [DD.MM.2026]                         [Accused Name Redacted]
+                                           Through Counsel:
+                                           [Advocate Name Redacted], Adv.
+
+[Affidavit / Verification in support — omitted in educational specimen]
+
+==========================================================================
+          FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+==========================================================================
+\`\`\`
+
+## Level 5 — Senior Counsel & Revisional Strategy (Forum Selection, Open Questions & Pitfalls)
+
+### Section P: Revisional & Quashing Forums in Punjab (s. 438 vs. s. 528 BNSS)
+
+Choosing the right appellate/revisional forum in Punjab is decisive:
+
+- Criminal Revision under Section 438 BNSS (old s. 397 CrPC):
+  - Forum: Against a Magistrate's charge/discharge order (JMIC/CJM Sangrur or Sunam), concurrent revisional jurisdiction lies with the Sessions Judge, Sangrur and the Punjab & Haryana High Court, Chandigarh (customary practice strongly favors approaching the Sessions Judge first unless exceptional grounds exist). Against a Sessions Judge / Additional Sessions Judge's charge order, revision lies strictly before the Punjab & Haryana High Court, Chandigarh (s. 438 read with s. 442 BNSS).
+  - Scope Ceiling (Dilipsinh Kishorsinh Rao, 2023 INSC 894): Very narrow. The revisional court examines legality, correctness, and jurisdictional error—it will not re-weigh evidence or evaluate witness contradictions.
+  - Second Revision Bar (s. 438(3) BNSS / old s. 397(3) CrPC): If you file a revision before the Sessions Judge, Sangrur and lose, a second revision by the same party before the High Court is barred.
+- Inherent Powers of High Court under Section 528 BNSS (old s. 482 CrPC):
+  - When Essential: Use s. 528 BNSS before the Punjab & Haryana High Court when (a) you need to rely on unimpeachable defence material of sterling and incontrovertible quality (which Debendra Nath Padhi bars the Trial Court from considering at discharge), (b) the entire FIR/prosecution is a manifest abuse of process or civil dispute, or (c) there has been a grave miscarriage of justice after an unsuccessful revision before the Sessions Court.
+
+### Section Q: Open Legal Questions & Transitional Law (60-Day Rule & s. 531 BNSS)
+
+- Is the 60-Day Discharge Window (s. 250(1) / s. 262(1) BNSS) Mandatory or Directory?
+  - Supreme Court Status: As of December 2026, no direct Supreme Court judgment on \`api.sci.gov.in\` conclusively settling whether the 60-day discharge window under s. 250(1) or s. 262(1) BNSS is mandatory or directory has been retrieved (\`VERIFICATION PENDING — official primary source retrieval pending\`).
+  - Emerging High Court Consensus (Pending Official PDF Verification): Multiple High Court orders reported in 2025–2026 (including Karnataka, Gujarat, Kerala, and Orissa High Courts—all currently flagged \`VERIFICATION PENDING — official High Court PDF retrieval pending\`) have reasoned that the 60-day period is directory, not mandatory, emphasizing (a) the Legislature's use of the permissive word "may" in s. 250(1) and s. 262(1) BNSS, (b) the absence of any statutory forfeiture clause extinguishing the right to discharge after Day 60, and (c) the constitutional fair-trial mandate of Article 21.
+  - Punjab & Haryana High Court Position: Direct P&H High Court authoritative PDF on s. 250(1)/262(1) BNSS 60-day condonation was not retrieved in this pass (\`VERIFICATION PENDING — official highcourtchd.gov.in retrieval pending\`). Practitioners in Sangrur and Sunam should treat Day 60 as a strict operational deadline in chamber practice while keeping the directory-interpretation argument ready if briefed after Day 60.
+- Special Courts Without Committal Proceedings: Under NDPS Act, POCSO Act, and SC/ST (PoA) Act, Special Courts at Sangrur take direct cognizance without Section 232 BNSS committal. Because s. 250(1) counts 60 days "from the date of commitment under section 232", courts face a statutory lacuna. Reported High Court approaches diverge between counting from the date of supply of copies u/s 230 BNSS (by analogy to s. 262(1)) vs. the date of first appearance after cognizance (\`VERIFICATION PENDING — official High Court PDF retrieval pending\`).
+- Transitional Cases Straddling 01.07.2024 (s. 531(2)(a) BNSS): In \`2026 INSC 519\` (\`19-May-2026 \`), the Supreme Court affirmed that Section 531(2)(a) BNSS saves proceedings initiated under the CrPC prior to 01.07.2024 and gives BNSS prospective application. Where an FIR/investigation or committal predates 01.07.2024, verify Punjab & Haryana High Court transitional jurisprudence before conceding that BNSS's 60-day bar applies retroactively (\` VERIFICATION PENDING — official highcourtchd.gov.in retrieval pending\`).
+
+### Section R: Common Trial Pitfalls & Pending Local / High Court Verification
+
+- Pitfall 1 — Prematurely Exposing Defence Evidence: Filing private receipts, alibi documents, or defence affidavits with a discharge application not only violates Debendra Nath Padhi—it hands the Public Prosecutor and complainant your entire cross-examination strategy months before PW-1 enters the witness box! Save impeaching defence documents for cross-examination unless moving a Section 528 BNSS quashing petition before the High Court on unimpeachable public records.
+- Pitfall 2 — Arguing Witness Credibility Instead of Legal Sufficiency: Telling a Sessions Judge in Sangrur that "PW-2 is a planted witness and his statement contradicts PW-1" invites instant dismissal under Ramesh Singh and Dilipsinh Kishorsinh Rao. Frame every argument as absence of an essential legal ingredient, statutory bar, or evidentiary inadmissibility on the face of the record.
+- Pitfall 3 — Ignoring Partial Discharge (Dropping Graver Sections): Even when total discharge is impossible (for example, injuries are documented), a targeted discharge argument can knock out an unsupported graver head (such as attempt to murder u/s 109 BNS or Arms Act/conspiracy counts), potentially sending the case back from the Sessions Court to the CJM/JMIC under Section 251(1)(a) BNSS!
+- Punjab & Haryana High Court Rules & Orders (Volume III): Exact chapter and rule citations from Volume III governing framing of charges in Punjab District Criminal Courts require direct retrieval from \`highcourtchd.gov.in\` before final publication (\`VERIFICATION PENDING — official primary source retrieval pending\`).`,
+        contentPa: `ਸਮੱਗਰੀ ਸਥਿਤੀ (Content Status): \`Draft — Legal Verification Pending\` (ਖਰੜਾ — ਕਾਨੂੰਨੀ ਤਸਦੀਕ ਬਾਕੀ)
+
+## ਪੱਧਰ 1 — ਸ਼ੁਰੂਆਤੀ (ਮੁੱਢਲੀ ਸਮਝ ਅਤੇ ਸਰਲ ਜਾਣ-ਪਛਾਣ)
+
+### ਭਾਗ A: ਡਿਸਚਾਰਜ, ਦੋਸ਼ ਆਇਦ (Charge) ਅਤੇ ਬਰੀ (Acquittal) ਵਿੱਚ ਅੰਤਰ
+
+ਭਾਰਤ ਵਿੱਚ ਕੋਈ ਵੀ ਫੌਜਦਾਰੀ ਮੁਕੱਦਮਾ ਪੁਲਿਸ ਚਲਾਨ ਪੇਸ਼ ਹੁੰਦੇ ਸਾਰ ਸਿੱਧਾ ਗਵਾਹੀਆਂ ਦੇ ਪੜਾਅ ਉੱਤੇ ਨਹੀਂ ਪਹੁੰਚ ਜਾਂਦਾ. ਚਲਾਨ ਪੇਸ਼ ਹੋਣ ਅਤੇ ਇਸਤਗਾਸਾ (prosecution) ਦੀਆਂ ਗਵਾਹੀਆਂ ਦਰਜ ਹੋਣ ਦੇ ਵਿਚਕਾਰ ਇੱਕ ਅਹਿਮ ਨਿਆਂਇਕ ਛਾਣਨੀ ਹੁੰਦੀ ਹੈ, ਜਿਸ ਨੂੰ ਚਾਰਜ ਪੜਾਅ (charge stage) ਕਿਹਾ ਜਾਂਦਾ ਹੈ.
+
+- ਡਿਸਚਾਰਜ (Discharge / ਮੁਕਤ ਕਰਨਾ): ਮੁਕੱਦਮੇ ਦੀ ਗਵਾਹੀ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਅਦਾਲਤ ਦਾ ਉਹ ਹੁਕਮ ਜਿਸ ਰਾਹੀਂ ਮੁਲਜ਼ਮ ਵਿਰੁੱਧ ਕਾਰਵਾਈ ਖਤਮ ਕਰ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ, ਕਿਉਂਕਿ ਇਸਤਗਾਸਾ ਦੇ ਆਪਣੇ ਰਿਕਾਰਡ ਵਿੱਚ ਅੱਗੇ ਵਧਣ ਲਈ ਢੁਕਵਾਂ ਆਧਾਰ ਨਹੀਂ ਹੁੰਦਾ (ਸੈਸ਼ਨ ਕੇਸ) ਜਾਂ ਦੋਸ਼ ਬੇਬੁਨਿਆਦ ਹੁੰਦੇ ਹਨ (ਮੈਜਿਸਟ੍ਰੇਟ ਵਾਰੰਟ ਕੇਸ). ਡਿਸਚਾਰਜ ਬਰੀ (Acquittal) ਨਹੀਂ ਹੁੰਦਾ.
+- ਚਾਰਜ ਫਰੇਮਿੰਗ (Framing of Charge / ਦੋਸ਼ ਆਇਦ ਕਰਨਾ): ਅਦਾਲਤ ਦਾ ਉਹ ਰਸਮੀ ਹੁਕਮ ਜਿਸ ਵਿੱਚ ਇਹ ਪਾਇਆ ਜਾਂਦਾ ਹੈ ਕਿ ਇਸਤਗਾਸਾ ਦੀ ਸਮੱਗਰੀ ਤੋਂ ਮੁਲਜ਼ਮ ਵਿਰੁੱਧ ਮੁੱਢਲਾ ਕੇਸ (prima facie case) ਜਾਂ ਗੰਭੀਰ ਸ਼ੱਕ (grave/strong suspicion) ਬਣਦਾ ਹੈ. ਇਸ ਤੋਂ ਬਾਅਦ ਲਿਖਤੀ ਚਾਰਜਸ਼ੀਟ ਤਿਆਰ ਕਰਕੇ ਮੁਲਜ਼ਮ ਨੂੰ ਪੜ੍ਹ ਕੇ ਸੁਣਾਈ ਜਾਂਦੀ ਹੈ ਤਾਂ ਜੋ ਉਸ ਨੂੰ ਪਤਾ ਲੱਗੇ ਕਿ ਉਸ ਨੇ ਕਿਸ ਦੋਸ਼ ਦਾ ਬਚਾਅ ਕਰਨਾ ਹੈ.
+- ਬਰੀ (Acquittal): ਚਾਰਜ ਫਰੇਮ ਹੋਣ ਤੋਂ ਬਾਅਦ ਪੂਰੇ ਟਰਾਇਲ (ਗਵਾਹੀਆਂ, ਧਾਰਾ 351 BNSS ਬਿਆਨ, ਬਚਾਅ ਪੱਖ ਅਤੇ ਬਹਿਸ) ਮਗਰੋਂ ਗੁਣ-ਦੋਸ਼ ਦੇ ਆਧਾਰ ਉੱਤੇ ਮੁਲਜ਼ਮ ਨੂੰ ਨਿਰਦੋਸ਼ ਕਰਾਰ ਦੇਣ ਵਾਲਾ ਅੰਤਿਮ ਫੈਸਲਾ.
+- ਸੰਗਰੂਰ ਅਤੇ ਸੁਨਾਮ ਅਦਾਲਤਾਂ ਵਿੱਚ ਵਿਹਾਰਕ ਮਹੱਤਵ: ਸੰਗਰੂਰ ਅਤੇ ਸੁਨਾਮ ਦੀਆਂ JMIC/CJM ਅਦਾਲਤਾਂ (ਵਾਰੰਟ ਕੇਸ) ਅਤੇ ਸੈਸ਼ਨ ਜੱਜ/ਵਧੀਕ ਸੈਸ਼ਨ ਜੱਜ ਸੰਗਰੂਰ ਦੀਆਂ ਅਦਾਲਤਾਂ (ਸੈਸ਼ਨ ਕੇਸ) ਵਿੱਚ ਡਿਸਚਾਰਜ ਬੇਕਸੂਰ ਮੁਲਜ਼ਮ ਨੂੰ ਲੰਬੇ ਮੁਕੱਦਮੇ ਦੀ ਖੱਜਲ-ਖੁਆਰੀ ਤੋਂ ਬਚਾਉਣ ਦਾ ਸਭ ਤੋਂ ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਸ਼ੁਰੂਆਤੀ ਕਾਨੂੰਨੀ ਹਥਿਆਰ ਹੈ.
+
+### ਭਾਗ B: ਸੰਵਿਧਾਨਕ ਆਧਾਰ — ਧਾਰਾ 21 ਅਤੇ ਨਿਆਂਇਕ ਛਾਣਬੀਣ
+
+ਚਾਰਜ ਪੜਾਅ ਭਾਰਤੀ ਸੰਵਿਧਾਨ ਦੀ ਧਾਰਾ 21 (ਨਿਰਪੱਖ ਕਾਨੂੰਨੀ ਪ੍ਰਕਿਰਿਆ ਅਤੇ ਨਿੱਜੀ ਆਜ਼ਾਦੀ) ਨੂੰ ਅਮਲੀ ਰੂਪ ਦਿੰਦਾ ਹੈ. ਸੁਪਰੀਮ ਕੋਰਟ ਨੇ Vishnu Kumar Shukla & Anr. v. State of Uttar Pradesh & Anr. (\`2023 INSC 1026\`) ਵਿੱਚ ਸਪੱਸ਼ਟ ਕੀਤਾ ਕਿ ਡਿਸਚਾਰਜ ਦੀ ਵਿਵਸਥਾ ਬੇਲੋੜੇ ਅਤੇ ਤੰਗ ਕਰਨ ਵਾਲੇ ਮੁਕੱਦਮੇ ਤੋਂ ਸੁਰੱਖਿਆ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ.
+
+- ਜੱਜ ਕੇਵਲ ਡਾਕਘਰ ਨਹੀਂ: ਟਰਾਇਲ ਜੱਜ ਪੁਲਿਸ ਚਲਾਨ ਉੱਤੇ ਅੱਖਾਂ ਮੀਟ ਕੇ ਮੋਹਰ ਲਾਉਣ ਵਾਲਾ "ਪੋਸਟ ਆਫਿਸ" ਨਹੀਂ ਹੁੰਦਾ.
+- ਮਿੰਨੀ-ਟਰਾਇਲ ਦੀ ਮਨਾਹੀ: ਇਸ ਪੜਾਅ ਉੱਤੇ ਜੱਜ ਗਵਾਹਾਂ ਦੀ ਸੱਚਾਈ ਜਾਂ ਭਰੋਸੇਯੋਗਤਾ ਦਾ ਬਾਰੀਕੀ ਨਾਲ ਮੁਲਾਂਕਣ ਨਹੀਂ ਕਰ ਸਕਦਾ ਅਤੇ ਨਾ ਹੀ ਇਹ ਵੇਖਦਾ ਹੈ ਕਿ ਅੰਤ ਵਿੱਚ ਸਜ਼ਾ ਹੋਵੇਗੀ ਜਾਂ ਨਹੀਂ.
+- ਸੰਤੁਲਨ: ਅਦਾਲਤ ਇਸਤਗਾਸਾ ਦੇ ਰਿਕਾਰਡ ਨੂੰ ਜਿਉਂ ਦਾ ਤਿਉਂ ਮੰਨਦੇ ਹੋਏ ਸੀਮਤ ਜਾਂਚ ਕਰਦੀ ਹੈ ਕਿ ਕੀ ਕਾਨੂੰਨੀ ਤੱਤ (ingredients) ਅਤੇ ਕਾਨੂੰਨੀ ਤੌਰ ਉੱਤੇ ਗ੍ਰਹਿਣਯੋਗ ਸਬੂਤ ਮੁਲਜ਼ਮ ਨੂੰ ਅਪਰਾਧ ਨਾਲ ਜੋੜਦੇ ਹਨ.
+
+### ਭਾਗ C: BNSS 2023 ਸੰਖੇਪ — ਨਵੀਆਂ ਸਮਾਂ-ਸੀਮਾਵਾਂ ਅਤੇ ਇਲੈਕਟ੍ਰਾਨਿਕ ਪ੍ਰਕਿਰਿਆ
+
+ਭਾਰਤੀ ਨਾਗਰਿਕ ਸੁਰੱਖਿਆ ਸੰਹਿਤਾ, 2023 (BNSS, Act No. 46 of 2023), ਜੋ 25 ਦਸੰਬਰ 2023 ਨੂੰ ਨੋਟੀਫਾਈ ਹੋਈ ਅਤੇ 1 ਜੁਲਾਈ 2024 ਤੋਂ ਲਾਗੂ ਹੋਈ, ਨੇ CrPC 1973 ਦੀ ਥਾਂ ਲਈ. BNSS 2023 ਨੇ ਚਾਰਜ ਅਤੇ ਡਿਸਚਾਰਜ ਦੇ ਪੜਾਅ ਵਿੱਚ ਸਖਤ ਸਮਾਂ-ਸੀਮਾਵਾਂ ਅਤੇ ਇਲੈਕਟ੍ਰਾਨਿਕ ਪ੍ਰਕਿਰਿਆ ਸ਼ਾਮਲ ਕੀਤੀ ਹੈ:
+
+- 14 ਦਿਨਾਂ ਵਿੱਚ ਕਾਪੀਆਂ ਦੀ ਸਪਲਾਈ (ਧਾਰਾ 230 BNSS): ਮੁਲਜ਼ਮ ਨੂੰ ਪੁਲਿਸ ਰਿਪੋਰਟ ਅਤੇ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀਆਂ ਮੁਫਤ ਕਾਪੀਆਂ ਦੇਣ ਲਈ 14 ਦਿਨਾਂ ਦੀ ਸਮਾਂ-ਸੀਮਾ ਅਤੇ ਇਲੈਕਟ੍ਰਾਨਿਕ ਰੂਪ ਵਿੱਚ ਸਪਲਾਈ ਦੀ ਵਿਵਸਥਾ (BNSS 2023 ਗਜ਼ਟ \`CG-DL-E-25122023-250884\`, ਧਾਰਾ 230 ਤੋਂ ਸਿੱਧੀ ਤਸਦੀਕ).
+- 90/180 ਦਿਨਾਂ ਵਿੱਚ ਕਮਿਟਲ (ਧਾਰਾ 232 BNSS): ਸੈਸ਼ਨ ਅਦਾਲਤ ਨੂੰ ਕੇਸ ਕਮਿਟ ਕਰਨ ਦੀ ਕਾਰਵਾਈ ਸੰਗਿਆਨ (cognizance) ਤੋਂ 90 ਦਿਨਾਂ ਵਿੱਚ ਪੂਰੀ ਕਰਨੀ, ਜੋ ਲਿਖਤੀ ਕਾਰਨਾਂ ਸਮੇਤ 180 ਦਿਨਾਂ ਤੱਕ ਵਧਾਈ ਜਾ ਸਕਦੀ ਹੈ.
+- ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਲਈ 60 ਦਿਨਾਂ ਦੀ ਖਿੜਕੀ (ਧਾਰਾ 250(1) ਅਤੇ 262(1) BNSS): ਸੈਸ਼ਨ ਕੇਸ ਵਿੱਚ ਕਮਿਟਲ ਦੀ ਮਿਤੀ ਤੋਂ 60 ਦਿਨਾਂ ਅੰਦਰ ਅਤੇ ਮੈਜਿਸਟ੍ਰੇਟ ਵਾਰੰਟ ਕੇਸ (ਪੁਲਿਸ ਰਿਪੋਰਟ) ਵਿੱਚ ਧਾਰਾ 230 ਅਧੀਨ ਕਾਪੀਆਂ ਮਿਲਣ ਦੀ ਮਿਤੀ ਤੋਂ 60 ਦਿਨਾਂ ਅੰਦਰ ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਦਾਇਰ ਕਰਨ ਦੀ ਨਵੀਂ ਵਿਵਸਥਾ.
+- ਚਾਰਜ ਫਰੇਮ ਕਰਨ ਲਈ 60 ਦਿਨ (ਧਾਰਾ 251(1)(b) ਅਤੇ 263(1) BNSS): ਚਾਰਜ ਉੱਤੇ ਪਹਿਲੀ ਸੁਣਵਾਈ ਦੀ ਮਿਤੀ ਤੋਂ 60 ਦਿਨਾਂ ਅੰਦਰ ਲਿਖਤੀ ਚਾਰਜ ਫਰੇਮ ਕਰਨ ਦੀ ਸਮਾਂ-ਸੀਮਾ.
+- ਆਡੀਓ-ਵੀਡੀਓ ਇਲੈਕਟ੍ਰਾਨਿਕ ਸਾਧਨ (ਧਾਰਾ 251(2) ਅਤੇ 262(2) BNSS): ਮੁਲਜ਼ਮ ਦੀ ਪੁੱਛਗਿੱਛ ਅਤੇ ਚਾਰਜ ਪੜ੍ਹ ਕੇ ਸੁਣਾਉਣ ਲਈ ਵੀਡੀਓ ਕਾਨਫਰੰਸਿੰਗ ਦੀ ਵਰਤੋਂ ਦੀ ਮਨਜ਼ੂਰੀ.
+
+## ਪੱਧਰ 2 — ਕਾਨੂੰਨ ਵਿਦਿਆਰਥੀ (ਕਾਨੂੰਨੀ ਢਾਂਚਾ ਅਤੇ ਤੁਲਨਾਤਮਕ ਸਾਰਣੀ)
+
+### ਭਾਗ D: BNSS 2023 ਬਨਾਮ CrPC 1973 ਤੁਲਨਾਤਮਕ ਸਾਰਣੀ
+
+ਹਰੇਕ ਧਾਰਾ ਲਈ ਚਾਰ ਨਿਰਧਾਰਤ ਸ਼੍ਰੇਣੀਆਂ (\`equivalent \`,\` partial_correspondence \`,\` newly_introduced \`,\` repealed\`) ਦੀ ਵਰਤੋਂ ਕੀਤੀ ਗਈ ਹੈ:
+
+- ਪੁਲਿਸ ਰਿਪੋਰਟ ਅਤੇ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀਆਂ ਕਾਪੀਆਂ:
+  - BNSS 2023: ਧਾਰਾ 230 | CrPC 1973: ਧਾਰਾ 207 | ਸ਼੍ਰੇਣੀ: \`partial_correspondence\`
+  - ਮੁੱਖ ਬਦਲਾਅ: 14 ਦਿਨਾਂ ਦੀ ਸਮਾਂ-ਸੀਮਾ, ਇਲੈਕਟ੍ਰਾਨਿਕ ਸਪਲਾਈ ਅਤੇ ਪੀੜਤ ਦੇ ਵਕੀਲ ਨੂੰ ਕਾਪੀ ਦੇਣ ਦੀ ਵਿਵਸਥਾ (BNSS 2023 ਗਜ਼ਟ \`CG-DL-E-25122023-250884\` ਤੋਂ ਸਿੱਧੀ ਤਸਦੀਕ).
+- ਸੈਸ਼ਨ ਅਦਾਲਤ ਨੂੰ ਕੇਸ ਕਮਿਟ ਕਰਨਾ:
+  - BNSS 2023: ਧਾਰਾ 232 | CrPC 1973: ਧਾਰਾ 209 | ਸ਼੍ਰੇਣੀ: \`partial_correspondence\`
+  - ਮੁੱਖ ਬਦਲਾਅ: ਸੰਗਿਆਨ ਤੋਂ 90 ਦਿਨਾਂ (ਲਿਖਤੀ ਕਾਰਨਾਂ ਨਾਲ 180 ਦਿਨਾਂ) ਦੀ ਨਵੀਂ ਸਮਾਂ-ਸੀਮਾ.
+- ਸੈਸ਼ਨ ਕੇਸ ਵਿੱਚ ਇਸਤਗਾਸਾ ਦਾ ਕੇਸ ਖੋਲ੍ਹਣਾ:
+  - BNSS 2023: ਧਾਰਾ 249 | CrPC 1973: ਧਾਰਾ 226 | ਸ਼੍ਰੇਣੀ: \`equivalent\`
+  - ਮੁੱਖ ਬਦਲਾਅ: ਸਰਕਾਰੀ ਵਕੀਲ (Public Prosecutor) ਦੋਸ਼ ਅਤੇ ਪ੍ਰਸਤਾਵਿਤ ਸਬੂਤਾਂ ਦੀ ਜਾਣਕਾਰੀ ਦਿੰਦਾ ਹੈ (BNSS 2023 ਗਜ਼ਟ \`CG-DL-E-25122023-250884\` ਤੋਂ ਸਿੱਧੀ ਤਸਦੀਕ).
+- ਸੈਸ਼ਨ ਕੇਸ ਵਿੱਚ 60 ਦਿਨਾਂ ਦੀ ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਖਿੜਕੀ:
+  - BNSS 2023: ਧਾਰਾ 250(1) | CrPC 1973: ਕੋਈ ਪੁਰਾਣੀ ਧਾਰਾ ਨਹੀਂ | ਸ਼੍ਰੇਣੀ: \`newly_introduced\`
+  - ਮੁੱਖ ਬਦਲਾਅ: ਧਾਰਾ 232 ਅਧੀਨ ਕਮਿਟਲ ਦੀ ਮਿਤੀ ਤੋਂ 60 ਦਿਨਾਂ ਦੇ ਅੰਦਰ ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਦੇਣ ਦੀ ਵਿਵਸਥਾ.
+- ਸੈਸ਼ਨ ਕੇਸ ਵਿੱਚ ਡਿਸਚਾਰਜ ਦਾ ਹੁਕਮ:
+  - BNSS 2023: ਧਾਰਾ 250(2) | CrPC 1973: ਧਾਰਾ 227 | ਸ਼੍ਰੇਣੀ: \`equivalent\`
+  - ਮੁੱਖ ਬਦਲਾਅ: ਅੱਗੇ ਵਧਣ ਲਈ ਢੁਕਵਾਂ ਆਧਾਰ ਨਾ ਹੋਣ ਉੱਤੇ ਕਾਰਨ ਦਰਜ ਕਰਕੇ ਡਿਸਚਾਰਜ ਕਰਨਾ.
+- ਸੈਸ਼ਨ ਕੇਸ ਵਿੱਚ ਚਾਰਜ ਫਰੇਮਿੰਗ:
+  - BNSS 2023: ਧਾਰਾ 251 | CrPC 1973: ਧਾਰਾ 228 | ਸ਼੍ਰੇਣੀ: \`partial_correspondence\`
+  - ਮੁੱਖ ਬਦਲਾਅ: ਚਾਰਜ ਦੀ ਪਹਿਲੀ ਸੁਣਵਾਈ ਤੋਂ 60 ਦਿਨਾਂ ਅੰਦਰ ਚਾਰਜ ਫਰੇਮ ਕਰਨਾ ਅਤੇ ਇਲੈਕਟ੍ਰਾਨਿਕ ਸਾਧਨਾਂ ਰਾਹੀਂ ਚਾਰਜ ਸੁਣਾਉਣਾ.
+- ਵਾਰੰਟ ਕੇਸ ਵਿੱਚ ਧਾਰਾ 230 ਦੀ ਪਾਲਣਾ:
+  - BNSS 2023: ਧਾਰਾ 261 | CrPC 1973: ਧਾਰਾ 238 | ਸ਼੍ਰੇਣੀ: \`equivalent\`
+  - ਮੁੱਖ ਬਦਲਾਅ: ਮੈਜਿਸਟ੍ਰੇਟ ਵੱਲੋਂ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਸਪਲਾਈ ਯਕੀਨੀ ਬਣਾਉਣਾ (BNSS 2023 ਗਜ਼ਟ \`CG-DL-E-25122023-250884\` ਤੋਂ ਸਿੱਧੀ ਤਸਦੀਕ).
+- ਵਾਰੰਟ ਕੇਸ ਵਿੱਚ 60 ਦਿਨਾਂ ਦੀ ਡਿਸਚਾਰਜ ਖਿੜਕੀ:
+  - BNSS 2023: ਧਾਰਾ 262(1) | CrPC 1973: ਕੋਈ ਪੁਰਾਣੀ ਧਾਰਾ ਨਹੀਂ | ਸ਼੍ਰੇਣੀ: \`newly_introduced\`
+  - ਮੁੱਖ ਬਦਲਾਅ: ਧਾਰਾ 230 ਅਧੀਨ ਕਾਪੀਆਂ ਮਿਲਣ ਤੋਂ 60 ਦਿਨਾਂ ਅੰਦਰ ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਦੀ ਵਿਵਸਥਾ.
+- ਵਾਰੰਟ ਕੇਸ ਵਿੱਚ ਬੇਬੁਨਿਆਦ ਦੋਸ਼ ਉੱਤੇ ਡਿਸਚਾਰਜ:
+  - BNSS 2023: ਧਾਰਾ 262(2) | CrPC 1973: ਧਾਰਾ 239 | ਸ਼੍ਰੇਣੀ: \`partial_correspondence\`
+  - ਮੁੱਖ ਬਦਲਾਅ: ਬੇਬੁਨਿਆਦ ਦੋਸ਼ ਉੱਤੇ ਡਿਸਚਾਰਜ, ਅਤੇ ਮੁਲਜ਼ਮ ਦੀ ਆਡੀਓ-ਵੀਡੀਓ ਸਾਧਨਾਂ ਰਾਹੀਂ ਪੁੱਛਗਿੱਛ ਦੀ ਵਿਵਸਥਾ.
+- ਵਾਰੰਟ ਕੇਸ ਵਿੱਚ ਚਾਰਜ ਫਰੇਮਿੰਗ:
+  - BNSS 2023: ਧਾਰਾ 263 | CrPC 1973: ਧਾਰਾ 240 | ਸ਼੍ਰੇਣੀ: \`partial_correspondence\`
+  - ਮੁੱਖ ਬਦਲਾਅ: ਪਹਿਲੀ ਸੁਣਵਾਈ ਤੋਂ 60 ਦਿਨਾਂ ਅੰਦਰ ਲਿਖਤੀ ਚਾਰਜ (BNSS 2023 ਗਜ਼ਟ \`CG-DL-E-25122023-250884\` ਤੋਂ ਸਿੱਧੀ ਤਸਦੀਕ).
+- ਚਾਰਜ ਦੇ ਵੇਰਵੇ, ਸੋਧ (Alteration), ਗਵਾਹ ਵਾਪਸ ਬੁਲਾਉਣਾ ਅਤੇ ਜੋੜਨਾ:
+  - BNSS 2023: ਧਾਰਾਵਾਂ 234–247 | CrPC 1973: ਧਾਰਾਵਾਂ 211–224 | ਸ਼੍ਰੇਣੀ: \`equivalent\`.
+- ਚਾਰਜ ਵਿੱਚ ਗਲਤੀ ਜਾਂ ਭੁੱਲ ਦਾ ਪ੍ਰਭਾਵ:
+  - BNSS 2023: ਧਾਰਾ 510 | CrPC 1973: ਧਾਰਾ 464 | ਸ਼੍ਰੇਣੀ: \`equivalent\`.
+- ਜੱਜਾਂ ਅਤੇ ਸਰਕਾਰੀ ਕਰਮਚਾਰੀਆਂ ਵਿਰੁੱਧ ਮੁਕੱਦਮੇ ਦੀ ਮਨਜ਼ੂਰੀ (Sanction):
+  - BNSS 2023: ਧਾਰਾ 218 | CrPC 1973: ਧਾਰਾ 197 | ਸ਼੍ਰੇਣੀ: \`partial_correspondence\` (120 ਦਿਨਾਂ ਵਿੱਚ ਫੈਸਲਾ ਨਾ ਹੋਣ ਉੱਤੇ ਮੰਨੀ ਗਈ ਮਨਜ਼ੂਰੀ / deemed sanction).
+- ਰਿਵੀਜ਼ਨ (Revision) ਅਤੇ ਹਾਈ ਕੋਰਟ ਦੀਆਂ ਅੰਦਰੂਨੀ ਸ਼ਕਤੀਆਂ:
+  - BNSS 2023: ਧਾਰਾਵਾਂ 438 ਅਤੇ 528 | CrPC 1973: ਧਾਰਾਵਾਂ 397 ਅਤੇ 482 | ਸ਼੍ਰੇਣੀ: \`equivalent\`.
+- ਮਿਆਦ ਰੋਕ (Limitation) ਅਤੇ ਰੱਦ ਕਰਨ/ਬਚਾਅ (Repeal and Savings):
+  - BNSS 2023: ਧਾਰਾ 514 (\`partial_correspondence \` ਧਾਰਾ 468 CrPC) ਅਤੇ ਧਾਰਾ 531 (\`newly_introduced\` ਬਚਾਅ ਵਿਵਸਥਾ).
+- ਪੁਲਿਸ ਹਿਰਾਸਤ ਵਿੱਚ ਇਕਬਾਲੀਆ ਬਿਆਨ ਉੱਤੇ ਰੋਕ:
+  - BSA 2023: ਧਾਰਾ 23 | IEA 1872: ਧਾਰਾਵਾਂ 25–27 | ਸ਼੍ਰੇਣੀ: \`partial_correspondence\`.
+- ਰੱਦ ਕੀਤਾ ਗਿਆ ਕਾਨੂੰਨ:
+  - CrPC 1973: ਪੂਰਾ ਐਕਟ (Act No. 2 of 1974) | BNSS 2023: ਧਾਰਾ 531(1) ਰਾਹੀਂ ਰੱਦ | ਸ਼੍ਰੇਣੀ: \`repealed\`.
+
+### ਭਾਗ E: ਸੈਸ਼ਨ ਟਰਾਇਲ ਪ੍ਰਕਿਰਿਆ (ਧਾਰਾਵਾਂ 249–251 BNSS)
+
+ਸੈਸ਼ਨ ਅਦਾਲਤ ਵੱਲੋਂ ਚਲਾਏ ਜਾਣ ਵਾਲੇ ਗੰਭੀਰ ਅਪਰਾਧਾਂ ਵਿੱਚ ਇਹ ਪੰਜ ਕਦਮ ਲਾਗੂ ਹੁੰਦੇ ਹਨ:
+
+- ਕਾਪੀਆਂ ਦੀ ਸਪਲਾਈ (ਧਾਰਾ 230): ਕਮਿਟ ਕਰਨ ਵਾਲਾ ਮੈਜਿਸਟ੍ਰੇਟ (ਸੰਗਰੂਰ ਜਾਂ ਸੁਨਾਮ) ਮੁਲਜ਼ਮ ਨੂੰ FIR, ਚਲਾਨ, ਧਾਰਾ 180 ਅਤੇ 183 BNSS ਬਿਆਨ ਅਤੇ ਸਾਰੇ ਦਸਤਾਵੇਜ਼ ਦਿੰਦਾ ਹੈ.
+- ਕਮਿਟਲ ਹੁਕਮ (ਧਾਰਾ 232): 90 ਦਿਨਾਂ (ਵੱਧ ਤੋਂ ਵੱਧ 180 ਦਿਨਾਂ) ਵਿੱਚ ਕੇਸ ਸੈਸ਼ਨ ਅਦਾਲਤ ਸੰਗਰੂਰ ਨੂੰ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ. ਇਹੀ ਮਿਤੀ ਧਾਰਾ 250(1) ਦੀ 60-ਦਿਨਾਂ ਦੀ ਮਿਆਦ ਸ਼ੁਰੂ ਕਰਦੀ ਹੈ.
+- ਇਸਤਗਾਸਾ ਦੀ ਸ਼ੁਰੂਆਤ (ਧਾਰਾ 249): ਸਰਕਾਰੀ ਵਕੀਲ ਸੈਸ਼ਨ ਜੱਜ/ਵਧੀਕ ਸੈਸ਼ਨ ਜੱਜ ਸਾਹਮਣੇ ਦੋਸ਼ ਅਤੇ ਸਬੂਤਾਂ ਦਾ ਖੁਲਾਸਾ ਕਰਦਾ ਹੈ.
+- ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਅਤੇ ਸੁਣਵਾਈ (ਧਾਰਾ 250(1)–(2)): ਮੁਲਜ਼ਮ ਕਮਿਟਲ ਤੋਂ 60 ਦਿਨਾਂ ਅੰਦਰ ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਦੇ ਸਕਦਾ ਹੈ. ਜੇਕਰ ਰਿਕਾਰਡ ਵਿੱਚ ਅੱਗੇ ਵਧਣ ਦਾ ਢੁਕਵਾਂ ਆਧਾਰ ਨਾ ਹੋਵੇ ਤਾਂ ਜੱਜ ਲਿਖਤੀ ਕਾਰਨ ਦਰਜ ਕਰਕੇ ਮੁਲਜ਼ਮ ਨੂੰ ਡਿਸਚਾਰਜ ਕਰ ਦਿੰਦਾ ਹੈ.
+- ਚਾਰਜ ਫਰੇਮਿੰਗ ਜਾਂ ਕੇਸ ਵਾਪਸ ਭੇਜਣਾ (ਧਾਰਾ 251): ਜੇਕਰ ਅਪਰਾਧ ਸੈਸ਼ਨ ਟਰਾਇਲ ਯੋਗ ਨਾ ਹੋਵੇ ਤਾਂ ਜੱਜ ਚਾਰਜ ਲਾ ਕੇ ਕੇਸ CJM ਸੰਗਰੂਰ ਨੂੰ ਭੇਜ ਸਕਦਾ ਹੈ (ਧਾਰਾ 251(1)(a)). ਜੇਕਰ ਸੈਸ਼ਨ ਟਰਾਇਲ ਯੋਗ ਹੋਵੇ ਤਾਂ ਪਹਿਲੀ ਸੁਣਵਾਈ ਤੋਂ 60 ਦਿਨਾਂ ਅੰਦਰ ਲਿਖਤੀ ਚਾਰਜ ਲਾਇਆ ਜਾਂਦਾ ਹੈ (ਧਾਰਾ 251(1)(b)) ਅਤੇ ਮੁਲਜ਼ਮ ਨੂੰ (ਸਿੱਧੇ ਜਾਂ ਵੀਡੀਓ ਕਾਨਫਰੰਸਿੰਗ ਰਾਹੀਂ) ਪੜ੍ਹ ਕੇ ਸੁਣਾਇਆ ਜਾਂਦਾ ਹੈ.
+
+### ਭਾਗ F: ਮੈਜਿਸਟ੍ਰੇਟ ਵਾਰੰਟ ਕੇਸ ਪ੍ਰਕਿਰਿਆ (ਧਾਰਾਵਾਂ 261–264 ਅਤੇ 268 BNSS)
+
+ਦੋ ਸਾਲ ਤੋਂ ਵੱਧ ਸਜ਼ਾ ਵਾਲੇ ਪੁਲਿਸ ਚਲਾਨ ਕੇਸਾਂ ਵਿੱਚ JMIC/CJM (ਸੰਗਰੂਰ ਜਾਂ ਸੁਨਾਮ) ਸਾਹਮਣੇ ਇਹ ਪ੍ਰਕਿਰਿਆ ਚੱਲਦੀ ਹੈ:
+
+- ਧਾਰਾ 261 BNSS: ਮੈਜਿਸਟ੍ਰੇਟ ਯਕੀਨੀ ਬਣਾਉਂਦਾ ਹੈ ਕਿ ਧਾਰਾ 230 ਅਧੀਨ ਸਾਰੀਆਂ ਕਾਪੀਆਂ ਮਿਲ ਗਈਆਂ ਹਨ.
+- ਧਾਰਾ 262(1) BNSS: ਮੁਲਜ਼ਮ ਕਾਪੀਆਂ ਮਿਲਣ ਦੀ ਮਿਤੀ ਤੋਂ 60 ਦਿਨਾਂ ਦੇ ਅੰਦਰ ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਦਾਇਰ ਕਰ ਸਕਦਾ ਹੈ.
+- ਧਾਰਾ 262(2) BNSS: ਪੁਲਿਸ ਰਿਪੋਰਟ, ਦਸਤਾਵੇਜ਼ਾਂ, ਲੋੜ ਅਨੁਸਾਰ ਮੁਲਜ਼ਮ ਦੀ ਪੁੱਛਗਿੱਛ (ਸਿੱਧੇ ਜਾਂ ਆਡੀਓ-ਵੀਡੀਓ ਰਾਹੀਂ) ਅਤੇ ਦੋਵਾਂ ਪੱਖਾਂ ਦੀ ਬਹਿਸ ਤੋਂ ਬਾਅਦ ਜੇਕਰ ਦੋਸ਼ ਬੇਬੁਨਿਆਦ (groundless) ਲੱਗਣ, ਤਾਂ ਮੈਜਿਸਟ੍ਰੇਟ ਕਾਰਨ ਦਰਜ ਕਰਕੇ ਮੁਲਜ਼ਮ ਨੂੰ ਡਿਸਚਾਰਜ ਕਰਦਾ ਹੈ.
+- ਧਾਰਾ 263 BNSS: ਜੇਕਰ ਦੋਸ਼ ਦਾ ਮੁੱਢਲਾ ਆਧਾਰ ਬਣੇ, ਤਾਂ ਚਾਰਜ ਉੱਤੇ ਪਹਿਲੀ ਸੁਣਵਾਈ ਤੋਂ 60 ਦਿਨਾਂ ਅੰਦਰ ਲਿਖਤੀ ਚਾਰਜ ਫਰੇਮ ਕਰਕੇ ਮੁਲਜ਼ਮ ਦਾ ਜਵਾਬ ਦਰਜ ਕੀਤਾ ਜਾਂਦਾ ਹੈ (\`VERIFICATION PENDING — official primary source retrieval pending\`).
+- ਸੰਮਨ ਕੇਸਾਂ ਵਿੱਚ ਅੰਤਰ: ਦੋ ਸਾਲ ਤੱਕ ਦੀ ਸਜ਼ਾ ਵਾਲੇ ਸੰਮਨ ਕੇਸਾਂ ਵਿੱਚ ਧਾਰਾ 250 ਜਾਂ 262 ਵਰਗੀ ਰਸਮੀ ਡਿਸਚਾਰਜ ਵਿਵਸਥਾ ਨਹੀਂ ਹੁੰਦੀ, ਸਗੋਂ ਨੋਟਿਸ ਆਫ ਐਕਿਊਜ਼ੇਸ਼ਨ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ. ਪ੍ਰਾਈਵੇਟ ਸ਼ਿਕਾਇਤ (complaint) ਵਾਲੇ ਵਾਰੰਟ ਕੇਸਾਂ ਵਿੱਚ ਡਿਸਚਾਰਜ ਧਾਰਾ 268 BNSS (ਪੁਰਾਣੀ ਧਾਰਾ 245 CrPC) ਅਧੀਨ ਹੁੰਦਾ ਹੈ.
+
+### ਭਾਗ G: ਚਾਰਜ ਦੇ ਲਾਜ਼ਮੀ ਵੇਰਵੇ ਅਤੇ ਬਦਲਾਅ (ਧਾਰਾਵਾਂ 234–240 ਅਤੇ 510 BNSS)
+
+- ਲਾਜ਼ਮੀ ਵੇਰਵੇ (ਧਾਰਾਵਾਂ 234–236 BNSS): ਚਾਰਜ ਵਿੱਚ ਅਪਰਾਧ ਦਾ ਨਾਮ, ਕਾਨੂੰਨੀ ਧਾਰਾ, ਘਟਨਾ ਦੀ ਮਿਤੀ, ਸਮਾਂ, ਸਥਾਨ ਅਤੇ ਪੀੜਤ/ਵਸਤੂ ਦਾ ਸਹੀ ਵੇਰਵਾ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ (\`VERIFICATION PENDING — official primary source retrieval pending\`).
+- ਚਾਰਜ ਵਿੱਚ ਸੋਧ ਜਾਂ ਵਾਧਾ (ਧਾਰਾ 239 BNSS / ਪੁਰਾਣੀ ਧਾਰਾ 216 CrPC): ਅਦਾਲਤ ਫੈਸਲਾ ਸੁਣਾਏ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿਸੇ ਵੀ ਸਮੇਂ ਚਾਰਜ ਵਿੱਚ ਸੋਧ ਜਾਂ ਵਾਧਾ ਕਰ ਸਕਦੀ ਹੈ. ਪਰੰਤੂ ਇਸ ਧਾਰਾ ਦੀ ਵਰਤੋਂ ਪਹਿਲਾਂ ਫਰੇਮ ਕੀਤੇ ਚਾਰਜ ਨੂੰ ਮਿਟਾਉਣ ਜਾਂ ਮੁਲਜ਼ਮ ਨੂੰ ਡਿਸਚਾਰਜ ਕਰਨ ਲਈ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ.
+- ਗਵਾਹ ਵਾਪਸ ਬੁਲਾਉਣਾ (ਧਾਰਾ 240 BNSS / ਪੁਰਾਣੀ ਧਾਰਾ 217 CrPC): ਚਾਰਜ ਬਦਲਣ ਉੱਤੇ ਦੋਵੇਂ ਪੱਖ ਗਵਾਹਾਂ ਨੂੰ ਦੁਬਾਰਾ ਜਿਰ੍ਹਾ ਲਈ ਬੁਲਾ ਸਕਦੇ ਹਨ.
+- ਵੱਖਰੇ ਚਾਰਜ ਅਤੇ ਜੋੜਨ ਦੇ ਨਿਯਮ (ਧਾਰਾਵਾਂ 241–247 BNSS): ਹਰ ਵੱਖਰੇ ਅਪਰਾਧ ਲਈ ਵੱਖਰਾ ਚਾਰਜ ਅਤੇ ਵੱਖਰਾ ਟਰਾਇਲ ਆਮ ਨਿਯਮ ਹੈ, ਜਿਸ ਦੀਆਂ ਅਪਵਾਦਕ ਸਥਿਤੀਆਂ ਧਾਰਾਵਾਂ 242–247 ਵਿੱਚ ਦਰਜ ਹਨ.
+- ਚਾਰਜ ਵਿੱਚ ਗਲਤੀ (ਧਾਰਾ 510 BNSS / ਪੁਰਾਣੀ ਧਾਰਾ 464 CrPC): ਕੇਵਲ ਤਕਨੀਕੀ ਗਲਤੀ ਨਾਲ ਫੈਸਲਾ ਰੱਦ ਨਹੀਂ ਹੁੰਦਾ, ਜਦੋਂ ਤੱਕ ਮੁਲਜ਼ਮ ਇਹ ਸਾਬਤ ਨਾ ਕਰੇ ਕਿ ਉਸ ਨਾਲ ਨਿਆਂ ਦੀ ਅਸਫਲਤਾ (failure of justice) ਹੋਈ ਹੈ.
+
+## ਪੱਧਰ 3 — ਜੂਨੀਅਰ ਵਕੀਲ (ਪੰਜਾਬ ਜ਼ਿਲ੍ਹਾ ਅਦਾਲਤ ਕਾਰਜ-ਪ੍ਰਣਾਲੀ — ਸੰਗਰੂਰ ਅਤੇ ਸੁਨਾਮ)
+
+### ਭਾਗ H: ਸੰਗਰੂਰ ਅਤੇ ਸੁਨਾਮ ਅਦਾਲਤੀ ਪੜਾਅ ਅਤੇ ਕਾਰਜ-ਪ੍ਰਵਾਹ
+
+ਸੰਗਰੂਰ ਸੈਸ਼ਨ ਡਿਵੀਜ਼ਨ ਅਧੀਨ CJM ਅਤੇ JMIC ਅਦਾਲਤਾਂ ਸੰਗਰੂਰ, ਸੁਨਾਮ (ਅਤੇ ਧੂਰੀ, ਮੂਨਕ) ਵਿੱਚ ਕੰਮ ਕਰਦੀਆਂ ਹਨ, ਜਦਕਿ ਸੈਸ਼ਨ ਟਰਾਇਲ ਸੰਗਰੂਰ ਵਿਖੇ ਸੈਸ਼ਨ ਜੱਜ ਅਤੇ ਵਧੀਕ ਸੈਸ਼ਨ ਜੱਜਾਂ ਸਾਹਮਣੇ ਚੱਲਦੇ ਹਨ.
+
+(ਸਥਾਨਕ ਦਫਤਰੀ ਰੀਤੀ-ਰਿਵਾਜਾਂ ਜਿਵੇਂ ਰੀਡਰ/ਅਹਿਲਮਦ ਫਾਈਲ ਜਾਂਚ ਅਤੇ ਕਾਪੀ ਬ੍ਰਾਂਚ ਸਮੇਂ ਲਈ \`PENDING LOCAL VERIFICATION\` ਦਰਜ ਹੈ.)
+
+\`\`\`text
++-----------------------------------------------------------------------+
+|     SANGRUR / SUNAM PRE-CHARGE & DISCHARGE WORKFLOW (BNSS 2023)       |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+| KADAM 1: Challan (u/s 193 BNSS) pesh & Cognizance                     |
+| (JMIC / CJM Sangrur ja Sunam, ja sidha Special Court)                 |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+| KADAM 2: Challan Copies Supply u/s 230 BNSS (14-Day Rule)             |
+| -> Ahlmad di file nal page-by-page milan [PENDING LOCAL VERIFICATION] |
++-----------------------------------------------------------------------+
+                  |                                    |
+       [Sessions-Triable Case]              [Magistrate Warrant Case]
+                  |                                    |
+                  v                                    v
++-----------------------------------+  +--------------------------------+
+| KADAM 3A: Committal u/s 232 BNSS  |  | KADAM 3B: s. 261 BNSS Compliance|
+| (90 din; max 180 din) -> File     |  | (JMIC / CJM Sangrur / Sunam)   |
+| Sessions Court Sangrur bheji jave |  +--------------------------------+
++-----------------------------------+                  |
+                  |                                    |
+                  v                                    v
++-----------------------------------+  +--------------------------------+
+| KADAM 4A: 60-DIN DIARY KARO       |  | KADAM 4B: 60-DIN DIARY KARO    |
+| s. 250(1): Committal miti ton     |  | s. 262(1): s.230 Copies milan  |
+| 60 din de andar Discharge Arzi    |  | di miti ton 60 din de andar    |
++-----------------------------------+  +--------------------------------+
+                  |                                    |
+                  +-----------------+------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| KADAM 5: Likhti Discharge Arzi + Ingredient-to-Evidence Chart         |
+| (Koi Defence Document nahi lagana — Sirf Prosecution Record)          |
++-----------------------------------------------------------------------+
+                  |                                    |
+        [Koi Adhar Nahi /                   [Prima Facie / Grave
+         Dosh Bebuniad]                         Suspicion]
+                  |                                    |
+                  v                                    v
++-----------------------------------+  +--------------------------------+
+| KADAM 6A: DISCHARGE HUKAM         |  | KADAM 6B: CHARGE FRAME HUKAM   |
+| (s. 250(2) / s. 262(2) BNSS)      |  | (Pehli sunwai ton 60 din andar)|
++-----------------------------------+  +--------------------------------+
+                                                       |
+                                                       v
+                                       +--------------------------------+
+                                       | KADAM 7: Charge Sheet Check -> |
+                                       | "Not Guilty & Claim Trial"     |
+                                       +--------------------------------+
+                                                       |
+                                                       v
+                                       +--------------------------------+
+                                       | KADAM 8: Revision u/s 438 BNSS |
+                                       | (SJ Sangrur / P&H HC) ja       |
+                                       | Quashing u/s 528 BNSS (P&H HC) |
+                                       +--------------------------------+
+\`\`\`
+
+### ਭਾਗ I: ਧਾਰਾ 230 BNSS ਅਧੀਨ ਚਲਾਨ ਕਾਪੀਆਂ ਦੀ ਪੂਰੀ ਜਾਂਚ
+
+ਅਹਿਲਮਦ ਦੀ ਅਸਲੀ ਫਾਈਲ ਨਾਲ ਮਿਲਾਣ ਕੀਤੇ ਬਿਨਾਂ ਕਦੇ ਵੀ "ਪੂਰੀਆਂ ਕਾਪੀਆਂ ਪ੍ਰਾਪਤ ਹੋਈਆਂ" ਉੱਤੇ ਦਸਤਖਤ ਨਾ ਕਰੋ (\`PENDING LOCAL VERIFICATION\`).
+
+- ਚਲਾਨ ਜਾਂਚ ਸੂਚੀ:
+  - FIR, ਨਕਸ਼ਾ ਮੌਕਾ, ਬਰਾਮਦਗੀ ਫਰਦਾਂ, ਗਵਾਹਾਂ ਦੀ ਸੂਚੀ ਅਤੇ ਸਾਰੇ ਧਾਰਾ 180 BNSS ਬਿਆਨ ਚੈੱਕ ਕਰੋ.
+  - MLR, ਪੋਸਟਮਾਰਟਮ, FSL ਜਾਂ ਕੈਮੀਕਲ ਐਗਜ਼ਾਮੀਨਰ ਰਿਪੋਰਟ (ਖਾਸ ਕਰਕੇ NDPS/Arms Act ਕੇਸਾਂ ਵਿੱਚ) ਦੀ ਮੌਜੂਦਗੀ ਜਾਂਚੋ.
+  - ਸਰਕਾਰੀ ਮਨਜ਼ੂਰੀ (Sanction u/s 218 BNSS / Arms Act / PC Act) ਅਤੇ ਇਲੈਕਟ੍ਰਾਨਿਕ ਸਬੂਤਾਂ (CCTV, CDR, ਧਾਰਾ 105 BNSS ਵੀਡੀਓ) ਦੇ ਧਾਰਾ 63 BSA ਸਰਟੀਫਿਕੇਟ ਚੈੱਕ ਕਰੋ.
+  - ਜੇਕਰ ਕੋਈ ਕਾਗਜ਼ ਘੱਟ ਹੋਵੇ ਤਾਂ ਤੁਰੰਤ ਧਾਰਾ 230 BNSS ਅਧੀਨ ਅਰਜ਼ੀ ਦੇ ਕੇ ਪੂਰੀਆਂ ਕਾਪੀਆਂ ਮੰਗੋ.
+- ਤੱਤ-ਤੋਂ-ਸਬੂਤ ਮੈਟ੍ਰਿਕਸ (Ingredient-to-Evidence Audit):
+  - ਹਰ ਧਾਰਾ ਦੇ ਕਾਨੂੰਨੀ ਤੱਤ ਲਿਖੋ, ਸਾਹਮਣੇ ਚਲਾਨ ਦੇ ਪੰਨਾ ਨੰਬਰ ਅਤੇ ਗਵਾਹ ਦਾ ਬਿਆਨ ਦਰਜ ਕਰੋ, ਅਤੇ ਸਪੱਸ਼ਟ ਕਰੋ ਕਿ ਕਿਹੜਾ ਤੱਤ ਗਾਇਬ ਹੈ ਜਾਂ ਕਿਸ ਸਬੂਤ ਉੱਤੇ ਕਾਨੂੰਨੀ ਰੋਕ (ਜਿਵੇਂ ਧਾਰਾ 23 BSA) ਲੱਗਦੀ ਹੈ.
+
+### ਭਾਗ J: 60 ਦਿਨਾਂ ਦੀ ਡਿਸਚਾਰਜ ਸਮਾਂ-ਸੀਮਾ ਦੀ ਡਾਇਰੀ (ਧਾਰਾ 250(1) ਅਤੇ 262(1) BNSS)
+
+- ਸੈਸ਼ਨ ਕੇਸ (ਧਾਰਾ 250(1)): JMIC/CJM (ਸੰਗਰੂਰ ਜਾਂ ਸੁਨਾਮ) ਦੇ ਕਮਿਟਲ ਹੁਕਮ ਦੀ ਮਿਤੀ ਤੋਂ 60 ਦਿਨ ਗਿਣੋ (\`PENDING LOCAL VERIFICATION\` ਸੁਨਾਮ ਤੋਂ ਸੰਗਰੂਰ ਫਾਈਲ ਪਹੁੰਚਣ ਦੇ ਸਮੇਂ ਬਾਰੇ).
+- ਵਾਰੰਟ ਕੇਸ (ਧਾਰਾ 262(1)): ਜ਼ਿਮਨੀ ਹੁਕਮ ਵਿੱਚ ਦਰਜ ਧਾਰਾ 230 ਅਧੀਨ ਪੂਰੀਆਂ ਕਾਪੀਆਂ ਮਿਲਣ ਦੀ ਮਿਤੀ ਤੋਂ 60 ਦਿਨ ਗਿਣੋ.
+- ਸਪੈਸ਼ਲ ਕੋਰਟ ਕੇਸ (NDPS / POCSO / SC-ST ਐਕਟ, ਸੰਗਰੂਰ): ਜਿੱਥੇ ਕਮਿਟਲ ਨਹੀਂ ਹੁੰਦੀ, ਉੱਥੇ ਸੁਰੱਖਿਅਤ ਰਣਨੀਤੀ ਇਹ ਹੈ ਕਿ ਧਾਰਾ 230 ਦੀਆਂ ਕਾਪੀਆਂ ਮਿਲਣ ਤੋਂ 60 ਦਿਨਾਂ ਅੰਦਰ ਅਰਜ਼ੀ ਦਾਇਰ ਕਰ ਦਿੱਤੀ ਜਾਵੇ.
+- 60 ਦਿਨ ਲੰਘਣ ਤੋਂ ਬਾਅਦ: ਜੇਕਰ ਵਕੀਲ ਨੂੰ ਕੇਸ 60 ਦਿਨਾਂ ਬਾਅਦ ਮਿਲਿਆ ਹੋਵੇ, ਤਾਂ ਦੇਰੀ ਦੇ ਠੋਸ ਕਾਰਨਾਂ ਵਾਲੀ ਅਰਜ਼ੀ ਸਮੇਤ ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਦਾਇਰ ਕਰੋ ਅਤੇ ਧਾਰਾ 250(1)/262(1) ਵਿੱਚ ਵਰਤੇ ਸ਼ਬਦ "may" (ਨਿਰਦੇਸ਼ਾਤਮਕ ਪ੍ਰਕਿਰਤੀ) ਦਾ ਹਵਾਲਾ ਦਿਓ.
+
+### ਭਾਗ K: ਟਾਈਪ ਕੀਤੀ ਚਾਰਜਸ਼ੀਟ ਦੀ ਜਾਂਚ ਅਤੇ ਮੁਲਜ਼ਮ ਦਾ ਜਵਾਬ
+
+ਜਦੋਂ ਅਦਾਲਤ ਚਾਰਜ ਫਰੇਮ ਕਰਦੀ ਹੈ, ਤਾਂ ਮੁਲਜ਼ਮ ਦੇ ਦਸਤਖਤਾਂ ਤੋਂ ਪਹਿਲਾਂ ਟਾਈਪ ਕੀਤੀ ਚਾਰਜਸ਼ੀਟ ਖੁਦ ਪੜ੍ਹੋ (\`PENDING LOCAL VERIFICATION\`):
+
+- ਘਟਨਾ ਦੀ ਮਿਤੀ, ਸਮਾਂ ਅਤੇ ਪਿੰਡ/ਥਾਣਾ (ਧਾਰਾ 235 BNSS) ਚਲਾਨ ਅਨੁਸਾਰ ਸਹੀ ਹਨ ਜਾਂ ਨਹੀਂ.
+- IPC ਬਨਾਮ BNS 2023: ਜੇਕਰ ਘਟਨਾ 01.07.2024 ਤੋਂ ਪਹਿਲਾਂ ਦੀ ਹੈ, ਤਾਂ ਚਾਰਜ IPC ਅਧੀਨ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, BNS ਅਧੀਨ ਨਹੀਂ.
+- ਸਾਂਝੀ ਨੀਅਤ (ਧਾਰਾ 3(5) BNS / ਪੁਰਾਣੀ ਧਾਰਾ 34 IPC) ਜਾਂ ਸਾਜ਼ਿਸ਼ (ਧਾਰਾ 61 BNS / 120B IPC) ਗਲਤ ਢੰਗ ਨਾਲ ਤਾਂ ਨਹੀਂ ਜੋੜੀ ਗਈ.
+- ਜੇਲ੍ਹ (ਜ਼ਿਲ੍ਹਾ ਜੇਲ੍ਹ ਸੰਗਰੂਰ) ਤੋਂ ਵੀਡੀਓ ਕਾਨਫਰੰਸਿੰਗ ਰਾਹੀਂ ਪੇਸ਼ੀ ਸਮੇਂ ਮੁਲਜ਼ਮ ਨੂੰ ਪੰਜਾਬੀ ਵਿੱਚ ਚਾਰਜ ਸਮਝਾਇਆ ਗਿਆ ਹੈ ਜਾਂ ਨਹੀਂ.
+
+## ਪੱਧਰ 4 — ਟਰਾਇਲ ਪ੍ਰੈਕਟੀਸ਼ਨਰ (ਸੁਪਰੀਮ ਕੋਰਟ ਫੈਸਲੇ, ਰਣਨੀਤੀ ਅਤੇ ਨਮੂਨੇ)
+
+### ਭਾਗ L: ਮਹੱਤਵਪੂਰਨ ਸੁਪਰੀਮ ਕੋਰਟ ਫੈਸਲੇ (ਤਸਦੀਕਸ਼ੁਦਾ ਸਰੋਤ)
+
+- State of Bihar v. Ramesh Singh, (1977) 4 SCC 39: (\`api.sci.gov.in/jonew/judis/5255.pdf \`, ਮਿਤੀ 02/08/1977, ਬੈਂਚ: N.L. Untwalia & P.N. Shingal, JJ.). ਚਾਰਜ ਪੜਾਅ ਉੱਤੇ ਮਜ਼ਬੂਤ ਸ਼ੱਕ (strong suspicion) ਕਾਫੀ ਹੈ. ਸਜ਼ਾ ਯਕੀਨੀ ਹੋਣ ਦੀ ਜਾਂਚ ਇਸ ਪੜਾਅ ਉੱਤੇ ਨਹੀਂ ਹੁੰਦੀ.
+- Union of India v. Prafulla Kumar Samal, (1979) 3 SCC 4: (\`api.sci.gov.in/jonew/judis/4949.pdf \`, ਮਿਤੀ 06/11/1978, ਬੈਂਚ: S.M. Fazal Ali, J. & D.A. Desai, J.). ਜੱਜ ਨੂੰ ਸੀਮਤ ਉਦੇਸ਼ ਲਈ ਸਬੂਤ ਛਾਣਨ (sift and weigh) ਦੀ ਪੂਰੀ ਸ਼ਕਤੀ ਹੈ. ਕੇਵਲ ਆਮ ਸ਼ੱਕ ਉੱਤੇ ਚਾਰਜ ਨਹੀਂ ਲੱਗ ਸਕਦਾ, ਗੰਭੀਰ ਸ਼ੱਕ (grave suspicion) ਜ਼ਰੂਰੀ ਹੈ (4 ਸਿਧਾਂਤਾਂ ਦੇ ਅੰਦਰੂਨੀ ਪੈਰਾ ਨੰਬਰ:\` VERIFICATION PENDING — official primary source retrieval pending\`).
+- State of Orissa v. Debendra Nath Padhi, (2005) 1 SCC 568: (\`api.sci.gov.in/jonew/judis/26613.pdf\`, ਮਿਤੀ 29/11/2004, 3-ਜੱਜ ਬੈਂਚ: Y.K. Sabharwal, D.M. Dharmadhikari & Tarun Chatterjee, JJ.). ਚਾਰਜ ਫਰੇਮਿੰਗ ਸਮੇਂ ਟਰਾਇਲ ਕੋਰਟ ਮੁਲਜ਼ਮ ਵੱਲੋਂ ਪੇਸ਼ ਬਚਾਅ ਦਸਤਾਵੇਜ਼ਾਂ ਉੱਤੇ ਵਿਚਾਰ ਨਹੀਂ ਕਰ ਸਕਦੀ. "ਰਿਕਾਰਡ ਆਫ ਦ ਕੇਸ" ਦਾ ਅਰਥ ਕੇਵਲ ਇਸਤਗਾਸਾ ਦੇ ਦਸਤਾਵੇਜ਼ ਹਨ.
+- Sajjan Kumar v. CBI, (2010) 9 SCC 368: (ਅਸਲੀ PDF URL, ਮਿਤੀ ਅਤੇ ਕੋਰਮ \`VERIFICATION PENDING — official primary source retrieval pending\`; ਇਸ ਦੇ ਪੈਰਾ 21 ਦੀ ਪੁਸ਼ਟੀ 30-10-2026 ਦੇ SC PDF ਵਿੱਚ ਹੋਈ ਹੈ). Prafulla Kumar Samal ਦੇ ਸਿਧਾਂਤਾਂ ਨੂੰ ਸੰਗਠਿਤ ਕੀਤਾ.
+- Dipakbhai Jagdishchandra Patel v. State of Gujarat, (2019) 16 SCC 547: (\`api.sci.gov.in/supremecourt/2017/21243/21243_2017_Judgement_24-Apr-2019.pdf \`, ਮਿਤੀ 24/04/2019, ਲੇਖਕ: K.M. Joseph, J., ਦੂਜੇ ਜੱਜ ਅਤੇ ਪੈਰਾ ਨੰਬਰ\` VERIFICATION PENDING\`). ਸਹਿ-ਮੁਲਜ਼ਮ ਦੇ ਪੁਲਿਸ ਹਿਰਾਸਤ ਵਾਲੇ ਅਗ੍ਰਹਿਣਯੋਗ ਇਕਬਾਲੀਆ ਬਿਆਨ (ਧਾਰਾ 25 IEA / ਹੁਣ ਧਾਰਾ 23 BSA) ਦੇ ਇਕੱਲੇ ਆਧਾਰ ਉੱਤੇ ਚਾਰਜ ਫਰੇਮ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ.
+- State of Gujarat v. Dilipsinh Kishorsinh Rao, 2023 INSC 894: (\`api.sci.gov.in/supremecourt/2018/22535/22535_2018_8_1503_47486_Judgement_09-Oct-2023.pdf\`, ਮਿਤੀ 09/10/2023, ਬੈਂਚ: S. Ravindra Bhat, J. & Aravind Kumar, J.). ਪੈਰਾ 8, 11, 13, 15 ਅਤੇ 17 ਵਿੱਚ ਸਪੱਸ਼ਟ ਕੀਤਾ ਕਿ ਰਿਵੀਜ਼ਨ ਅਦਾਲਤ ਅਪੀਲੀ ਅਦਾਲਤ ਵਾਂਗ ਸਬੂਤਾਂ ਦਾ ਮੁਲਾਂਕਣ ਨਹੀਂ ਕਰ ਸਕਦੀ ਅਤੇ ਜੋ ਬਚਾਅ ਟਰਾਇਲ ਵਿੱਚ ਸਾਬਤ ਹੋਣਾ ਹੈ, ਉਹ ਚਾਰਜ ਲਾਉਣ ਲਈ ਕਾਫੀ ਹੈ.
+- Vishnu Kumar Shukla v. State of U.P., 2023 INSC 1026: (\`api.sci.gov.in/supremecourt/2017/28501/28501_2017_12_1501_48582_Judgement_28-Nov-2023.pdf \`, ਮਿਤੀ 28/11/2023, ਬੈਂਚ: Vikram Nath & Ahsanuddin Amanullah, JJ., ਲੇਖਕ: Ahsanuddin Amanullah, J., ਪੈਰੇ 18–25). ਬੇਲੋੜੇ ਅਤੇ ਤੰਗ ਕਰਨ ਵਾਲੇ ਮੁਕੱਦਮੇ ਤੋਂ ਬਚਾਅ ਲਈ ਡਿਸਚਾਰਜ ਦੀ ਵਰਤੋਂ ਉੱਤੇ ਜ਼ੋਰ ਦਿੱਤਾ.
+- Kanchan Kumar v. State of Bihar, (2022) 9 SCC 577: \`VERIFICATION PENDING — official primary source retrieval pending\`.
+
+### ਭਾਗ M: ਡਿਸਚਾਰਜ ਜਿੱਤਣ ਦੀ ਰਣਨੀਤੀ ਅਤੇ ਕਾਨੂੰਨੀ ਆਧਾਰ
+
+- ਧਾਰਾ 23 BSA 2023 (ਪੁਰਾਣੀਆਂ ਧਾਰਾਵਾਂ 25–27 IEA): ਸਹਿ-ਮੁਲਜ਼ਮ ਦਾ ਇਕੱਲਾ ਡਿਸਕਲੋਜ਼ਰ ਬਿਆਨ ਜਿਸ ਤੋਂ ਕੋਈ ਬਰਾਮਦਗੀ ਨਾ ਹੋਈ ਹੋਵੇ.
+- ਧਾਰਾ 218 BNSS (ਪੁਰਾਣੀ ਧਾਰਾ 197 CrPC): ਸਰਕਾਰੀ ਕਰਮਚਾਰੀ ਵਿਰੁੱਧ ਲੋੜੀਂਦੀ ਮਨਜ਼ੂਰੀ (sanction) ਦੀ ਗੈਰ-ਮੌਜੂਦਗੀ (ਜਦੋਂ ਤੱਕ 120 ਦਿਨਾਂ ਦੀ ਮੰਨੀ ਗਈ ਮਨਜ਼ੂਰੀ ਲਾਗੂ ਨਾ ਹੋਵੇ).
+- ਧਾਰਾ 514 BNSS (ਪੁਰਾਣੀ ਧਾਰਾ 468 CrPC): ਮਿਆਦ ਲੰਘਣ ਤੋਂ ਬਾਅਦ ਸੰਗਿਆਨ ਉੱਤੇ ਰੋਕ.
+- ਧਾਰਾ 531(2)(a) BNSS: ਸੁਪਰੀਮ ਕੋਰਟ ਦੇ *Parvinder Singh v. Directorate of Enforcement*, \`2026 INSC 519\` (19-05-2026, ਬੈਂਚ: M.M. Sundresh & Nongmeikapam Kotiswar Singh, JJ.) ਅਨੁਸਾਰ 01.07.2024 ਤੋਂ ਪਹਿਲਾਂ ਸ਼ੁਰੂ ਹੋਈਆਂ CrPC ਕਾਰਵਾਈਆਂ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦੀਆਂ ਹਨ.
+
+### ਭਾਗ N: ਕਾਲਪਨਿਕ ਨਮੂਨਾ 1 — ਸੈਸ਼ਨ ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ (ਧਾਰਾ 250 BNSS)
+
+> ਮੋਹਰ: \`FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE\` (ਕਾਲਪਨਿਕ ਵਿਦਿਅਕ ਨਮੂਨਾ · ਦਾਇਰ ਕਰਨ ਯੋਗ ਨਹੀਂ: FALSE)
+>
+
+\`\`\`text
+==========================================================================
+     FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+     (ਕਾਲਪਨਿਕ ਵਿਦਿਅਕ ਨਮੂਨਾ · ਦਾਇਰ ਕਰਨ ਯੋਗ ਨਹੀਂ: FALSE)
+==========================================================================
+
+ਅਦਾਲਤ ਮਾਨਯੋਗ ਸੈਸ਼ਨ ਜੱਜ / ਵਧੀਕ ਸੈਸ਼ਨ ਜੱਜ, ਸੰਗਰੂਰ (ਪੰਜਾਬ)
+[ਨੋਟ: ਮੈਜਿਸਟ੍ਰੇਟ ਵਾਰੰਟ ਕੇਸ ਲਈ JMIC ਸੰਗਰੂਰ / ਸੁਨਾਮ ਅਤੇ ਧਾਰਾ 262(1)-(2)
+BNSS 2023 ਦਰਜ ਕਰੋ.]
+
+                                       ਸੈਸ਼ਨ ਕੇਸ ਨੰਬਰ: [SC/XXX/2026 ਕਾਲਪਨਿਕ]
+                                       FIR ਨੰਬਰ: [FIR No. / Year Fictional]
+                                       ਥਾਣਾ: [ਕਾਲਪਨਿਕ ਥਾਣਾ, ਜ਼ਿਲ੍ਹਾ ਸੰਗਰੂਰ]
+                                       ਅਧੀਨ ਧਾਰਾਵਾਂ: [ਕਾਲਪਨਿਕ BNS ਧਾਰਾਵਾਂ]
+                                       ਅਗਲੀ ਤਾਰੀਖ: [DD.MM.2026]
+
+ਪੰਜਾਬ ਰਾਜ                                                ... ਇਸਤਗਾਸਾ
+                                ਬਨਾਮ
+[Accused Name Redacted], ਪੁੱਤਰ [Father's Name Redacted],
+ਵਾਸੀ [ਪਿੰਡ/ਤਹਿਸੀਲ ਗੁਪਤ, ਜ਼ਿਲ੍ਹਾ ਸੰਗਰੂਰ, ਪੰਜਾਬ].
+                                               ... ਅਰਜ਼ੀਕਰਤਾ / ਮੁਲਜ਼ਮ ਨੰ. 2
+
+ਭਾਰਤੀ ਨਾਗਰਿਕ ਸੁਰੱਖਿਆ ਸੰਹਿਤਾ, 2023 ਦੀ ਧਾਰਾ 250(1) ਸਮੇਤ ਧਾਰਾ 250(2) ਅਧੀਨ
+ਮੁਲਜ਼ਮ ਨੰ. 2 ਨੂੰ ਡਿਸਚਾਰਜ ਕਰਨ ਲਈ ਅਰਜ਼ੀ.
+
+ਸਤਿਕਾਰ ਸਹਿਤ ਬੇਨਤੀ ਹੈ:
+
+1. ਇਹ ਕਿ ਅਰਜ਼ੀਕਰਤਾ-ਮੁਲਜ਼ਮ ਨੰ. 2 ਨੂੰ ਉਪਰੋਕਤ [FIR No. / Year Fictional],
+   ਥਾਣਾ [ਕਾਲਪਨਿਕ ਥਾਣਾ, ਸੰਗਰੂਰ] ਵਿੱਚ ਬਤੌਰ ਮੁਲਜ਼ਮ ਨਾਮਜ਼ਦ ਕੀਤਾ ਗਿਆ ਹੈ.
+
+2. ਧਾਰਾ 250(1) BNSS ਅਧੀਨ 60 ਦਿਨਾਂ ਦੀ ਮਿਆਦ: ਇਹ ਕਿ ਮਾਨਯੋਗ JMIC
+   [ਸੰਗਰੂਰ/ਸੁਨਾਮ] ਨੇ ਮਿਤੀ [DD.MM.2026] ਦੇ ਹੁਕਮ ਰਾਹੀਂ ਕੇਸ ਧਾਰਾ 232 BNSS
+   ਅਧੀਨ ਇਸ ਮਾਨਯੋਗ ਅਦਾਲਤ ਨੂੰ ਕਮਿਟ ਕੀਤਾ ਸੀ. ਇਹ ਅਰਜ਼ੀ ਮਿਤੀ [DD.MM.2026]
+   ਨੂੰ ਕਮਿਟਲ ਤੋਂ 60 ਦਿਨਾਂ ਦੀ ਕਾਨੂੰਨੀ ਮਿਆਦ ਅੰਦਰ ਦਾਇਰ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ.
+
+3. ਕੇਵਲ ਇਸਤਗਾਸਾ ਰਿਕਾਰਡ ਉੱਤੇ ਆਧਾਰ: State of Orissa v. Debendra Nath
+   Padhi (2005) 1 SCC 568 ਅਤੇ State of Gujarat v. Dilipsinh Kishorsinh
+   Rao, 2023 INSC 894 ਦੀ ਪਾਲਣਾ ਵਿੱਚ ਅਰਜ਼ੀਕਰਤਾ ਕੋਈ ਬਚਾਅ ਦਸਤਾਵੇਜ਼ ਨੱਥੀ
+   ਨਹੀਂ ਕਰ ਰਿਹਾ ਅਤੇ ਕੇਵਲ ਪੁਲਿਸ ਚਲਾਨ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ.
+
+4. ਡਿਸਚਾਰਜ ਦੇ ਕਾਨੂੰਨੀ ਆਧਾਰ:
+   (ੳ) ਧਾਰਾ 23 BSA 2023 ਅਧੀਨ ਅਗ੍ਰਹਿਣਯੋਗ ਬਿਆਨ: ਅਰਜ਼ੀਕਰਤਾ ਦਾ ਨਾਮ FIR
+       ਵਿੱਚ ਨਹੀਂ ਹੈ. ਉਸ ਨੂੰ ਕੇਵਲ ਸਹਿ-ਮੁਲਜ਼ਮ ਨੰ. 1 ਦੇ ਪੁਲਿਸ ਹਿਰਾਸਤ ਵਿੱਚ
+       ਦਿੱਤੇ ਡਿਸਕਲੋਜ਼ਰ ਬਿਆਨ (ਚਲਾਨ ਪੰਨਾ [Z]) ਉੱਤੇ ਫਸਾਇਆ ਗਿਆ ਹੈ, ਜਿਸ
+       ਤੋਂ ਅਰਜ਼ੀਕਰਤਾ ਕੋਲੋਂ ਕੋਈ ਬਰਾਮਦਗੀ ਨਹੀਂ ਹੋਈ. Dipakbhai
+       Jagdishchandra Patel (2019) 16 SCC 547 ਅਨੁਸਾਰ ਇਹ ਗੰਭੀਰ ਸ਼ੱਕ
+       ਦਾ ਕਾਨੂੰਨੀ ਆਧਾਰ ਨਹੀਂ ਬਣ ਸਕਦਾ.
+   (ਅ) ਸੁਤੰਤਰ ਸਬੂਤ ਦੀ ਗੈਰ-ਮੌਜੂਦਗੀ: ਧਾਰਾ 180 BNSS ਅਧੀਨ ਕਿਸੇ ਵੀ ਗਵਾਹ
+       (PW-1 ਤੋਂ PW-6) ਨੇ ਅਰਜ਼ੀਕਰਤਾ ਦੀ ਮੌਜੂਦਗੀ ਜਾਂ ਭੂਮਿਕਾ ਨਹੀਂ ਦੱਸੀ.
+       ਕੋਈ CDR ਜਾਂ ਧਾਰਾ 63 BSA ਸਰਟੀਫਿਕੇਟ ਵਾਲਾ ਸਬੂਤ ਰਿਕਾਰਡ ਉੱਤੇ ਨਹੀਂ.
+   (ੲ) ਢੁਕਵੇਂ ਆਧਾਰ ਦੀ ਘਾਟ: Prafulla Kumar Samal (1979) 3 SCC 4 ਅਤੇ
+       Vishnu Kumar Shukla, 2023 INSC 1026 ਅਨੁਸਾਰ ਮੁਲਜ਼ਮ ਵਿਰੁੱਧ ਅੱਗੇ
+       ਵਧਣ ਦਾ ਕੋਈ ਢੁਕਵਾਂ ਆਧਾਰ ਨਹੀਂ ਬਣਦਾ.
+
+5. ਪ੍ਰਾਰਥਨਾ:
+   ਬੇਨਤੀ ਹੈ ਕਿ ਅਰਜ਼ੀ ਮਨਜ਼ੂਰ ਕਰਕੇ ਮੁਲਜ਼ਮ ਨੰ. 2 ਨੂੰ ਧਾਰਾ 250(2) BNSS 2023
+   ਅਧੀਨ ਕਾਰਨ ਦਰਜ ਕਰਕੇ ਡਿਸਚਾਰਜ ਕੀਤਾ ਜਾਵੇ ਅਤੇ ਜ਼ਮਾਨਤ ਬਾਂਡ ਮੁਕਤ ਕੀਤੇ ਜਾਣ.
+
+ਸਥਾਨ: ਸੰਗਰੂਰ (ਪੰਜਾਬ)                      ਅਰਜ਼ੀਕਰਤਾ: [Accused Name Redacted]
+ਮਿਤੀ: [DD.MM.2026]                         ਰਾਹੀਂ ਵਕੀਲ: [Advocate Name Redacted]
+
+==========================================================================
+     FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+==========================================================================
+\`\`\`
+
+### ਭਾਗ O: ਕਾਲਪਨਿਕ ਨਮੂਨਾ 2 — ਚਾਰਜ ਹੁਕਮ ਵਿਰੁੱਧ ਫੌਜਦਾਰੀ ਰਿਵੀਜ਼ਨ (ਧਾਰਾ 438 BNSS)
+
+> ਮੋਹਰ: \`FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE\` (ਕਾਲਪਨਿਕ ਵਿਦਿਅਕ ਨਮੂਨਾ · ਦਾਇਰ ਕਰਨ ਯੋਗ ਨਹੀਂ: FALSE)
+>
+
+\`\`\`text
+==========================================================================
+     FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+     (ਕਾਲਪਨਿਕ ਵਿਦਿਅਕ ਨਮੂਨਾ · ਦਾਇਰ ਕਰਨ ਯੋਗ ਨਹੀਂ: FALSE)
+==========================================================================
+
+ਅਦਾਲਤ ਮਾਨਯੋਗ ਸੈਸ਼ਨ ਜੱਜ, ਸੰਗਰੂਰ (ਪੰਜਾਬ)
+[ਨੋਟ: ਜੇਕਰ ਚਾਰਜ ਹੁਕਮ ਸੈਸ਼ਨ ਜੱਜ/ਵਧੀਕ ਸੈਸ਼ਨ ਜੱਜ ਦਾ ਹੋਵੇ ਤਾਂ ਇਹ ਰਿਵੀਜ਼ਨ
+ਮਾਨਯੋਗ ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ, ਚੰਡੀਗੜ੍ਹ ਵਿਖੇ ਧਾਰਾ 438 ਸਮੇਤ 442 BNSS
+ਅਧੀਨ ਦਾਇਰ ਹੋਵੇਗੀ.]
+
+                             ਫੌਜਦਾਰੀ ਰਿਵੀਜ਼ਨ ਨੰਬਰ: [CRR/XX/2026 ਕਾਲਪਨਿਕ]
+                             ਮੂਲ ਕੇਸ ਨੰਬਰ: [CHI/XXX/2026]
+                             FIR ਨੰਬਰ: [FIR No. / Year Fictional]
+                             ਥਾਣਾ: [ਕਾਲਪਨਿਕ ਥਾਣਾ, ਸਬ-ਡਿਵੀਜ਼ਨ ਸੁਨਾਮ]
+
+[Accused Name Redacted], ਵਾਸੀ [ਪਤਾ ਗੁਪਤ, ਸੁਨਾਮ, ਜ਼ਿਲ੍ਹਾ ਸੰਗਰੂਰ]
+                                                    ... ਪਟੀਸ਼ਨਰ / ਮੁਲਜ਼ਮ
+                                ਬਨਾਮ
+ਪੰਜਾਬ ਰਾਜ                                                ... ਪ੍ਰਤੀਵਾਦੀ
+
+ਭਾਰਤੀ ਨਾਗਰਿਕ ਸੁਰੱਖਿਆ ਸੰਹਿਤਾ, 2023 ਦੀ ਧਾਰਾ 438 ਸਮੇਤ ਧਾਰਾ 440 ਅਧੀਨ
+ਮਾਨਯੋਗ JMIC ਸੁਨਾਮ ਦੇ ਮਿਤੀ [DD.MM.2026] ਦੇ ਹੁਕਮ (ਜਿਸ ਰਾਹੀਂ ਧਾਰਾ 262 BNSS
+ਅਰਜ਼ੀ ਖਾਰਜ ਕਰਕੇ ਧਾਰਾ 263 BNSS ਅਧੀਨ ਚਾਰਜ ਫਰੇਮ ਕੀਤਾ ਗਿਆ) ਵਿਰੁੱਧ ਰਿਵੀਜ਼ਨ.
+
+ਸਤਿਕਾਰ ਸਹਿਤ ਬੇਨਤੀ ਹੈ:
+
+1. ਚੁਣੌਤੀ ਅਧੀਨ ਹੁਕਮ: ਪਟੀਸ਼ਨਰ ਮਾਨਯੋਗ JMIC ਸੁਨਾਮ ਦੇ ਮਿਤੀ [DD.MM.2026] ਦੇ
+   ਹੁਕਮ (ਅਨੈਕਸਚਰ P-1) ਅਤੇ ਚਾਰਜਸ਼ੀਟ (ਅਨੈਕਸਚਰ P-2) ਦੀ ਕਾਨੂੰਨੀ ਵੈਧਤਾ ਨੂੰ
+   ਚੁਣੌਤੀ ਦਿੰਦਾ ਹੈ.
+
+2. ਰਿਵੀਜ਼ਨ ਦੀ ਯੋਗਤਾ: ਚਾਰਜ ਫਰੇਮ ਕਰਨ ਦਾ ਹੁਕਮ ਮੁਲਜ਼ਮ ਦੇ ਅਧਿਕਾਰਾਂ ਨੂੰ ਸਿੱਧਾ
+   ਪ੍ਰਭਾਵਿਤ ਕਰਦਾ ਹੈ ਅਤੇ ਧਾਰਾ 438(2) BNSS ਅਧੀਨ ਅੰਤਰਿਮ (interlocutory)
+   ਹੁਕਮ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਰਿਵੀਜ਼ਨ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸੁਣਨਯੋਗ ਹੈ.
+
+3. ਰਿਕਾਰਡ ਉੱਤੇ ਸਪੱਸ਼ਟ ਕਾਨੂੰਨੀ ਖਾਮੀਆਂ:
+   (ੳ) ਗੈਰ-ਕਾਰਨਬੱਧ ਹੁਕਮ: 60 ਦਿਨਾਂ ਅੰਦਰ ਦਾਇਰ ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਦੇ ਕਾਨੂੰਨੀ
+       ਨੁਕਤਿਆਂ ਉੱਤੇ ਵਿਚਾਰ ਕੀਤੇ ਬਿਨਾਂ ਸੰਖੇਪ ਹੁਕਮ ਨਾਲ ਅਰਜ਼ੀ ਖਾਰਜ ਕਰ ਦਿੱਤੀ.
+   (ਅ) ਮਨਜ਼ੂਰੀ / ਮਿਆਦ ਰੋਕ ਦੀ ਅਣਦੇਖੀ: ਧਾਰਾ 218 BNSS ਅਧੀਨ ਲਾਜ਼ਮੀ ਮਨਜ਼ੂਰੀ
+       [ਜਾਂ ਧਾਰਾ 514 BNSS ਅਧੀਨ ਮਿਆਦ ਰੋਕ] ਦੀ ਗੈਰ-ਮੌਜੂਦਗੀ ਵਿੱਚ ਚਾਰਜ ਲਾਉਣਾ
+       ਅਧਿਕਾਰ-ਖੇਤਰ ਦੀ ਗੰਭੀਰ ਗਲਤੀ ਹੈ.
+   (ੲ) ਅਗ੍ਰਹਿਣਯੋਗ ਸਬੂਤ ਉੱਤੇ ਚਾਰਜ: Dilipsinh Kishorsinh Rao (2023 INSC
+       894) ਦੀਆਂ ਸੀਮਾਵਾਂ ਅੰਦਰ ਰਹਿੰਦਿਆਂ ਇਹ ਸਬੂਤਾਂ ਦੀ ਮੁੜ-ਪੜਚੋਲ ਨਹੀਂ ਸਗੋਂ
+       ਕਾਨੂੰਨੀ ਗਲਤੀ ਹੈ ਕਿਉਂਕਿ ਇਕੱਲਾ ਆਧਾਰ ਧਾਰਾ 23 BSA ਅਧੀਨ ਵਰਜਿਤ ਬਿਆਨ ਹੈ.
+
+4. ਪ੍ਰਾਰਥਨਾ:
+   ਬੇਨਤੀ ਹੈ ਕਿ JMIC ਸੁਨਾਮ ਤੋਂ ਰਿਕਾਰਡ ਮੰਗਵਾਇਆ ਜਾਵੇ, ਮਿਤੀ [DD.MM.2026] ਦਾ
+   ਹੁਕਮ ਅਤੇ ਚਾਰਜਸ਼ੀਟ ਰੱਦ ਕੀਤੀ ਜਾਵੇ, ਪਟੀਸ਼ਨਰ ਨੂੰ ਧਾਰਾ 262(2) BNSS ਅਧੀਨ
+   ਡਿਸਚਾਰਜ ਕੀਤਾ ਜਾਵੇ ਅਤੇ ਫੈਸਲੇ ਤੱਕ ਟਰਾਇਲ ਕਾਰਵਾਈ ਉੱਤੇ ਰੋਕ ਲਾਈ ਜਾਵੇ.
+
+ਸਥਾਨ: ਸੰਗਰੂਰ (ਪੰਜਾਬ)                      ਪਟੀਸ਼ਨਰ: [Accused Name Redacted]
+ਮਿਤੀ: [DD.MM.2026]                         ਰਾਹੀਂ ਵਕੀਲ: [Advocate Name Redacted]
+
+==========================================================================
+     FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+==========================================================================
+\`\`\`
+
+## ਪੱਧਰ 5 — ਸੀਨੀਅਰ ਕੌਂਸਲ ਅਤੇ ਰਿਵੀਜ਼ਨ ਰਣਨੀਤੀ (ਫੋਰਮ, ਖੁੱਲ੍ਹੇ ਸਵਾਲ ਅਤੇ ਗਲਤੀਆਂ)
+
+### ਭਾਗ P: ਪੰਜਾਬ ਵਿੱਚ ਰਿਵੀਜ਼ਨ ਬਨਾਮ ਕਵੈਸ਼ਿੰਗ ਫੋਰਮ (ਧਾਰਾ 438 ਬਨਾਮ 528 BNSS)
+
+- ਰਿਵੀਜ਼ਨ (ਧਾਰਾ 438 BNSS / ਪੁਰਾਣੀ ਧਾਰਾ 397 CrPC): JMIC/CJM (ਸੰਗਰੂਰ ਜਾਂ ਸੁਨਾਮ) ਦੇ ਹੁਕਮ ਵਿਰੁੱਧ ਸੈਸ਼ਨ ਜੱਜ ਸੰਗਰੂਰ ਜਾਂ ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ ਵਿੱਚ ਰਿਵੀਜ਼ਨ ਦਾਇਰ ਹੁੰਦੀ ਹੈ. ਸੈਸ਼ਨ ਜੱਜ ਦੇ ਹੁਕਮ ਵਿਰੁੱਧ ਕੇਵਲ ਹਾਈ ਕੋਰਟ ਵਿੱਚ ਰਿਵੀਜ਼ਨ ਹੁੰਦੀ ਹੈ. Dilipsinh Kishorsinh Rao (2023 INSC 894) ਅਨੁਸਾਰ ਰਿਵੀਜ਼ਨ ਦਾ ਘੇਰਾ ਬਹੁਤ ਸੀਮਤ ਹੈ. ਧਾਰਾ 438(3) ਅਨੁਸਾਰ ਸੈਸ਼ਨ ਕੋਰਟ ਵਿੱਚ ਰਿਵੀਜ਼ਨ ਹਾਰਨ ਤੋਂ ਬਾਅਦ ਉਹੀ ਪਾਰਟੀ ਹਾਈ ਕੋਰਟ ਵਿੱਚ ਦੂਜੀ ਰਿਵੀਜ਼ਨ ਨਹੀਂ ਪਾ ਸਕਦੀ.
+- ਹਾਈ ਕੋਰਟ ਦੀਆਂ ਅੰਦਰੂਨੀ ਸ਼ਕਤੀਆਂ (ਧਾਰਾ 528 BNSS / ਪੁਰਾਣੀ ਧਾਰਾ 482 CrPC): ਜਦੋਂ ਮੁਲਜ਼ਮ ਕੋਲ ਨਿਰਵਿਵਾਦ ਅਤੇ ਉੱਚ ਦਰਜੇ ਦੇ ਸਰਕਾਰੀ ਬਚਾਅ ਦਸਤਾਵੇਜ਼ ਹੋਣ (ਜਿਨ੍ਹਾਂ ਨੂੰ ਟਰਾਇਲ ਕੋਰਟ Debendra Nath Padhi ਕਾਰਨ ਨਹੀਂ ਵੇਖ ਸਕਦੀ) ਜਾਂ ਪੂਰਾ ਮੁਕੱਦਮਾ ਕਾਨੂੰਨ ਦੀ ਦੁਰਵਰਤੋਂ ਹੋਵੇ, ਤਾਂ ਹਾਈ ਕੋਰਟ ਵਿੱਚ ਧਾਰਾ 528 BNSS ਅਧੀਨ ਕੁਐਸ਼ਿੰਗ ਪਟੀਸ਼ਨ ਸਭ ਤੋਂ ਢੁਕਵਾਂ ਰਾਹ ਹੈ.
+
+### ਭਾਗ Q: ਖੁੱਲ੍ਹੇ ਕਾਨੂੰਨੀ ਸਵਾਲ ਅਤੇ ਤਬਦੀਲੀ ਕਾਨੂੰਨ (60 ਦਿਨਾਂ ਦੀ ਮਿਆਦ ਅਤੇ ਧਾਰਾ 531 BNSS)
+
+- 60 ਦਿਨਾਂ ਦੀ ਡਿਸਚਾਰਜ ਮਿਆਦ — ਲਾਜ਼ਮੀ (Mandatory) ਜਾਂ ਨਿਰਦੇਸ਼ਾਤਮਕ (Directory)?
+  - ਸੁਪਰੀਮ ਕੋਰਟ ਸਥਿਤੀ: ਦਸੰਬਰ 2026 ਤੱਕ \`api.sci.gov.in\` ਉੱਤੇ ਇਸ ਨੁਕਤੇ ਉੱਤੇ ਸੁਪਰੀਮ ਕੋਰਟ ਦਾ ਕੋਈ ਸਿੱਧਾ ਫੈਸਲਾ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋਇਆ (\`VERIFICATION PENDING — official primary source retrieval pending\`).
+  - ਹਾਈ ਕੋਰਟਾਂ ਦਾ ਰੁਝਾਨ: 2025–2026 ਦੌਰਾਨ ਕਈ ਹਾਈ ਕੋਰਟਾਂ (ਕਰਨਾਟਕ, ਗੁਜਰਾਤ, ਕੇਰਲ, ਓਡੀਸ਼ਾ — \`VERIFICATION PENDING — official High Court PDF retrieval pending\`) ਨੇ ਧਾਰਾ 250(1) ਵਿੱਚ ਵਰਤੇ ਸ਼ਬਦ "may" ਅਤੇ ਧਾਰਾ 21 ਸੰਵਿਧਾਨ ਦੇ ਹਵਾਲੇ ਨਾਲ ਇਸ ਮਿਆਦ ਨੂੰ ਨਿਰਦੇਸ਼ਾਤਮਕ (directory) ਮੰਨਿਆ ਹੈ. ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ ਦਾ ਸਿੱਧਾ PDF ਫੈਸਲਾ ਹਾਲੇ ਤਸਦੀਕ ਅਧੀਨ ਹੈ (\` VERIFICATION PENDING — official highcourtchd.gov.in retrieval pending\`).
+- ਬਿਨਾਂ ਕਮਿਟਲ ਵਾਲੀਆਂ ਸਪੈਸ਼ਲ ਅਦਾਲਤਾਂ: NDPS/POCSO ਕੇਸਾਂ ਵਿੱਚ ਸਿੱਧੇ ਸੰਗਿਆਨ ਕਾਰਨ ਧਾਰਾ 232 ਕਮਿਟਲ ਨਹੀਂ ਹੁੰਦੀ, ਜਿਸ ਕਾਰਨ 60 ਦਿਨਾਂ ਦੀ ਸ਼ੁਰੂਆਤੀ ਮਿਤੀ (ਕਾਪੀਆਂ ਦੀ ਸਪਲਾਈ ਬਨਾਮ ਪਹਿਲੀ ਪੇਸ਼ੀ) ਉੱਤੇ ਹਾਈ ਕੋਰਟਾਂ ਵਿੱਚ ਵੱਖ-ਵੱਖ ਵਿਚਾਰ ਹਨ (\`VERIFICATION PENDING\`).
+- 01.07.2024 ਤੋਂ ਪਹਿਲਾਂ ਦੇ ਕੇਸ (ਧਾਰਾ 531(2)(a) BNSS): *Parvinder Singh v. Directorate of Enforcement*, \`2026 INSC 519\` (19-05-2026, ਬੈਂਚ: M.M. Sundresh & Nongmeikapam Kotiswar Singh, JJ.) ਅਨੁਸਾਰ 01.07.2024 ਤੋਂ ਪਹਿਲਾਂ ਸ਼ੁਰੂ ਹੋਈਆਂ CrPC ਕਾਰਵਾਈਆਂ ਸੁਰੱਖਿਅਤ ਹਨ.
+
+### ਭਾਗ R: ਆਮ ਅਦਾਲਤੀ ਗਲਤੀਆਂ ਅਤੇ ਬਕਾਇਆ ਸਥਾਨਕ/ਹਾਈ ਕੋਰਟ ਤਸਦੀਕ
+
+- ਗਲਤੀ 1 — ਬਚਾਅ ਦਸਤਾਵੇਜ਼ ਪਹਿਲਾਂ ਹੀ ਜ਼ਾਹਰ ਕਰਨਾ: ਡਿਸਚਾਰਜ ਅਰਜ਼ੀ ਨਾਲ ਪ੍ਰਾਈਵੇਟ ਬਚਾਅ ਦਸਤਾਵੇਜ਼ ਲਾਉਣਾ Debendra Nath Padhi ਦੇ ਉਲਟ ਹੈ ਅਤੇ ਜਿਰ੍ਹਾ ਦੀ ਰਣਨੀਤੀ ਪਹਿਲਾਂ ਹੀ ਇਸਤਗਾਸਾ ਨੂੰ ਪਤਾ ਲੱਗ ਜਾਂਦੀ ਹੈ.
+- ਗਲਤੀ 2 — ਗਵਾਹਾਂ ਦੇ ਵਿਰੋਧਾਭਾਸ ਉੱਤੇ ਬਹਿਸ ਕਰਨਾ: ਚਾਰਜ ਪੜਾਅ ਉੱਤੇ "ਗਵਾਹ ਝੂਠਾ ਹੈ" ਕਹਿਣ ਦੀ ਥਾਂ ਕਾਨੂੰਨੀ ਤੱਤਾਂ ਦੀ ਗੈਰ-ਮੌਜੂਦਗੀ ਅਤੇ ਅਗ੍ਰਹਿਣਯੋਗਤਾ ਉੱਤੇ ਜ਼ੋਰ ਦਿਓ.
+- ਗਲਤੀ 3 — ਅੰਸ਼ਕ ਡਿਸਚਾਰਜ (Partial Discharge) ਨੂੰ ਨਜ਼ਰਅੰਦਾਜ਼ ਕਰਨਾ: ਜੇਕਰ ਪੂਰਾ ਡਿਸਚਾਰਜ ਸੰਭਵ ਨਾ ਹੋਵੇ, ਤਾਂ ਗੰਭੀਰ ਸੈਸ਼ਨ ਧਾਰਾ (ਜਿਵੇਂ ਧਾਰਾ 109 BNS) ਹਟਾ ਕੇ ਕੇਸ ਧਾਰਾ 251(1)(a) BNSS ਅਧੀਨ CJM/JMIC ਕੋਲ ਵਾਪਸ ਭਿਜਵਾਉਣ ਦੀ ਰਣਨੀਤੀ ਅਪਣਾਓ.
+- ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ ਰੂਲਜ਼ (ਵਾਲੀਅਮ III): ਚਾਰਜ ਫਰੇਮਿੰਗ ਬਾਰੇ ਸਟੀਕ ਅਧਿਆਇ/ਨਿਯਮ ਨੰਬਰ \`highcourtchd.gov.in\` ਤੋਂ ਸਿੱਧੀ ਤਸਦੀਕ ਅਧੀਨ ਹਨ (\`VERIFICATION PENDING — official primary source retrieval pending\`).`,
         contentHi: `BNSS 2023 की धारा 250(1) (सत्र विचारण में कमिटल से 60 दिन) एवं धारा 262(1) (वारंट मामले में प्रतियाँ मिलने से 60 दिन) के भीतर उन्मोचन (Discharge) आवेदन की समय-सीमा का पालन करते हुए चालान में वैधानिक तत्वों के अभाव को रेखांकित करें।`,
         mcqs: [
-          {
-            id: 'mcq-m06-1',
-            question:
-              'Under Section 250(1) of BNSS 2023, within what period from the date of committal may an accused prefer an application for discharge in a Sessions trial?',
-            options: ['Within 15 days', 'Within 30 days', 'Within 60 days', 'Within 180 days'],
-            correctIndex: 2,
-            explanation:
-              'Section 250(1) BNSS 2023 specifies that the accused may prefer an application for discharge within a period of 60 days from the date of committal under Section 232.',
-            statuteRef: 'Section 250(1), BNSS 2023',
-          },
+                  {
+                            "id": "m06-l01-q1",
+                            "question": "Under Section 250(1) and Section 262(1) of the Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS), what are the respective statutory starting points for computing the 60-day period to prefer an application for discharge?",
+                            "options": [
+                                      "Date of registration of FIR in both Sessions cases and Magistrate warrant cases.",
+                                      "Date of commitment under Section 232 BNSS in Sessions cases, and date of supply of copies of documents under Section 230 BNSS in Magistrate warrant cases instituted on a police report.",
+                                      "Date of filing of the police charge-sheet in both Sessions and Magistrate warrant cases.",
+                                      "Date of framing of formal charge in Sessions cases, and date of taking cognizance in Magistrate warrant cases."
+                            ],
+                            "correctIndex": 1,
+                            "explanation": "Section 250(1) BNSS prescribes 60 days 'from the date of commitment of the case under section 232' for Sessions trials, whereas Section 262(1) BNSS prescribes 60 days 'from the date of supply of copies of documents under section 230' for warrant cases instituted on a police report (verified against BNSS 2023 Gazette CG-DL-E-25122023-250884).",
+                            "statuteRef": "Sections 250(1) & 262(1) BNSS 2023 (read with ss. 230 & 232 BNSS)"
+                  },
+                  {
+                            "id": "m06-l01-q2",
+                            "question": "In State of Orissa v. Debendra Nath Padhi, (2005) 1 SCC 568 (3-Judge Bench, decided 29/11/2004), what rule did the Supreme Court lay down regarding material produced by the accused at the stage of framing of charge / discharge?",
+                            "options": [
+                                      "The accused has an absolute statutory right to file defence documents and affidavits before the trial court at the discharge stage.",
+                                      "The trial court must conduct a mini-trial weighing defence documents against police statements before framing charge.",
+                                      "The trial court cannot consider defence material filed by the accused at the stage of framing of charge; 'record of the case' is confined to prosecution material.",
+                                      "Defence material can be considered by a Magistrate under s. 239 CrPC / s. 262 BNSS, though not by a Sessions Judge."
+                            ],
+                            "correctIndex": 2,
+                            "explanation": "Overruling Satish Mehra, the 3-Judge Bench in Debendra Nath Padhi (api.sci.gov.in/jonew/judis/26613.pdf, reaffirmed in State of Gujarat v. Dilipsinh Kishorsinh Rao, 2023 INSC 894, paras 8 & 11) held that the accused has no right to produce defence material before the trial court at the charge stage and submissions must remain confined to the prosecution record.",
+                            "statuteRef": "Section 250 BNSS 2023 (old s. 227 CrPC) · State of Orissa v. Debendra Nath Padhi (2005) 1 SCC 568"
+                  },
+                  {
+                            "id": "m06-l01-q3",
+                            "question": "According to State of Gujarat v. Dilipsinh Kishorsinh Rao, 2023 INSC 894 (decided 09/10/2023), what is the scope of a higher court's revisional jurisdiction when examining an order framing charge or rejecting discharge?",
+                            "options": [
+                                      "The revisional court sits as a full appellate court and must re-appreciate witness statements to spot inconsistencies.",
+                                      "The revisional jurisdiction is very limited and cannot be exercised in a routine manner to appreciate evidence or evaluate witness inconsistencies.",
+                                      "No criminal revision ever lies against an order framing charge because it is a purely interlocutory order.",
+                                      "The revisional court must automatically discharge the accused whenever the accused raises a plausible defence requiring proof at trial."
+                            ],
+                            "correctIndex": 1,
+                            "explanation": "In 2023 INSC 894 (api.sci.gov.in/supremecourt/2018/22535/22535_2018_8_1503_47486_Judgement_09-Oct-2023.pdf, paras 13, 15 & 17), the Supreme Court held that revisional jurisdiction is very limited, a revisional court cannot sit as an appellate court to appreciate evidence or find witness inconsistencies, and a defence requiring proof during trial is itself sufficient to frame charge.",
+                            "statuteRef": "Section 438 BNSS 2023 (old s. 397 CrPC) · State of Gujarat v. Dilipsinh Kishorsinh Rao, 2023 INSC 894"
+                  },
+                  {
+                            "id": "m06-l01-q4",
+                            "question": "Applying State of Bihar v. Ramesh Singh, (1977) 4 SCC 39, and Union of India v. Prafulla Kumar Samal, (1979) 3 SCC 4, what is the correct judicial standard at the stage of discharge vs. framing of charge?",
+                            "options": [
+                                      "The judge must be satisfied beyond reasonable doubt that the prosecution evidence will result in conviction.",
+                                      "The judge must mechanically frame charge on every police challan without sifting the record.",
+                                      "The judge has limited power to sift and weigh the prosecution material to see whether a prima facie case / strong or grave suspicion exists, rather than testing whether there is sufficient ground for conviction.",
+                                      "Even faint or mere suspicion is legally sufficient to frame charge whenever two views are equally possible."
+                            ],
+                            "correctIndex": 2,
+                            "explanation": "Ramesh Singh (api.sci.gov.in/jonew/judis/5255.pdf, 02/08/1977) established that strong suspicion to presume commission of an offence suffices (not ground for conviction), while Prafulla Kumar Samal (api.sci.gov.in/jonew/judis/4949.pdf, 06/11/1978) confirmed the judge's limited power to sift and weigh evidence to distinguish grave suspicion from mere suspicion.",
+                            "statuteRef": "Sections 250–251 BNSS 2023 (old ss. 227–228 CrPC) · Ramesh Singh (1977) & Prafulla Kumar Samal (1979)"
+                  },
+                  {
+                            "id": "m06-l01-q5",
+                            "question": "What happens under Section 239 BNSS 2023 (corresponding to Section 216 CrPC) after a formal charge has already been framed against an accused?",
+                            "options": [
+                                      "The trial court may alter or add to any charge at any time before judgment is pronounced, subject to reading/explaining the altered charge and safeguarding against prejudice.",
+                                      "The trial court can use Section 239 BNSS to delete all framed charges and pass a fresh discharge order mid-trial.",
+                                      "Charges framed under Section 251 or Section 263 BNSS become immutable and can never be altered even if trial evidence discloses a new offence.",
+                                      "Only the High Court under Section 528 BNSS has power to alter a charge once prosecution evidence begins."
+                            ],
+                            "correctIndex": 0,
+                            "explanation": "Section 239(1) BNSS (equivalent to s. 216 CrPC) empowers any court to alter or add to any charge at any time before judgment is pronounced, with witness recall rights under Section 240 BNSS; however, this power cannot be used to delete charges and discharge an accused after charge framing.",
+                            "statuteRef": "Sections 239 & 240 BNSS 2023 (old ss. 216 & 217 CrPC)"
+                  }
         ],
       },
       {
