@@ -30,6 +30,7 @@ import {
   type TutorEvaluationSuccess,
   type TutorLanguageMode,
 } from '@/lib/practice-tutor-analytics';
+import { AdvancedLegalTutorPanel } from '@/components/tutor/AdvancedLegalTutorPanel';
 
 const LANGUAGE_OPTIONS: ReadonlyArray<{ id: TutorLanguageMode; label: string }> = [
   { id: 'en', label: 'English' },
@@ -268,6 +269,20 @@ export function PracticeTutorClient() {
             <span className="block text-[var(--ink-muted)]">Assumed good_law</span>
             <strong className="text-[var(--ink-primary)]">Forbidden (4-Part Verified)</strong>
           </div>
+        </div>
+        {/* Phase 63 Jump Link */}
+        <div className="pt-2 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs text-[var(--ink-muted)]">
+            Phase 63 C4 Punjabi-English Legal Intelligence: Citation Verifier, Socratic Tutor &amp; EN/PA/HI Lexicon
+          </span>
+          <a
+            href="#phase63-tutor-verifier"
+            data-testid="jump-to-phase63-verifier"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-[var(--accent-burgundy)] text-white hover:opacity-95"
+          >
+            Jump to Phase 63 Verifier &amp; Socratic Tutor
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
         </div>
       </header>
 
@@ -731,6 +746,9 @@ export function PracticeTutorClient() {
           )}
         </aside>
       </div>
+
+      {/* Phase 63 — Advanced AI Legal Tutor & Verification (C4) */}
+      <AdvancedLegalTutorPanel language={language} onLanguageChange={setLanguage} />
     </div>
   );
 }
