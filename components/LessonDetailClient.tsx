@@ -14,6 +14,8 @@ import {
 import { evaluateLessonAssessment } from '@/lib/learner-progress';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ReportErrorPanel } from '@/components/phase07/ReportErrorPanel';
+import { getAc01ChaptersForLesson } from '@/lib/academic-phases/ac01-phase01';
+import { AcademicPhase01CompanionPanel } from '@/components/AcademicPhase01CompanionPanel';
 
 export function LessonDetailClient({
   course,
@@ -414,6 +416,11 @@ export function LessonDetailClient({
           )}
         </div>
       </section>
+
+      {/* Academic Content Phase 01 (AC01) — Additive Deep Study Companion for linked parent lesson */}
+      {getAc01ChaptersForLesson(course.slug, lesson.slug).length > 0 && (
+        <AcademicPhase01CompanionPanel compactHeader />
+      )}
 
       {/* Report an Error or Punjab Local Variation (P07.14-P07.15) */}
       <section className="pt-4 border-t border-[var(--border-hairline)]">
