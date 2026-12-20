@@ -1755,21 +1755,901 @@ Fictional Applicant
         governingStatute: 'Sections 35, 47, 48, 53 & 187 BNSS 2023 (Old Sections 41, 41A, 50 & 167 CrPC 1973); Article 22 Constitution of India.',
         nextStep: 'If Judicial Custody is ordered, obtain Custody Warrant details and immediately prepare Regular Bail application; if Police Custody is granted, seek periodic medical exam and advocate access.',
         commonObjections: 'IO claims weapon/contraband recovery is pending without showing specific grounds in Case Diary or without serving Sec. 35(3) BNSS notice for <=7-year offences.',
-        remedyProcedure: 'Request the Magistrate to record non-compliance with Sec. 35(3) BNSS & Sec. 47 written Grounds of Arrest in the remand order, which directly strengthens subsequent bail or habeas/quashing remedies.',
+        remedyProcedure: 'Ask that the FIR and case-diary copies be placed before the Magistrate (P&H High Court Rules and Orders, Vol. III, Ch. 11, Part B, para 3), that the accused be asked for objections (para 12(a)), and request the Magistrate to record any shown non-compliance with Sec. 35 BNSS, Sec. 47 BNSS (grounds communicated) and Sec. 48 BNSS, and the reasons for any police custody (Sec. 187(7) BNSS). Effect on later remedies depends on the case: VERIFICATION PENDING.',
         checklist: [
           'Check FIR date and Date of Offence to confirm whether BNSS 2023 or CrPC 1973 governs procedure (Sec. 531 BNSS).',
           'Confirm exact time of arrest vs production — must be within 24 hours excluding journey time (Art. 22(2) & Sec. 58 BNSS).',
           'Ask accused privately (with court permission) about date/time of picking up and any custodial injury.',
-          'Verify whether written Grounds of Arrest were served (Sec. 47 BNSS) and family informed (Sec. 48 BNSS).',
+          'Verify whether full particulars of the offence or other grounds of arrest were communicated to the accused (Sec. 47(1) BNSS uses "communicate"; any written-grounds requirement from case law: VERIFICATION PENDING) and whether a relative/friend and the designated district police officer were informed (Sec. 48 BNSS).',
           'For offences punishable up to 7 years, check compliance with Sec. 35(3) BNSS notice.',
+          'Legally required records (retrieved texts): copy of diary entries sent to the Magistrate (Sec. 187(1)); written reasons for arrest under Sec. 35(1)(b); memorandum of arrest (Sec. 36(b)); entry of who was informed (Sec. 48(3)); medical examination record (Sec. 53(2)); Magistrate reasons for police custody (Sec. 187(7)).',
+          'Commonly used in practice: memo of appearance/Vakalatnama, written opposition to police remand, request for medical re-examination where injury is alleged. Local formats in Sangrur/Sunam: PENDING LOCAL VERIFICATION.',
+          'Test the police-custody request against Vol. III, Ch. 11, Part B, paras 4 and 8: real necessity and an important, specific purpose; a general statement that the accused may give further information should not be accepted.',
+          'Status: Draft — Legal Verification Pending (Sole-Owner review required).',
         ],
         bareActRefs: [
-          { oldLaw: 'Sec. 41 & 41A CrPC 1973', newLaw: 'Sec. 35 BNSS 2023', note: 'Conditions for arrest without warrant and mandatory Notice of Appearance.' },
-          { oldLaw: 'Sec. 167 CrPC 1973', newLaw: 'Sec. 187 BNSS 2023', note: 'Remand procedure, max 15 days police custody (staggered within first 40/60 days), and 60/90-day default bail.' },
+          { oldLaw: 'Sec. 41 & 41A CrPC 1973', newLaw: 'Sec. 35 BNSS 2023', note: 'partial_correspondence: arrest conditions and notice scheme combined in Sec. 35; Sec. 35(7) (DSP permission where the offence carries less than three years and the person is infirm or above sixty) had no counterpart in the CrPC 41/41A text read.' },
+          { oldLaw: 'Sec. 167 CrPC 1973', newLaw: 'Sec. 187 BNSS 2023', note: 'partial_correspondence: CrPC 167(2) allowed detention for a term not exceeding fifteen days in the whole; BNSS 187(2) allows fifteen days in the whole, or in parts, at any time during the initial forty or sixty days of the sixty/ninety-day period. 60/90-day default bail corresponds.' },
+          { oldLaw: 'Sec. 50 CrPC 1973', newLaw: 'Sec. 47 BNSS 2023', note: 'equivalent on the text read: particulars of the offence or other grounds of arrest to be communicated forthwith.' },
+          { oldLaw: 'Sec. 50A CrPC 1973', newLaw: 'Sec. 48 BNSS 2023', note: 'partial_correspondence: BNSS 48(1) adds information to the designated police officer in the district; Magistrate duty to satisfy himself (48(4)) corresponds.' },
+          { oldLaw: 'Sec. 54 CrPC 1973', newLaw: 'Sec. 53 BNSS 2023', note: 'partial_correspondence: BNSS 53(1) adds a proviso permitting one more examination if the medical officer considers it necessary.' },
+          { oldLaw: 'Sec. 57 CrPC 1973', newLaw: 'Sec. 58 BNSS 2023', note: 'equivalent in substance on the Gazette text: twenty-four hours exclusive of journey, absent a special Magistrate order. The India Code BNSS compilation prints the Sec. 59 text under the Sec. 58 heading.' },
+          { oldLaw: 'Sec. 172 CrPC 1973', newLaw: 'Sec. 192 BNSS 2023', note: 'equivalent on the text read: day-by-day investigation diary; accused not entitled to see it merely because the Court refers to it.' },
+          { oldLaw: 'P&H HC Rules & Orders Vol. III, Ch. 11, Part B (cites old Code ss. 167, 344)', newLaw: 'P&H HC Rules & Orders Vol. III, Ch. 11, Part B — mapping to BNSS numbering: VERIFICATION PENDING', note: 'Local rule: police custody only in real necessity for a specific purpose; reasons recorded; accused heard before remand.' },
         ],
-        contentEn: `First production before the Magistrate is the single most under-utilized stage in trial-court defence practice. Many junior advocates treat remand as a formality—yet the first remand order sets the legal foundation for bail and trial.\n\n**Step 1: Verify Transitional Applicability**\nNever assume BNSS applies mechanically. Check the FIR registration date and commencement rules under **Section 531 BNSS**: investigations pending immediately before 01 July 2024 continue under CrPC 1973, while FIRs registered on or after 01 July 2024 follow BNSS 2023 procedural provisions.\n\n**Step 2: Check Mandatory Constitutional & Statutory Safeguards**\nBefore addressing the merits of police custody, verify:\n- Was the accused produced within **24 hours** (Sec. 58 BNSS / Art. 22(2))?\n- Were **written Grounds of Arrest** furnished to the accused (Sec. 47 BNSS)?\n- Was a relative or nominated friend informed of the arrest and place of detention (Sec. 48 BNSS)?\n- For offences punishable with imprisonment up to 7 years, did the IO issue a **Notice of Appearance u/s 35(3) BNSS** or record cogent reasons in writing?\n\n**Step 3: Object to Mechanical Police Custody**\nPolice custody cannot be granted merely for "interrogation" or to extract a confession. Point out if recovery has already been effected, if the dispute is documentary/civil in nature, or if custodial interrogation is unwarranted.`,
-        contentPa: `ਇਲਾਕਾ ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ ਪਹਿਲੀ ਪੇਸ਼ੀ (Remand Stage) ਫੌਜਦਾਰੀ ਵਕਾਲਤ ਦਾ ਸਭ ਤੋਂ ਅਹਿਮ ਪੜਾਅ ਹੈ।\n\n**1. ਕਾਨੂੰਨੀ ਲਾਗੂ-ਪਣ (Sec. 531 BNSS):** ਸਭ ਤੋਂ ਪਹਿਲਾਂ FIR ਦੀ ਤਾਰੀਖ਼ ਦੇਖੋ — 01 ਜੁਲਾਈ 2024 ਤੋਂ ਪਹਿਲਾਂ ਦੀਆਂ ਪੈਂਡਿੰਗ ਤਫ਼ਤੀਸ਼ਾਂ CrPC 1973 ਅਧੀਨ ਚੱਲਦੀਆਂ ਹਨ ਅਤੇ ਉਸ ਤੋਂ ਬਾਅਦ ਦਰਜ FIR ਉੱਤੇ BNSS 2023 ਲਾਗੂ ਹੁੰਦਾ ਹੈ।\n\n**2. ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੇ ਲਾਜ਼ਮੀ ਨਿਯਮ:** 24 ਘੰਟਿਆਂ ਅੰਦਰ ਪੇਸ਼ੀ (ਧਾਰਾ 58 BNSS), ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੇ ਲਿਖਤੀ ਕਾਰਨ (ਧਾਰਾ 47 BNSS), ਪਰਿਵਾਰ ਨੂੰ ਸੂਚਨਾ (ਧਾਰਾ 48 BNSS), ਅਤੇ 7 ਸਾਲ ਤੱਕ ਦੀ ਸਜ਼ਾ ਵਾਲੇ ਕੇਸਾਂ ਵਿੱਚ ਧਾਰਾ 35(3) BNSS ਨੋਟਿਸ ਦੀ ਜਾਂਚ ਕਰੋ।`,
-        contentHi: `इलाका मजिस्ट्रेट के समक्ष प्रथम पेशी (रिमांड चरण) फौजदारी बचाव पक्ष का अत्यंत महत्वपूर्ण अवसर होता है। 24 घंटे के भीतर पेशी (धारा 58 BNSS), गिरफ्तारी के लिखित आधार (धारा 47 BNSS) और 7 वर्ष तक के अपराधों में धारा 35(3) BNSS नोटिस के अनुपालन की जांच अवश्य करें।`,
+        contentEn: `> **Draft — Legal Verification Pending.** This chapter is an educational draft prepared on 20 December 2026. It awaits Sole-Owner legal review and publication approval. It is not legal advice and must not be relied on for any live matter.
+
+## Level 1 — Beginner: what happens when an arrested person is first produced
+
+When the police arrest a person without a warrant, they cannot keep that person in their own custody for as long as they like. The law fixes a short outer limit of twenty-four hours, excluding the journey to the Magistrate\'s Court (Section 58 BNSS). If the investigation cannot be finished within that time, the police must forward the arrested person to the nearest Magistrate together with a copy of the entries in the case diary (Section 187(1) BNSS).
+
+At this **first production**, the Magistrate decides what happens next. In simple terms, the possible outcomes are:
+
+- the person is released (for example on bail, where the law allows it);
+- the person is sent to **judicial custody** (custody in jail or another authorised place, under the court's control);
+- the person is sent to **police custody** (custody with the investigating police) for a limited period, if the Magistrate is satisfied that there are grounds and records the reasons.
+
+**Police remand** is the common name for an order authorising detention in police custody. The defence advocate's job at this stage is twofold: (1) check whether the arrest itself followed the safeguards in the law, and (2) test whether the police have shown a real, specific need for police custody rather than judicial custody.
+
+> **Status note:** This chapter explains the procedure for study. Whether any particular arrest or remand is lawful depends on the facts and records of that case and on the decision of the competent court.
+
+## A. Overview and learning objectives
+
+This chapter covers first production and remand practice under the Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS), with the corresponding provisions of the Code of Criminal Procedure, 1973 (CrPC), and the Punjab and Haryana High Court Rules and Orders, Volume III, Chapter 11, Part B (Remands to Police Custody).
+
+By the end of this chapter you should be able to:
+
+1. Explain, in plain language, what happens at first production and the difference between police custody and judicial custody.
+2. List the arrest safeguards in Sections 35, 36, 47, 48, 53, 57 and 58 BNSS and match each to its CrPC counterpart.
+3. Explain the structure of Section 187 BNSS and identify where it differs from Section 167 CrPC, using the four crosswalk categories.
+4. Apply the Punjab and Haryana High Court instructions in Volume III, Chapter 11, Part B, when testing a police-custody request.
+5. Prepare a structured remand-opposition note and a fictional training application.
+6. Recognise common mistakes and know which points still need legal or local verification.
+
+## B. Why this matters in daily practice
+
+The first remand order is often the first judicial look at an arrest. The High Court instructions say that the Magistrate should examine the copies of the diaries and ascertain what previous orders, if any, have been made, and that "the longer the accused person has been in custody the stronger should be the grounds required for a further remand to police custody" (Volume III, Chapter 11, Part B, paragraph 7). A careful record made at this stage — of the time of arrest, the safeguards complied with, and the reasons given by the police — can matter later for bail and other remedies. The practical effect in any individual case depends on that case and on the court; this chapter does not promise any outcome.
+
+## C. Key terms in plain language
+
+- **Arrest without warrant:** an arrest made by a police officer under Section 35 BNSS without a Magistrate's warrant.
+- **First production:** bringing the arrested person before the Magistrate when the investigation cannot be completed within twenty-four hours (Section 187(1) BNSS).
+- **Police custody:** detention in the custody of the police. Section 187 provides that no person shall be detained otherwise than in a police station under police custody (second proviso to Section 187(5)).
+- **Judicial custody:** detention under the court's authority, in prison or a place declared as prison (same proviso).
+- **Case diary (zimni):** the day-by-day record of investigation kept under Section 192 BNSS. Section 192(4) allows a Criminal Court to send for the diaries and use them to aid the inquiry or trial, not as evidence; Section 192(5) provides that the accused or the accused's agents are not entitled to call for or see them merely because the Court refers to them.
+- **Default bail:** release on bail when the investigation is not completed within the sixty- or ninety-day period in Section 187(3) and the accused is prepared to and does furnish bail.
+
+## D. Statutory and constitutional framework
+
+### D.1 Sources actually retrieved for this draft
+
+- **BNSS 2023:** Gazette of India, Extraordinary, Part II, Section 1, No. 54, 25 December 2023, CG-DL-E-25122023-250884 (Act No. 46 of 2023), official URL https://egazette.gov.in/WriteReadData/2023/250884.pdf (retrieved on 20 December 2026 through the Internet Archive copy of that official URL, because the live Gazette site did not respond). Sections 35, 36, 47, 48, 53, 57, 58, 187, 192 and 531 were read.
+- **India Code compilation of BNSS:** https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita,_2023.pdf (Internet Archive copy). **Caution:** in this compilation the body printed under the heading of Section 58 repeats the text of Section 59 (reporting of apprehensions). The Gazette text of Section 58 is the operative twenty-four-hour rule and is used here.
+- **CrPC 1973:** India Code compilation, https://www.indiacode.nic.in/bitstream/123456789/15272/1/the_code_of_criminal_procedure,_1973.pdf (Internet Archive copy). Sections 41, 41A, 41B, 50, 50A, 54, 57, 167 and 172 were read.
+- **P&H High Court Rules and Orders, Volume III, Chapter 11, Part B:** https://highcourtchd.gov.in/sub_pages/left_menu/Rules_orders/high_court_rules/vol-III-pdf/chap11partB.pdf (live, retrieved 20 December 2026).
+- **Constitution of India, Article 22:** official text **VERIFICATION PENDING** — not retrieved in this run. It is referred to only as the constitutional safeguard concerning arrest and detention; no wording is quoted.
+
+### D.2 Arrest safeguards (BNSS, as read in the Gazette)
+
+- **Section 35(1)(b):** for a cognizable offence punishable with imprisonment up to seven years, arrest without warrant requires reason to believe the person committed the offence and satisfaction that arrest is necessary for one of the listed purposes (preventing a further offence; proper investigation; preventing disappearance or tampering of evidence; preventing inducement, threat or promise to a person acquainted with the facts; ensuring presence in court). The police officer "shall record while making such arrest, his reasons in writing". The proviso requires written reasons for **not** making the arrest where arrest is not required.
+- **Section 35(3)–(6):** where arrest is not required under sub-section (1), the police officer shall issue a notice directing the person to appear; a person who complies and continues to comply shall not be arrested unless, for reasons to be recorded, the police officer is of the opinion that arrest is needed.
+- **Section 35(7):** no arrest shall be made without prior permission of an officer not below the rank of Deputy Superintendent of Police where the offence is punishable with imprisonment of less than three years and the person is infirm or above sixty years of age.
+- **Section 36:** the arresting officer must bear clear identification of name, prepare a memorandum of arrest attested by at least one witness (a family member or a respectable member of the locality) and countersigned by the person arrested, and inform the person of the right to have a relative, friend or other named person informed, unless the memorandum is attested by a family member.
+- **Section 47(1):** the arresting officer "shall forthwith communicate to him full particulars of the offence for which he is arrested or other grounds for such arrest." Section 47(2) requires information about entitlement to bail and sureties where the person is not accused of a non-bailable offence. **Correction to the earlier short draft:** the retrieved text of Section 47 uses the word "communicate"; it does not itself use the word "written". Whether a written communication of grounds is required by any judgment is **VERIFICATION PENDING** (see Section L).
+- **Section 48:** information of the arrest and place of detention must be given to a relative, friend or nominated person **and also to the designated police officer in the district**; an entry of who was informed is made in a book kept at the police station; and under Section 48(4) it is "the duty of the Magistrate before whom such arrested person is produced, to satisfy himself" that the requirements of sub-sections (2) and (3) have been complied with.
+- **Section 53:** medical examination soon after arrest; the record must mention injuries or marks of violence and the approximate time they may have been inflicted; a copy of the report is furnished to the arrested person or the nominated person. A proviso permits one more examination if the medical officer considers it necessary.
+- **Section 57:** a person arrested without warrant is to be taken or sent, without unnecessary delay and subject to bail provisions, before a Magistrate having jurisdiction or before the officer in charge of a police station.
+- **Section 58 (Gazette text):** no police officer shall detain a person arrested without warrant longer than is reasonable, and the period "shall not, in the absence of a special order of a Magistrate under section 187, exceed twenty-four hours exclusive of the time necessary for the journey from the place of arrest to the Magistrate\'s Court".
+
+### D.3 Section 187 BNSS — structure
+
+- **187(1):** if the investigation cannot be completed within the twenty-four hours fixed by Section 58 and there are grounds for believing the accusation or information is well-founded, the officer in charge or the investigating officer (not below the rank of sub-inspector) transmits to the nearest Magistrate a copy of the diary entries and forwards the accused.
+- **187(2):** the Magistrate may, from time to time, authorise detention "in such custody as such Magistrate thinks fit, for a term not exceeding fifteen days in the whole, or in parts, at any time during the initial forty days or sixty days out of detention period of sixty days or ninety days, as the case may be". The Magistrate must also consider "whether such person has not been released on bail or his bail has been cancelled".
+- **187(3):** detention beyond fifteen days may be authorised if adequate grounds exist, up to ninety days where the offence is punishable with death, life imprisonment or imprisonment for ten years or more, and sixty days otherwise; on expiry the accused "shall be released on bail if he is prepared to and does furnish bail".
+- **187(4):** no police custody unless the accused is produced in person the first time and every time while in police custody; further judicial custody may be extended on production in person or through audio-video electronic means.
+- **187(5):** a Magistrate of the second class not specially empowered by the High Court shall not authorise police custody.
+- **187(6):** where a Magistrate is not available, the nearest Executive Magistrate on whom Magistrate's powers are conferred may authorise detention for up to seven days in the aggregate, for reasons recorded in writing.
+- **187(7):** a Magistrate authorising police custody "shall record his reasons for so doing".
+- **187(8):** a Magistrate other than the Chief Judicial Magistrate forwards a copy of the order with reasons to the Chief Judicial Magistrate.
+- **187(9)–(10):** in a summons-case triable by a Magistrate, if investigation is not concluded within six months from arrest, further investigation is stopped unless continued for special reasons; the Sessions Judge may vacate such an order.
+
+### D.4 Four-way crosswalk (BNSS vs CrPC)
+
+The four categories are kept distinct: **equivalent**, **partial_correspondence**, **newly_introduced**, **repealed**.
+
+1. **CrPC 41 and 41A → BNSS 35 — partial_correspondence.** The arrest conditions and the notice scheme are carried into one section (notice now in Section 35(3)–(6)). Section 35(7) (DSP permission for an infirm person or a person above sixty, offence under three years) has no counterpart in the CrPC Section 41/41A text read in this run; that sub-section is treated as newly introduced within Section 35, subject to Sole-Owner confirmation.
+2. **CrPC 41B → BNSS 36 — equivalent** on the points read (identification, memorandum of arrest, information about the right to inform a relative or friend).
+3. **CrPC 50 → BNSS 47 — equivalent** on the text read.
+4. **CrPC 50A → BNSS 48 — partial_correspondence.** BNSS 48(1) adds that the information is also given "to the designated police officer in the district".
+5. **CrPC 54 → BNSS 53 — partial_correspondence.** BNSS 53(1) adds a proviso allowing one more examination if the medical officer considers it necessary.
+6. **CrPC 56 → BNSS 57 — equivalent** (production without unnecessary delay).
+7. **CrPC 57 → BNSS 58 — equivalent** in substance on the Gazette text.
+8. **CrPC 167 → BNSS 187 — partial_correspondence.** Differences read in the texts: (a) CrPC 167(2) allowed detention "for a term not exceeding fifteen days in the whole", whereas BNSS 187(2) says "fifteen days in the whole, or in parts, at any time during the initial forty days or sixty days" of the sixty- or ninety-day period; (b) CrPC 167(1) refers to the nearest **Judicial** Magistrate, BNSS 187(1) to the nearest Magistrate; (c) BNSS 187(2) expressly requires the Magistrate to consider whether the person has not been released on bail or bail has been cancelled; (d) CrPC referred to "electronic video linkage", BNSS to "audio-video electronic means". The ninety/sixty-day periods, recording of reasons, copy to the CJM and the Executive Magistrate route correspond.
+9. **CrPC 172 → BNSS 192 — equivalent** on the text read (sub-sections renumbered).
+10. **Transitional position:** Section 531(1) BNSS repeals the CrPC; Section 531(2)(a) provides that an appeal, application, trial, inquiry or investigation pending immediately before the commencement continues under the CrPC as if the Sanhita had not come into force. The India Code compilation footnote records commencement on 1 July 2024.
+11. **Repealed:** no provision relevant to this chapter was identified as repealed without replacement; the CrPC as a whole is repealed subject to Section 531 savings.
+12. **Local rule:** P&H High Court Rules and Orders, Volume III, Chapter 11, Part B. These instructions cite the old Code (for example Sections 167 and 344). How each instruction applies under the BNSS numbering is a matter for Sole-Owner review; the instructions are used here as guidance on judicial scrutiny, not as a statement of current BNSS text.
+
+## Level 2 — Law student: judicial scrutiny of police custody
+
+### E. The High Court instructions on remands to police custody (Volume III, Chapter 11, Part B)
+
+The following points are taken from the official PDF of Part B:
+
+- **Paragraph 2–3:** Magistrates should observe the distinction between remand to police custody and ordinary remand to the Magistrate's lock-up. The police must place before the Magistrate copies of the FIR and the zimnis and other necessary papers; the Magistrate "shall sign and date every page of the case diaries or copies thereof in token of his having seen them" (added by Correction Slip No. 10, dated 21.01.1966).
+- **Paragraph 4:** a remand to police custody "ought only to be granted in cases of real necessity and when it is shown in the application that there is good reason to believe that the accused can point out property or otherwise assist the Police in elucidating the case."
+- **Paragraph 5:** the instructions warn against police custody sought merely in the hope of extracting an admission, and say Magistrates must be careful not to facilitate this by too great a readiness in granting remands.
+- **Paragraph 7:** before ordering police custody the Magistrate should be satisfied that there are grounds for believing the accusation is well founded, and that there are good and sufficient reasons for police custody instead of magisterial custody. "The person must always be produced before the Magistrate when a remand is asked for."
+- **Paragraph 8:** principles include: (i) police custody only where the accused's presence is actually needed for an important and specific purpose, and "a general statement ... that the accused may be able to give further information should not be accepted"; (ii) the period should be as short as possible; (iii) in ordinary cases where time is needed to complete the inquiry, the accused should be in magisterial custody; (iv) where the object is merely verification of the prisoner's statement, magisterial custody; (v) an accused who has declined to confess, or made a statement unsatisfactory to the prosecution, should not be remanded to police custody.
+- **Paragraph 9:** reasons for police custody must be recorded in the remand order.
+- **Paragraph 11:** District and Sub-Divisional Magistrates should arrange that the Duty Magistrate attends office at specified hours on public holidays for remand applications. Current duty rosters in Sangrur or Sunam: **PENDING LOCAL VERIFICATION**.
+- **Paragraph 12:** before a remand is granted, the Magistrate should inform the accused that he is a Magistrate and that a remand has been applied for, and ask whether the accused has any objection; the order should be written when announced, in the presence of the accused. If the accused wishes to be represented by counsel, time should be allowed for counsel to appear, and a temporary remand may be granted until arguments are heard. The accused should not be removed to a place inaccessible or unknown to friends or counsel.
+
+### F. Reading the safeguards as a checklist for legality
+
+A law student can organise the legality check in four questions:
+
+1. **Power:** under which clause of Section 35(1) was the arrest made, and were written reasons recorded where required?
+2. **Notice:** if arrest was not required under Section 35(1), was a notice under Section 35(3) issued, and did the person comply?
+3. **Information:** were particulars or grounds communicated (Section 47), was the arrest memorandum prepared (Section 36), and was a relative or friend and the designated police officer informed (Section 48)?
+4. **Time and health:** was the person produced within twenty-four hours excluding journey (Section 58), and was the medical examination recorded (Section 53)?
+
+## Level 3 — Junior advocate: preparing for first production
+
+### G. Before the hearing
+
+1. Find out the **time and place of arrest** from the family and compare with the arrest memorandum and case papers available to the defence.
+2. Ask for the **FIR particulars**, sections invoked, and the maximum punishment, because the seven-year threshold in Section 35(1)(b) and the sixty/ninety-day periods in Section 187(3) depend on it.
+3. Check whether BNSS or CrPC applies, using Section 531(2)(a) and the date of the pending investigation.
+4. Ask the client, respectfully and privately where the court permits, about injuries, medical examination, and whether anyone was informed of the arrest.
+5. Prepare a short written note listing each safeguard and what is known about compliance. Whether a written opposition application is filed, or submissions are made orally, is a matter of practice: **PENDING LOCAL VERIFICATION**.
+
+### H. Punjab-specific practical procedure
+
+- Rely on the High Court instructions in Part B: ask that the FIR and diary copies be placed before the Magistrate (paragraph 3), that the accused be asked about objections (paragraph 12(a)), and that reasons be recorded (paragraph 9).
+- Point out that police custody is for cases of real necessity and a specific purpose, not a general wish for information (paragraphs 4 and 8(i)).
+- Ask the Magistrate to consider compliance with Section 48 as Section 48(4) places a duty on the Magistrate to satisfy himself.
+- Local arrangements — which Magistrate is the duty Magistrate on a given day, holiday sittings, and the place of production in Sangrur or Sunam — are **PENDING LOCAL VERIFICATION**. The District Court Sangrur website lists police-station-wise Magistrates; the current allocation should be checked there before relying on it.
+
+### I. Court-office workflow (responsibilities vary across establishments)
+
+- **Duty / Illaqa Magistrate:** hears the production, examines the papers, decides custody and records reasons.
+- **Reader:** places the papers before the Presiding Officer and notes the order (general practice; exact duties at remand: **PENDING LOCAL VERIFICATION**).
+- **Ahlmad:** keeps the court's pending records.
+- **Naib Court:** commonly understood as the police official attached to the court; duties **PENDING LOCAL VERIFICATION**.
+- **Investigating Officer and Public Prosecutor / Assistant Public Prosecutor:** present the remand request and the case papers for the prosecution.
+- **Medical Officer:** examines the arrested person under Section 53.
+- Exact desks and timings in Sangrur/Sunam: **PENDING LOCAL VERIFICATION**.
+
+### P. Remand-hearing flow diagram
+
+~~~
+Arrest without warrant (Sec. 35 BNSS)
+        |
+        v
+Memorandum of arrest (Sec. 36) · grounds communicated (Sec. 47)
+· relative/friend + designated officer informed (Sec. 48)
+· medical examination (Sec. 53)
+        |
+        v
+Within 24 hours excluding journey (Sec. 58)?
+        |
+        v
+Investigation not complete -> accused forwarded to nearest
+Magistrate with copy of diary entries (Sec. 187(1))
+        |
+        v
+Magistrate: papers placed (FIR, diaries) -> accused informed
+a remand is sought and asked for objections (Vol. III Ch. 11-B, paras 3, 12)
+        |
+        +--> Release on bail (where permissible)
+        |
+        +--> Judicial custody
+        |
+        +--> Police custody: only if justified; reasons recorded
+             (Sec. 187(7); Vol. III Ch. 11-B, paras 7-9)
+        |
+        v
+Later productions / extension; default bail on expiry of
+60/90 days if bail is furnished (Sec. 187(3))
+~~~
+
+## J. Practical document checklist
+
+**Legally required items (from the retrieved texts):**
+
+- Copy of diary entries transmitted to the Magistrate with the accused (Section 187(1) BNSS).
+- Written reasons recorded by the police officer for arrest under Section 35(1)(b), or for not arresting.
+- Memorandum of arrest (Section 36(b)).
+- Entry of who was informed of the arrest (Section 48(3)).
+- Medical examination record (Section 53(2)).
+- Reasons recorded by the Magistrate for police custody (Section 187(7)).
+
+**Commonly used in practice (not confirmed as mandatory by a retrieved rule):**
+
+- Memo of appearance / Vakalatnama.
+- Written opposition to police remand.
+- Request for medical re-examination where injury is alleged (Section 53(1) proviso permits one more examination if the medical officer considers it necessary).
+- Copies of any Section 35(3) notice and proof of compliance, if available.
+
+Local formats and counter practices in Sangrur/Sunam: **PENDING LOCAL VERIFICATION**.
+
+## K. Fictional educational drafting specimen
+
+> **FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE.** All names, numbers and dates are invented for training.
+
+### K.1 Fictional application opposing police remand
+
+~~~
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+
+IN THE COURT OF THE FICTIONAL JUDICIAL MAGISTRATE, SUNAM (TRAINING)
+State v. Fictional Accused "B"
+FIR No. 000/2026 (fictional), Police Station Fictional, Sections: fictional
+
+APPLICATION ON BEHALF OF THE ACCUSED OPPOSING POLICE CUSTODY
+AND REQUESTING CONSIDERATION OF JUDICIAL CUSTODY / BAIL
+
+Respectfully submitted:
+
+1. That the applicant was arrested on 00.00.2026 at about 00:00 hours (fictional) and is produced today.
+2. That the alleged offence is punishable with imprisonment up to seven years, and no written reasons for the necessity of arrest under Section 35(1)(b) BNSS have been shown to the applicant.
+3. That the particulars or grounds of arrest were not communicated to the applicant as required by Section 47 BNSS. [Fictional assertion for training.]
+4. That no relative or friend of the applicant was informed of the arrest and place of detention (Section 48 BNSS). [Fictional assertion.]
+5. That the applicant complains of pain in the left wrist and requests that the medical examination record under Section 53 BNSS be placed before this Court.
+6. That the remand request states only that the applicant "may give further information", without a specific purpose.
+7. Prayer: It is prayed that police custody be declined; that this Court record the position regarding compliance with Sections 35, 47 and 48 BNSS; and that the applicant be considered for judicial custody or bail as per law.
+
+Fictional Counsel for the Accused
+Place: Sunam (fictional)      Date: 00.00.2026
+~~~
+
+Paragraph-by-paragraph explanation:
+
+- The heading identifies the court and case; all particulars are fictional.
+- Paragraph 1 fixes the time of arrest, which matters for the twenty-four-hour limit in Section 58.
+- Paragraph 2 uses the written-reasons requirement in Section 35(1)(b) for offences up to seven years.
+- Paragraph 3 relies on Section 47, which requires the grounds to be "communicate[d]"; it deliberately does not claim that the section requires writing.
+- Paragraph 4 relies on Section 48; the Magistrate has a duty under Section 48(4) to satisfy himself about compliance with sub-sections (2) and (3).
+- Paragraph 5 uses the medical record under Section 53, which must mention injuries and their approximate time.
+- Paragraph 6 mirrors the High Court instruction that a general statement that the accused may give further information should not be accepted (Volume III, Chapter 11, Part B, paragraph 8(i)).
+- The prayer asks for reasons to be recorded; it does not assert any automatic consequence, which would depend on the court and on authorities not verified here.
+
+## L. Verified judicial authorities
+
+**VERIFICATION PENDING — official primary judgment retrieval pending.** No Supreme Court or High Court judgment on arrest legality, grounds of arrest, the Section 41/41A CrPC or Section 35 BNSS checklist, or remand scrutiny under Section 167 CrPC or Section 187 BNSS was downloaded and verified from an official source (sci.gov.in, scr.sci.gov.in or judgments.ecourts.gov.in) in this run. No judgment is therefore cited by name, citation, case number or paragraph. The earlier short draft's references to case law are not carried forward. Judgments will be added only with full metadata (title, court, case number, date, coram, bench strength, official URL, verified paragraphs, ratio and practical application) after official retrieval and Sole-Owner verification. No precedent is classified as good law.
+
+## Level 4 — Practising advocate: objections and strategy
+
+### M. Practical situations (SYNTHETIC training scenarios)
+
+**Scenario 1 (straightforward, SYNTHETIC):** A fictional accused in a fictional Sunam case punishable with up to five years is arrested without any notice under Section 35(3) and the police seek seven days' police custody "for interrogation". Training approach: check the clause of Section 35(1) relied on and written reasons; ask whether a notice was issued; cite Part B paragraphs 4 and 8(i) on real necessity and specific purpose; ask for reasons to be recorded under Section 187(7).
+
+**Scenario 2 (complicated, SYNTHETIC):** A fictional accused aged 65 is arrested for an offence punishable with less than three years. Training approach: check Section 35(7) — whether prior permission of an officer not below DSP rank was obtained; check the medical record; check the twenty-four-hour timeline.
+
+**Scenario 3 (complicated, SYNTHETIC):** A fictional investigation pending before 1 July 2024 leads to an arrest after that date. Training approach: examine Section 531(2)(a) carefully; do not assume either code applies without checking the official text and any binding authority, which is **VERIFICATION PENDING** for this transitional question.
+
+**Scenario 4 (complicated, SYNTHETIC):** Police custody is sought again after an earlier period in judicial custody, late in the sixty-day period. Training approach: read Section 187(2) on "in parts, at any time during the initial forty days or sixty days"; compare with the CrPC position; check Part B paragraph 7 that stronger grounds are needed the longer the accused has been in custody. The precise interpretation of the BNSS wording by courts is **VERIFICATION PENDING**.
+
+### N. Common mistakes and the correct approach
+
+- Treating remand as a formality and not checking the time of arrest.
+- Saying Section 47 requires "written" grounds as if the section used that word; quote the actual word "communicate" and keep any further requirement marked pending.
+- Relying on the India Code compilation's Section 58 text without noticing that it repeats Section 59; use the Gazette text.
+- Assuming the old fifteen-day rule is unchanged; read Section 187(2) BNSS.
+- Asking to see the case diary as of right; Section 192(5) limits the accused's access.
+- Presenting unverified local practice as a rule.
+
+### O. Practical advocacy guidance
+
+Educational guidance only, not case-specific advice: be brief and structured; separate legality of arrest from necessity of police custody; ask the court to record non-compliance where shown; keep copies of orders; and advise the client factually about next steps such as bail, which is covered in Module 2. Always check the current official text before relying on any provision.
+
+## Level 5 — Advanced research
+
+### Q. Research exercises and revision
+
+1. Compare Section 167(2) CrPC and Section 187(2) BNSS word by word and list every difference.
+2. Trace how the High Court instructions in Part B, which cite Sections 167 and 344 of the old Code, map onto BNSS provisions; record uncertainties.
+3. Retrieve official Supreme Court judgments on arrest safeguards and remand scrutiny from sci.gov.in or scr.sci.gov.in and prepare full metadata records; until then mark **VERIFICATION PENDING**.
+4. Retrieve the official text of Article 22 of the Constitution and record its safeguards.
+5. Check the current police-station-wise Magistrate allocation for Sangrur and Sunam on the District Court website and record the date checked.
+
+Short revision questions: What is the outer limit in Section 58? What must the Magistrate record under Section 187(7)? Who must be informed under Section 48(1) in addition to a relative or friend?
+
+## R. References and verification record
+
+- BNSS 2023, Gazette of India Extraordinary, CG-DL-E-25122023-250884: https://egazette.gov.in/WriteReadData/2023/250884.pdf (via Internet Archive copy) — retrieved; Sections 35, 36, 47, 48, 53, 57, 58, 187, 192, 531 read.
+- BNSS 2023, India Code compilation: https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita,_2023.pdf (via Internet Archive copy) — retrieved; Section 58 body anomaly noted; commencement footnote 1 July 2024.
+- CrPC 1973, India Code compilation: https://www.indiacode.nic.in/bitstream/123456789/15272/1/the_code_of_criminal_procedure,_1973.pdf (via Internet Archive copy) — retrieved.
+- P&H High Court Rules and Orders, Volume III, Chapter 11, Part B: https://highcourtchd.gov.in/sub_pages/left_menu/Rules_orders/high_court_rules/vol-III-pdf/chap11partB.pdf — retrieved.
+- Constitution of India, Article 22 — **VERIFICATION PENDING**.
+- Judgments — **VERIFICATION PENDING — official primary judgment retrieval pending.**
+- **Date of verification:** 20 December 2026.
+- **Jurisdiction:** India / Punjab / Sangrur Sessions Division / Sunam Sub-Division.
+- **Status:** Draft — Legal Verification Pending.
+- **Outstanding verification issues:** Article 22 text; all judgments; mapping of old-Code High Court instructions to BNSS; judicial interpretation of Section 187(2) "in parts"; transitional questions; duty-Magistrate rosters and local practices in Sangrur and Sunam; native Punjabi and Hindi editorial review. Punjabi and Hindi versions below are educational translations.`,
+        contentPa: `> **ਡਰਾਫਟ — ਕਾਨੂੰਨੀ ਤਸਦੀਕ ਬਾਕੀ (Draft — Legal Verification Pending).** ਇਹ ਅਧਿਆਇ 20 ਦਸੰਬਰ 2026 ਨੂੰ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਵਿਦਿਅਕ ਡਰਾਫਟ ਹੈ. ਇਹ ਇਕੱਲੇ-ਮਾਲਕ (Sole-Owner) ਦੀ ਕਾਨੂੰਨੀ ਸਮੀਖਿਆ ਅਤੇ ਪ੍ਰਕਾਸ਼ਨ ਮਨਜ਼ੂਰੀ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹੈ. ਇਹ ਕਾਨੂੰਨੀ ਸਲਾਹ ਨਹੀਂ ਹੈ ਅਤੇ ਕਿਸੇ ਚੱਲ ਰਹੇ ਮਾਮਲੇ ਲਈ ਇਸ ਉੱਤੇ ਭਰੋਸਾ ਨਾ ਕੀਤਾ ਜਾਵੇ. (ਅੰਗਰੇਜ਼ੀ ਤੋਂ ਵਿਦਿਅਕ ਅਨੁਵਾਦ.)
+
+## ਪੱਧਰ 1 — ਸ਼ੁਰੂਆਤੀ: ਜਦੋਂ ਗ੍ਰਿਫ਼ਤਾਰ ਵਿਅਕਤੀ ਪਹਿਲੀ ਵਾਰ ਪੇਸ਼ ਹੁੰਦਾ ਹੈ
+
+ਜਦੋਂ ਪੁਲਿਸ ਕਿਸੇ ਵਿਅਕਤੀ ਨੂੰ ਵਾਰੰਟ ਤੋਂ ਬਿਨਾਂ ਗ੍ਰਿਫ਼ਤਾਰ ਕਰਦੀ ਹੈ, ਤਾਂ ਉਹ ਉਸ ਨੂੰ ਆਪਣੀ ਹਿਰਾਸਤ ਵਿੱਚ ਜਿੰਨਾ ਚਾਹੇ ਨਹੀਂ ਰੱਖ ਸਕਦੀ. ਕਾਨੂੰਨ ਚੌਵੀ ਘੰਟਿਆਂ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਮਿਆਦ ਤੈਅ ਕਰਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਮੈਜਿਸਟ੍ਰੇਟ ਦੀ ਅਦਾਲਤ ਤੱਕ ਦੇ ਸਫ਼ਰ ਦਾ ਸਮਾਂ ਸ਼ਾਮਲ ਨਹੀਂ (ਧਾਰਾ 58 BNSS). ਜੇ ਇਹ ਤਫ਼ਤੀਸ਼ ਇਸ ਸਮੇਂ ਵਿੱਚ ਪੂਰੀ ਨਹੀਂ ਹੋ ਸਕਦੀ, ਤਾਂ ਪੁਲਿਸ ਨੂੰ ਗ੍ਰਿਫ਼ਤਾਰ ਵਿਅਕਤੀ ਨੂੰ ਕੇਸ ਡਾਇਰੀ ਦੀਆਂ ਇੰਦਰਾਜਾਂ ਦੀ ਨਕਲ ਸਮੇਤ ਨਜ਼ਦੀਕੀ ਮੈਜਿਸਟ੍ਰੇਟ ਕੋਲ ਭੇਜਣਾ ਪੈਂਦਾ ਹੈ (ਧਾਰਾ 187(1) BNSS).
+
+ਇਸ **ਪਹਿਲੀ ਪੇਸ਼ੀ** ਉੱਤੇ ਮੈਜਿਸਟ੍ਰੇਟ ਫ਼ੈਸਲਾ ਕਰਦਾ ਹੈ ਕਿ ਅੱਗੇ ਕੀ ਹੋਵੇਗਾ. ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਸੰਭਵ ਨਤੀਜੇ ਇਹ ਹਨ:
+
+- ਵਿਅਕਤੀ ਨੂੰ ਰਿਹਾਅ ਕੀਤਾ ਜਾਂਦਾ ਹੈ (ਉਦਾਹਰਨ ਲਈ ਜ਼ਮਾਨਤ ਉੱਤੇ, ਜਿੱਥੇ ਕਾਨੂੰਨ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ);
+- ਵਿਅਕਤੀ ਨੂੰ **ਨਿਆਂਇਕ ਹਿਰਾਸਤ (judicial custody)** ਵਿੱਚ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ (ਅਦਾਲਤ ਦੇ ਨਿਯੰਤਰਣ ਹੇਠ ਜੇਲ੍ਹ ਜਾਂ ਹੋਰ ਅਧਿਕਾਰਤ ਥਾਂ);
+- ਜੇ ਮੈਜਿਸਟ੍ਰੇਟ ਸੰਤੁਸ਼ਟ ਹੋਵੇ ਕਿ ਆਧਾਰ ਹਨ ਅਤੇ ਕਾਰਨ ਦਰਜ ਕਰੇ, ਤਾਂ ਵਿਅਕਤੀ ਨੂੰ ਸੀਮਤ ਸਮੇਂ ਲਈ **ਪੁਲਿਸ ਹਿਰਾਸਤ (police custody)** ਵਿੱਚ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ.
+
+**ਪੁਲਿਸ ਰਿਮਾਂਡ** ਆਮ ਤੌਰ ਤੇ ਪੁਲਿਸ ਹਿਰਾਸਤ ਵਿੱਚ ਨਜ਼ਰਬੰਦੀ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣ ਵਾਲੇ ਹੁਕਮ ਨੂੰ ਕਿਹਾ ਜਾਂਦਾ ਹੈ. ਇਸ ਪੜਾਅ ਉੱਤੇ ਬਚਾਅ ਪੱਖ ਦੇ ਵਕੀਲ ਦਾ ਕੰਮ ਦੋ ਤਰ੍ਹਾਂ ਦਾ ਹੈ: (1) ਜਾਂਚ ਕਰਨਾ ਕਿ ਕੀ ਗ੍ਰਿਫ਼ਤਾਰੀ ਕਾਨੂੰਨ ਦੀਆਂ ਸੁਰੱਖਿਆਵਾਂ ਅਨੁਸਾਰ ਹੋਈ, ਅਤੇ (2) ਪਰਖਣਾ ਕਿ ਕੀ ਪੁਲਿਸ ਨੇ ਨਿਆਂਇਕ ਹਿਰਾਸਤ ਦੀ ਥਾਂ ਪੁਲਿਸ ਹਿਰਾਸਤ ਦੀ ਅਸਲ ਅਤੇ ਖ਼ਾਸ ਲੋੜ ਦਿਖਾਈ ਹੈ.
+
+> **ਸਥਿਤੀ ਨੋਟ:** ਇਹ ਅਧਿਆਇ ਪੜ੍ਹਾਈ ਲਈ ਪ੍ਰਕਿਰਿਆ ਸਮਝਾਉਂਦਾ ਹੈ. ਕੋਈ ਖ਼ਾਸ ਗ੍ਰਿਫ਼ਤਾਰੀ ਜਾਂ ਰਿਮਾਂਡ ਕਾਨੂੰਨੀ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਹ ਉਸ ਮਾਮਲੇ ਦੇ ਤੱਥਾਂ ਅਤੇ ਰਿਕਾਰਡ ਅਤੇ ਸਮਰੱਥ ਅਦਾਲਤ ਦੇ ਫ਼ੈਸਲੇ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ.
+
+## A. ਸੰਖੇਪ ਅਤੇ ਸਿੱਖਣ ਦੇ ਉਦੇਸ਼
+
+ਇਹ ਅਧਿਆਇ ਭਾਰਤੀ ਨਾਗਰਿਕ ਸੁਰੱਖਿਆ ਸੰਹਿਤਾ, 2023 (BNSS) ਅਧੀਨ ਪਹਿਲੀ ਪੇਸ਼ੀ ਅਤੇ ਰਿਮਾਂਡ ਦੀ ਪ੍ਰੈਕਟਿਸ, ਫ਼ੌਜਦਾਰੀ ਪ੍ਰਕਿਰਿਆ ਸੰਹਿਤਾ, 1973 (CrPC) ਦੇ ਸੰਬੰਧਿਤ ਉਪਬੰਧ, ਅਤੇ ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ ਨਿਯਮ ਅਤੇ ਆਦੇਸ਼, ਜਿਲਦ III, ਅਧਿਆਇ 11, ਭਾਗ B (ਪੁਲਿਸ ਹਿਰਾਸਤ ਵਿੱਚ ਰਿਮਾਂਡ) ਬਾਰੇ ਹੈ.
+
+ਇਸ ਅਧਿਆਇ ਦੇ ਅੰਤ ਤੱਕ ਤੁਸੀਂ:
+
+1. ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ ਸਮਝਾ ਸਕੋਗੇ ਕਿ ਪਹਿਲੀ ਪੇਸ਼ੀ ਉੱਤੇ ਕੀ ਹੁੰਦਾ ਹੈ ਅਤੇ ਪੁਲਿਸ ਹਿਰਾਸਤ ਤੇ ਨਿਆਂਇਕ ਹਿਰਾਸਤ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ.
+2. ਧਾਰਾ 35, 36, 47, 48, 53, 57 ਅਤੇ 58 BNSS ਦੀਆਂ ਗ੍ਰਿਫ਼ਤਾਰੀ ਸੁਰੱਖਿਆਵਾਂ ਦੱਸ ਸਕੋਗੇ ਅਤੇ ਹਰ ਇੱਕ ਨੂੰ ਉਸ ਦੇ CrPC ਸਮਕਾਲੀ ਨਾਲ ਮਿਲਾ ਸਕੋਗੇ.
+3. ਧਾਰਾ 187 BNSS ਦੀ ਬਣਤਰ ਸਮਝਾ ਸਕੋਗੇ ਅਤੇ ਚਾਰ ਕ੍ਰਾਸਵਾਕ ਸ਼੍ਰੇਣੀਆਂ ਵਰਤ ਕੇ ਦੱਸ ਸਕੋਗੇ ਕਿ ਇਹ ਧਾਰਾ 167 CrPC ਤੋਂ ਕਿੱਥੇ ਵੱਖਰੀ ਹੈ.
+4. ਪੁਲਿਸ ਹਿਰਾਸਤ ਦੀ ਮੰਗ ਪਰਖਣ ਵੇਲੇ ਜਿਲਦ III, ਅਧਿਆਇ 11, ਭਾਗ B ਦੀਆਂ ਹਾਈ ਕੋਰਟ ਹਦਾਇਤਾਂ ਲਾਗੂ ਕਰ ਸਕੋਗੇ.
+5. ਰਿਮਾਂਡ-ਵਿਰੋਧ ਦਾ ਢਾਂਚਾਗਤ ਨੋਟ ਅਤੇ ਇੱਕ ਕਾਲਪਨਿਕ ਸਿਖਲਾਈ ਅਰਜ਼ੀ ਤਿਆਰ ਕਰ ਸਕੋਗੇ.
+6. ਆਮ ਗਲਤੀਆਂ ਪਛਾਣ ਸਕੋਗੇ ਅਤੇ ਜਾਣ ਸਕੋਗੇ ਕਿ ਕਿਹੜੇ ਨੁਕਤਿਆਂ ਦੀ ਕਾਨੂੰਨੀ ਜਾਂ ਸਥਾਨਕ ਤਸਦੀਕ ਅਜੇ ਬਾਕੀ ਹੈ.
+
+## B. ਰੋਜ਼ਾਨਾ ਪ੍ਰੈਕਟਿਸ ਵਿੱਚ ਇਹ ਕਿਉਂ ਜ਼ਰੂਰੀ ਹੈ
+
+ਪਹਿਲਾ ਰਿਮਾਂਡ ਹੁਕਮ ਅਕਸਰ ਗ੍ਰਿਫ਼ਤਾਰੀ ਉੱਤੇ ਅਦਾਲਤ ਦੀ ਪਹਿਲੀ ਨਜ਼ਰ ਹੁੰਦਾ ਹੈ. ਹਾਈ ਕੋਰਟ ਦੀਆਂ ਹਦਾਇਤਾਂ ਕਹਿੰਦੀਆਂ ਹਨ ਕਿ ਮੈਜਿਸਟ੍ਰੇਟ ਡਾਇਰੀਆਂ ਦੀਆਂ ਨਕਲਾਂ ਦੀ ਜਾਂਚ ਕਰੇ ਅਤੇ ਪਤਾ ਕਰੇ ਕਿ ਪਹਿਲਾਂ ਕੋਈ ਹੁਕਮ ਹੋਇਆ ਹੈ ਜਾਂ ਨਹੀਂ, ਅਤੇ ਇਹ ਕਿ ਦੋਸ਼ੀ ਜਿੰਨਾ ਲੰਮਾ ਸਮਾਂ ਹਿਰਾਸਤ ਵਿੱਚ ਰਿਹਾ ਹੋਵੇ, ਪੁਲਿਸ ਹਿਰਾਸਤ ਵਿੱਚ ਅਗਲੇ ਰਿਮਾਂਡ ਲਈ ਓਨੇ ਹੀ ਮਜ਼ਬੂਤ ਆਧਾਰ ਚਾਹੀਦੇ ਹਨ (ਜਿਲਦ III, ਅਧਿਆਇ 11, ਭਾਗ B, ਪੈਰਾ 7). ਇਸ ਪੜਾਅ ਉੱਤੇ ਬਣਾਇਆ ਧਿਆਨ ਨਾਲ ਰਿਕਾਰਡ — ਗ੍ਰਿਫ਼ਤਾਰੀ ਦਾ ਸਮਾਂ, ਪਾਲਣਾ ਕੀਤੀਆਂ ਸੁਰੱਖਿਆਵਾਂ, ਅਤੇ ਪੁਲਿਸ ਵੱਲੋਂ ਦਿੱਤੇ ਕਾਰਨ — ਬਾਅਦ ਵਿੱਚ ਜ਼ਮਾਨਤ ਅਤੇ ਹੋਰ ਉਪਾਵਾਂ ਲਈ ਮਹੱਤਵਪੂਰਨ ਹੋ ਸਕਦਾ ਹੈ. ਕਿਸੇ ਖ਼ਾਸ ਮਾਮਲੇ ਵਿੱਚ ਅਸਲ ਅਸਰ ਉਸ ਮਾਮਲੇ ਅਤੇ ਅਦਾਲਤ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ; ਇਹ ਅਧਿਆਇ ਕਿਸੇ ਨਤੀਜੇ ਦਾ ਵਾਅਦਾ ਨਹੀਂ ਕਰਦਾ.
+
+## C. ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ ਮੁੱਖ ਸ਼ਬਦ
+
+- **ਵਾਰੰਟ ਤੋਂ ਬਿਨਾਂ ਗ੍ਰਿਫ਼ਤਾਰੀ:** ਧਾਰਾ 35 BNSS ਅਧੀਨ ਮੈਜਿਸਟ੍ਰੇਟ ਦੇ ਵਾਰੰਟ ਤੋਂ ਬਿਨਾਂ ਪੁਲਿਸ ਅਧਿਕਾਰੀ ਵੱਲੋਂ ਕੀਤੀ ਗ੍ਰਿਫ਼ਤਾਰੀ.
+- **ਪਹਿਲੀ ਪੇਸ਼ੀ:** ਜਦੋਂ ਤਫ਼ਤੀਸ਼ ਚੌਵੀ ਘੰਟਿਆਂ ਵਿੱਚ ਪੂਰੀ ਨਹੀਂ ਹੋ ਸਕਦੀ, ਗ੍ਰਿਫ਼ਤਾਰ ਵਿਅਕਤੀ ਨੂੰ ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ ਲਿਆਉਣਾ (ਧਾਰਾ 187(1) BNSS).
+- **ਪੁਲਿਸ ਹਿਰਾਸਤ:** ਪੁਲਿਸ ਦੀ ਹਿਰਾਸਤ ਵਿੱਚ ਨਜ਼ਰਬੰਦੀ. ਧਾਰਾ 187 ਕਹਿੰਦੀ ਹੈ ਕਿ ਪੁਲਿਸ ਹਿਰਾਸਤ ਵਿੱਚ ਕਿਸੇ ਵਿਅਕਤੀ ਨੂੰ ਪੁਲਿਸ ਸਟੇਸ਼ਨ ਤੋਂ ਇਲਾਵਾ ਹੋਰ ਕਿਤੇ ਨਜ਼ਰਬੰਦ ਨਹੀਂ ਕੀਤਾ ਜਾਵੇਗਾ (ਧਾਰਾ 187(5) ਦੀ ਦੂਜੀ ਸ਼ਰਤ).
+- **ਨਿਆਂਇਕ ਹਿਰਾਸਤ:** ਅਦਾਲਤ ਦੇ ਅਧਿਕਾਰ ਹੇਠ, ਜੇਲ੍ਹ ਜਾਂ ਜੇਲ੍ਹ ਵਜੋਂ ਘੋਸ਼ਿਤ ਥਾਂ ਵਿੱਚ ਨਜ਼ਰਬੰਦੀ (ਉਹੀ ਸ਼ਰਤ).
+- **ਕੇਸ ਡਾਇਰੀ (ਜ਼ਿਮਨੀ):** ਧਾਰਾ 192 BNSS ਅਧੀਨ ਰੱਖਿਆ ਜਾਣ ਵਾਲਾ ਤਫ਼ਤੀਸ਼ ਦਾ ਰੋਜ਼ਾਨਾ ਰਿਕਾਰਡ. ਧਾਰਾ 192(4) ਫ਼ੌਜਦਾਰੀ ਅਦਾਲਤ ਨੂੰ ਡਾਇਰੀਆਂ ਮੰਗਵਾਉਣ ਅਤੇ ਜਾਂਚ ਜਾਂ ਮੁਕੱਦਮੇ ਵਿੱਚ ਸਹਾਇਤਾ ਲਈ ਵਰਤਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦੀ ਹੈ, ਸਬੂਤ ਵਜੋਂ ਨਹੀਂ; ਧਾਰਾ 192(5) ਕਹਿੰਦੀ ਹੈ ਕਿ ਸਿਰਫ਼ ਇਸ ਲਈ ਕਿ ਅਦਾਲਤ ਨੇ ਉਨ੍ਹਾਂ ਦਾ ਹਵਾਲਾ ਦਿੱਤਾ ਹੈ, ਦੋਸ਼ੀ ਜਾਂ ਉਸ ਦੇ ਏਜੰਟ ਉਨ੍ਹਾਂ ਨੂੰ ਮੰਗਣ ਜਾਂ ਦੇਖਣ ਦੇ ਹੱਕਦਾਰ ਨਹੀਂ.
+- **ਡਿਫਾਲਟ ਜ਼ਮਾਨਤ:** ਜਦੋਂ ਧਾਰਾ 187(3) ਦੀ ਸੱਠ ਜਾਂ ਨੱਬੇ ਦਿਨਾਂ ਦੀ ਮਿਆਦ ਵਿੱਚ ਤਫ਼ਤੀਸ਼ ਪੂਰੀ ਨਹੀਂ ਹੁੰਦੀ ਅਤੇ ਦੋਸ਼ੀ ਜ਼ਮਾਨਤ ਦੇਣ ਲਈ ਤਿਆਰ ਹੈ ਅਤੇ ਦਿੰਦਾ ਹੈ, ਤਾਂ ਜ਼ਮਾਨਤ ਉੱਤੇ ਰਿਹਾਈ.
+
+## D. ਕਾਨੂੰਨੀ ਅਤੇ ਸੰਵਿਧਾਨਕ ਢਾਂਚਾ
+
+### D.1 ਇਸ ਡਰਾਫਟ ਲਈ ਅਸਲ ਵਿੱਚ ਪ੍ਰਾਪਤ ਕੀਤੇ ਸਰੋਤ
+
+- **BNSS 2023:** ਭਾਰਤ ਦਾ ਗਜ਼ਟ, ਅਸਾਧਾਰਨ, ਭਾਗ II, ਖੰਡ 1, ਨੰ. 54, 25 ਦਸੰਬਰ 2023, CG-DL-E-25122023-250884 (ਐਕਟ ਨੰ. 46, 2023), ਅਧਿਕਾਰਤ URL https://egazette.gov.in/WriteReadData/2023/250884.pdf (20 ਦਸੰਬਰ 2026 ਨੂੰ ਇਸ ਅਧਿਕਾਰਤ URL ਦੀ ਇੰਟਰਨੈੱਟ ਆਰਕਾਈਵ ਕਾਪੀ ਰਾਹੀਂ ਪ੍ਰਾਪਤ, ਕਿਉਂਕਿ ਲਾਈਵ ਗਜ਼ਟ ਸਾਈਟ ਨੇ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ). ਧਾਰਾ 35, 36, 47, 48, 53, 57, 58, 187, 192 ਅਤੇ 531 ਪੜ੍ਹੀਆਂ ਗਈਆਂ.
+- **BNSS ਦਾ ਇੰਡੀਆ ਕੋਡ ਸੰਕਲਨ:** https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita,_2023.pdf (ਇੰਟਰਨੈੱਟ ਆਰਕਾਈਵ ਕਾਪੀ). **ਸਾਵਧਾਨੀ:** ਇਸ ਸੰਕਲਨ ਵਿੱਚ ਧਾਰਾ 58 ਦੇ ਸਿਰਲੇਖ ਹੇਠ ਛਪਿਆ ਪਾਠ ਧਾਰਾ 59 (ਗ੍ਰਿਫ਼ਤਾਰੀਆਂ ਦੀ ਰਿਪੋਰਟ) ਦਾ ਪਾਠ ਦੁਹਰਾਉਂਦਾ ਹੈ. ਧਾਰਾ 58 ਦਾ ਗਜ਼ਟ ਪਾਠ ਹੀ ਚੌਵੀ ਘੰਟਿਆਂ ਵਾਲਾ ਲਾਗੂ ਨਿਯਮ ਹੈ ਅਤੇ ਇੱਥੇ ਉਹੀ ਵਰਤਿਆ ਗਿਆ ਹੈ.
+- **CrPC 1973:** ਇੰਡੀਆ ਕੋਡ ਸੰਕਲਨ, https://www.indiacode.nic.in/bitstream/123456789/15272/1/the_code_of_criminal_procedure,_1973.pdf (ਇੰਟਰਨੈੱਟ ਆਰਕਾਈਵ ਕਾਪੀ). ਧਾਰਾ 41, 41A, 41B, 50, 50A, 54, 57, 167 ਅਤੇ 172 ਪੜ੍ਹੀਆਂ ਗਈਆਂ.
+- **ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ ਨਿਯਮ ਅਤੇ ਆਦੇਸ਼, ਜਿਲਦ III, ਅਧਿਆਇ 11, ਭਾਗ B:** https://highcourtchd.gov.in/sub_pages/left_menu/Rules_orders/high_court_rules/vol-III-pdf/chap11partB.pdf (ਲਾਈਵ, 20 ਦਸੰਬਰ 2026 ਨੂੰ ਪ੍ਰਾਪਤ).
+- **ਭਾਰਤ ਦਾ ਸੰਵਿਧਾਨ, ਅਨੁਛੇਦ 22:** ਅਧਿਕਾਰਤ ਪਾਠ **VERIFICATION PENDING** — ਇਸ ਵਾਰ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋਇਆ. ਇਸ ਦਾ ਜ਼ਿਕਰ ਸਿਰਫ਼ ਗ੍ਰਿਫ਼ਤਾਰੀ ਅਤੇ ਨਜ਼ਰਬੰਦੀ ਬਾਰੇ ਸੰਵਿਧਾਨਕ ਸੁਰੱਖਿਆ ਵਜੋਂ ਕੀਤਾ ਗਿਆ ਹੈ; ਕੋਈ ਸ਼ਬਦ ਹਵਾਲੇ ਵਜੋਂ ਨਹੀਂ ਦਿੱਤੇ ਗਏ.
+
+### D.2 ਗ੍ਰਿਫ਼ਤਾਰੀ ਸੁਰੱਖਿਆਵਾਂ (BNSS, ਗਜ਼ਟ ਵਿੱਚ ਪੜ੍ਹੀਆਂ ਗਈਆਂ)
+
+- **ਧਾਰਾ 35(1)(b):** ਸੱਤ ਸਾਲ ਤੱਕ ਦੀ ਕੈਦ ਨਾਲ ਸਜ਼ਾਯੋਗ ਸੰਗੀਨ ਅਪਰਾਧ ਲਈ ਵਾਰੰਟ ਤੋਂ ਬਿਨਾਂ ਗ੍ਰਿਫ਼ਤਾਰੀ ਲਈ ਇਹ ਵਿਸ਼ਵਾਸ ਕਰਨ ਦਾ ਕਾਰਨ ਚਾਹੀਦਾ ਹੈ ਕਿ ਵਿਅਕਤੀ ਨੇ ਅਪਰਾਧ ਕੀਤਾ ਹੈ, ਅਤੇ ਇਹ ਤਸੱਲੀ ਕਿ ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੱਸੇ ਗਏ ਮੰਤਵਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਲਈ ਜ਼ਰੂਰੀ ਹੈ (ਹੋਰ ਅਪਰਾਧ ਰੋਕਣਾ; ਸਹੀ ਤਫ਼ਤੀਸ਼; ਸਬੂਤ ਗਾਇਬ ਹੋਣ ਜਾਂ ਨਾਲ ਛੇੜਛਾੜ ਰੋਕਣਾ; ਤੱਥਾਂ ਤੋਂ ਜਾਣੂ ਵਿਅਕਤੀ ਨੂੰ ਲਾਲਚ, ਧਮਕੀ ਜਾਂ ਵਾਅਦਾ ਦੇਣ ਤੋਂ ਰੋਕਣਾ; ਅਦਾਲਤ ਵਿੱਚ ਹਾਜ਼ਰੀ ਯਕੀਨੀ ਬਣਾਉਣਾ). ਪੁਲਿਸ ਅਧਿਕਾਰੀ ਅਜਿਹੀ ਗ੍ਰਿਫ਼ਤਾਰੀ ਕਰਦੇ ਸਮੇਂ ਆਪਣੇ ਕਾਰਨ ਲਿਖਤੀ ਰੂਪ ਵਿੱਚ ਦਰਜ ਕਰੇਗਾ. ਸ਼ਰਤ ਅਨੁਸਾਰ ਜਿੱਥੇ ਗ੍ਰਿਫ਼ਤਾਰੀ ਲੋੜੀਂਦੀ ਨਹੀਂ, ਗ੍ਰਿਫ਼ਤਾਰ **ਨਾ** ਕਰਨ ਦੇ ਲਿਖਤੀ ਕਾਰਨ ਦਰਜ ਕਰਨੇ ਹੁੰਦੇ ਹਨ.
+- **ਧਾਰਾ 35(3)–(6):** ਜਿੱਥੇ ਉਪ-ਧਾਰਾ (1) ਅਧੀਨ ਗ੍ਰਿਫ਼ਤਾਰੀ ਲੋੜੀਂਦੀ ਨਹੀਂ, ਪੁਲਿਸ ਅਧਿਕਾਰੀ ਵਿਅਕਤੀ ਨੂੰ ਪੇਸ਼ ਹੋਣ ਲਈ ਨੋਟਿਸ ਜਾਰੀ ਕਰੇਗਾ; ਜੋ ਵਿਅਕਤੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ ਅਤੇ ਕਰਦਾ ਰਹਿੰਦਾ ਹੈ, ਉਸ ਨੂੰ ਗ੍ਰਿਫ਼ਤਾਰ ਨਹੀਂ ਕੀਤਾ ਜਾਵੇਗਾ ਜਦੋਂ ਤੱਕ, ਦਰਜ ਕੀਤੇ ਜਾਣ ਵਾਲੇ ਕਾਰਨਾਂ ਕਰਕੇ, ਪੁਲਿਸ ਅਧਿਕਾਰੀ ਦੀ ਰਾਏ ਨਾ ਹੋਵੇ ਕਿ ਗ੍ਰਿਫ਼ਤਾਰੀ ਲੋੜੀਂਦੀ ਹੈ.
+- **ਧਾਰਾ 35(7):** ਜਿੱਥੇ ਅਪਰਾਧ ਤਿੰਨ ਸਾਲ ਤੋਂ ਘੱਟ ਕੈਦ ਨਾਲ ਸਜ਼ਾਯੋਗ ਹੈ ਅਤੇ ਵਿਅਕਤੀ ਕਮਜ਼ੋਰ/ਅਪਾਹਜ ਹੈ ਜਾਂ ਸੱਠ ਸਾਲ ਤੋਂ ਉੱਪਰ ਹੈ, ਉੱਥੇ ਡਿਪਟੀ ਸੁਪਰਡੈਂਟ ਪੁਲਿਸ ਤੋਂ ਘੱਟ ਰੈਂਕ ਨਾ ਰੱਖਣ ਵਾਲੇ ਅਧਿਕਾਰੀ ਦੀ ਪਹਿਲਾਂ ਇਜਾਜ਼ਤ ਤੋਂ ਬਿਨਾਂ ਗ੍ਰਿਫ਼ਤਾਰੀ ਨਹੀਂ ਕੀਤੀ ਜਾਵੇਗੀ.
+- **ਧਾਰਾ 36:** ਗ੍ਰਿਫ਼ਤਾਰ ਕਰਨ ਵਾਲੇ ਅਧਿਕਾਰੀ ਕੋਲ ਨਾਂ ਦੀ ਸਪੱਸ਼ਟ ਪਛਾਣ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ, ਘੱਟੋ-ਘੱਟ ਇੱਕ ਗਵਾਹ (ਪਰਿਵਾਰਕ ਮੈਂਬਰ ਜਾਂ ਇਲਾਕੇ ਦਾ ਸਤਿਕਾਰਯੋਗ ਵਿਅਕਤੀ) ਵੱਲੋਂ ਤਸਦੀਕ ਕੀਤਾ ਅਤੇ ਗ੍ਰਿਫ਼ਤਾਰ ਵਿਅਕਤੀ ਵੱਲੋਂ ਪ੍ਰਤੀ-ਹਸਤਾਖਰਿਤ ਗ੍ਰਿਫ਼ਤਾਰੀ ਮੈਮੋਰੰਡਮ ਤਿਆਰ ਕਰਨਾ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਜੇ ਮੈਮੋਰੰਡਮ ਪਰਿਵਾਰਕ ਮੈਂਬਰ ਵੱਲੋਂ ਤਸਦੀਕ ਨਾ ਹੋਇਆ ਹੋਵੇ ਤਾਂ ਵਿਅਕਤੀ ਨੂੰ ਰਿਸ਼ਤੇਦਾਰ, ਦੋਸਤ ਜਾਂ ਕਿਸੇ ਹੋਰ ਨਾਮਜ਼ਦ ਵਿਅਕਤੀ ਨੂੰ ਸੂਚਿਤ ਕਰਵਾਉਣ ਦੇ ਹੱਕ ਬਾਰੇ ਦੱਸਣਾ ਹੁੰਦਾ ਹੈ.
+- **ਧਾਰਾ 47(1):** ਗ੍ਰਿਫ਼ਤਾਰ ਕਰਨ ਵਾਲਾ ਅਧਿਕਾਰੀ ਵਿਅਕਤੀ ਨੂੰ ਤੁਰੰਤ ਉਸ ਅਪਰਾਧ ਦੇ ਪੂਰੇ ਵੇਰਵੇ ਜਿਸ ਲਈ ਉਹ ਗ੍ਰਿਫ਼ਤਾਰ ਹੈ ਜਾਂ ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੇ ਹੋਰ ਆਧਾਰ ਦੱਸੇਗਾ ("communicate"). ਧਾਰਾ 47(2) ਅਨੁਸਾਰ ਜਿੱਥੇ ਵਿਅਕਤੀ ਉੱਤੇ ਗੈਰ-ਜ਼ਮਾਨਤੀ ਅਪਰਾਧ ਦਾ ਦੋਸ਼ ਨਹੀਂ, ਉਸ ਨੂੰ ਜ਼ਮਾਨਤ ਅਤੇ ਜ਼ਮਾਨਤੀਆਂ ਦੇ ਹੱਕ ਬਾਰੇ ਦੱਸਿਆ ਜਾਵੇ. **ਪਹਿਲੇ ਸੰਖੇਪ ਡਰਾਫਟ ਦੀ ਸੁਧਾਈ:** ਧਾਰਾ 47 ਦਾ ਪ੍ਰਾਪਤ ਪਾਠ "communicate" ਸ਼ਬਦ ਵਰਤਦਾ ਹੈ; ਇਹ ਆਪਣੇ ਆਪ ਵਿੱਚ "written" (ਲਿਖਤੀ) ਸ਼ਬਦ ਨਹੀਂ ਵਰਤਦਾ. ਕੀ ਕਿਸੇ ਫ਼ੈਸਲੇ ਅਨੁਸਾਰ ਆਧਾਰਾਂ ਦੀ ਲਿਖਤੀ ਸੂਚਨਾ ਲੋੜੀਂਦੀ ਹੈ — **VERIFICATION PENDING** (ਭਾਗ L ਵੇਖੋ).
+- **ਧਾਰਾ 48:** ਗ੍ਰਿਫ਼ਤਾਰੀ ਅਤੇ ਹਿਰਾਸਤ ਦੀ ਥਾਂ ਦੀ ਸੂਚਨਾ ਰਿਸ਼ਤੇਦਾਰ, ਦੋਸਤ ਜਾਂ ਨਾਮਜ਼ਦ ਵਿਅਕਤੀ ਨੂੰ **ਅਤੇ ਨਾਲ ਹੀ ਜ਼ਿਲ੍ਹੇ ਦੇ ਨਿਯੁਕਤ ਪੁਲਿਸ ਅਧਿਕਾਰੀ ਨੂੰ** ਦੇਣੀ ਹੁੰਦੀ ਹੈ; ਕਿਸ ਨੂੰ ਸੂਚਿਤ ਕੀਤਾ ਗਿਆ, ਇਸ ਦੀ ਇੰਦਰਾਜ ਪੁਲਿਸ ਸਟੇਸ਼ਨ ਵਿੱਚ ਰੱਖੀ ਕਿਤਾਬ ਵਿੱਚ ਕੀਤੀ ਜਾਂਦੀ ਹੈ; ਅਤੇ ਧਾਰਾ 48(4) ਅਧੀਨ ਜਿਸ ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ ਅਜਿਹਾ ਗ੍ਰਿਫ਼ਤਾਰ ਵਿਅਕਤੀ ਪੇਸ਼ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਉਸ ਦਾ ਫ਼ਰਜ਼ ਹੈ ਕਿ ਉਹ ਆਪਣੀ ਤਸੱਲੀ ਕਰੇ ਕਿ ਉਪ-ਧਾਰਾ (2) ਅਤੇ (3) ਦੀਆਂ ਲੋੜਾਂ ਪੂਰੀਆਂ ਕੀਤੀਆਂ ਗਈਆਂ ਹਨ.
+- **ਧਾਰਾ 53:** ਗ੍ਰਿਫ਼ਤਾਰੀ ਤੋਂ ਛੇਤੀ ਬਾਅਦ ਡਾਕਟਰੀ ਜਾਂਚ; ਰਿਕਾਰਡ ਵਿੱਚ ਸੱਟਾਂ ਜਾਂ ਹਿੰਸਾ ਦੇ ਨਿਸ਼ਾਨ ਅਤੇ ਉਨ੍ਹਾਂ ਦਾ ਲੱਗਭੱਗ ਸਮਾਂ ਦਰਜ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ; ਰਿਪੋਰਟ ਦੀ ਨਕਲ ਗ੍ਰਿਫ਼ਤਾਰ ਵਿਅਕਤੀ ਜਾਂ ਨਾਮਜ਼ਦ ਵਿਅਕਤੀ ਨੂੰ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ. ਇੱਕ ਸ਼ਰਤ ਅਨੁਸਾਰ ਜੇ ਡਾਕਟਰੀ ਅਧਿਕਾਰੀ ਜ਼ਰੂਰੀ ਸਮਝੇ ਤਾਂ ਇੱਕ ਹੋਰ ਜਾਂਚ ਹੋ ਸਕਦੀ ਹੈ.
+- **ਧਾਰਾ 57:** ਵਾਰੰਟ ਤੋਂ ਬਿਨਾਂ ਗ੍ਰਿਫ਼ਤਾਰ ਵਿਅਕਤੀ ਨੂੰ ਬਿਨਾਂ ਬੇਲੋੜੀ ਦੇਰੀ ਅਤੇ ਜ਼ਮਾਨਤ ਦੇ ਉਪਬੰਧਾਂ ਦੇ ਅਧੀਨ, ਅਧਿਕਾਰ ਖੇਤਰ ਵਾਲੇ ਮੈਜਿਸਟ੍ਰੇਟ ਜਾਂ ਪੁਲਿਸ ਸਟੇਸ਼ਨ ਦੇ ਇੰਚਾਰਜ ਅਧਿਕਾਰੀ ਅੱਗੇ ਲਿਜਾਇਆ ਜਾਂ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ.
+- **ਧਾਰਾ 58 (ਗਜ਼ਟ ਪਾਠ):** ਕੋਈ ਪੁਲਿਸ ਅਧਿਕਾਰੀ ਵਾਰੰਟ ਤੋਂ ਬਿਨਾਂ ਗ੍ਰਿਫ਼ਤਾਰ ਵਿਅਕਤੀ ਨੂੰ ਵਾਜਬ ਸਮੇਂ ਤੋਂ ਵੱਧ ਹਿਰਾਸਤ ਵਿੱਚ ਨਹੀਂ ਰੱਖੇਗਾ, ਅਤੇ ਧਾਰਾ 187 ਅਧੀਨ ਮੈਜਿਸਟ੍ਰੇਟ ਦੇ ਖ਼ਾਸ ਹੁਕਮ ਦੀ ਗੈਰ-ਮੌਜੂਦਗੀ ਵਿੱਚ ਇਹ ਮਿਆਦ ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੀ ਥਾਂ ਤੋਂ ਮੈਜਿਸਟ੍ਰੇਟ ਦੀ ਅਦਾਲਤ ਤੱਕ ਦੇ ਸਫ਼ਰ ਲਈ ਲੋੜੀਂਦੇ ਸਮੇਂ ਨੂੰ ਛੱਡ ਕੇ ਚੌਵੀ ਘੰਟਿਆਂ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋਵੇਗੀ.
+
+### D.3 ਧਾਰਾ 187 BNSS — ਬਣਤਰ
+
+- **187(1):** ਜੇ ਤਫ਼ਤੀਸ਼ ਧਾਰਾ 58 ਵਿੱਚ ਤੈਅ ਚੌਵੀ ਘੰਟਿਆਂ ਵਿੱਚ ਪੂਰੀ ਨਹੀਂ ਹੋ ਸਕਦੀ ਅਤੇ ਇਹ ਮੰਨਣ ਦੇ ਆਧਾਰ ਹਨ ਕਿ ਦੋਸ਼ ਜਾਂ ਸੂਚਨਾ ਠੀਕ ਹੈ, ਤਾਂ ਥਾਣਾ ਇੰਚਾਰਜ ਜਾਂ ਤਫ਼ਤੀਸ਼ੀ ਅਧਿਕਾਰੀ (ਸਬ-ਇੰਸਪੈਕਟਰ ਤੋਂ ਘੱਟ ਰੈਂਕ ਦਾ ਨਹੀਂ) ਨਜ਼ਦੀਕੀ ਮੈਜਿਸਟ੍ਰੇਟ ਨੂੰ ਡਾਇਰੀ ਇੰਦਰਾਜਾਂ ਦੀ ਨਕਲ ਭੇਜਦਾ ਹੈ ਅਤੇ ਦੋਸ਼ੀ ਨੂੰ ਅੱਗੇ ਭੇਜਦਾ ਹੈ.
+- **187(2):** ਮੈਜਿਸਟ੍ਰੇਟ ਸਮੇਂ-ਸਮੇਂ ਉਸ ਹਿਰਾਸਤ ਵਿੱਚ ਨਜ਼ਰਬੰਦੀ ਦੀ ਇਜਾਜ਼ਤ ਦੇ ਸਕਦਾ ਹੈ ਜੋ ਉਹ ਠੀਕ ਸਮਝੇ, "ਕੁੱਲ ਮਿਲਾ ਕੇ ਪੰਦਰਾਂ ਦਿਨ ਤੋਂ ਵੱਧ ਨਹੀਂ, ਜਾਂ ਹਿੱਸਿਆਂ ਵਿੱਚ, ਸੱਠ ਦਿਨ ਜਾਂ ਨੱਬੇ ਦਿਨ ਦੀ ਨਜ਼ਰਬੰਦੀ ਮਿਆਦ ਵਿੱਚੋਂ ਸ਼ੁਰੂਆਤੀ ਚਾਲੀ ਦਿਨ ਜਾਂ ਸੱਠ ਦਿਨ ਦੌਰਾਨ ਕਿਸੇ ਵੀ ਸਮੇਂ". ਮੈਜਿਸਟ੍ਰੇਟ ਨੂੰ ਇਹ ਵੀ ਵਿਚਾਰਨਾ ਹੈ ਕਿ ਕੀ ਅਜਿਹਾ ਵਿਅਕਤੀ ਜ਼ਮਾਨਤ ਉੱਤੇ ਰਿਹਾਅ ਨਹੀਂ ਹੋਇਆ ਜਾਂ ਉਸ ਦੀ ਜ਼ਮਾਨਤ ਰੱਦ ਹੋਈ ਹੈ.
+- **187(3):** ਜੇ ਢੁਕਵੇਂ ਆਧਾਰ ਹੋਣ ਤਾਂ ਪੰਦਰਾਂ ਦਿਨ ਤੋਂ ਵੱਧ ਨਜ਼ਰਬੰਦੀ ਦੀ ਇਜਾਜ਼ਤ ਹੋ ਸਕਦੀ ਹੈ — ਮੌਤ, ਉਮਰ ਕੈਦ ਜਾਂ ਦਸ ਸਾਲ ਜਾਂ ਵੱਧ ਦੀ ਕੈਦ ਨਾਲ ਸਜ਼ਾਯੋਗ ਅਪਰਾਧ ਵਿੱਚ ਨੱਬੇ ਦਿਨ ਤੱਕ, ਅਤੇ ਬਾਕੀ ਵਿੱਚ ਸੱਠ ਦਿਨ ਤੱਕ; ਮਿਆਦ ਮੁੱਕਣ ਉੱਤੇ ਦੋਸ਼ੀ ਨੂੰ ਜ਼ਮਾਨਤ ਉੱਤੇ ਰਿਹਾਅ ਕੀਤਾ ਜਾਵੇਗਾ ਜੇ ਉਹ ਤਿਆਰ ਹੈ ਅਤੇ ਜ਼ਮਾਨਤ ਦਿੰਦਾ ਹੈ.
+- **187(4):** ਪੁਲਿਸ ਹਿਰਾਸਤ ਤਦ ਤੱਕ ਨਹੀਂ ਜਦੋਂ ਤੱਕ ਦੋਸ਼ੀ ਪਹਿਲੀ ਵਾਰ ਅਤੇ ਪੁਲਿਸ ਹਿਰਾਸਤ ਦੌਰਾਨ ਹਰ ਵਾਰ ਖ਼ੁਦ ਪੇਸ਼ ਨਾ ਕੀਤਾ ਜਾਵੇ; ਅਗਲੀ ਨਿਆਂਇਕ ਹਿਰਾਸਤ ਖ਼ੁਦ ਜਾਂ ਆਡੀਓ-ਵੀਡੀਓ ਇਲੈਕਟ੍ਰਾਨਿਕ ਸਾਧਨਾਂ ਰਾਹੀਂ ਪੇਸ਼ੀ ਉੱਤੇ ਵਧਾਈ ਜਾ ਸਕਦੀ ਹੈ.
+- **187(5):** ਹਾਈ ਕੋਰਟ ਵੱਲੋਂ ਖ਼ਾਸ ਤੌਰ ਤੇ ਸ਼ਕਤੀ ਨਾ ਦਿੱਤਾ ਗਿਆ ਦੂਜੀ ਸ਼੍ਰੇਣੀ ਦਾ ਮੈਜਿਸਟ੍ਰੇਟ ਪੁਲਿਸ ਹਿਰਾਸਤ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦੇਵੇਗਾ.
+- **187(6):** ਜਿੱਥੇ ਮੈਜਿਸਟ੍ਰੇਟ ਉਪਲਬਧ ਨਹੀਂ, ਮੈਜਿਸਟ੍ਰੇਟ ਦੀਆਂ ਸ਼ਕਤੀਆਂ ਵਾਲਾ ਨਜ਼ਦੀਕੀ ਕਾਰਜਕਾਰੀ ਮੈਜਿਸਟ੍ਰੇਟ ਲਿਖਤੀ ਕਾਰਨਾਂ ਨਾਲ ਕੁੱਲ ਮਿਲਾ ਕੇ ਸੱਤ ਦਿਨ ਤੱਕ ਨਜ਼ਰਬੰਦੀ ਦੀ ਇਜਾਜ਼ਤ ਦੇ ਸਕਦਾ ਹੈ.
+- **187(7):** ਪੁਲਿਸ ਹਿਰਾਸਤ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣ ਵਾਲਾ ਮੈਜਿਸਟ੍ਰੇਟ ਅਜਿਹਾ ਕਰਨ ਦੇ ਆਪਣੇ ਕਾਰਨ ਦਰਜ ਕਰੇਗਾ.
+- **187(8):** ਮੁੱਖ ਨਿਆਂਇਕ ਮੈਜਿਸਟ੍ਰੇਟ ਤੋਂ ਇਲਾਵਾ ਹੋਰ ਮੈਜਿਸਟ੍ਰੇਟ ਆਪਣੇ ਹੁਕਮ ਦੀ ਨਕਲ ਕਾਰਨਾਂ ਸਮੇਤ ਮੁੱਖ ਨਿਆਂਇਕ ਮੈਜਿਸਟ੍ਰੇਟ ਨੂੰ ਭੇਜਦਾ ਹੈ.
+- **187(9)–(10):** ਮੈਜਿਸਟ੍ਰੇਟ ਵੱਲੋਂ ਸੁਣਵਾਈ ਯੋਗ ਸੰਮਨ-ਕੇਸ ਵਿੱਚ ਜੇ ਗ੍ਰਿਫ਼ਤਾਰੀ ਤੋਂ ਛੇ ਮਹੀਨਿਆਂ ਵਿੱਚ ਤਫ਼ਤੀਸ਼ ਪੂਰੀ ਨਹੀਂ ਹੁੰਦੀ, ਤਾਂ ਖ਼ਾਸ ਕਾਰਨਾਂ ਤੋਂ ਬਿਨਾਂ ਅੱਗੇ ਤਫ਼ਤੀਸ਼ ਰੋਕ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ; ਸੈਸ਼ਨ ਜੱਜ ਅਜਿਹਾ ਹੁਕਮ ਰੱਦ ਕਰ ਸਕਦਾ ਹੈ.
+
+### D.4 ਚਾਰ-ਪੱਖੀ ਕ੍ਰਾਸਵਾਕ (BNSS ਬਨਾਮ CrPC)
+
+ਚਾਰ ਸ਼੍ਰੇਣੀਆਂ ਵੱਖ-ਵੱਖ ਰੱਖੀਆਂ ਗਈਆਂ ਹਨ: **equivalent** (ਸਮਾਨ), **partial_correspondence** (ਅੰਸ਼ਕ ਮੇਲ), **newly_introduced** (ਨਵਾਂ ਸ਼ਾਮਲ), **repealed** (ਰੱਦ).
+
+1. **CrPC 41 ਅਤੇ 41A → BNSS 35 — partial_correspondence.** ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਨੋਟਿਸ ਪ੍ਰਣਾਲੀ ਇੱਕ ਧਾਰਾ ਵਿੱਚ ਲਿਆਂਦੀਆਂ ਗਈਆਂ ਹਨ (ਨੋਟਿਸ ਹੁਣ ਧਾਰਾ 35(3)–(6) ਵਿੱਚ). ਧਾਰਾ 35(7) (ਕਮਜ਼ੋਰ ਜਾਂ ਸੱਠ ਤੋਂ ਉੱਪਰ ਵਿਅਕਤੀ, ਤਿੰਨ ਸਾਲ ਤੋਂ ਘੱਟ ਅਪਰਾਧ ਲਈ DSP ਇਜਾਜ਼ਤ) ਦਾ ਇਸ ਵਾਰ ਪੜ੍ਹੇ CrPC ਧਾਰਾ 41/41A ਪਾਠ ਵਿੱਚ ਕੋਈ ਸਮਕਾਲੀ ਨਹੀਂ; ਇਸ ਉਪ-ਧਾਰਾ ਨੂੰ ਧਾਰਾ 35 ਵਿੱਚ ਨਵਾਂ ਸ਼ਾਮਲ ਮੰਨਿਆ ਗਿਆ ਹੈ, ਇਕੱਲੇ-ਮਾਲਕ ਦੀ ਪੁਸ਼ਟੀ ਦੇ ਅਧੀਨ.
+2. **CrPC 41B → BNSS 36 — equivalent** ਪੜ੍ਹੇ ਗਏ ਨੁਕਤਿਆਂ ਉੱਤੇ (ਪਛਾਣ, ਗ੍ਰਿਫ਼ਤਾਰੀ ਮੈਮੋਰੰਡਮ, ਰਿਸ਼ਤੇਦਾਰ ਜਾਂ ਦੋਸਤ ਨੂੰ ਸੂਚਿਤ ਕਰਨ ਦੇ ਹੱਕ ਬਾਰੇ ਜਾਣਕਾਰੀ).
+3. **CrPC 50 → BNSS 47 — equivalent** ਪੜ੍ਹੇ ਗਏ ਪਾਠ ਉੱਤੇ.
+4. **CrPC 50A → BNSS 48 — partial_correspondence.** BNSS 48(1) ਜੋੜਦਾ ਹੈ ਕਿ ਸੂਚਨਾ "ਜ਼ਿਲ੍ਹੇ ਦੇ ਨਿਯੁਕਤ ਪੁਲਿਸ ਅਧਿਕਾਰੀ ਨੂੰ" ਵੀ ਦਿੱਤੀ ਜਾਵੇ.
+5. **CrPC 54 → BNSS 53 — partial_correspondence.** BNSS 53(1) ਇੱਕ ਸ਼ਰਤ ਜੋੜਦਾ ਹੈ ਕਿ ਜੇ ਡਾਕਟਰੀ ਅਧਿਕਾਰੀ ਜ਼ਰੂਰੀ ਸਮਝੇ ਤਾਂ ਇੱਕ ਹੋਰ ਜਾਂਚ ਹੋ ਸਕਦੀ ਹੈ.
+6. **CrPC 56 → BNSS 57 — equivalent** (ਬਿਨਾਂ ਬੇਲੋੜੀ ਦੇਰੀ ਪੇਸ਼ੀ).
+7. **CrPC 57 → BNSS 58 — equivalent** ਗਜ਼ਟ ਪਾਠ ਉੱਤੇ ਤੱਤ ਰੂਪ ਵਿੱਚ.
+8. **CrPC 167 → BNSS 187 — partial_correspondence.** ਪਾਠਾਂ ਵਿੱਚ ਪੜ੍ਹੇ ਫ਼ਰਕ: (ੳ) CrPC 167(2) "ਕੁੱਲ ਮਿਲਾ ਕੇ ਪੰਦਰਾਂ ਦਿਨ ਤੋਂ ਵੱਧ ਨਹੀਂ" ਦੀ ਨਜ਼ਰਬੰਦੀ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਸੀ, ਜਦਕਿ BNSS 187(2) ਕਹਿੰਦਾ ਹੈ "ਕੁੱਲ ਮਿਲਾ ਕੇ ਪੰਦਰਾਂ ਦਿਨ, ਜਾਂ ਹਿੱਸਿਆਂ ਵਿੱਚ, ਸ਼ੁਰੂਆਤੀ ਚਾਲੀ ਜਾਂ ਸੱਠ ਦਿਨਾਂ ਦੌਰਾਨ ਕਿਸੇ ਵੀ ਸਮੇਂ"; (ਅ) CrPC 167(1) ਨਜ਼ਦੀਕੀ **ਨਿਆਂਇਕ** ਮੈਜਿਸਟ੍ਰੇਟ ਦਾ ਜ਼ਿਕਰ ਕਰਦਾ ਹੈ, BNSS 187(1) ਨਜ਼ਦੀਕੀ ਮੈਜਿਸਟ੍ਰੇਟ ਦਾ; (ੲ) BNSS 187(2) ਸਪੱਸ਼ਟ ਤੌਰ ਤੇ ਮੈਜਿਸਟ੍ਰੇਟ ਨੂੰ ਵਿਚਾਰਨ ਲਈ ਕਹਿੰਦਾ ਹੈ ਕਿ ਕੀ ਵਿਅਕਤੀ ਜ਼ਮਾਨਤ ਉੱਤੇ ਰਿਹਾਅ ਨਹੀਂ ਹੋਇਆ ਜਾਂ ਜ਼ਮਾਨਤ ਰੱਦ ਹੋਈ; (ਸ) CrPC "electronic video linkage" ਕਹਿੰਦਾ ਸੀ, BNSS "audio-video electronic means" ਕਹਿੰਦਾ ਹੈ. ਨੱਬੇ/ਸੱਠ ਦਿਨ ਦੀਆਂ ਮਿਆਦਾਂ, ਕਾਰਨ ਦਰਜ ਕਰਨਾ, CJM ਨੂੰ ਨਕਲ ਅਤੇ ਕਾਰਜਕਾਰੀ ਮੈਜਿਸਟ੍ਰੇਟ ਵਾਲਾ ਰਸਤਾ ਮੇਲ ਖਾਂਦੇ ਹਨ.
+9. **CrPC 172 → BNSS 192 — equivalent** ਪੜ੍ਹੇ ਗਏ ਪਾਠ ਉੱਤੇ (ਉਪ-ਧਾਰਾਵਾਂ ਦੇ ਨੰਬਰ ਬਦਲੇ).
+10. **ਸੰਕ੍ਰਮਣ ਸਥਿਤੀ:** ਧਾਰਾ 531(1) BNSS, CrPC ਨੂੰ ਰੱਦ ਕਰਦੀ ਹੈ; ਧਾਰਾ 531(2)(a) ਕਹਿੰਦੀ ਹੈ ਕਿ ਲਾਗੂ ਹੋਣ ਤੋਂ ਠੀਕ ਪਹਿਲਾਂ ਲੰਬਿਤ ਅਪੀਲ, ਅਰਜ਼ੀ, ਮੁਕੱਦਮਾ, ਜਾਂਚ ਜਾਂ ਤਫ਼ਤੀਸ਼ CrPC ਅਧੀਨ ਜਾਰੀ ਰਹੇਗੀ ਜਿਵੇਂ ਸੰਹਿਤਾ ਲਾਗੂ ਹੀ ਨਾ ਹੋਈ ਹੋਵੇ. ਇੰਡੀਆ ਕੋਡ ਸੰਕਲਨ ਦਾ ਫੁੱਟਨੋਟ 1 ਜੁਲਾਈ 2024 ਨੂੰ ਲਾਗੂ ਹੋਣਾ ਦਰਜ ਕਰਦਾ ਹੈ.
+11. **ਰੱਦ:** ਇਸ ਅਧਿਆਇ ਨਾਲ ਸੰਬੰਧਿਤ ਕੋਈ ਉਪਬੰਧ ਬਿਨਾਂ ਬਦਲ ਦੇ ਰੱਦ ਹੋਇਆ ਨਹੀਂ ਮਿਲਿਆ; CrPC ਪੂਰੀ ਤਰ੍ਹਾਂ ਧਾਰਾ 531 ਦੀਆਂ ਬਚਤਾਂ ਦੇ ਅਧੀਨ ਰੱਦ ਹੈ.
+12. **ਸਥਾਨਕ ਨਿਯਮ:** ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ ਨਿਯਮ ਅਤੇ ਆਦੇਸ਼, ਜਿਲਦ III, ਅਧਿਆਇ 11, ਭਾਗ B. ਇਹ ਹਦਾਇਤਾਂ ਪੁਰਾਣੀ ਸੰਹਿਤਾ (ਜਿਵੇਂ ਧਾਰਾ 167 ਅਤੇ 344) ਦਾ ਹਵਾਲਾ ਦਿੰਦੀਆਂ ਹਨ. ਹਰ ਹਦਾਇਤ BNSS ਦੇ ਨੰਬਰਾਂ ਅਧੀਨ ਕਿਵੇਂ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਇਹ ਇਕੱਲੇ-ਮਾਲਕ ਦੀ ਸਮੀਖਿਆ ਦਾ ਵਿਸ਼ਾ ਹੈ; ਇੱਥੇ ਇਹ ਨਿਆਂਇਕ ਜਾਂਚ ਬਾਰੇ ਮਾਰਗਦਰਸ਼ਨ ਵਜੋਂ ਵਰਤੀਆਂ ਗਈਆਂ ਹਨ, ਮੌਜੂਦਾ BNSS ਪਾਠ ਦੇ ਬਿਆਨ ਵਜੋਂ ਨਹੀਂ.
+
+## ਪੱਧਰ 2 — ਕਾਨੂੰਨ ਦਾ ਵਿਦਿਆਰਥੀ: ਪੁਲਿਸ ਹਿਰਾਸਤ ਦੀ ਨਿਆਂਇਕ ਜਾਂਚ
+
+### E. ਪੁਲਿਸ ਹਿਰਾਸਤ ਵਿੱਚ ਰਿਮਾਂਡ ਬਾਰੇ ਹਾਈ ਕੋਰਟ ਹਦਾਇਤਾਂ (ਜਿਲਦ III, ਅਧਿਆਇ 11, ਭਾਗ B)
+
+ਹੇਠ ਲਿਖੇ ਨੁਕਤੇ ਭਾਗ B ਦੀ ਅਧਿਕਾਰਤ PDF ਤੋਂ ਲਏ ਗਏ ਹਨ:
+
+- **ਪੈਰਾ 2–3:** ਮੈਜਿਸਟ੍ਰੇਟ ਪੁਲਿਸ ਹਿਰਾਸਤ ਵਿੱਚ ਰਿਮਾਂਡ ਅਤੇ ਮੈਜਿਸਟ੍ਰੇਟ ਦੀ ਹਵਾਲਾਤ ਵਿੱਚ ਆਮ ਰਿਮਾਂਡ ਵਿਚਕਾਰ ਫ਼ਰਕ ਦਾ ਧਿਆਨ ਰੱਖਣ. ਪੁਲਿਸ ਨੂੰ ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ FIR, ਜ਼ਿਮਨੀਆਂ ਅਤੇ ਹੋਰ ਲੋੜੀਂਦੇ ਕਾਗਜ਼ਾਂ ਦੀਆਂ ਨਕਲਾਂ ਰੱਖਣੀਆਂ ਹੁੰਦੀਆਂ ਹਨ; ਮੈਜਿਸਟ੍ਰੇਟ ਕੇਸ ਡਾਇਰੀਆਂ ਜਾਂ ਉਨ੍ਹਾਂ ਦੀਆਂ ਨਕਲਾਂ ਦੇ ਹਰ ਪੰਨੇ ਉੱਤੇ ਇਹ ਦਰਸਾਉਣ ਲਈ ਦਸਤਖ਼ਤ ਅਤੇ ਮਿਤੀ ਪਾਵੇਗਾ ਕਿ ਉਸ ਨੇ ਉਹ ਵੇਖੀਆਂ ਹਨ (ਸੁਧਾਈ ਪਰਚੀ ਨੰ. 10, ਮਿਤੀ 21.01.1966 ਰਾਹੀਂ ਜੋੜਿਆ ਗਿਆ).
+- **ਪੈਰਾ 4:** ਪੁਲਿਸ ਹਿਰਾਸਤ ਵਿੱਚ ਰਿਮਾਂਡ ਸਿਰਫ਼ ਅਸਲ ਲੋੜ ਦੇ ਮਾਮਲਿਆਂ ਵਿੱਚ ਦਿੱਤਾ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਜਦੋਂ ਅਰਜ਼ੀ ਵਿੱਚ ਦਿਖਾਇਆ ਜਾਵੇ ਕਿ ਇਹ ਮੰਨਣ ਦਾ ਚੰਗਾ ਕਾਰਨ ਹੈ ਕਿ ਦੋਸ਼ੀ ਜਾਇਦਾਦ ਦੱਸ ਸਕਦਾ ਹੈ ਜਾਂ ਹੋਰ ਤਰ੍ਹਾਂ ਮਾਮਲਾ ਸਪੱਸ਼ਟ ਕਰਨ ਵਿੱਚ ਪੁਲਿਸ ਦੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹੈ.
+- **ਪੈਰਾ 5:** ਹਦਾਇਤਾਂ ਉਸ ਪੁਲਿਸ ਹਿਰਾਸਤ ਤੋਂ ਸਾਵਧਾਨ ਕਰਦੀਆਂ ਹਨ ਜੋ ਸਿਰਫ਼ ਇਕਬਾਲ ਕਢਵਾਉਣ ਦੀ ਆਸ ਵਿੱਚ ਮੰਗੀ ਜਾਵੇ, ਅਤੇ ਕਹਿੰਦੀਆਂ ਹਨ ਕਿ ਮੈਜਿਸਟ੍ਰੇਟ ਰਿਮਾਂਡ ਦੇਣ ਵਿੱਚ ਬਹੁਤੀ ਤਿਆਰੀ ਦਿਖਾ ਕੇ ਇਸ ਵਿੱਚ ਮਦਦ ਨਾ ਕਰਨ.
+- **ਪੈਰਾ 7:** ਪੁਲਿਸ ਹਿਰਾਸਤ ਦਾ ਹੁਕਮ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਮੈਜਿਸਟ੍ਰੇਟ ਨੂੰ ਤਸੱਲੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ ਕਿ ਦੋਸ਼ ਨੂੰ ਠੀਕ ਮੰਨਣ ਦੇ ਆਧਾਰ ਹਨ, ਅਤੇ ਮੈਜਿਸਟ੍ਰੇਟ ਦੀ ਹਿਰਾਸਤ ਦੀ ਥਾਂ ਪੁਲਿਸ ਹਿਰਾਸਤ ਲਈ ਚੰਗੇ ਅਤੇ ਢੁਕਵੇਂ ਕਾਰਨ ਹਨ. "ਜਦੋਂ ਰਿਮਾਂਡ ਮੰਗਿਆ ਜਾਵੇ, ਵਿਅਕਤੀ ਨੂੰ ਹਮੇਸ਼ਾ ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ ਪੇਸ਼ ਕੀਤਾ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ."
+- **ਪੈਰਾ 8:** ਸਿਧਾਂਤਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: (i) ਪੁਲਿਸ ਹਿਰਾਸਤ ਸਿਰਫ਼ ਉਦੋਂ ਜਦੋਂ ਦੋਸ਼ੀ ਦੀ ਮੌਜੂਦਗੀ ਕਿਸੇ ਮਹੱਤਵਪੂਰਨ ਅਤੇ ਖ਼ਾਸ ਮੰਤਵ ਲਈ ਅਸਲ ਵਿੱਚ ਲੋੜੀਂਦੀ ਹੋਵੇ, ਅਤੇ ਰਿਮਾਂਡ ਮੰਗਣ ਵਾਲੇ ਅਧਿਕਾਰੀ ਦਾ ਆਮ ਬਿਆਨ ਕਿ ਦੋਸ਼ੀ ਹੋਰ ਜਾਣਕਾਰੀ ਦੇ ਸਕਦਾ ਹੈ, ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤਾ ਜਾਣਾ ਚਾਹੀਦਾ; (ii) ਮਿਆਦ ਜਿੰਨੀ ਛੋਟੀ ਹੋ ਸਕੇ ਹੋਵੇ; (iii) ਆਮ ਮਾਮਲਿਆਂ ਵਿੱਚ ਜਿੱਥੇ ਜਾਂਚ ਪੂਰੀ ਕਰਨ ਲਈ ਸਮਾਂ ਚਾਹੀਦਾ ਹੈ, ਦੋਸ਼ੀ ਮੈਜਿਸਟ੍ਰੇਟ ਦੀ ਹਿਰਾਸਤ ਵਿੱਚ ਰਹੇ; (iv) ਜਿੱਥੇ ਮੰਤਵ ਸਿਰਫ਼ ਕੈਦੀ ਦੇ ਬਿਆਨ ਦੀ ਤਸਦੀਕ ਹੋਵੇ, ਮੈਜਿਸਟ੍ਰੇਟ ਦੀ ਹਿਰਾਸਤ; (v) ਜਿਸ ਦੋਸ਼ੀ ਨੇ ਇਕਬਾਲ ਕਰਨ ਤੋਂ ਇਨਕਾਰ ਕੀਤਾ ਜਾਂ ਪੱਖ ਤੋਂ ਅਸੰਤੋਸ਼ਜਨਕ ਬਿਆਨ ਦਿੱਤਾ, ਉਸ ਨੂੰ ਪੁਲਿਸ ਹਿਰਾਸਤ ਵਿੱਚ ਰਿਮਾਂਡ ਨਹੀਂ ਕੀਤਾ ਜਾਣਾ ਚਾਹੀਦਾ.
+- **ਪੈਰਾ 9:** ਪੁਲਿਸ ਹਿਰਾਸਤ ਦੇ ਕਾਰਨ ਰਿਮਾਂਡ ਹੁਕਮ ਵਿੱਚ ਦਰਜ ਕੀਤੇ ਜਾਣੇ ਚਾਹੀਦੇ ਹਨ.
+- **ਪੈਰਾ 11:** ਜ਼ਿਲ੍ਹਾ ਅਤੇ ਸਬ-ਡਿਵੀਜ਼ਨਲ ਮੈਜਿਸਟ੍ਰੇਟ ਇਹ ਪ੍ਰਬੰਧ ਕਰਨ ਕਿ ਡਿਊਟੀ ਮੈਜਿਸਟ੍ਰੇਟ ਜਨਤਕ ਛੁੱਟੀਆਂ ਉੱਤੇ ਨਿਸ਼ਚਿਤ ਸਮੇਂ ਦਫ਼ਤਰ ਵਿੱਚ ਰਿਮਾਂਡ ਅਰਜ਼ੀਆਂ ਲਈ ਹਾਜ਼ਰ ਰਹੇ. ਸੰਗਰੂਰ ਜਾਂ ਸੁਨਾਮ ਵਿੱਚ ਮੌਜੂਦਾ ਡਿਊਟੀ ਰੋਸਟਰ: **PENDING LOCAL VERIFICATION**.
+- **ਪੈਰਾ 12:** ਰਿਮਾਂਡ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਮੈਜਿਸਟ੍ਰੇਟ ਦੋਸ਼ੀ ਨੂੰ ਦੱਸੇ ਕਿ ਉਹ ਮੈਜਿਸਟ੍ਰੇਟ ਹੈ ਅਤੇ ਰਿਮਾਂਡ ਮੰਗਿਆ ਗਿਆ ਹੈ, ਅਤੇ ਪੁੱਛੇ ਕਿ ਕੀ ਦੋਸ਼ੀ ਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਹੈ; ਹੁਕਮ ਐਲਾਨ ਵੇਲੇ, ਦੋਸ਼ੀ ਦੀ ਮੌਜੂਦਗੀ ਵਿੱਚ ਲਿਖਿਆ ਜਾਵੇ. ਜੇ ਦੋਸ਼ੀ ਵਕੀਲ ਰਾਹੀਂ ਪੇਸ਼ ਹੋਣਾ ਚਾਹੇ, ਤਾਂ ਵਕੀਲ ਦੇ ਆਉਣ ਲਈ ਸਮਾਂ ਦਿੱਤਾ ਜਾਵੇ, ਅਤੇ ਬਹਿਸ ਸੁਣੇ ਜਾਣ ਤੱਕ ਆਰਜ਼ੀ ਰਿਮਾਂਡ ਦਿੱਤਾ ਜਾ ਸਕਦਾ ਹੈ. ਦੋਸ਼ੀ ਨੂੰ ਅਜਿਹੀ ਥਾਂ ਨਾ ਲਿਜਾਇਆ ਜਾਵੇ ਜੋ ਦੋਸਤਾਂ ਜਾਂ ਵਕੀਲ ਲਈ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਜਾਂ ਅਣਜਾਣ ਹੋਵੇ.
+
+### F. ਸੁਰੱਖਿਆਵਾਂ ਨੂੰ ਕਾਨੂੰਨੀ-ਪਣ ਦੀ ਜਾਂਚ-ਸੂਚੀ ਵਜੋਂ ਪੜ੍ਹਨਾ
+
+ਕਾਨੂੰਨ ਦਾ ਵਿਦਿਆਰਥੀ ਕਾਨੂੰਨੀ-ਪਣ ਦੀ ਜਾਂਚ ਨੂੰ ਚਾਰ ਸਵਾਲਾਂ ਵਿੱਚ ਤਰਤੀਬ ਦੇ ਸਕਦਾ ਹੈ:
+
+1. **ਸ਼ਕਤੀ:** ਗ੍ਰਿਫ਼ਤਾਰੀ ਧਾਰਾ 35(1) ਦੀ ਕਿਸ ਧਾਰਾ/ਖੰਡ ਅਧੀਨ ਕੀਤੀ ਗਈ, ਅਤੇ ਜਿੱਥੇ ਲੋੜੀਂਦਾ ਸੀ ਲਿਖਤੀ ਕਾਰਨ ਦਰਜ ਕੀਤੇ ਗਏ?
+2. **ਨੋਟਿਸ:** ਜੇ ਧਾਰਾ 35(1) ਅਧੀਨ ਗ੍ਰਿਫ਼ਤਾਰੀ ਲੋੜੀਂਦੀ ਨਹੀਂ ਸੀ, ਤਾਂ ਕੀ ਧਾਰਾ 35(3) ਅਧੀਨ ਨੋਟਿਸ ਜਾਰੀ ਹੋਇਆ, ਅਤੇ ਕੀ ਵਿਅਕਤੀ ਨੇ ਪਾਲਣਾ ਕੀਤੀ?
+3. **ਸੂਚਨਾ:** ਕੀ ਵੇਰਵੇ ਜਾਂ ਆਧਾਰ ਦੱਸੇ ਗਏ (ਧਾਰਾ 47), ਕੀ ਗ੍ਰਿਫ਼ਤਾਰੀ ਮੈਮੋਰੰਡਮ ਤਿਆਰ ਹੋਇਆ (ਧਾਰਾ 36), ਅਤੇ ਕੀ ਰਿਸ਼ਤੇਦਾਰ ਜਾਂ ਦੋਸਤ ਅਤੇ ਨਿਯੁਕਤ ਪੁਲਿਸ ਅਧਿਕਾਰੀ ਨੂੰ ਸੂਚਿਤ ਕੀਤਾ ਗਿਆ (ਧਾਰਾ 48)?
+4. **ਸਮਾਂ ਅਤੇ ਸਿਹਤ:** ਕੀ ਵਿਅਕਤੀ ਸਫ਼ਰ ਨੂੰ ਛੱਡ ਕੇ ਚੌਵੀ ਘੰਟਿਆਂ ਵਿੱਚ ਪੇਸ਼ ਕੀਤਾ ਗਿਆ (ਧਾਰਾ 58), ਅਤੇ ਕੀ ਡਾਕਟਰੀ ਜਾਂਚ ਦਰਜ ਹੋਈ (ਧਾਰਾ 53)?
+
+## ਪੱਧਰ 3 — ਜੂਨੀਅਰ ਵਕੀਲ: ਪਹਿਲੀ ਪੇਸ਼ੀ ਦੀ ਤਿਆਰੀ
+
+### G. ਸੁਣਵਾਈ ਤੋਂ ਪਹਿਲਾਂ
+
+1. ਪਰਿਵਾਰ ਤੋਂ **ਗ੍ਰਿਫ਼ਤਾਰੀ ਦਾ ਸਮਾਂ ਅਤੇ ਥਾਂ** ਪਤਾ ਕਰੋ ਅਤੇ ਬਚਾਅ ਪੱਖ ਨੂੰ ਉਪਲਬਧ ਗ੍ਰਿਫ਼ਤਾਰੀ ਮੈਮੋਰੰਡਮ ਅਤੇ ਕੇਸ ਕਾਗਜ਼ਾਂ ਨਾਲ ਮਿਲਾਓ.
+2. **FIR ਦੇ ਵੇਰਵੇ**, ਲਗਾਈਆਂ ਧਾਰਾਵਾਂ ਅਤੇ ਵੱਧ ਤੋਂ ਵੱਧ ਸਜ਼ਾ ਪੁੱਛੋ, ਕਿਉਂਕਿ ਧਾਰਾ 35(1)(b) ਦੀ ਸੱਤ ਸਾਲ ਵਾਲੀ ਸੀਮਾ ਅਤੇ ਧਾਰਾ 187(3) ਦੀਆਂ ਸੱਠ/ਨੱਬੇ ਦਿਨ ਦੀਆਂ ਮਿਆਦਾਂ ਇਸ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦੀਆਂ ਹਨ.
+3. ਧਾਰਾ 531(2)(a) ਅਤੇ ਲੰਬਿਤ ਤਫ਼ਤੀਸ਼ ਦੀ ਮਿਤੀ ਵਰਤ ਕੇ ਜਾਂਚੋ ਕਿ BNSS ਲਾਗੂ ਹੈ ਜਾਂ CrPC.
+4. ਮੁਵੱਕਿਲ ਨੂੰ ਸਤਿਕਾਰ ਨਾਲ ਅਤੇ ਜਿੱਥੇ ਅਦਾਲਤ ਇਜਾਜ਼ਤ ਦੇਵੇ ਨਿੱਜੀ ਤੌਰ ਤੇ ਸੱਟਾਂ, ਡਾਕਟਰੀ ਜਾਂਚ, ਅਤੇ ਇਹ ਪੁੱਛੋ ਕਿ ਕੀ ਗ੍ਰਿਫ਼ਤਾਰੀ ਬਾਰੇ ਕਿਸੇ ਨੂੰ ਸੂਚਿਤ ਕੀਤਾ ਗਿਆ.
+5. ਹਰ ਸੁਰੱਖਿਆ ਅਤੇ ਉਸ ਦੀ ਪਾਲਣਾ ਬਾਰੇ ਜੋ ਪਤਾ ਹੈ, ਉਸ ਦਾ ਛੋਟਾ ਲਿਖਤੀ ਨੋਟ ਤਿਆਰ ਕਰੋ. ਕੀ ਲਿਖਤੀ ਵਿਰੋਧ ਅਰਜ਼ੀ ਦਾਇਰ ਕੀਤੀ ਜਾਂਦੀ ਹੈ ਜਾਂ ਦਲੀਲਾਂ ਜ਼ਬਾਨੀ ਦਿੱਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਇਹ ਪ੍ਰੈਕਟਿਸ ਦਾ ਮਾਮਲਾ ਹੈ: **PENDING LOCAL VERIFICATION**.
+
+### H. ਪੰਜਾਬ-ਵਿਸ਼ੇਸ਼ ਅਮਲੀ ਪ੍ਰਕਿਰਿਆ
+
+- ਭਾਗ B ਦੀਆਂ ਹਾਈ ਕੋਰਟ ਹਦਾਇਤਾਂ ਉੱਤੇ ਭਰੋਸਾ ਕਰੋ: ਮੰਗ ਕਰੋ ਕਿ FIR ਅਤੇ ਡਾਇਰੀ ਦੀਆਂ ਨਕਲਾਂ ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ ਰੱਖੀਆਂ ਜਾਣ (ਪੈਰਾ 3), ਦੋਸ਼ੀ ਤੋਂ ਇਤਰਾਜ਼ ਪੁੱਛੇ ਜਾਣ (ਪੈਰਾ 12(a)), ਅਤੇ ਕਾਰਨ ਦਰਜ ਕੀਤੇ ਜਾਣ (ਪੈਰਾ 9).
+- ਦੱਸੋ ਕਿ ਪੁਲਿਸ ਹਿਰਾਸਤ ਅਸਲ ਲੋੜ ਅਤੇ ਖ਼ਾਸ ਮੰਤਵ ਲਈ ਹੈ, ਜਾਣਕਾਰੀ ਦੀ ਆਮ ਇੱਛਾ ਲਈ ਨਹੀਂ (ਪੈਰਾ 4 ਅਤੇ 8(i)).
+- ਮੈਜਿਸਟ੍ਰੇਟ ਨੂੰ ਧਾਰਾ 48 ਦੀ ਪਾਲਣਾ ਵਿਚਾਰਨ ਲਈ ਕਹੋ ਕਿਉਂਕਿ ਧਾਰਾ 48(4) ਮੈਜਿਸਟ੍ਰੇਟ ਉੱਤੇ ਆਪਣੀ ਤਸੱਲੀ ਕਰਨ ਦਾ ਫ਼ਰਜ਼ ਪਾਉਂਦੀ ਹੈ.
+- ਸਥਾਨਕ ਪ੍ਰਬੰਧ — ਕਿਸੇ ਦਿਨ ਕਿਹੜਾ ਮੈਜਿਸਟ੍ਰੇਟ ਡਿਊਟੀ ਮੈਜਿਸਟ੍ਰੇਟ ਹੈ, ਛੁੱਟੀ ਵਾਲੇ ਦਿਨ ਬੈਠਕਾਂ, ਅਤੇ ਸੰਗਰੂਰ ਜਾਂ ਸੁਨਾਮ ਵਿੱਚ ਪੇਸ਼ੀ ਦੀ ਥਾਂ — **PENDING LOCAL VERIFICATION** ਹਨ. ਜ਼ਿਲ੍ਹਾ ਅਦਾਲਤ ਸੰਗਰੂਰ ਦੀ ਵੈੱਬਸਾਈਟ ਥਾਣਾ-ਵਾਰ ਮੈਜਿਸਟ੍ਰੇਟ ਦੀ ਸੂਚੀ ਦਿੰਦੀ ਹੈ; ਭਰੋਸਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਮੌਜੂਦਾ ਵੰਡ ਉੱਥੇ ਜਾਂਚੀ ਜਾਵੇ.
+
+### I. ਅਦਾਲਤੀ ਦਫ਼ਤਰ ਦਾ ਕੰਮ-ਪ੍ਰਵਾਹ (ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਅਦਾਰਿਆਂ ਵਿੱਚ ਵੱਖ-ਵੱਖ ਹੁੰਦੀਆਂ ਹਨ)
+
+- **ਡਿਊਟੀ / ਇਲਾਕਾ ਮੈਜਿਸਟ੍ਰੇਟ:** ਪੇਸ਼ੀ ਸੁਣਦਾ ਹੈ, ਕਾਗਜ਼ ਜਾਂਚਦਾ ਹੈ, ਹਿਰਾਸਤ ਦਾ ਫ਼ੈਸਲਾ ਕਰਦਾ ਹੈ ਅਤੇ ਕਾਰਨ ਦਰਜ ਕਰਦਾ ਹੈ.
+- **ਰੀਡਰ:** ਕਾਗਜ਼ ਪੀਠਾਸੀਨ ਅਧਿਕਾਰੀ ਅੱਗੇ ਰੱਖਦਾ ਹੈ ਅਤੇ ਹੁਕਮ ਦਰਜ ਕਰਦਾ ਹੈ (ਆਮ ਪ੍ਰੈਕਟਿਸ; ਰਿਮਾਂਡ ਵੇਲੇ ਸਹੀ ਫ਼ਰਜ਼: **PENDING LOCAL VERIFICATION**).
+- **ਅਹਿਲਮਦ:** ਅਦਾਲਤ ਦੇ ਲੰਬਿਤ ਰਿਕਾਰਡ ਰੱਖਦਾ ਹੈ.
+- **ਨਾਇਬ ਕੋਰਟ:** ਆਮ ਤੌਰ ਤੇ ਅਦਾਲਤ ਨਾਲ ਜੁੜਿਆ ਪੁਲਿਸ ਕਰਮਚਾਰੀ ਸਮਝਿਆ ਜਾਂਦਾ ਹੈ; ਫ਼ਰਜ਼ **PENDING LOCAL VERIFICATION**.
+- **ਤਫ਼ਤੀਸ਼ੀ ਅਧਿਕਾਰੀ ਅਤੇ ਲੋਕ ਅਭਿਯੋਜਕ / ਸਹਾਇਕ ਲੋਕ ਅਭਿਯੋਜਕ:** ਅਭਿਯੋਜਨ ਵੱਲੋਂ ਰਿਮਾਂਡ ਦੀ ਮੰਗ ਅਤੇ ਕੇਸ ਕਾਗਜ਼ ਪੇਸ਼ ਕਰਦੇ ਹਨ.
+- **ਡਾਕਟਰੀ ਅਧਿਕਾਰੀ:** ਧਾਰਾ 53 ਅਧੀਨ ਗ੍ਰਿਫ਼ਤਾਰ ਵਿਅਕਤੀ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ.
+- ਸੰਗਰੂਰ/ਸੁਨਾਮ ਵਿੱਚ ਸਹੀ ਡੈਸਕ ਅਤੇ ਸਮਾਂ: **PENDING LOCAL VERIFICATION**.
+
+### P. ਰਿਮਾਂਡ ਸੁਣਵਾਈ ਦਾ ਪ੍ਰਵਾਹ ਚਿੱਤਰ
+
+~~~
+ਵਾਰੰਟ ਤੋਂ ਬਿਨਾਂ ਗ੍ਰਿਫ਼ਤਾਰੀ (ਧਾਰਾ 35 BNSS)
+        |
+        v
+ਗ੍ਰਿਫ਼ਤਾਰੀ ਮੈਮੋਰੰਡਮ (ਧਾਰਾ 36) · ਆਧਾਰ ਦੱਸੇ ਗਏ (ਧਾਰਾ 47)
+· ਰਿਸ਼ਤੇਦਾਰ/ਦੋਸਤ + ਨਿਯੁਕਤ ਅਧਿਕਾਰੀ ਨੂੰ ਸੂਚਨਾ (ਧਾਰਾ 48)
+· ਡਾਕਟਰੀ ਜਾਂਚ (ਧਾਰਾ 53)
+        |
+        v
+ਸਫ਼ਰ ਛੱਡ ਕੇ 24 ਘੰਟਿਆਂ ਅੰਦਰ (ਧਾਰਾ 58)?
+        |
+        v
+ਤਫ਼ਤੀਸ਼ ਪੂਰੀ ਨਹੀਂ -> ਦੋਸ਼ੀ ਡਾਇਰੀ ਇੰਦਰਾਜਾਂ ਦੀ ਨਕਲ ਸਮੇਤ
+ਨਜ਼ਦੀਕੀ ਮੈਜਿਸਟ੍ਰੇਟ ਕੋਲ ਭੇਜਿਆ ਗਿਆ (ਧਾਰਾ 187(1))
+        |
+        v
+ਮੈਜਿਸਟ੍ਰੇਟ: ਕਾਗਜ਼ ਪੇਸ਼ (FIR, ਡਾਇਰੀਆਂ) -> ਦੋਸ਼ੀ ਨੂੰ ਦੱਸਿਆ ਗਿਆ
+ਕਿ ਰਿਮਾਂਡ ਮੰਗਿਆ ਗਿਆ ਹੈ ਅਤੇ ਇਤਰਾਜ਼ ਪੁੱਛੇ ਗਏ (ਜਿਲਦ III ਅਧਿ. 11-B, ਪੈਰਾ 3, 12)
+        |
+        +--> ਜ਼ਮਾਨਤ ਉੱਤੇ ਰਿਹਾਈ (ਜਿੱਥੇ ਇਜਾਜ਼ਤ ਹੋਵੇ)
+        |
+        +--> ਨਿਆਂਇਕ ਹਿਰਾਸਤ
+        |
+        +--> ਪੁਲਿਸ ਹਿਰਾਸਤ: ਸਿਰਫ਼ ਜੇ ਜਾਇਜ਼ ਹੋਵੇ; ਕਾਰਨ ਦਰਜ
+             (ਧਾਰਾ 187(7); ਜਿਲਦ III ਅਧਿ. 11-B, ਪੈਰਾ 7-9)
+        |
+        v
+ਬਾਅਦ ਦੀਆਂ ਪੇਸ਼ੀਆਂ / ਵਾਧਾ; 60/90 ਦਿਨ ਮੁੱਕਣ ਉੱਤੇ
+ਜ਼ਮਾਨਤ ਦਿੱਤੀ ਜਾਵੇ ਤਾਂ ਡਿਫਾਲਟ ਜ਼ਮਾਨਤ (ਧਾਰਾ 187(3))
+~~~
+
+## J. ਅਮਲੀ ਦਸਤਾਵੇਜ਼ ਜਾਂਚ-ਸੂਚੀ
+
+**ਕਾਨੂੰਨੀ ਤੌਰ ਤੇ ਲੋੜੀਂਦੀਆਂ ਚੀਜ਼ਾਂ (ਪ੍ਰਾਪਤ ਪਾਠਾਂ ਤੋਂ):**
+
+- ਦੋਸ਼ੀ ਨਾਲ ਮੈਜਿਸਟ੍ਰੇਟ ਨੂੰ ਭੇਜੀਆਂ ਡਾਇਰੀ ਇੰਦਰਾਜਾਂ ਦੀ ਨਕਲ (ਧਾਰਾ 187(1) BNSS).
+- ਧਾਰਾ 35(1)(b) ਅਧੀਨ ਗ੍ਰਿਫ਼ਤਾਰੀ, ਜਾਂ ਗ੍ਰਿਫ਼ਤਾਰ ਨਾ ਕਰਨ, ਲਈ ਪੁਲਿਸ ਅਧਿਕਾਰੀ ਵੱਲੋਂ ਦਰਜ ਲਿਖਤੀ ਕਾਰਨ.
+- ਗ੍ਰਿਫ਼ਤਾਰੀ ਮੈਮੋਰੰਡਮ (ਧਾਰਾ 36(b)).
+- ਗ੍ਰਿਫ਼ਤਾਰੀ ਬਾਰੇ ਕਿਸ ਨੂੰ ਸੂਚਿਤ ਕੀਤਾ ਗਿਆ, ਇਸ ਦੀ ਇੰਦਰਾਜ (ਧਾਰਾ 48(3)).
+- ਡਾਕਟਰੀ ਜਾਂਚ ਰਿਕਾਰਡ (ਧਾਰਾ 53(2)).
+- ਪੁਲਿਸ ਹਿਰਾਸਤ ਲਈ ਮੈਜਿਸਟ੍ਰੇਟ ਵੱਲੋਂ ਦਰਜ ਕਾਰਨ (ਧਾਰਾ 187(7)).
+
+**ਪ੍ਰੈਕਟਿਸ ਵਿੱਚ ਆਮ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ (ਕਿਸੇ ਪ੍ਰਾਪਤ ਨਿਯਮ ਵੱਲੋਂ ਲਾਜ਼ਮੀ ਹੋਣ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ):**
+
+- ਪੇਸ਼ੀ ਮੈਮੋ / ਵਕਾਲਤਨਾਮਾ.
+- ਪੁਲਿਸ ਰਿਮਾਂਡ ਦਾ ਲਿਖਤੀ ਵਿਰੋਧ.
+- ਜਿੱਥੇ ਸੱਟ ਦਾ ਦੋਸ਼ ਹੋਵੇ, ਦੁਬਾਰਾ ਡਾਕਟਰੀ ਜਾਂਚ ਦੀ ਬੇਨਤੀ (ਧਾਰਾ 53(1) ਦੀ ਸ਼ਰਤ ਇੱਕ ਹੋਰ ਜਾਂਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦੀ ਹੈ ਜੇ ਡਾਕਟਰੀ ਅਧਿਕਾਰੀ ਜ਼ਰੂਰੀ ਸਮਝੇ).
+- ਜੇ ਉਪਲਬਧ ਹੋਣ, ਧਾਰਾ 35(3) ਦੇ ਕਿਸੇ ਨੋਟਿਸ ਅਤੇ ਪਾਲਣਾ ਦੇ ਸਬੂਤ ਦੀਆਂ ਨਕਲਾਂ.
+
+ਸੰਗਰੂਰ/ਸੁਨਾਮ ਵਿੱਚ ਸਥਾਨਕ ਫਾਰਮੈਟ ਅਤੇ ਕਾਊਂਟਰ ਪ੍ਰਥਾਵਾਂ: **PENDING LOCAL VERIFICATION**.
+
+## K. ਕਾਲਪਨਿਕ ਵਿਦਿਅਕ ਡਰਾਫਟਿੰਗ ਨਮੂਨਾ
+
+> **FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE.** ਹੇਠਾਂ ਸਾਰੇ ਨਾਂ, ਨੰਬਰ ਅਤੇ ਮਿਤੀਆਂ ਸਿਖਲਾਈ ਲਈ ਘੜੇ ਗਏ ਹਨ.
+
+### K.1 ਪੁਲਿਸ ਰਿਮਾਂਡ ਦਾ ਵਿਰੋਧ ਕਰਨ ਵਾਲੀ ਕਾਲਪਨਿਕ ਅਰਜ਼ੀ
+
+~~~
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+
+ਕਾਲਪਨਿਕ ਨਿਆਂਇਕ ਮੈਜਿਸਟ੍ਰੇਟ ਦੀ ਅਦਾਲਤ, ਸੁਨਾਮ (ਸਿਖਲਾਈ)
+ਰਾਜ ਬਨਾਮ ਕਾਲਪਨਿਕ ਦੋਸ਼ੀ "B"
+FIR ਨੰ. 000/2026 (ਕਾਲਪਨਿਕ), ਥਾਣਾ ਕਾਲਪਨਿਕ, ਧਾਰਾਵਾਂ: ਕਾਲਪਨਿਕ
+
+ਦੋਸ਼ੀ ਵੱਲੋਂ ਪੁਲਿਸ ਹਿਰਾਸਤ ਦਾ ਵਿਰੋਧ ਕਰਨ ਅਤੇ ਨਿਆਂਇਕ ਹਿਰਾਸਤ / ਜ਼ਮਾਨਤ
+ਉੱਤੇ ਵਿਚਾਰ ਕਰਨ ਦੀ ਬੇਨਤੀ ਵਾਲੀ ਅਰਜ਼ੀ
+
+ਸਤਿਕਾਰ ਸਹਿਤ ਬੇਨਤੀ ਹੈ:
+
+1. ਕਿ ਬਿਨੈਕਾਰ ਨੂੰ 00.00.2026 ਨੂੰ ਲਗਭਗ 00:00 ਵਜੇ (ਕਾਲਪਨਿਕ) ਗ੍ਰਿਫ਼ਤਾਰ ਕੀਤਾ ਗਿਆ ਅਤੇ ਅੱਜ ਪੇਸ਼ ਕੀਤਾ ਗਿਆ ਹੈ.
+2. ਕਿ ਕਥਿਤ ਅਪਰਾਧ ਸੱਤ ਸਾਲ ਤੱਕ ਦੀ ਕੈਦ ਨਾਲ ਸਜ਼ਾਯੋਗ ਹੈ, ਅਤੇ ਧਾਰਾ 35(1)(b) BNSS ਅਧੀਨ ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੀ ਲੋੜ ਦੇ ਕੋਈ ਲਿਖਤੀ ਕਾਰਨ ਬਿਨੈਕਾਰ ਨੂੰ ਨਹੀਂ ਦਿਖਾਏ ਗਏ.
+3. ਕਿ ਧਾਰਾ 47 BNSS ਅਨੁਸਾਰ ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੇ ਵੇਰਵੇ ਜਾਂ ਆਧਾਰ ਬਿਨੈਕਾਰ ਨੂੰ ਨਹੀਂ ਦੱਸੇ ਗਏ. [ਸਿਖਲਾਈ ਲਈ ਕਾਲਪਨਿਕ ਦਾਅਵਾ.]
+4. ਕਿ ਬਿਨੈਕਾਰ ਦੇ ਕਿਸੇ ਰਿਸ਼ਤੇਦਾਰ ਜਾਂ ਦੋਸਤ ਨੂੰ ਗ੍ਰਿਫ਼ਤਾਰੀ ਅਤੇ ਹਿਰਾਸਤ ਦੀ ਥਾਂ ਬਾਰੇ ਸੂਚਿਤ ਨਹੀਂ ਕੀਤਾ ਗਿਆ (ਧਾਰਾ 48 BNSS). [ਕਾਲਪਨਿਕ ਦਾਅਵਾ.]
+5. ਕਿ ਬਿਨੈਕਾਰ ਖੱਬੀ ਗੁੱਟ ਵਿੱਚ ਦਰਦ ਦੀ ਸ਼ਿਕਾਇਤ ਕਰਦਾ ਹੈ ਅਤੇ ਬੇਨਤੀ ਕਰਦਾ ਹੈ ਕਿ ਧਾਰਾ 53 BNSS ਅਧੀਨ ਡਾਕਟਰੀ ਜਾਂਚ ਰਿਕਾਰਡ ਇਸ ਅਦਾਲਤ ਅੱਗੇ ਰੱਖਿਆ ਜਾਵੇ.
+6. ਕਿ ਰਿਮਾਂਡ ਦੀ ਮੰਗ ਸਿਰਫ਼ ਇਹ ਕਹਿੰਦੀ ਹੈ ਕਿ ਬਿਨੈਕਾਰ "ਹੋਰ ਜਾਣਕਾਰੀ ਦੇ ਸਕਦਾ ਹੈ", ਬਿਨਾਂ ਕਿਸੇ ਖ਼ਾਸ ਮੰਤਵ ਦੇ.
+7. ਪ੍ਰਾਰਥਨਾ: ਬੇਨਤੀ ਹੈ ਕਿ ਪੁਲਿਸ ਹਿਰਾਸਤ ਤੋਂ ਇਨਕਾਰ ਕੀਤਾ ਜਾਵੇ; ਕਿ ਇਹ ਅਦਾਲਤ ਧਾਰਾ 35, 47 ਅਤੇ 48 BNSS ਦੀ ਪਾਲਣਾ ਬਾਰੇ ਸਥਿਤੀ ਦਰਜ ਕਰੇ; ਅਤੇ ਕਿ ਕਾਨੂੰਨ ਅਨੁਸਾਰ ਬਿਨੈਕਾਰ ਨੂੰ ਨਿਆਂਇਕ ਹਿਰਾਸਤ ਜਾਂ ਜ਼ਮਾਨਤ ਲਈ ਵਿਚਾਰਿਆ ਜਾਵੇ.
+
+ਦੋਸ਼ੀ ਦਾ ਕਾਲਪਨਿਕ ਵਕੀਲ
+ਸਥਾਨ: ਸੁਨਾਮ (ਕਾਲਪਨਿਕ)      ਮਿਤੀ: 00.00.2026
+~~~
+
+ਪੈਰਾ-ਵਾਰ ਵਿਆਖਿਆ:
+
+- ਸਿਰਲੇਖ ਅਦਾਲਤ ਅਤੇ ਮਾਮਲੇ ਦੀ ਪਛਾਣ ਕਰਦਾ ਹੈ; ਸਾਰੇ ਵੇਰਵੇ ਕਾਲਪਨਿਕ ਹਨ.
+- ਪੈਰਾ 1 ਗ੍ਰਿਫ਼ਤਾਰੀ ਦਾ ਸਮਾਂ ਤੈਅ ਕਰਦਾ ਹੈ, ਜੋ ਧਾਰਾ 58 ਦੀ ਚੌਵੀ ਘੰਟਿਆਂ ਵਾਲੀ ਸੀਮਾ ਲਈ ਮਹੱਤਵਪੂਰਨ ਹੈ.
+- ਪੈਰਾ 2 ਸੱਤ ਸਾਲ ਤੱਕ ਦੇ ਅਪਰਾਧਾਂ ਲਈ ਧਾਰਾ 35(1)(b) ਦੀ ਲਿਖਤੀ ਕਾਰਨਾਂ ਵਾਲੀ ਲੋੜ ਵਰਤਦਾ ਹੈ.
+- ਪੈਰਾ 3 ਧਾਰਾ 47 ਉੱਤੇ ਆਧਾਰਿਤ ਹੈ, ਜੋ ਆਧਾਰ "communicate" ਕਰਨ ਦੀ ਲੋੜ ਰੱਖਦੀ ਹੈ; ਇਹ ਜਾਣ-ਬੁੱਝ ਕੇ ਇਹ ਦਾਅਵਾ ਨਹੀਂ ਕਰਦਾ ਕਿ ਧਾਰਾ ਲਿਖਤੀ ਰੂਪ ਦੀ ਲੋੜ ਰੱਖਦੀ ਹੈ.
+- ਪੈਰਾ 4 ਧਾਰਾ 48 ਉੱਤੇ ਆਧਾਰਿਤ ਹੈ; ਧਾਰਾ 48(4) ਅਧੀਨ ਮੈਜਿਸਟ੍ਰੇਟ ਦਾ ਫ਼ਰਜ਼ ਹੈ ਕਿ ਉਹ ਉਪ-ਧਾਰਾ (2) ਅਤੇ (3) ਦੀ ਪਾਲਣਾ ਬਾਰੇ ਆਪਣੀ ਤਸੱਲੀ ਕਰੇ.
+- ਪੈਰਾ 5 ਧਾਰਾ 53 ਅਧੀਨ ਡਾਕਟਰੀ ਰਿਕਾਰਡ ਵਰਤਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਸੱਟਾਂ ਅਤੇ ਉਨ੍ਹਾਂ ਦਾ ਲੱਗਭੱਗ ਸਮਾਂ ਦਰਜ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ.
+- ਪੈਰਾ 6 ਹਾਈ ਕੋਰਟ ਦੀ ਉਸ ਹਦਾਇਤ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ ਕਿ ਆਮ ਬਿਆਨ ਕਿ ਦੋਸ਼ੀ ਹੋਰ ਜਾਣਕਾਰੀ ਦੇ ਸਕਦਾ ਹੈ, ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤਾ ਜਾਣਾ ਚਾਹੀਦਾ (ਜਿਲਦ III, ਅਧਿਆਇ 11, ਭਾਗ B, ਪੈਰਾ 8(i)).
+- ਪ੍ਰਾਰਥਨਾ ਕਾਰਨ ਦਰਜ ਕਰਨ ਦੀ ਬੇਨਤੀ ਕਰਦੀ ਹੈ; ਇਹ ਕੋਈ ਆਪਣੇ-ਆਪ ਹੋਣ ਵਾਲਾ ਨਤੀਜਾ ਨਹੀਂ ਦੱਸਦੀ, ਜੋ ਅਦਾਲਤ ਅਤੇ ਇੱਥੇ ਤਸਦੀਕ ਨਾ ਹੋਏ ਅਧਿਕਾਰਾਂ ਉੱਤੇ ਨਿਰਭਰ ਕਰੇਗਾ.
+
+## L. ਤਸਦੀਕਸ਼ੁਦਾ ਨਿਆਂਇਕ ਅਥਾਰਿਟੀਆਂ
+
+**VERIFICATION PENDING — ਅਧਿਕਾਰਤ ਮੁੱਢਲੇ ਫ਼ੈਸਲੇ ਦੀ ਪ੍ਰਾਪਤੀ ਬਾਕੀ.** ਇਸ ਵਾਰ ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੀ ਕਾਨੂੰਨੀ ਜਾਇਜ਼ਤਾ, ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੇ ਆਧਾਰ, ਧਾਰਾ 41/41A CrPC ਜਾਂ ਧਾਰਾ 35 BNSS ਦੀ ਜਾਂਚ-ਸੂਚੀ, ਜਾਂ ਧਾਰਾ 167 CrPC ਜਾਂ ਧਾਰਾ 187 BNSS ਅਧੀਨ ਰਿਮਾਂਡ ਜਾਂਚ ਬਾਰੇ ਕੋਈ ਸੁਪਰੀਮ ਕੋਰਟ ਜਾਂ ਹਾਈ ਕੋਰਟ ਫ਼ੈਸਲਾ ਅਧਿਕਾਰਤ ਸਰੋਤ (sci.gov.in, scr.sci.gov.in ਜਾਂ judgments.ecourts.gov.in) ਤੋਂ ਡਾਊਨਲੋਡ ਅਤੇ ਤਸਦੀਕ ਨਹੀਂ ਕੀਤਾ ਗਿਆ. ਇਸ ਲਈ ਕਿਸੇ ਫ਼ੈਸਲੇ ਦਾ ਨਾਂ, ਹਵਾਲਾ, ਕੇਸ ਨੰਬਰ ਜਾਂ ਪੈਰਾ ਨਹੀਂ ਦਿੱਤਾ ਗਿਆ. ਪਹਿਲੇ ਸੰਖੇਪ ਡਰਾਫਟ ਦੇ ਕੇਸ-ਕਾਨੂੰਨ ਹਵਾਲੇ ਅੱਗੇ ਨਹੀਂ ਲਿਆਂਦੇ ਗਏ. ਫ਼ੈਸਲੇ ਸਿਰਫ਼ ਅਧਿਕਾਰਤ ਪ੍ਰਾਪਤੀ ਅਤੇ ਇਕੱਲੇ-ਮਾਲਕ ਦੀ ਤਸਦੀਕ ਤੋਂ ਬਾਅਦ ਪੂਰੇ ਮੈਟਾਡਾਟਾ (ਸਿਰਲੇਖ, ਅਦਾਲਤ, ਕੇਸ ਨੰਬਰ, ਮਿਤੀ, ਕੋਰਮ, ਬੈਂਚ ਦੀ ਗਿਣਤੀ, ਅਧਿਕਾਰਤ URL, ਤਸਦੀਕਸ਼ੁਦਾ ਪੈਰੇ, ਅਨੁਪਾਤ ਅਤੇ ਅਮਲੀ ਵਰਤੋਂ) ਨਾਲ ਜੋੜੇ ਜਾਣਗੇ. ਕਿਸੇ ਮਿਸਾਲ ਨੂੰ good law ਵਜੋਂ ਵਰਗੀਕ੍ਰਿਤ ਨਹੀਂ ਕੀਤਾ ਗਿਆ.
+
+## ਪੱਧਰ 4 — ਪ੍ਰੈਕਟਿਸ ਕਰਨ ਵਾਲਾ ਵਕੀਲ: ਇਤਰਾਜ਼ ਅਤੇ ਰਣਨੀਤੀ
+
+### M. ਅਮਲੀ ਸਥਿਤੀਆਂ (SYNTHETIC ਸਿਖਲਾਈ ਦ੍ਰਿਸ਼)
+
+**ਦ੍ਰਿਸ਼ 1 (ਸਿੱਧਾ, SYNTHETIC):** ਸੁਨਾਮ ਦੇ ਕਾਲਪਨਿਕ ਮਾਮਲੇ ਵਿੱਚ ਪੰਜ ਸਾਲ ਤੱਕ ਦੀ ਸਜ਼ਾ ਵਾਲਾ ਕਾਲਪਨਿਕ ਦੋਸ਼ੀ ਧਾਰਾ 35(3) ਅਧੀਨ ਕਿਸੇ ਨੋਟਿਸ ਤੋਂ ਬਿਨਾਂ ਗ੍ਰਿਫ਼ਤਾਰ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਪੁਲਿਸ "ਪੁੱਛਗਿੱਛ ਲਈ" ਸੱਤ ਦਿਨ ਦੀ ਪੁਲਿਸ ਹਿਰਾਸਤ ਮੰਗਦੀ ਹੈ. ਸਿਖਲਾਈ ਪਹੁੰਚ: ਜਾਂਚੋ ਕਿ ਧਾਰਾ 35(1) ਦਾ ਕਿਹੜਾ ਖੰਡ ਵਰਤਿਆ ਗਿਆ ਅਤੇ ਲਿਖਤੀ ਕਾਰਨ ਹਨ ਜਾਂ ਨਹੀਂ; ਪੁੱਛੋ ਕਿ ਕੀ ਨੋਟਿਸ ਜਾਰੀ ਹੋਇਆ; ਅਸਲ ਲੋੜ ਅਤੇ ਖ਼ਾਸ ਮੰਤਵ ਬਾਰੇ ਭਾਗ B ਦੇ ਪੈਰਾ 4 ਅਤੇ 8(i) ਦਾ ਹਵਾਲਾ ਦਿਓ; ਧਾਰਾ 187(7) ਅਧੀਨ ਕਾਰਨ ਦਰਜ ਕਰਨ ਦੀ ਬੇਨਤੀ ਕਰੋ.
+
+**ਦ੍ਰਿਸ਼ 2 (ਗੁੰਝਲਦਾਰ, SYNTHETIC):** 65 ਸਾਲ ਦਾ ਕਾਲਪਨਿਕ ਦੋਸ਼ੀ ਤਿੰਨ ਸਾਲ ਤੋਂ ਘੱਟ ਕੈਦ ਨਾਲ ਸਜ਼ਾਯੋਗ ਅਪਰਾਧ ਲਈ ਗ੍ਰਿਫ਼ਤਾਰ ਹੁੰਦਾ ਹੈ. ਸਿਖਲਾਈ ਪਹੁੰਚ: ਧਾਰਾ 35(7) ਜਾਂਚੋ — ਕੀ DSP ਰੈਂਕ ਤੋਂ ਘੱਟ ਨਾ ਰੱਖਣ ਵਾਲੇ ਅਧਿਕਾਰੀ ਦੀ ਪਹਿਲਾਂ ਇਜਾਜ਼ਤ ਲਈ ਗਈ; ਡਾਕਟਰੀ ਰਿਕਾਰਡ ਜਾਂਚੋ; ਚੌਵੀ ਘੰਟਿਆਂ ਦੀ ਸਮਾਂ-ਸੀਮਾ ਜਾਂਚੋ.
+
+**ਦ੍ਰਿਸ਼ 3 (ਗੁੰਝਲਦਾਰ, SYNTHETIC):** 1 ਜੁਲਾਈ 2024 ਤੋਂ ਪਹਿਲਾਂ ਲੰਬਿਤ ਕਾਲਪਨਿਕ ਤਫ਼ਤੀਸ਼ ਵਿੱਚ ਉਸ ਮਿਤੀ ਤੋਂ ਬਾਅਦ ਗ੍ਰਿਫ਼ਤਾਰੀ ਹੁੰਦੀ ਹੈ. ਸਿਖਲਾਈ ਪਹੁੰਚ: ਧਾਰਾ 531(2)(a) ਧਿਆਨ ਨਾਲ ਪੜ੍ਹੋ; ਅਧਿਕਾਰਤ ਪਾਠ ਅਤੇ ਕਿਸੇ ਬੰਧਨਕਾਰੀ ਅਥਾਰਿਟੀ ਦੀ ਜਾਂਚ ਤੋਂ ਬਿਨਾਂ ਇਹ ਨਾ ਮੰਨੋ ਕਿ ਕੋਈ ਇੱਕ ਸੰਹਿਤਾ ਲਾਗੂ ਹੈ, ਜੋ ਇਸ ਸੰਕ੍ਰਮਣ ਸਵਾਲ ਲਈ **VERIFICATION PENDING** ਹੈ.
+
+**ਦ੍ਰਿਸ਼ 4 (ਗੁੰਝਲਦਾਰ, SYNTHETIC):** ਪਹਿਲਾਂ ਨਿਆਂਇਕ ਹਿਰਾਸਤ ਦੀ ਮਿਆਦ ਤੋਂ ਬਾਅਦ, ਸੱਠ ਦਿਨ ਦੀ ਮਿਆਦ ਦੇ ਅਖ਼ੀਰ ਵਿੱਚ, ਦੁਬਾਰਾ ਪੁਲਿਸ ਹਿਰਾਸਤ ਮੰਗੀ ਜਾਂਦੀ ਹੈ. ਸਿਖਲਾਈ ਪਹੁੰਚ: ਧਾਰਾ 187(2) ਦੇ "ਹਿੱਸਿਆਂ ਵਿੱਚ, ਸ਼ੁਰੂਆਤੀ ਚਾਲੀ ਜਾਂ ਸੱਠ ਦਿਨਾਂ ਦੌਰਾਨ ਕਿਸੇ ਵੀ ਸਮੇਂ" ਸ਼ਬਦ ਪੜ੍ਹੋ; CrPC ਸਥਿਤੀ ਨਾਲ ਤੁਲਨਾ ਕਰੋ; ਭਾਗ B ਦਾ ਪੈਰਾ 7 ਜਾਂਚੋ ਕਿ ਦੋਸ਼ੀ ਜਿੰਨਾ ਲੰਮਾ ਹਿਰਾਸਤ ਵਿੱਚ ਰਿਹਾ ਹੋਵੇ ਓਨੇ ਮਜ਼ਬੂਤ ਆਧਾਰ ਚਾਹੀਦੇ ਹਨ. ਅਦਾਲਤਾਂ ਵੱਲੋਂ BNSS ਦੇ ਸ਼ਬਦਾਂ ਦੀ ਸਹੀ ਵਿਆਖਿਆ **VERIFICATION PENDING** ਹੈ.
+
+### N. ਆਮ ਗਲਤੀਆਂ ਅਤੇ ਸਹੀ ਤਰੀਕਾ
+
+- ਰਿਮਾਂਡ ਨੂੰ ਰਸਮੀ ਕਾਰਵਾਈ ਸਮਝਣਾ ਅਤੇ ਗ੍ਰਿਫ਼ਤਾਰੀ ਦਾ ਸਮਾਂ ਨਾ ਜਾਂਚਣਾ.
+- ਇਹ ਕਹਿਣਾ ਕਿ ਧਾਰਾ 47 "ਲਿਖਤੀ" ਆਧਾਰ ਮੰਗਦੀ ਹੈ, ਜਿਵੇਂ ਧਾਰਾ ਨੇ ਇਹ ਸ਼ਬਦ ਵਰਤਿਆ ਹੋਵੇ; ਅਸਲ ਸ਼ਬਦ "communicate" ਦਾ ਹਵਾਲਾ ਦਿਓ ਅਤੇ ਹੋਰ ਕਿਸੇ ਲੋੜ ਨੂੰ ਬਾਕੀ ਵਜੋਂ ਨਿਸ਼ਾਨਬੱਧ ਰੱਖੋ.
+- ਇੰਡੀਆ ਕੋਡ ਸੰਕਲਨ ਦੇ ਧਾਰਾ 58 ਪਾਠ ਉੱਤੇ ਇਹ ਵੇਖੇ ਬਿਨਾਂ ਭਰੋਸਾ ਕਰਨਾ ਕਿ ਉਹ ਧਾਰਾ 59 ਨੂੰ ਦੁਹਰਾਉਂਦਾ ਹੈ; ਗਜ਼ਟ ਪਾਠ ਵਰਤੋ.
+- ਇਹ ਮੰਨ ਲੈਣਾ ਕਿ ਪੁਰਾਣਾ ਪੰਦਰਾਂ ਦਿਨ ਵਾਲਾ ਨਿਯਮ ਨਹੀਂ ਬਦਲਿਆ; ਧਾਰਾ 187(2) BNSS ਪੜ੍ਹੋ.
+- ਕੇਸ ਡਾਇਰੀ ਨੂੰ ਹੱਕ ਵਜੋਂ ਦੇਖਣ ਦੀ ਮੰਗ ਕਰਨਾ; ਧਾਰਾ 192(5) ਦੋਸ਼ੀ ਦੀ ਪਹੁੰਚ ਸੀਮਤ ਕਰਦੀ ਹੈ.
+- ਤਸਦੀਕ ਨਾ ਹੋਈ ਸਥਾਨਕ ਪ੍ਰਥਾ ਨੂੰ ਨਿਯਮ ਵਜੋਂ ਪੇਸ਼ ਕਰਨਾ.
+
+### O. ਅਮਲੀ ਵਕਾਲਤ ਮਾਰਗਦਰਸ਼ਨ
+
+ਸਿਰਫ਼ ਵਿਦਿਅਕ ਮਾਰਗਦਰਸ਼ਨ, ਕੇਸ-ਵਿਸ਼ੇਸ਼ ਸਲਾਹ ਨਹੀਂ: ਸੰਖੇਪ ਅਤੇ ਤਰਤੀਬਵਾਰ ਰਹੋ; ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੀ ਕਾਨੂੰਨੀ ਜਾਇਜ਼ਤਾ ਨੂੰ ਪੁਲਿਸ ਹਿਰਾਸਤ ਦੀ ਲੋੜ ਤੋਂ ਵੱਖ ਰੱਖੋ; ਜਿੱਥੇ ਦਿਖਾਈ ਦੇਵੇ, ਅਦਾਲਤ ਨੂੰ ਗੈਰ-ਪਾਲਣਾ ਦਰਜ ਕਰਨ ਲਈ ਕਹੋ; ਹੁਕਮਾਂ ਦੀਆਂ ਨਕਲਾਂ ਰੱਖੋ; ਅਤੇ ਮੁਵੱਕਿਲ ਨੂੰ ਜ਼ਮਾਨਤ ਵਰਗੇ ਅਗਲੇ ਕਦਮਾਂ ਬਾਰੇ ਤੱਥਾਂ ਸਹਿਤ ਦੱਸੋ, ਜੋ ਮੋਡੀਊਲ 2 ਵਿੱਚ ਹੈ. ਕਿਸੇ ਉਪਬੰਧ ਉੱਤੇ ਭਰੋਸਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹਮੇਸ਼ਾ ਮੌਜੂਦਾ ਅਧਿਕਾਰਤ ਪਾਠ ਜਾਂਚੋ.
+
+## ਪੱਧਰ 5 — ਉੱਨਤ ਖੋਜ
+
+### Q. ਖੋਜ ਅਭਿਆਸ ਅਤੇ ਦੁਹਰਾਈ
+
+1. ਧਾਰਾ 167(2) CrPC ਅਤੇ ਧਾਰਾ 187(2) BNSS ਦੀ ਸ਼ਬਦ-ਦਰ-ਸ਼ਬਦ ਤੁਲਨਾ ਕਰੋ ਅਤੇ ਹਰ ਫ਼ਰਕ ਦੱਸੋ.
+2. ਪਤਾ ਲਗਾਓ ਕਿ ਭਾਗ B ਦੀਆਂ ਹਾਈ ਕੋਰਟ ਹਦਾਇਤਾਂ, ਜੋ ਪੁਰਾਣੀ ਸੰਹਿਤਾ ਦੀਆਂ ਧਾਰਾ 167 ਅਤੇ 344 ਦਾ ਹਵਾਲਾ ਦਿੰਦੀਆਂ ਹਨ, BNSS ਉਪਬੰਧਾਂ ਨਾਲ ਕਿਵੇਂ ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ; ਅਨਿਸ਼ਚਿਤਤਾਵਾਂ ਦਰਜ ਕਰੋ.
+3. sci.gov.in ਜਾਂ scr.sci.gov.in ਤੋਂ ਗ੍ਰਿਫ਼ਤਾਰੀ ਸੁਰੱਖਿਆਵਾਂ ਅਤੇ ਰਿਮਾਂਡ ਜਾਂਚ ਬਾਰੇ ਅਧਿਕਾਰਤ ਸੁਪਰੀਮ ਕੋਰਟ ਫ਼ੈਸਲੇ ਪ੍ਰਾਪਤ ਕਰੋ ਅਤੇ ਪੂਰੇ ਮੈਟਾਡਾਟਾ ਰਿਕਾਰਡ ਤਿਆਰ ਕਰੋ; ਉਦੋਂ ਤੱਕ **VERIFICATION PENDING** ਲਿਖੋ.
+4. ਸੰਵਿਧਾਨ ਦੇ ਅਨੁਛੇਦ 22 ਦਾ ਅਧਿਕਾਰਤ ਪਾਠ ਪ੍ਰਾਪਤ ਕਰੋ ਅਤੇ ਉਸ ਦੀਆਂ ਸੁਰੱਖਿਆਵਾਂ ਦਰਜ ਕਰੋ.
+5. ਜ਼ਿਲ੍ਹਾ ਅਦਾਲਤ ਦੀ ਵੈੱਬਸਾਈਟ ਉੱਤੇ ਸੰਗਰੂਰ ਅਤੇ ਸੁਨਾਮ ਲਈ ਮੌਜੂਦਾ ਥਾਣਾ-ਵਾਰ ਮੈਜਿਸਟ੍ਰੇਟ ਵੰਡ ਜਾਂਚੋ ਅਤੇ ਜਾਂਚ ਦੀ ਮਿਤੀ ਦਰਜ ਕਰੋ.
+
+ਛੋਟੇ ਦੁਹਰਾਈ ਸਵਾਲ: ਧਾਰਾ 58 ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਸੀਮਾ ਕੀ ਹੈ? ਧਾਰਾ 187(7) ਅਧੀਨ ਮੈਜਿਸਟ੍ਰੇਟ ਨੂੰ ਕੀ ਦਰਜ ਕਰਨਾ ਹੁੰਦਾ ਹੈ? ਧਾਰਾ 48(1) ਅਧੀਨ ਰਿਸ਼ਤੇਦਾਰ ਜਾਂ ਦੋਸਤ ਤੋਂ ਇਲਾਵਾ ਕਿਸ ਨੂੰ ਸੂਚਿਤ ਕਰਨਾ ਹੁੰਦਾ ਹੈ?
+
+## R. ਹਵਾਲੇ ਅਤੇ ਤਸਦੀਕ ਰਿਕਾਰਡ
+
+- BNSS 2023, ਭਾਰਤ ਦਾ ਗਜ਼ਟ ਅਸਾਧਾਰਨ, CG-DL-E-25122023-250884: https://egazette.gov.in/WriteReadData/2023/250884.pdf (ਇੰਟਰਨੈੱਟ ਆਰਕਾਈਵ ਕਾਪੀ ਰਾਹੀਂ) — ਪ੍ਰਾਪਤ; ਧਾਰਾ 35, 36, 47, 48, 53, 57, 58, 187, 192, 531 ਪੜ੍ਹੀਆਂ.
+- BNSS 2023, ਇੰਡੀਆ ਕੋਡ ਸੰਕਲਨ: https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita,_2023.pdf (ਇੰਟਰਨੈੱਟ ਆਰਕਾਈਵ ਕਾਪੀ ਰਾਹੀਂ) — ਪ੍ਰਾਪਤ; ਧਾਰਾ 58 ਪਾਠ ਦੀ ਗੜਬੜੀ ਦਰਜ; ਲਾਗੂ ਹੋਣ ਦਾ ਫੁੱਟਨੋਟ 1 ਜੁਲਾਈ 2024.
+- CrPC 1973, ਇੰਡੀਆ ਕੋਡ ਸੰਕਲਨ: https://www.indiacode.nic.in/bitstream/123456789/15272/1/the_code_of_criminal_procedure,_1973.pdf (ਇੰਟਰਨੈੱਟ ਆਰਕਾਈਵ ਕਾਪੀ ਰਾਹੀਂ) — ਪ੍ਰਾਪਤ.
+- ਪੰਜਾਬ ਅਤੇ ਹਰਿਆਣਾ ਹਾਈ ਕੋਰਟ ਨਿਯਮ ਅਤੇ ਆਦੇਸ਼, ਜਿਲਦ III, ਅਧਿਆਇ 11, ਭਾਗ B: https://highcourtchd.gov.in/sub_pages/left_menu/Rules_orders/high_court_rules/vol-III-pdf/chap11partB.pdf — ਪ੍ਰਾਪਤ.
+- ਭਾਰਤ ਦਾ ਸੰਵਿਧਾਨ, ਅਨੁਛੇਦ 22 — **VERIFICATION PENDING**.
+- ਫ਼ੈਸਲੇ — **VERIFICATION PENDING — ਅਧਿਕਾਰਤ ਮੁੱਢਲੇ ਫ਼ੈਸਲੇ ਦੀ ਪ੍ਰਾਪਤੀ ਬਾਕੀ.**
+- **ਤਸਦੀਕ ਦੀ ਮਿਤੀ:** 20 ਦਸੰਬਰ 2026.
+- **ਅਧਿਕਾਰ ਖੇਤਰ:** ਭਾਰਤ / ਪੰਜਾਬ / ਸੰਗਰੂਰ ਸੈਸ਼ਨ ਡਵੀਜ਼ਨ / ਸੁਨਾਮ ਸਬ-ਡਵੀਜ਼ਨ.
+- **ਸਥਿਤੀ:** ਡਰਾਫਟ — ਕਾਨੂੰਨੀ ਤਸਦੀਕ ਬਾਕੀ.
+- **ਬਾਕੀ ਤਸਦੀਕ ਮੁੱਦੇ:** ਅਨੁਛੇਦ 22 ਦਾ ਪਾਠ; ਸਾਰੇ ਫ਼ੈਸਲੇ; ਪੁਰਾਣੀ ਸੰਹਿਤਾ ਵਾਲੀਆਂ ਹਾਈ ਕੋਰਟ ਹਦਾਇਤਾਂ ਦਾ BNSS ਨਾਲ ਮੇਲ; ਧਾਰਾ 187(2) ਦੇ "ਹਿੱਸਿਆਂ ਵਿੱਚ" ਦੀ ਨਿਆਂਇਕ ਵਿਆਖਿਆ; ਸੰਕ੍ਰਮਣ ਸਵਾਲ; ਸੰਗਰੂਰ ਅਤੇ ਸੁਨਾਮ ਵਿੱਚ ਡਿਊਟੀ ਮੈਜਿਸਟ੍ਰੇਟ ਰੋਸਟਰ ਅਤੇ ਸਥਾਨਕ ਪ੍ਰਥਾਵਾਂ; ਪੰਜਾਬੀ ਅਤੇ ਹਿੰਦੀ ਦੀ ਮੂਲ-ਭਾਸ਼ੀ ਸੰਪਾਦਕੀ ਸਮੀਖਿਆ. ਪੰਜਾਬੀ ਅਤੇ ਹਿੰਦੀ ਰੂਪ ਵਿਦਿਅਕ ਅਨੁਵਾਦ ਹਨ.`,
+        contentHi: `> **ड्राफ्ट — विधिक सत्यापन लंबित (Draft — Legal Verification Pending).** यह अध्याय 20 दिसंबर 2026 को तैयार किया गया शैक्षिक ड्राफ्ट है। यह एकमात्र-स्वामी (Sole-Owner) की विधिक समीक्षा और प्रकाशन स्वीकृति की प्रतीक्षा में है। यह कानूनी सलाह नहीं है और किसी चल रहे मामले के लिए इस पर भरोसा न किया जाए। (अंग्रेज़ी से शैक्षिक अनुवाद।)
+
+## स्तर 1 — शुरुआती: जब गिरफ्तार व्यक्ति पहली बार पेश होता है
+
+जब पुलिस किसी व्यक्ति को बिना वारंट गिरफ्तार करती है, तो वह उसे अपनी हिरासत में जितना चाहे नहीं रख सकती। कानून चौबीस घंटे की अधिकतम अवधि तय करता है, जिसमें मजिस्ट्रेट के न्यायालय तक की यात्रा का समय शामिल नहीं है (धारा 58 BNSS)। यदि अन्वेषण इस समय में पूरा नहीं हो सकता, तो पुलिस को गिरफ्तार व्यक्ति को केस डायरी की प्रविष्टियों की प्रति के साथ निकटतम मजिस्ट्रेट के पास भेजना होता है (धारा 187(1) BNSS)।
+
+इस **प्रथम पेशी** पर मजिस्ट्रेट तय करता है कि आगे क्या होगा। सरल शब्दों में संभावित परिणाम ये हैं:
+
+- व्यक्ति को रिहा किया जाता है (उदाहरण के लिए जमानत पर, जहाँ कानून अनुमति देता है);
+- व्यक्ति को **न्यायिक हिरासत (judicial custody)** में भेजा जाता है (न्यायालय के नियंत्रण में जेल या अन्य प्राधिकृत स्थान);
+- यदि मजिस्ट्रेट संतुष्ट हो कि आधार हैं और कारण दर्ज करे, तो व्यक्ति को सीमित अवधि के लिए **पुलिस हिरासत (police custody)** में भेजा जाता है।
+
+**पुलिस रिमांड** सामान्यतः पुलिस हिरासत में निरोध प्राधिकृत करने वाले आदेश को कहा जाता है। इस चरण पर बचाव पक्ष के अधिवक्ता का कार्य दो तरह का है: (1) जाँचना कि क्या गिरफ्तारी कानून की सुरक्षाओं के अनुसार हुई, और (2) परखना कि क्या पुलिस ने न्यायिक हिरासत के बजाय पुलिस हिरासत की वास्तविक और विशिष्ट आवश्यकता दिखाई है।
+
+> **स्थिति टिप्पणी:** यह अध्याय अध्ययन के लिए प्रक्रिया समझाता है। कोई विशेष गिरफ्तारी या रिमांड वैध है या नहीं, यह उस मामले के तथ्यों और अभिलेखों तथा सक्षम न्यायालय के निर्णय पर निर्भर करता है।
+
+## A. संक्षिप्त विवरण और सीखने के उद्देश्य
+
+यह अध्याय भारतीय नागरिक सुरक्षा संहिता, 2023 (BNSS) के अधीन प्रथम पेशी और रिमांड की प्रैक्टिस, दंड प्रक्रिया संहिता, 1973 (CrPC) के संगत प्रावधानों, और पंजाब एवं हरियाणा उच्च न्यायालय नियम एवं आदेश, खंड III, अध्याय 11, भाग B (पुलिस हिरासत में रिमांड) के बारे में है।
+
+इस अध्याय के अंत तक आप:
+
+1. सरल भाषा में समझा सकेंगे कि प्रथम पेशी पर क्या होता है और पुलिस हिरासत तथा न्यायिक हिरासत में क्या अंतर है।
+2. धारा 35, 36, 47, 48, 53, 57 और 58 BNSS की गिरफ्तारी सुरक्षाएँ बता सकेंगे और प्रत्येक को उसके CrPC समकक्ष से मिला सकेंगे।
+3. धारा 187 BNSS की संरचना समझा सकेंगे और चार क्रॉसवॉक श्रेणियों का उपयोग करके बता सकेंगे कि यह धारा 167 CrPC से कहाँ भिन्न है।
+4. पुलिस हिरासत की माँग परखते समय खंड III, अध्याय 11, भाग B के उच्च न्यायालय अनुदेश लागू कर सकेंगे।
+5. रिमांड-विरोध का संरचित नोट और एक काल्पनिक प्रशिक्षण आवेदन तैयार कर सकेंगे।
+6. सामान्य गलतियाँ पहचान सकेंगे और जान सकेंगे कि किन बिंदुओं का विधिक या स्थानीय सत्यापन अभी बाकी है।
+
+## B. दैनिक प्रैक्टिस में यह क्यों महत्वपूर्ण है
+
+पहला रिमांड आदेश अक्सर गिरफ्तारी पर न्यायालय की पहली नजर होता है। उच्च न्यायालय के अनुदेश कहते हैं कि मजिस्ट्रेट डायरियों की प्रतियों की जाँच करे और पता लगाए कि पहले कोई आदेश हुआ है या नहीं, और यह कि अभियुक्त जितने लंबे समय हिरासत में रहा हो, पुलिस हिरासत में आगे के रिमांड के लिए उतने ही मजबूत आधार चाहिए (खंड III, अध्याय 11, भाग B, पैरा 7)। इस चरण पर सावधानी से बनाया गया अभिलेख — गिरफ्तारी का समय, पालन की गई सुरक्षाएँ, और पुलिस द्वारा दिए गए कारण — बाद में जमानत और अन्य उपचारों के लिए महत्वपूर्ण हो सकता है। किसी विशेष मामले में वास्तविक प्रभाव उस मामले और न्यायालय पर निर्भर करता है; यह अध्याय किसी परिणाम का वादा नहीं करता।
+
+## C. सरल भाषा में मुख्य शब्द
+
+- **बिना वारंट गिरफ्तारी:** धारा 35 BNSS के अधीन मजिस्ट्रेट के वारंट के बिना पुलिस अधिकारी द्वारा की गई गिरफ्तारी।
+- **प्रथम पेशी:** जब अन्वेषण चौबीस घंटे में पूरा नहीं हो सकता, गिरफ्तार व्यक्ति को मजिस्ट्रेट के समक्ष लाना (धारा 187(1) BNSS)।
+- **पुलिस हिरासत:** पुलिस की हिरासत में निरोध। धारा 187 कहती है कि पुलिस हिरासत में किसी व्यक्ति को पुलिस स्टेशन के अलावा अन्यत्र निरुद्ध नहीं किया जाएगा (धारा 187(5) का दूसरा परंतुक)।
+- **न्यायिक हिरासत:** न्यायालय के प्राधिकार के अधीन, जेल या जेल के रूप में घोषित स्थान में निरोध (वही परंतुक)।
+- **केस डायरी (जिम्नी):** धारा 192 BNSS के अधीन रखा जाने वाला अन्वेषण का दिन-प्रतिदिन का अभिलेख। धारा 192(4) दंड न्यायालय को डायरियाँ मँगाने और जाँच या विचारण में सहायता के लिए उपयोग करने की अनुमति देती है, साक्ष्य के रूप में नहीं; धारा 192(5) कहती है कि केवल इसलिए कि न्यायालय ने उनका उल्लेख किया है, अभियुक्त या उसके एजेंट उन्हें माँगने या देखने के हकदार नहीं हैं।
+- **डिफॉल्ट जमानत:** जब धारा 187(3) की साठ या नब्बे दिन की अवधि में अन्वेषण पूरा नहीं होता और अभियुक्त जमानत देने को तैयार है और देता है, तब जमानत पर रिहाई।
+
+## D. विधिक और संवैधानिक ढाँचा
+
+### D.1 इस ड्राफ्ट के लिए वास्तव में प्राप्त स्रोत
+
+- **BNSS 2023:** भारत का राजपत्र, असाधारण, भाग II, खंड 1, सं. 54, 25 दिसंबर 2023, CG-DL-E-25122023-250884 (अधिनियम सं. 46, 2023), आधिकारिक URL https://egazette.gov.in/WriteReadData/2023/250884.pdf (20 दिसंबर 2026 को इस आधिकारिक URL की इंटरनेट आर्काइव प्रति के माध्यम से प्राप्त, क्योंकि लाइव राजपत्र साइट ने उत्तर नहीं दिया)। धारा 35, 36, 47, 48, 53, 57, 58, 187, 192 और 531 पढ़ी गईं।
+- **BNSS का इंडिया कोड संकलन:** https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita,_2023.pdf (इंटरनेट आर्काइव प्रति)। **सावधानी:** इस संकलन में धारा 58 के शीर्षक के नीचे छपा पाठ धारा 59 (गिरफ्तारियों की रिपोर्ट) का पाठ दोहराता है। धारा 58 का राजपत्र पाठ ही चौबीस घंटे वाला लागू नियम है और यहाँ वही उपयोग किया गया है।
+- **CrPC 1973:** इंडिया कोड संकलन, https://www.indiacode.nic.in/bitstream/123456789/15272/1/the_code_of_criminal_procedure,_1973.pdf (इंटरनेट आर्काइव प्रति)। धारा 41, 41A, 41B, 50, 50A, 54, 57, 167 और 172 पढ़ी गईं।
+- **पंजाब एवं हरियाणा उच्च न्यायालय नियम एवं आदेश, खंड III, अध्याय 11, भाग B:** https://highcourtchd.gov.in/sub_pages/left_menu/Rules_orders/high_court_rules/vol-III-pdf/chap11partB.pdf (लाइव, 20 दिसंबर 2026 को प्राप्त)।
+- **भारत का संविधान, अनुच्छेद 22:** आधिकारिक पाठ **VERIFICATION PENDING** — इस बार प्राप्त नहीं हुआ। इसका उल्लेख केवल गिरफ्तारी और निरोध संबंधी संवैधानिक सुरक्षा के रूप में किया गया है; कोई शब्द उद्धृत नहीं किए गए।
+
+### D.2 गिरफ्तारी सुरक्षाएँ (BNSS, राजपत्र में पढ़ी गईं)
+
+- **धारा 35(1)(b):** सात वर्ष तक के कारावास से दंडनीय संज्ञेय अपराध के लिए बिना वारंट गिरफ्तारी हेतु यह विश्वास करने का कारण चाहिए कि व्यक्ति ने अपराध किया है, और यह संतुष्टि कि गिरफ्तारी बताए गए प्रयोजनों में से किसी के लिए आवश्यक है (आगे अपराध रोकना; उचित अन्वेषण; साक्ष्य गायब होने या उससे छेड़छाड़ रोकना; तथ्यों से परिचित व्यक्ति को उत्प्रेरण, धमकी या वचन देने से रोकना; न्यायालय में उपस्थिति सुनिश्चित करना)। पुलिस अधिकारी ऐसी गिरफ्तारी करते समय अपने कारण लिखित रूप में दर्ज करेगा। परंतुक के अनुसार जहाँ गिरफ्तारी अपेक्षित नहीं है, गिरफ्तार **न** करने के लिखित कारण दर्ज करने होते हैं।
+- **धारा 35(3)–(6):** जहाँ उप-धारा (1) के अधीन गिरफ्तारी अपेक्षित नहीं है, पुलिस अधिकारी व्यक्ति को उपस्थित होने का नोटिस जारी करेगा; जो व्यक्ति पालन करता है और करता रहता है, उसे गिरफ्तार नहीं किया जाएगा जब तक, दर्ज किए जाने वाले कारणों से, पुलिस अधिकारी की राय न हो कि गिरफ्तारी आवश्यक है।
+- **धारा 35(7):** जहाँ अपराध तीन वर्ष से कम के कारावास से दंडनीय है और व्यक्ति दुर्बल/अशक्त है या साठ वर्ष से अधिक आयु का है, वहाँ उप पुलिस अधीक्षक से अनिम्न रैंक के अधिकारी की पूर्व अनुमति के बिना गिरफ्तारी नहीं की जाएगी।
+- **धारा 36:** गिरफ्तार करने वाले अधिकारी के पास नाम की स्पष्ट पहचान होनी चाहिए, कम से कम एक साक्षी (परिवार का सदस्य या इलाके का सम्मानित व्यक्ति) द्वारा अनुप्रमाणित और गिरफ्तार व्यक्ति द्वारा प्रतिहस्ताक्षरित गिरफ्तारी ज्ञापन तैयार करना होता है, और यदि ज्ञापन परिवार के सदस्य द्वारा अनुप्रमाणित न हो तो व्यक्ति को रिश्तेदार, मित्र या अन्य नामित व्यक्ति को सूचित करवाने के अधिकार के बारे में बताना होता है।
+- **धारा 47(1):** गिरफ्तार करने वाला अधिकारी व्यक्ति को तत्काल उस अपराध के पूर्ण विवरण जिसके लिए वह गिरफ्तार है या गिरफ्तारी के अन्य आधार संसूचित करेगा ("communicate")। धारा 47(2) के अनुसार जहाँ व्यक्ति पर गैर-जमानती अपराध का आरोप नहीं है, उसे जमानत और प्रतिभुओं के अधिकार के बारे में बताया जाए। **पहले के संक्षिप्त ड्राफ्ट का सुधार:** धारा 47 का प्राप्त पाठ "communicate" शब्द उपयोग करता है; यह स्वयं "written" (लिखित) शब्द उपयोग नहीं करता। क्या किसी निर्णय के अनुसार आधारों की लिखित सूचना आवश्यक है — **VERIFICATION PENDING** (भाग L देखें)।
+- **धारा 48:** गिरफ्तारी और हिरासत के स्थान की सूचना रिश्तेदार, मित्र या नामित व्यक्ति को **और साथ ही जिले के नामनिर्दिष्ट पुलिस अधिकारी को** देनी होती है; किसे सूचित किया गया, इसकी प्रविष्टि पुलिस स्टेशन में रखी पुस्तक में की जाती है; और धारा 48(4) के अधीन जिस मजिस्ट्रेट के समक्ष ऐसा गिरफ्तार व्यक्ति पेश किया जाता है, उसका कर्तव्य है कि वह स्वयं समाधान करे कि उप-धारा (2) और (3) की अपेक्षाएँ पूरी की गई हैं।
+- **धारा 53:** गिरफ्तारी के शीघ्र बाद चिकित्सीय परीक्षण; अभिलेख में चोटें या हिंसा के निशान और उनका अनुमानित समय दर्ज होना चाहिए; रिपोर्ट की प्रति गिरफ्तार व्यक्ति या नामित व्यक्ति को दी जाती है। एक परंतुक के अनुसार यदि चिकित्सा अधिकारी आवश्यक समझे तो एक और परीक्षण हो सकता है।
+- **धारा 57:** बिना वारंट गिरफ्तार व्यक्ति को अनावश्यक विलंब के बिना और जमानत के प्रावधानों के अधीन, अधिकारिता वाले मजिस्ट्रेट या पुलिस स्टेशन के भारसाधक अधिकारी के समक्ष ले जाया या भेजा जाता है।
+- **धारा 58 (राजपत्र पाठ):** कोई पुलिस अधिकारी बिना वारंट गिरफ्तार व्यक्ति को उचित अवधि से अधिक हिरासत में नहीं रखेगा, और धारा 187 के अधीन मजिस्ट्रेट के विशेष आदेश के अभाव में यह अवधि गिरफ्तारी के स्थान से मजिस्ट्रेट के न्यायालय तक की यात्रा के लिए आवश्यक समय को छोड़कर चौबीस घंटे से अधिक नहीं होगी।
+
+### D.3 धारा 187 BNSS — संरचना
+
+- **187(1):** यदि अन्वेषण धारा 58 में नियत चौबीस घंटे में पूरा नहीं हो सकता और यह मानने के आधार हैं कि आरोप या सूचना सही है, तो थाना भारसाधक या अन्वेषण अधिकारी (उप-निरीक्षक से अनिम्न रैंक) निकटतम मजिस्ट्रेट को डायरी प्रविष्टियों की प्रति भेजता है और अभियुक्त को अग्रेषित करता है।
+- **187(2):** मजिस्ट्रेट समय-समय पर उस हिरासत में निरोध प्राधिकृत कर सकता है जो वह उचित समझे, "कुल मिलाकर पंद्रह दिन से अनधिक, या भागों में, साठ दिन या नब्बे दिन की निरोध अवधि में से प्रारंभिक चालीस दिन या साठ दिन के दौरान किसी भी समय"। मजिस्ट्रेट को यह भी विचार करना है कि क्या ऐसा व्यक्ति जमानत पर रिहा नहीं हुआ है या उसकी जमानत रद्द हुई है।
+- **187(3):** यदि पर्याप्त आधार हों तो पंद्रह दिन से अधिक निरोध प्राधिकृत हो सकता है — मृत्यु, आजीवन कारावास या दस वर्ष या अधिक के कारावास से दंडनीय अपराध में नब्बे दिन तक, और अन्य में साठ दिन तक; अवधि समाप्त होने पर अभियुक्त को जमानत पर रिहा किया जाएगा यदि वह तैयार है और जमानत देता है।
+- **187(4):** पुलिस हिरासत तब तक नहीं जब तक अभियुक्त पहली बार और पुलिस हिरासत के दौरान हर बार स्वयं पेश न किया जाए; आगे की न्यायिक हिरासत स्वयं या ऑडियो-वीडियो इलेक्ट्रॉनिक साधनों के माध्यम से पेशी पर बढ़ाई जा सकती है।
+- **187(5):** उच्च न्यायालय द्वारा विशेष रूप से सशक्त न किया गया द्वितीय वर्ग मजिस्ट्रेट पुलिस हिरासत प्राधिकृत नहीं करेगा।
+- **187(6):** जहाँ मजिस्ट्रेट उपलब्ध नहीं है, मजिस्ट्रेट की शक्तियों वाला निकटतम कार्यपालक मजिस्ट्रेट लिखित कारणों से कुल मिलाकर सात दिन तक निरोध प्राधिकृत कर सकता है।
+- **187(7):** पुलिस हिरासत प्राधिकृत करने वाला मजिस्ट्रेट ऐसा करने के अपने कारण दर्ज करेगा।
+- **187(8):** मुख्य न्यायिक मजिस्ट्रेट के अलावा अन्य मजिस्ट्रेट अपने आदेश की प्रति कारणों सहित मुख्य न्यायिक मजिस्ट्रेट को भेजता है।
+- **187(9)–(10):** मजिस्ट्रेट द्वारा विचारणीय समन-मामले में यदि गिरफ्तारी से छह माह में अन्वेषण पूरा नहीं होता, तो विशेष कारणों के बिना आगे का अन्वेषण रोक दिया जाता है; सेशन न्यायाधीश ऐसा आदेश रद्द कर सकता है।
+
+### D.4 चार-आयामी क्रॉसवॉक (BNSS बनाम CrPC)
+
+चार श्रेणियाँ अलग-अलग रखी गई हैं: **equivalent** (समकक्ष), **partial_correspondence** (आंशिक मेल), **newly_introduced** (नया शामिल), **repealed** (निरसित)।
+
+1. **CrPC 41 और 41A → BNSS 35 — partial_correspondence।** गिरफ्तारी की शर्तें और नोटिस व्यवस्था एक धारा में लाई गई हैं (नोटिस अब धारा 35(3)–(6) में)। धारा 35(7) (दुर्बल या साठ से अधिक आयु का व्यक्ति, तीन वर्ष से कम का अपराध, DSP अनुमति) का इस बार पढ़े CrPC धारा 41/41A पाठ में कोई समकक्ष नहीं है; इस उप-धारा को धारा 35 में नया शामिल माना गया है, एकमात्र-स्वामी की पुष्टि के अधीन।
+2. **CrPC 41B → BNSS 36 — equivalent** पढ़े गए बिंदुओं पर (पहचान, गिरफ्तारी ज्ञापन, रिश्तेदार या मित्र को सूचित करने के अधिकार की जानकारी)।
+3. **CrPC 50 → BNSS 47 — equivalent** पढ़े गए पाठ पर।
+4. **CrPC 50A → BNSS 48 — partial_correspondence।** BNSS 48(1) जोड़ता है कि सूचना "जिले के नामनिर्दिष्ट पुलिस अधिकारी को" भी दी जाए।
+5. **CrPC 54 → BNSS 53 — partial_correspondence।** BNSS 53(1) एक परंतुक जोड़ता है कि यदि चिकित्सा अधिकारी आवश्यक समझे तो एक और परीक्षण हो सकता है।
+6. **CrPC 56 → BNSS 57 — equivalent** (बिना अनावश्यक विलंब पेशी)।
+7. **CrPC 57 → BNSS 58 — equivalent** राजपत्र पाठ पर सारतः।
+8. **CrPC 167 → BNSS 187 — partial_correspondence।** पाठों में पढ़े गए अंतर: (क) CrPC 167(2) "कुल मिलाकर पंद्रह दिन से अनधिक" निरोध की अनुमति देता था, जबकि BNSS 187(2) कहता है "कुल मिलाकर पंद्रह दिन, या भागों में, प्रारंभिक चालीस या साठ दिनों के दौरान किसी भी समय"; (ख) CrPC 167(1) निकटतम **न्यायिक** मजिस्ट्रेट का उल्लेख करता है, BNSS 187(1) निकटतम मजिस्ट्रेट का; (ग) BNSS 187(2) स्पष्ट रूप से मजिस्ट्रेट से विचार करने को कहता है कि क्या व्यक्ति जमानत पर रिहा नहीं हुआ या जमानत रद्द हुई; (घ) CrPC "electronic video linkage" कहता था, BNSS "audio-video electronic means" कहता है। नब्बे/साठ दिन की अवधियाँ, कारण दर्ज करना, CJM को प्रति और कार्यपालक मजिस्ट्रेट वाला मार्ग मेल खाते हैं।
+9. **CrPC 172 → BNSS 192 — equivalent** पढ़े गए पाठ पर (उप-धाराओं की संख्या बदली)।
+10. **संक्रमण स्थिति:** धारा 531(1) BNSS, CrPC को निरसित करती है; धारा 531(2)(a) कहती है कि लागू होने से ठीक पहले लंबित अपील, आवेदन, विचारण, जाँच या अन्वेषण CrPC के अधीन जारी रहेगा मानो संहिता लागू ही न हुई हो। इंडिया कोड संकलन का फुटनोट 1 जुलाई 2024 को लागू होना दर्ज करता है।
+11. **निरसित:** इस अध्याय से संबंधित कोई प्रावधान बिना प्रतिस्थापन के निरसित नहीं मिला; CrPC पूर्णतः धारा 531 की व्यावृत्तियों के अधीन निरसित है।
+12. **स्थानीय नियम:** पंजाब एवं हरियाणा उच्च न्यायालय नियम एवं आदेश, खंड III, अध्याय 11, भाग B। ये अनुदेश पुरानी संहिता (जैसे धारा 167 और 344) का उल्लेख करते हैं। प्रत्येक अनुदेश BNSS की संख्याओं के अधीन कैसे लागू होता है, यह एकमात्र-स्वामी की समीक्षा का विषय है; यहाँ ये न्यायिक जाँच पर मार्गदर्शन के रूप में उपयोग किए गए हैं, वर्तमान BNSS पाठ के कथन के रूप में नहीं।
+
+## स्तर 2 — विधि छात्र: पुलिस हिरासत की न्यायिक जाँच
+
+### E. पुलिस हिरासत में रिमांड पर उच्च न्यायालय अनुदेश (खंड III, अध्याय 11, भाग B)
+
+निम्नलिखित बिंदु भाग B की आधिकारिक PDF से लिए गए हैं:
+
+- **पैरा 2–3:** मजिस्ट्रेट पुलिस हिरासत में रिमांड और मजिस्ट्रेट की हवालात में सामान्य रिमांड के बीच अंतर का ध्यान रखें। पुलिस को मजिस्ट्रेट के समक्ष FIR, जिम्नियों और अन्य आवश्यक कागजात की प्रतियाँ रखनी होती हैं; मजिस्ट्रेट केस डायरियों या उनकी प्रतियों के प्रत्येक पृष्ठ पर यह दर्शाने के लिए हस्ताक्षर और तिथि डालेगा कि उसने उन्हें देखा है (शुद्धि पर्ची सं. 10, दिनांक 21.01.1966 द्वारा जोड़ा गया)।
+- **पैरा 4:** पुलिस हिरासत में रिमांड केवल वास्तविक आवश्यकता के मामलों में दिया जाना चाहिए और जब आवेदन में दिखाया जाए कि यह मानने का अच्छा कारण है कि अभियुक्त संपत्ति बता सकता है या अन्यथा मामले को स्पष्ट करने में पुलिस की सहायता कर सकता है।
+- **पैरा 5:** अनुदेश उस पुलिस हिरासत से सावधान करते हैं जो केवल स्वीकारोक्ति निकलवाने की आशा में माँगी जाए, और कहते हैं कि मजिस्ट्रेट रिमांड देने में अत्यधिक तत्परता दिखाकर इसमें सहायता न करें।
+- **पैरा 7:** पुलिस हिरासत का आदेश देने से पहले मजिस्ट्रेट को संतुष्ट होना चाहिए कि आरोप को सही मानने के आधार हैं, और मजिस्ट्रेट की हिरासत के बजाय पुलिस हिरासत के लिए अच्छे और पर्याप्त कारण हैं। "जब रिमांड माँगा जाए, व्यक्ति को हमेशा मजिस्ट्रेट के समक्ष पेश किया जाना चाहिए।"
+- **पैरा 8:** सिद्धांतों में शामिल हैं: (i) पुलिस हिरासत केवल तब जब अभियुक्त की उपस्थिति किसी महत्वपूर्ण और विशिष्ट प्रयोजन के लिए वास्तव में आवश्यक हो, और रिमांड माँगने वाले अधिकारी का सामान्य कथन कि अभियुक्त और जानकारी दे सकता है, स्वीकार नहीं किया जाना चाहिए; (ii) अवधि यथासंभव छोटी हो; (iii) सामान्य मामलों में जहाँ जाँच पूरी करने के लिए समय चाहिए, अभियुक्त मजिस्ट्रेट की हिरासत में रहे; (iv) जहाँ उद्देश्य केवल कैदी के कथन का सत्यापन हो, मजिस्ट्रेट की हिरासत; (v) जिस अभियुक्त ने स्वीकारोक्ति से इनकार किया या अभियोजन की दृष्टि से असंतोषजनक कथन दिया, उसे पुलिस हिरासत में रिमांड नहीं किया जाना चाहिए।
+- **पैरा 9:** पुलिस हिरासत के कारण रिमांड आदेश में दर्ज किए जाने चाहिए।
+- **पैरा 11:** जिला और उप-खंड मजिस्ट्रेट यह व्यवस्था करें कि ड्यूटी मजिस्ट्रेट सार्वजनिक अवकाशों पर निर्दिष्ट समय पर कार्यालय में रिमांड आवेदनों के लिए उपस्थित रहे। संगरूर या सुनाम में वर्तमान ड्यूटी रोस्टर: **PENDING LOCAL VERIFICATION**।
+- **पैरा 12:** रिमांड देने से पहले मजिस्ट्रेट अभियुक्त को बताए कि वह मजिस्ट्रेट है और रिमांड माँगा गया है, और पूछे कि क्या अभियुक्त को कोई आपत्ति है; आदेश घोषणा के समय, अभियुक्त की उपस्थिति में लिखा जाए। यदि अभियुक्त अधिवक्ता के माध्यम से पेश होना चाहे, तो अधिवक्ता के आने के लिए समय दिया जाए, और बहस सुने जाने तक अस्थायी रिमांड दिया जा सकता है। अभियुक्त को ऐसे स्थान पर न ले जाया जाए जो मित्रों या अधिवक्ता के लिए अगम्य या अज्ञात हो।
+
+### F. सुरक्षाओं को वैधता की जाँच-सूची के रूप में पढ़ना
+
+विधि छात्र वैधता की जाँच को चार प्रश्नों में व्यवस्थित कर सकता है:
+
+1. **शक्ति:** गिरफ्तारी धारा 35(1) के किस खंड के अधीन की गई, और जहाँ अपेक्षित था वहाँ लिखित कारण दर्ज किए गए?
+2. **नोटिस:** यदि धारा 35(1) के अधीन गिरफ्तारी अपेक्षित नहीं थी, तो क्या धारा 35(3) के अधीन नोटिस जारी हुआ, और क्या व्यक्ति ने पालन किया?
+3. **सूचना:** क्या विवरण या आधार संसूचित किए गए (धारा 47), क्या गिरफ्तारी ज्ञापन तैयार हुआ (धारा 36), और क्या रिश्तेदार या मित्र तथा नामनिर्दिष्ट पुलिस अधिकारी को सूचित किया गया (धारा 48)?
+4. **समय और स्वास्थ्य:** क्या व्यक्ति यात्रा छोड़कर चौबीस घंटे में पेश किया गया (धारा 58), और क्या चिकित्सीय परीक्षण दर्ज हुआ (धारा 53)?
+
+## स्तर 3 — कनिष्ठ अधिवक्ता: प्रथम पेशी की तैयारी
+
+### G. सुनवाई से पहले
+
+1. परिवार से **गिरफ्तारी का समय और स्थान** पता करें और बचाव पक्ष को उपलब्ध गिरफ्तारी ज्ञापन और केस कागजात से मिलाएँ।
+2. **FIR का विवरण**, लगाई गई धाराएँ और अधिकतम दंड पूछें, क्योंकि धारा 35(1)(b) की सात वर्ष वाली सीमा और धारा 187(3) की साठ/नब्बे दिन की अवधियाँ इस पर निर्भर करती हैं।
+3. धारा 531(2)(a) और लंबित अन्वेषण की तिथि का उपयोग करके जाँचें कि BNSS लागू है या CrPC।
+4. मुवक्किल से सम्मानपूर्वक और जहाँ न्यायालय अनुमति दे निजी तौर पर चोटों, चिकित्सीय परीक्षण, और यह पूछें कि क्या गिरफ्तारी के बारे में किसी को सूचित किया गया।
+5. प्रत्येक सुरक्षा और उसके पालन के बारे में जो ज्ञात है, उसका छोटा लिखित नोट तैयार करें। क्या लिखित विरोध आवेदन दायर किया जाता है या तर्क मौखिक दिए जाते हैं, यह प्रैक्टिस का विषय है: **PENDING LOCAL VERIFICATION**।
+
+### H. पंजाब-विशिष्ट व्यावहारिक प्रक्रिया
+
+- भाग B के उच्च न्यायालय अनुदेशों पर भरोसा करें: माँग करें कि FIR और डायरी की प्रतियाँ मजिस्ट्रेट के समक्ष रखी जाएँ (पैरा 3), अभियुक्त से आपत्तियाँ पूछी जाएँ (पैरा 12(a)), और कारण दर्ज किए जाएँ (पैरा 9)।
+- बताएँ कि पुलिस हिरासत वास्तविक आवश्यकता और विशिष्ट प्रयोजन के लिए है, जानकारी की सामान्य इच्छा के लिए नहीं (पैरा 4 और 8(i))।
+- मजिस्ट्रेट से धारा 48 के पालन पर विचार करने को कहें क्योंकि धारा 48(4) मजिस्ट्रेट पर स्वयं समाधान करने का कर्तव्य डालती है।
+- स्थानीय व्यवस्थाएँ — किसी दिन कौन सा मजिस्ट्रेट ड्यूटी मजिस्ट्रेट है, अवकाश के दिन बैठकें, और संगरूर या सुनाम में पेशी का स्थान — **PENDING LOCAL VERIFICATION** हैं। जिला न्यायालय संगरूर की वेबसाइट थाना-वार मजिस्ट्रेट की सूची देती है; भरोसा करने से पहले वर्तमान आवंटन वहाँ जाँचा जाए।
+
+### I. न्यायालय कार्यालय का कार्य-प्रवाह (जिम्मेदारियाँ प्रतिष्ठानों में भिन्न होती हैं)
+
+- **ड्यूटी / इलाका मजिस्ट्रेट:** पेशी सुनता है, कागज जाँचता है, हिरासत का निर्णय करता है और कारण दर्ज करता है।
+- **रीडर:** कागज पीठासीन अधिकारी के समक्ष रखता है और आदेश दर्ज करता है (सामान्य प्रैक्टिस; रिमांड के समय सटीक कर्तव्य: **PENDING LOCAL VERIFICATION**)।
+- **अहलमद:** न्यायालय के लंबित अभिलेख रखता है।
+- **नायब कोर्ट:** सामान्यतः न्यायालय से जुड़ा पुलिस कर्मचारी समझा जाता है; कर्तव्य **PENDING LOCAL VERIFICATION**।
+- **अन्वेषण अधिकारी और लोक अभियोजक / सहायक लोक अभियोजक:** अभियोजन की ओर से रिमांड की माँग और केस कागज पेश करते हैं।
+- **चिकित्सा अधिकारी:** धारा 53 के अधीन गिरफ्तार व्यक्ति का परीक्षण करता है।
+- संगरूर/सुनाम में सटीक डेस्क और समय: **PENDING LOCAL VERIFICATION**।
+
+### P. रिमांड सुनवाई का प्रवाह चित्र
+
+~~~
+बिना वारंट गिरफ्तारी (धारा 35 BNSS)
+        |
+        v
+गिरफ्तारी ज्ञापन (धारा 36) · आधार संसूचित (धारा 47)
+· रिश्तेदार/मित्र + नामनिर्दिष्ट अधिकारी को सूचना (धारा 48)
+· चिकित्सीय परीक्षण (धारा 53)
+        |
+        v
+यात्रा छोड़कर 24 घंटे के भीतर (धारा 58)?
+        |
+        v
+अन्वेषण पूरा नहीं -> अभियुक्त डायरी प्रविष्टियों की प्रति सहित
+निकटतम मजिस्ट्रेट के पास भेजा गया (धारा 187(1))
+        |
+        v
+मजिस्ट्रेट: कागज पेश (FIR, डायरियाँ) -> अभियुक्त को बताया गया
+कि रिमांड माँगा गया है और आपत्तियाँ पूछी गईं (खंड III अधि. 11-B, पैरा 3, 12)
+        |
+        +--> जमानत पर रिहाई (जहाँ अनुमत हो)
+        |
+        +--> न्यायिक हिरासत
+        |
+        +--> पुलिस हिरासत: केवल यदि न्यायोचित हो; कारण दर्ज
+             (धारा 187(7); खंड III अधि. 11-B, पैरा 7-9)
+        |
+        v
+बाद की पेशियाँ / विस्तार; 60/90 दिन समाप्त होने पर
+जमानत दी जाए तो डिफॉल्ट जमानत (धारा 187(3))
+~~~
+
+## J. व्यावहारिक दस्तावेज जाँच-सूची
+
+**विधिक रूप से अपेक्षित वस्तुएँ (प्राप्त पाठों से):**
+
+- अभियुक्त के साथ मजिस्ट्रेट को भेजी गई डायरी प्रविष्टियों की प्रति (धारा 187(1) BNSS)।
+- धारा 35(1)(b) के अधीन गिरफ्तारी, या गिरफ्तार न करने, के लिए पुलिस अधिकारी द्वारा दर्ज लिखित कारण।
+- गिरफ्तारी ज्ञापन (धारा 36(b))।
+- गिरफ्तारी के बारे में किसे सूचित किया गया, इसकी प्रविष्टि (धारा 48(3))।
+- चिकित्सीय परीक्षण अभिलेख (धारा 53(2))।
+- पुलिस हिरासत के लिए मजिस्ट्रेट द्वारा दर्ज कारण (धारा 187(7))।
+
+**प्रैक्टिस में सामान्यतः उपयोग की जाने वाली (किसी प्राप्त नियम द्वारा अनिवार्य होने की पुष्टि नहीं):**
+
+- पेशी ज्ञापन / वकालतनामा।
+- पुलिस रिमांड का लिखित विरोध।
+- जहाँ चोट का आरोप हो, पुनः चिकित्सीय परीक्षण का अनुरोध (धारा 53(1) का परंतुक एक और परीक्षण की अनुमति देता है यदि चिकित्सा अधिकारी आवश्यक समझे)।
+- यदि उपलब्ध हों, धारा 35(3) के किसी नोटिस और पालन के प्रमाण की प्रतियाँ।
+
+संगरूर/सुनाम में स्थानीय प्रारूप और काउंटर प्रथाएँ: **PENDING LOCAL VERIFICATION**।
+
+## K. काल्पनिक शैक्षिक ड्राफ्टिंग नमूना
+
+> **FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE.** नीचे सभी नाम, संख्याएँ और तिथियाँ प्रशिक्षण के लिए गढ़ी गई हैं।
+
+### K.1 पुलिस रिमांड का विरोध करने वाला काल्पनिक आवेदन
+
+~~~
+FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE
+
+काल्पनिक न्यायिक मजिस्ट्रेट का न्यायालय, सुनाम (प्रशिक्षण)
+राज्य बनाम काल्पनिक अभियुक्त "B"
+FIR सं. 000/2026 (काल्पनिक), थाना काल्पनिक, धाराएँ: काल्पनिक
+
+अभियुक्त की ओर से पुलिस हिरासत का विरोध करने और न्यायिक हिरासत / जमानत
+पर विचार करने के अनुरोध वाला आवेदन
+
+सादर निवेदन है:
+
+1. कि आवेदक को 00.00.2026 को लगभग 00:00 बजे (काल्पनिक) गिरफ्तार किया गया और आज पेश किया गया है।
+2. कि कथित अपराध सात वर्ष तक के कारावास से दंडनीय है, और धारा 35(1)(b) BNSS के अधीन गिरफ्तारी की आवश्यकता के कोई लिखित कारण आवेदक को नहीं दिखाए गए।
+3. कि धारा 47 BNSS के अनुसार गिरफ्तारी के विवरण या आधार आवेदक को संसूचित नहीं किए गए। [प्रशिक्षण के लिए काल्पनिक दावा।]
+4. कि आवेदक के किसी रिश्तेदार या मित्र को गिरफ्तारी और हिरासत के स्थान के बारे में सूचित नहीं किया गया (धारा 48 BNSS)। [काल्पनिक दावा।]
+5. कि आवेदक बाईं कलाई में दर्द की शिकायत करता है और अनुरोध करता है कि धारा 53 BNSS के अधीन चिकित्सीय परीक्षण अभिलेख इस न्यायालय के समक्ष रखा जाए।
+6. कि रिमांड की माँग केवल यह कहती है कि आवेदक "और जानकारी दे सकता है", बिना किसी विशिष्ट प्रयोजन के।
+7. प्रार्थना: अनुरोध है कि पुलिस हिरासत से इनकार किया जाए; कि यह न्यायालय धारा 35, 47 और 48 BNSS के पालन के बारे में स्थिति दर्ज करे; और कि कानून के अनुसार आवेदक को न्यायिक हिरासत या जमानत के लिए विचार किया जाए।
+
+अभियुक्त का काल्पनिक अधिवक्ता
+स्थान: सुनाम (काल्पनिक)      दिनांक: 00.00.2026
+~~~
+
+पैरा-वार व्याख्या:
+
+- शीर्षक न्यायालय और मामले की पहचान करता है; सभी विवरण काल्पनिक हैं।
+- पैरा 1 गिरफ्तारी का समय तय करता है, जो धारा 58 की चौबीस घंटे वाली सीमा के लिए महत्वपूर्ण है।
+- पैरा 2 सात वर्ष तक के अपराधों के लिए धारा 35(1)(b) की लिखित कारणों वाली अपेक्षा उपयोग करता है।
+- पैरा 3 धारा 47 पर आधारित है, जो आधार "communicate" करने की अपेक्षा रखती है; यह जानबूझकर यह दावा नहीं करता कि धारा लिखित रूप की अपेक्षा रखती है।
+- पैरा 4 धारा 48 पर आधारित है; धारा 48(4) के अधीन मजिस्ट्रेट का कर्तव्य है कि वह उप-धारा (2) और (3) के पालन के बारे में स्वयं समाधान करे।
+- पैरा 5 धारा 53 के अधीन चिकित्सीय अभिलेख उपयोग करता है, जिसमें चोटें और उनका अनुमानित समय दर्ज होना चाहिए।
+- पैरा 6 उच्च न्यायालय के उस अनुदेश से मेल खाता है कि सामान्य कथन कि अभियुक्त और जानकारी दे सकता है, स्वीकार नहीं किया जाना चाहिए (खंड III, अध्याय 11, भाग B, पैरा 8(i))।
+- प्रार्थना कारण दर्ज करने का अनुरोध करती है; यह कोई स्वतः होने वाला परिणाम नहीं बताती, जो न्यायालय और यहाँ सत्यापित न हुए प्राधिकारों पर निर्भर करेगा।
+
+## L. सत्यापित न्यायिक प्राधिकार
+
+**VERIFICATION PENDING — आधिकारिक प्राथमिक निर्णय की प्राप्ति लंबित।** इस बार गिरफ्तारी की वैधता, गिरफ्तारी के आधार, धारा 41/41A CrPC या धारा 35 BNSS की जाँच-सूची, या धारा 167 CrPC या धारा 187 BNSS के अधीन रिमांड जाँच पर कोई उच्चतम न्यायालय या उच्च न्यायालय निर्णय आधिकारिक स्रोत (sci.gov.in, scr.sci.gov.in या judgments.ecourts.gov.in) से डाउनलोड और सत्यापित नहीं किया गया। इसलिए किसी निर्णय का नाम, उद्धरण, केस संख्या या पैरा नहीं दिया गया। पहले के संक्षिप्त ड्राफ्ट के केस-लॉ संदर्भ आगे नहीं लाए गए। निर्णय केवल आधिकारिक प्राप्ति और एकमात्र-स्वामी के सत्यापन के बाद पूर्ण मेटाडेटा (शीर्षक, न्यायालय, केस संख्या, तिथि, कोरम, पीठ संख्या, आधिकारिक URL, सत्यापित पैरा, अनुपात और व्यावहारिक उपयोग) के साथ जोड़े जाएँगे। किसी नजीर को good law के रूप में वर्गीकृत नहीं किया गया।
+
+## स्तर 4 — प्रैक्टिस करने वाला अधिवक्ता: आपत्तियाँ और रणनीति
+
+### M. व्यावहारिक स्थितियाँ (SYNTHETIC प्रशिक्षण परिदृश्य)
+
+**परिदृश्य 1 (सरल, SYNTHETIC):** सुनाम के काल्पनिक मामले में पाँच वर्ष तक के दंड वाला काल्पनिक अभियुक्त धारा 35(3) के अधीन किसी नोटिस के बिना गिरफ्तार किया जाता है और पुलिस "पूछताछ के लिए" सात दिन की पुलिस हिरासत माँगती है। प्रशिक्षण दृष्टिकोण: जाँचें कि धारा 35(1) का कौन सा खंड उपयोग हुआ और लिखित कारण हैं या नहीं; पूछें कि क्या नोटिस जारी हुआ; वास्तविक आवश्यकता और विशिष्ट प्रयोजन पर भाग B के पैरा 4 और 8(i) का उल्लेख करें; धारा 187(7) के अधीन कारण दर्ज करने का अनुरोध करें।
+
+**परिदृश्य 2 (जटिल, SYNTHETIC):** 65 वर्ष का काल्पनिक अभियुक्त तीन वर्ष से कम के कारावास से दंडनीय अपराध के लिए गिरफ्तार होता है। प्रशिक्षण दृष्टिकोण: धारा 35(7) जाँचें — क्या DSP रैंक से अनिम्न अधिकारी की पूर्व अनुमति ली गई; चिकित्सीय अभिलेख जाँचें; चौबीस घंटे की समय-सीमा जाँचें।
+
+**परिदृश्य 3 (जटिल, SYNTHETIC):** 1 जुलाई 2024 से पहले लंबित काल्पनिक अन्वेषण में उस तिथि के बाद गिरफ्तारी होती है। प्रशिक्षण दृष्टिकोण: धारा 531(2)(a) ध्यान से पढ़ें; आधिकारिक पाठ और किसी बाध्यकारी प्राधिकार की जाँच के बिना यह न मानें कि कोई एक संहिता लागू है, जो इस संक्रमण प्रश्न के लिए **VERIFICATION PENDING** है।
+
+**परिदृश्य 4 (जटिल, SYNTHETIC):** पहले न्यायिक हिरासत की अवधि के बाद, साठ दिन की अवधि के अंत में, फिर से पुलिस हिरासत माँगी जाती है। प्रशिक्षण दृष्टिकोण: धारा 187(2) के "भागों में, प्रारंभिक चालीस या साठ दिनों के दौरान किसी भी समय" शब्द पढ़ें; CrPC स्थिति से तुलना करें; भाग B का पैरा 7 जाँचें कि अभियुक्त जितना लंबा हिरासत में रहा हो उतने मजबूत आधार चाहिए। न्यायालयों द्वारा BNSS के शब्दों की सटीक व्याख्या **VERIFICATION PENDING** है।
+
+### N. सामान्य गलतियाँ और सही तरीका
+
+- रिमांड को औपचारिकता समझना और गिरफ्तारी का समय न जाँचना।
+- यह कहना कि धारा 47 "लिखित" आधार माँगती है, मानो धारा ने यह शब्द उपयोग किया हो; वास्तविक शब्द "communicate" का उल्लेख करें और किसी अन्य अपेक्षा को लंबित के रूप में चिह्नित रखें।
+- इंडिया कोड संकलन के धारा 58 पाठ पर यह देखे बिना भरोसा करना कि वह धारा 59 को दोहराता है; राजपत्र पाठ उपयोग करें।
+- यह मान लेना कि पुराना पंद्रह दिन वाला नियम नहीं बदला; धारा 187(2) BNSS पढ़ें।
+- केस डायरी को अधिकार के रूप में देखने की माँग करना; धारा 192(5) अभियुक्त की पहुँच सीमित करती है।
+- असत्यापित स्थानीय प्रथा को नियम के रूप में प्रस्तुत करना।
+
+### O. व्यावहारिक अधिवक्ता मार्गदर्शन
+
+केवल शैक्षिक मार्गदर्शन, केस-विशिष्ट सलाह नहीं: संक्षिप्त और व्यवस्थित रहें; गिरफ्तारी की वैधता को पुलिस हिरासत की आवश्यकता से अलग रखें; जहाँ दिखे, न्यायालय से अपालन दर्ज करने को कहें; आदेशों की प्रतियाँ रखें; और मुवक्किल को जमानत जैसे अगले कदमों के बारे में तथ्यात्मक रूप से बताएँ, जो मॉड्यूल 2 में है। किसी प्रावधान पर भरोसा करने से पहले हमेशा वर्तमान आधिकारिक पाठ जाँचें।
+
+## स्तर 5 — उन्नत शोध
+
+### Q. शोध अभ्यास और पुनरावृत्ति
+
+1. धारा 167(2) CrPC और धारा 187(2) BNSS की शब्द-दर-शब्द तुलना करें और हर अंतर बताएँ।
+2. पता लगाएँ कि भाग B के उच्च न्यायालय अनुदेश, जो पुरानी संहिता की धारा 167 और 344 का उल्लेख करते हैं, BNSS प्रावधानों से कैसे मेल खाते हैं; अनिश्चितताएँ दर्ज करें।
+3. sci.gov.in या scr.sci.gov.in से गिरफ्तारी सुरक्षाओं और रिमांड जाँच पर आधिकारिक उच्चतम न्यायालय निर्णय प्राप्त करें और पूर्ण मेटाडेटा अभिलेख तैयार करें; तब तक **VERIFICATION PENDING** लिखें।
+4. संविधान के अनुच्छेद 22 का आधिकारिक पाठ प्राप्त करें और उसकी सुरक्षाएँ दर्ज करें।
+5. जिला न्यायालय की वेबसाइट पर संगरूर और सुनाम के लिए वर्तमान थाना-वार मजिस्ट्रेट आवंटन जाँचें और जाँच की तिथि दर्ज करें।
+
+छोटे पुनरावृत्ति प्रश्न: धारा 58 में अधिकतम सीमा क्या है? धारा 187(7) के अधीन मजिस्ट्रेट को क्या दर्ज करना होता है? धारा 48(1) के अधीन रिश्तेदार या मित्र के अलावा किसे सूचित करना होता है?
+
+## R. संदर्भ और सत्यापन अभिलेख
+
+- BNSS 2023, भारत का राजपत्र असाधारण, CG-DL-E-25122023-250884: https://egazette.gov.in/WriteReadData/2023/250884.pdf (इंटरनेट आर्काइव प्रति के माध्यम से) — प्राप्त; धारा 35, 36, 47, 48, 53, 57, 58, 187, 192, 531 पढ़ी गईं।
+- BNSS 2023, इंडिया कोड संकलन: https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita,_2023.pdf (इंटरनेट आर्काइव प्रति के माध्यम से) — प्राप्त; धारा 58 पाठ की विसंगति दर्ज; लागू होने का फुटनोट 1 जुलाई 2024।
+- CrPC 1973, इंडिया कोड संकलन: https://www.indiacode.nic.in/bitstream/123456789/15272/1/the_code_of_criminal_procedure,_1973.pdf (इंटरनेट आर्काइव प्रति के माध्यम से) — प्राप्त।
+- पंजाब एवं हरियाणा उच्च न्यायालय नियम एवं आदेश, खंड III, अध्याय 11, भाग B: https://highcourtchd.gov.in/sub_pages/left_menu/Rules_orders/high_court_rules/vol-III-pdf/chap11partB.pdf — प्राप्त।
+- भारत का संविधान, अनुच्छेद 22 — **VERIFICATION PENDING**।
+- निर्णय — **VERIFICATION PENDING — आधिकारिक प्राथमिक निर्णय की प्राप्ति लंबित।**
+- **सत्यापन की तिथि:** 20 दिसंबर 2026।
+- **अधिकारिता:** भारत / पंजाब / संगरूर सेशन खंड / सुनाम उप-खंड।
+- **स्थिति:** ड्राफ्ट — विधिक सत्यापन लंबित।
+- **शेष सत्यापन मुद्दे:** अनुच्छेद 22 का पाठ; सभी निर्णय; पुरानी संहिता वाले उच्च न्यायालय अनुदेशों का BNSS से मेल; धारा 187(2) के "भागों में" की न्यायिक व्याख्या; संक्रमण प्रश्न; संगरूर और सुनाम में ड्यूटी मजिस्ट्रेट रोस्टर और स्थानीय प्रथाएँ; पंजाबी और हिंदी की मूल-भाषी संपादकीय समीक्षा। पंजाबी और हिंदी रूप शैक्षिक अनुवाद हैं।`,
         mcqs: [
           {
             id: 'mcq-m01-1',
@@ -1783,6 +2663,38 @@ Fictional Applicant
             correctIndex: 1,
             explanation: 'Section 531(2)(a) BNSS explicitly saves pending appeals, applications, trials, inquiries, and investigations pending immediately before 01 July 2024 to be disposed of in accordance with CrPC 1973.',
             statuteRef: 'Section 531(2)(a), BNSS 2023',
+          },
+          {
+            id: 'mcq-m01-2',
+            question: 'According to the Gazette text of Section 58 BNSS, how long may a person arrested without warrant be detained in the absence of a special order of a Magistrate under Section 187?',
+            options: ['Up to 48 hours', 'Not exceeding twenty-four hours exclusive of the time necessary for the journey from the place of arrest to the Magistrate\'s Court', 'Up to seven days', 'Until the investigation is complete'],
+            correctIndex: 1,
+            explanation: 'Section 58 BNSS (Gazette text) limits detention to what is reasonable, not exceeding twenty-four hours exclusive of the journey to the Magistrate\'s Court, unless a special order under Section 187 is made.',
+            statuteRef: 'Section 58, BNSS 2023 (Gazette CG-DL-E-25122023-250884)',
+          },
+          {
+            id: 'mcq-m01-3',
+            question: 'Under Section 187(7) BNSS, what must a Magistrate do when authorising detention in the custody of the police?',
+            options: ['Obtain the consent of the accused', 'Record his reasons for so doing', 'Send the accused for a confession', 'Refer the matter to the High Court'],
+            correctIndex: 1,
+            explanation: 'Section 187(7) BNSS states that a Magistrate authorising detention in the custody of the police shall record his reasons for so doing. Volume III, Chapter 11, Part B, paragraph 9 of the High Court instructions is to the same effect.',
+            statuteRef: 'Section 187(7), BNSS 2023',
+          },
+          {
+            id: 'mcq-m01-4',
+            question: 'Which description best fits the relationship between Section 167 CrPC and Section 187 BNSS as read in the official texts?',
+            options: ['equivalent — no change in wording', 'partial_correspondence — BNSS 187(2) allows fifteen days in the whole, or in parts, during the initial forty or sixty days, unlike the CrPC wording "fifteen days in the whole"', 'newly_introduced — CrPC had no remand provision', 'repealed — remand was abolished'],
+            correctIndex: 1,
+            explanation: 'The CrPC text allowed detention "for a term not exceeding fifteen days in the whole"; BNSS 187(2) says "fifteen days in the whole, or in parts, at any time during the initial forty days or sixty days" of the sixty- or ninety-day period. Other elements correspond, so the relationship is partial correspondence.',
+            statuteRef: 'Section 167(2), CrPC 1973; Section 187(2), BNSS 2023',
+          },
+          {
+            id: 'mcq-m01-5',
+            question: 'Under Volume III, Chapter 11, Part B, paragraph 8(i) of the P&H High Court Rules and Orders, how should a Magistrate treat a general statement by the officer applying for remand that the accused may be able to give further information?',
+            options: ['Accept it as sufficient', 'It should not be accepted; police custody requires an important and specific purpose', 'Treat it as a confession', 'Forward it to the copying agency'],
+            correctIndex: 1,
+            explanation: 'Paragraph 8(i) states that under no circumstances should an accused be remanded to police custody unless it is clear that his presence is actually needed for some important and specific purpose, and that a general statement that the accused may be able to give further information should not be accepted.',
+            statuteRef: 'P&H High Court Rules & Orders, Vol. III, Ch. 11, Part B, para 8(i)',
           },
         ],
       },
