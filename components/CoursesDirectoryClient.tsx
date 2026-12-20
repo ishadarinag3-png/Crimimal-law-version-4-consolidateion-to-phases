@@ -10,6 +10,7 @@ import { useAcademy } from '@/components/AcademyProvider';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { EmptyState } from '@/components/ui/States';
 import { Phase11ComplaintJourneyPanel } from '@/components/courses/Phase11ComplaintJourneyPanel';
+import { Phase12CustodyBailOfficesPanel } from '@/components/courses/Phase12CustodyBailOfficesPanel';
 
 type TrackFilter = 'all' | 'pre-trial' | 'special-property' | 'trial-evidence' | 'appellate-remedies';
 
@@ -148,6 +149,23 @@ export function CoursesDirectoryClient() {
           </p>
         </div>
       </header>
+
+      {/* Subject Phase Jump Links */}
+      <nav aria-label="Subject phase modules on this page" className="pt-5 flex flex-wrap items-center gap-2 text-xs">
+        <span className="font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Jump to subject module:</span>
+        <a
+          href="#phase11-complaint-to-police-report"
+          className="px-3 py-1.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--link-color)] hover:underline"
+        >
+          Phase 11 · Complaint to Police Report
+        </a>
+        <a
+          href="#phase12-custody-bail-offices"
+          className="px-3 py-1.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--link-color)] hover:underline"
+        >
+          Phase 12 · Custody, Bail &amp; Court Offices
+        </a>
+      </nav>
 
       {/* Search & Track Filter Controls */}
       <div className="py-6 border-b border-[var(--border-hairline)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -326,6 +344,9 @@ export function CoursesDirectoryClient() {
 
       {/* Phase 11 — Complaint to Police Report Bilingual Subject Module */}
       <Phase11ComplaintJourneyPanel />
+
+      {/* Phase 12 — Custody, Bail & Court Offices Bilingual Subject Module */}
+      <Phase12CustodyBailOfficesPanel />
 
       {/* Owner-Published Custom Firestore Modules (if any) */}
       {ownerCourses.length > 0 && (
