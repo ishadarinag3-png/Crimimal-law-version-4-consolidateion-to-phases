@@ -11,6 +11,11 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { EmptyState } from '@/components/ui/States';
 import { Phase11ComplaintJourneyPanel } from '@/components/courses/Phase11ComplaintJourneyPanel';
 import { Phase12CustodyBailOfficesPanel } from '@/components/courses/Phase12CustodyBailOfficesPanel';
+import { Phase13MedicalForensicRecordsPanel } from '@/components/courses/Phase13MedicalForensicRecordsPanel';
+import { Phase14ExhibitsElectronicEvidencePanel } from '@/components/courses/Phase14ExhibitsElectronicEvidencePanel';
+import { Phase15TrialAdvocacyPanel } from '@/components/courses/Phase15TrialAdvocacyPanel';
+import { Phase16VigilanceNdpsArmsPanel } from '@/components/courses/Phase16VigilanceNdpsArmsPanel';
+import { Phase17MatrimonialProtectiveRemediesPanel } from '@/components/courses/Phase17MatrimonialProtectiveRemediesPanel';
 
 type TrackFilter = 'all' | 'pre-trial' | 'special-property' | 'trial-evidence' | 'appellate-remedies';
 
@@ -164,6 +169,36 @@ export function CoursesDirectoryClient() {
           className="px-3 py-1.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--link-color)] hover:underline"
         >
           Phase 12 · Custody, Bail &amp; Court Offices
+        </a>
+        <a
+          href="#phase13-medical-forensic-records"
+          className="px-3 py-1.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--link-color)] hover:underline"
+        >
+          Phase 13 · Medical &amp; Forensic Records
+        </a>
+        <a
+          href="#phase14-exhibits-electronic-evidence"
+          className="px-3 py-1.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--link-color)] hover:underline"
+        >
+          Phase 14 · Exhibits &amp; Electronic Evidence
+        </a>
+        <a
+          href="#phase15-trial-advocacy"
+          className="px-3 py-1.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--link-color)] hover:underline"
+        >
+          Phase 15 · Trial Advocacy
+        </a>
+        <a
+          href="#phase16-vigilance-ndps-arms"
+          className="px-3 py-1.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--link-color)] hover:underline"
+        >
+          Phase 16 · Vigilance, NDPS &amp; Arms Act
+        </a>
+        <a
+          href="#phase17-matrimonial-protective-remedies"
+          className="px-3 py-1.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--link-color)] hover:underline"
+        >
+          Phase 17 · Matrimonial &amp; Protective Remedies
         </a>
       </nav>
 
@@ -347,6 +382,21 @@ export function CoursesDirectoryClient() {
 
       {/* Phase 12 — Custody, Bail & Court Offices Bilingual Subject Module */}
       <Phase12CustodyBailOfficesPanel />
+
+      {/* Phase 13 — Medical & Forensic Records Bilingual Subject Module */}
+      <Phase13MedicalForensicRecordsPanel />
+
+      {/* Phase 14 — Exhibits & Electronic Evidence Bilingual Subject Module */}
+      <Phase14ExhibitsElectronicEvidencePanel />
+
+      {/* Phase 15 — Trial Advocacy Bilingual Subject Module */}
+      <Phase15TrialAdvocacyPanel />
+
+      {/* Phase 16 — Vigilance, NDPS & Arms Act Bilingual Subject Module */}
+      <Phase16VigilanceNdpsArmsPanel />
+
+      {/* Phase 17 — Matrimonial & Protective Remedies Bilingual Subject Module */}
+      <Phase17MatrimonialProtectiveRemediesPanel />
 
       {/* Owner-Published Custom Firestore Modules (if any) */}
       {ownerCourses.length > 0 && (

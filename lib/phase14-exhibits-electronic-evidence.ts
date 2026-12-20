@@ -871,7 +871,9 @@ export function checkPhase14HashIntegrity(input: Phase14HashCheckInput): Phase14
   }
   const recorded = typeof input.recordedHash === 'string' ? input.recordedHash.trim().toLowerCase() : '';
   const current = typeof input.currentHash === 'string' ? input.currentHash.trim().toLowerCase() : '';
-  const hex = new RegExp('^[0-9a-f]{' + expected + '}$');
+  // Literal anchored hex patterns (length fixed per supported algorithm; no dynamic RegExp construction).
+  const hexByLength: Record<number, RegExp> = { 40: /^[0-9a-f]{40}$/, 64: /^[0-9a-f]{64}$/, 128: /^[0-9a-f]{128}$/ };
+  const hex = hexByLength[expected];
   if (!hex.test(recorded) || !hex.test(current)) {
     return {
       ok: false,
