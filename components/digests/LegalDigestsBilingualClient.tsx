@@ -16,6 +16,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useAcademy } from '@/components/AcademyProvider';
+import { BilingualAudioParityPanel } from '@/components/digests/BilingualAudioParityPanel';
 import {
   CADENCE_LABELS,
   DIGESTS_BILINGUAL_POLICY,
@@ -221,6 +222,17 @@ export function LegalDigestsBilingualClient() {
             })}
           </div>
         </div>
+
+        {/* Phase 52 jump link */}
+        <p className="text-xs">
+          <a
+            href="#bilingual-audio-parity"
+            data-testid="phase52-jump-link"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold border border-[var(--accent-burgundy)] bg-[var(--bg-subtle)] text-[var(--accent-burgundy)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-burgundy)]"
+          >
+            ↓ Phase 52 · Bilingual Punjabi/Hindi &amp; Audio Accessibility Parity (#bilingual-audio-parity)
+          </a>
+        </p>
 
         {/* Cross-Academy Navigation Strip */}
         <nav
@@ -632,6 +644,9 @@ export function LegalDigestsBilingualClient() {
           </div>
         )}
       </section>
+
+      {/* SECTION 3: Phase 52 Bilingual Punjabi/Hindi & Audio Accessibility Parity */}
+      <BilingualAudioParityPanel language={viewLanguage} />
     </div>
   );
 }
