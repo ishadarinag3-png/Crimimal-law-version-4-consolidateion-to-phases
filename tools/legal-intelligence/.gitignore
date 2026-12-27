@@ -1,0 +1,11 @@
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pdf
+*.jsonl
+*.zip
+*.tar
+*.gz
+__pycache__/
+data/
