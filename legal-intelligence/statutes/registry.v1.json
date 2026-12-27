@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "register_kind": "candidate-source-register",
+  "prepared_on": "2026-12-27",
+  "gazette_discovery_url": "https://egazette.gov.in/",
+  "statutes": [
+    {
+      "statute_id": "IPC",
+      "title": "Indian Penal Code, 1860",
+      "jurisdiction": "India",
+      "editions": [
+        {
+          "version_id": "ipc-candidate-v1",
+          "supersedes_version_id": null,
+          "stage": "candidate",
+          "source_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/15407",
+          "edition_label": null,
+          "retrieved_on": null,
+          "sha256": null,
+          "review_ref": null,
+          "temporal_events": [
+            {
+              "kind": "commencement",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "repeal",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "savings",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statute_id": "BNS",
+      "title": "Bharatiya Nyaya Sanhita, 2023",
+      "jurisdiction": "India",
+      "editions": [
+        {
+          "version_id": "bns-candidate-v1",
+          "supersedes_version_id": null,
+          "stage": "candidate",
+          "source_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/20062",
+          "edition_label": null,
+          "retrieved_on": null,
+          "sha256": null,
+          "review_ref": null,
+          "temporal_events": [
+            {
+              "kind": "commencement",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "repeal",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "savings",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statute_id": "CrPC",
+      "title": "Code of Criminal Procedure, 1973",
+      "jurisdiction": "India",
+      "editions": [
+        {
+          "version_id": "crpc-candidate-v1",
+          "supersedes_version_id": null,
+          "stage": "candidate",
+          "source_url": "https://www.indiacode.nic.in/handle/123456789/15247",
+          "edition_label": null,
+          "retrieved_on": null,
+          "sha256": null,
+          "review_ref": null,
+          "temporal_events": [
+            {
+              "kind": "commencement",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "repeal",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "savings",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statute_id": "BNSS",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "jurisdiction": "India",
+      "editions": [
+        {
+          "version_id": "bnss-candidate-v1",
+          "supersedes_version_id": null,
+          "stage": "candidate",
+          "source_url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf",
+          "edition_label": null,
+          "retrieved_on": null,
+          "sha256": null,
+          "review_ref": null,
+          "temporal_events": [
+            {
+              "kind": "commencement",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "repeal",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "savings",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statute_id": "IEA",
+      "title": "Indian Evidence Act, 1872",
+      "jurisdiction": "India",
+      "editions": [
+        {
+          "version_id": "iea-candidate-v1",
+          "supersedes_version_id": null,
+          "stage": "candidate",
+          "source_url": "https://www.indiacode.nic.in/bitstream/123456789/6819/1/indian_evidence_act_1872.pdf",
+          "edition_label": null,
+          "retrieved_on": null,
+          "sha256": null,
+          "review_ref": null,
+          "temporal_events": [
+            {
+              "kind": "commencement",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "repeal",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "savings",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statute_id": "BSA",
+      "title": "Bharatiya Sakshya Adhiniyam, 2023",
+      "jurisdiction": "India",
+      "editions": [
+        {
+          "version_id": "bsa-candidate-v1",
+          "supersedes_version_id": null,
+          "stage": "candidate",
+          "source_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/20063",
+          "edition_label": null,
+          "retrieved_on": null,
+          "sha256": null,
+          "review_ref": null,
+          "temporal_events": [
+            {
+              "kind": "commencement",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "repeal",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "savings",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statute_id": "CPC",
+      "title": "Code of Civil Procedure, 1908",
+      "jurisdiction": "India",
+      "editions": [
+        {
+          "version_id": "cpc-candidate-v1",
+          "supersedes_version_id": null,
+          "stage": "candidate",
+          "source_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/2191",
+          "edition_label": null,
+          "retrieved_on": null,
+          "sha256": null,
+          "review_ref": null,
+          "temporal_events": [
+            {
+              "kind": "commencement",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "repeal",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            },
+            {
+              "kind": "savings",
+              "scope": null,
+              "effective_on": null,
+              "status": "unverified",
+              "evidence_url": null,
+              "evidence_sha256": null,
+              "pinpoint": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
