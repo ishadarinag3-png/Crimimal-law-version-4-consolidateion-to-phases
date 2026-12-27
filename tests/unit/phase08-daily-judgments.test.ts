@@ -34,6 +34,7 @@ import {
   filterConfiguredCourtTabs,
   flagAffectedLessonsForReview,
   intakeItemToJudgmentPayload,
+  isPrivateOrLoopbackHostname,
   normalizeIntakeEntrySync,
   runIntakeDryRun,
   verifyOfficialDestination,
@@ -41,6 +42,16 @@ import {
 } from '../../lib/phase08/daily-judgments-adapters';
 
 describe('Phase 08 — Official Court Connectors & Daily Judgments Governance (P08.01–P08.27, A08.01–A08.03)', () => {
+  it('rejects trailing-dot local/metadata names and all raw IPv6 destinations', () => {
+    for (const host of ['localhost.', 'metadata.google.internal.', 'fc01::1', 'fe90::1', '[::1]', '[::ffff:127.0.0.1]', '2001:4860::8888']) {
+      assert.equal(isPrivateOrLoopbackHostname(host), true, host);
+    }
+    for (const url of ['https://localhost./', 'https://metadata.google.internal./', 'https://[fc01::1]/', 'https://[fe90::1]/', 'https://[2001:4860::8888]/']) {
+      assert.equal(verifyOfficialDestination(url).ok, false, url);
+    }
+    assert.equal(isPrivateOrLoopbackHostname('www.sci.gov.in'), false);
+    assert.equal(verifyOfficialDestination('https://www.sci.gov.in/').ok, true);
+  });
   it('P08.01–P08.06: enforces link_manual & disabled automation defaults across all 6 adapters plus direct official search links', () => {
     assert.equal(OFFICIAL_COURT_ADAPTERS.length, 6);
     for (const adapter of OFFICIAL_COURT_ADAPTERS) {

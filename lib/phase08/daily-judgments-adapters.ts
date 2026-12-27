@@ -310,7 +310,7 @@ export const OFFICIAL_COURT_ADAPTERS: readonly OfficialCourtAdapter[] = [
 ];
 
 export function isPrivateOrLoopbackHostname(hostname: string): boolean {
-  const host = hostname.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  const host = hostname.trim().toLowerCase().replace(/\.+$/, '').replace(/^\[|\]$/g, '');
   if (!host) return true;
   if (
     host === 'localhost' ||
@@ -334,18 +334,10 @@ export function isPrivateOrLoopbackHostname(hostname: string): boolean {
     return true;
   }
 
-  // IPv6 loopback / link-local / ULA / IPv4-mapped
-  if (
-    host.includes(':') &&
-    (host === '::1' ||
-      host === '::' ||
-      host.startsWith('fe80:') ||
-      host.startsWith('fc00:') ||
-      host.startsWith('fd') ||
-      host.includes('::ffff:'))
-  ) {
-    return true;
-  }
+  // Like raw IPv4, block every IPv6 literal. Official destinations must use
+  // approved DNS hostnames; this includes the complete fc00::/7 and fe80::/10
+  // ranges, IPv4-mapped, expanded and public IPv6 literal forms.
+  if (host.includes(':')) return true;
 
   return false;
 }
